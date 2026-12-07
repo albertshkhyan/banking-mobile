@@ -1,0 +1,275 @@
+import { Component, useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
+import {
+  Platform,
+  Pressable,
+  StyleSheet,
+  View,
+  type AccessibilityActionEvent,
+  type LayoutChangeEvent,
+} from 'react-native';
+import { Gesture, GestureDetector } from 'react-native-gesture-handler';
+import Animated, {
+  FadeOut,
+  useAnimatedStyle,
+  useReducedMotion,
+  useSharedValue,
+  withTiming,
+} from 'react-native-reanimated';
+import { Ionicons } from '@expo/vector-icons';
+import * as Haptics from 'expo-haptics';
+import { LinearGradient } from 'expo-linear-gradient';
+import type { WebGLRenderer } from 'three';
+
+import { ThemedText } from '../../../../shared/ui';
+import { Spacing } from '../../../../shared/config/theme';
+import { useThemeColor } from '../../../../shared/hooks';
+import { DebitCreditFlipCard, type DebitCreditCardData } from '../debit-credit-flip-card';
+import { displayCardNumber, formatCardExpiry } from '../card-display-format';
+import { CARD_ASPECT, type CardFace } from './card-layout';
+import { CardMotion } from './card-motion';
+import { CardScene } from './card-scene';
+import { Canvas } from './r3f';
+import { createCardRenderer, isSoftwareRendered } from './software-rendering';
+
+/** Stage height relative to the card's height: vertical room for the card to turn without clipping. */
+const STAGE_HEIGHT_RATIO = 1.2;
+/** Card frame inset (top and bottom) as a share of the stage height. */
+const CARD_FRAME_INSET = `${((1 - 1 / STAGE_HEIGHT_RATIO) / 2) * 100}%` as const;
+const PLACEHOLDER_GRADIENT = ['#1E3F85', '#2E7A8B'] as const;
+const PLACEHOLDER_RADIUS = 12;
+
+const EYE_ICON_SIZE = 24;
+const EYE_BUTTON_SIZE = 44;
+const EYE_FROSTED_BG = 'rgba(255,255,255,0.22)';
+
+/** expo-gl's GLView takes its MSAA setting from the renderer (iOS only), see createCardRenderer. */
+const CARD_RENDERER = Platform.OS === 'ios' ? createCardRenderer : undefined;
+
+export interface DebitCreditCard3DProps {
+  data: DebitCreditCardData;
+  /**
+   * Horizontal space (px) the 3D stage may extend past its container on each side, e.g. the
+   * screen's padding, so the card has room to turn. At rest the card spans the container width.
+   */
+  bleed?: number;
+}
+
+/** Interactive 3D card (the Meshy model): tap to flip, drag to turn, eye button to reveal details. */
+export function DebitCreditCard3D(props: DebitCreditCard3DProps) {
+  return (
+    <Card3DErrorBoundary fallback={<DebitCreditFlipCard data={props.data} />}>
+      <Card3D {...props} />
+    </Card3DErrorBoundary>
+  );
+}
+
+function Card3D({ data, bleed = 0 }: DebitCreditCard3DProps) {
+  const reduceMotion = useReducedMotion();
+  const background = useThemeColor({}, 'background');
+  const [motion] = useState(() => new CardMotion());
+  const [face, setFace] = useState<CardFace>('front');
+  const [detailsVisible, setDetailsVisible] = useState(false);
+  const [ready, setReady] = useState(false);
+  const [moving, setMoving] = useState(false);
+  const [cardWidth, setCardWidth] = useState(0);
+  const stageWidth = cardWidth + 2 * bleed;
+  const eyeOpacity = useSharedValue(1);
+  // GL drawn on the CPU, e.g. in the iOS Simulator: see software-rendering.ts.
+  const [softwareRendered, setSoftwareRendered] = useState(false);
+
+  useEffect(
+    () =>
+      motion.onFaceChange((next) => {
+        setFace(next);
+        if (!reduceMotion) Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+      }),
+    [motion, reduceMotion]
+  );
+
+  // The eye button sits on the resting card's corner, so hide it while the card turns.
+  useEffect(() => motion.onMovingChange(setMoving), [motion]);
+  useEffect(() => {
+    eyeOpacity.value = withTiming(moving ? 0 : 1, { duration: reduceMotion ? 0 : moving ? 100 : 180 });
+  }, [moving, reduceMotion, eyeOpacity]);
+  const eyeStyle = useAnimatedStyle(() => ({ opacity: eyeOpacity.value }));
+
+  const flip = useCallback(() => motion.flip(), [motion]);
+  const toggleDetails = useCallback(() => setDetailsVisible((visible) => !visible), []);
+  const handleReady = useCallback(() => setReady(true), []);
+  const handleCreated = useCallback(
+    ({ gl }: { gl: WebGLRenderer }) => setSoftwareRendered(isSoftwareRendered(gl.getContext())),
+    []
+  );
+  const onLayout = useCallback((e: LayoutChangeEvent) => setCardWidth(e.nativeEvent.layout.width), []);
+
+  const gesture = useMemo(() => {
+    // Horizontal drags turn the card; vertical drags fail fast so the screen still scrolls.
+    const pan = Gesture.Pan()
+      .runOnJS(true)
+      .activeOffsetX([-8, 8])
+      .failOffsetY([-12, 12])
+      .onUpdate((e) => motion.drag(e.translationX, stageWidth))
+      .onEnd((e, success) => motion.release(success ? e.velocityX : 0, stageWidth));
+    const tap = Gesture.Tap()
+      .runOnJS(true)
+      .onEnd((_e, success) => {
+        if (success) motion.flip();
+      });
+    return Gesture.Exclusive(pan, tap);
+  }, [motion, stageWidth]);
+
+  const onAccessibilityAction = useCallback(
+    (e: AccessibilityActionEvent) => {
+      if (e.nativeEvent.actionName === 'activate') flip();
+    },
+    [flip]
+  );
+
+  const expiry = formatCardExpiry(data.expiryMonth, data.expiryYear);
+  const accessibilityLabel =
+    face === 'front'
+      ? `${detailsVisible && data.fullNumber ? `Card number ${displayCardNumber(data, true)}` : `Card ending in ${data.last4}`}, ${data.holderName}, expires ${expiry}`
+      : `Card back. Security code ${detailsVisible ? data.cvv.split('').join(' ') : 'hidden'}`;
+
+  return (
+    <View style={styles.wrapper}>
+      <View style={styles.container} onLayout={onLayout}>
+        <GestureDetector gesture={gesture}>
+          <View
+            style={[styles.stage, { left: -bleed, right: -bleed }]}
+            accessible
+            accessibilityRole="button"
+            accessibilityLabel={accessibilityLabel}
+            accessibilityHint="Double tap to flip the card"
+            accessibilityActions={[{ name: 'activate' }]}
+            onAccessibilityAction={onAccessibilityAction}
+          >
+            {cardWidth > 0 && (
+              // The canvas ignores touches: gestures are handled by the detector above.
+              <View
+                style={[StyleSheet.absoluteFill, softwareRendered && CARD_RENDERER && styles.rebuildGLBuffers]}
+                pointerEvents="none"
+              >
+                <Canvas frameloop="demand" flat gl={CARD_RENDERER} onCreated={handleCreated}>
+                  <CardScene
+                    motion={motion}
+                    reduceMotion={reduceMotion}
+                    softwareRendered={softwareRendered}
+                    cardWidthPx={cardWidth}
+                    background={background}
+                    data={data}
+                    detailsVisible={detailsVisible}
+                    onReady={handleReady}
+                  />
+                </Canvas>
+              </View>
+            )}
+          </View>
+        </GestureDetector>
+
+        <View style={styles.cardFrame} pointerEvents="box-none">
+          {!ready && (
+            <Animated.View style={styles.placeholder} exiting={FadeOut.duration(200)} pointerEvents="none">
+              <LinearGradient colors={[...PLACEHOLDER_GRADIENT]} style={StyleSheet.absoluteFill} />
+            </Animated.View>
+          )}
+          <Animated.View style={[styles.eyeButtonWrap, eyeStyle]} pointerEvents={moving ? 'none' : 'box-none'}>
+            <Pressable
+              onPress={toggleDetails}
+              style={({ pressed }) => [styles.eyeButton, pressed && styles.eyeButtonPressed]}
+              hitSlop={Spacing.sm}
+              accessibilityRole="button"
+              accessibilityLabel={
+                face === 'front'
+                  ? detailsVisible ? 'Hide card number' : 'Show card number'
+                  : detailsVisible ? 'Hide security code' : 'Show security code'
+              }
+            >
+              <Ionicons name={detailsVisible ? 'eye-outline' : 'eye-off-outline'} size={EYE_ICON_SIZE} color="#FFF" />
+            </Pressable>
+          </Animated.View>
+        </View>
+      </View>
+      <ThemedText type="caption" style={styles.hint}>
+        Tap to flip · Drag to turn
+      </ThemedText>
+    </View>
+  );
+}
+
+interface BoundaryProps {
+  fallback: ReactNode;
+  children: ReactNode;
+}
+
+/** If WebGL or the model can't load, show the 2D card instead of an empty space. */
+class Card3DErrorBoundary extends Component<BoundaryProps, { failed: boolean }> {
+  state = { failed: false };
+
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+
+  componentDidCatch(error: unknown) {
+    if (__DEV__) console.warn('3D card failed, falling back to 2D card:', error);
+  }
+
+  render() {
+    return this.state.failed ? this.props.fallback : this.props.children;
+  }
+}
+
+const styles = StyleSheet.create({
+  wrapper: {
+    width: '100%',
+    alignItems: 'center',
+    gap: Spacing.xs,
+  },
+  container: {
+    width: '100%',
+    aspectRatio: CARD_ASPECT / STAGE_HEIGHT_RATIO,
+  },
+  stage: {
+    position: 'absolute',
+    top: 0,
+    bottom: 0,
+  },
+  /**
+   * expo-gl builds its framebuffers with the MSAA setting of the moment and only rebuilds them when
+   * the view's size changes. Shrinking the canvas by one pixel applies createCardRenderer's choice.
+   */
+  rebuildGLBuffers: {
+    bottom: StyleSheet.hairlineWidth,
+  },
+  cardFrame: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    top: CARD_FRAME_INSET,
+    bottom: CARD_FRAME_INSET,
+  },
+  placeholder: {
+    ...StyleSheet.absoluteFillObject,
+    borderRadius: PLACEHOLDER_RADIUS,
+    overflow: 'hidden',
+  },
+  eyeButtonWrap: {
+    position: 'absolute',
+    top: Spacing.md,
+    right: Spacing.md,
+  },
+  eyeButton: {
+    width: EYE_BUTTON_SIZE,
+    height: EYE_BUTTON_SIZE,
+    borderRadius: EYE_BUTTON_SIZE / 2,
+    backgroundColor: EYE_FROSTED_BG,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  eyeButtonPressed: {
+    opacity: 0.85,
+  },
+  hint: {
+    textAlign: 'center',
+  },
+});

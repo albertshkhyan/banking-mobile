@@ -1,22 +1,93 @@
+<div align="center">
+
 # Banking Mobile
 
-Expo (React Native) app with **Clean Architecture** and a local mock API for development.
+**A React Native banking app with a payment card you can pick up and turn over.**
 
-- **Stack:** Expo, React Native, TypeScript
-- **Architecture:** domain → data → presentation, with shared config and UI
+Flip it, spin it, reveal the number: a real 3D card rendered with three.js, inside an Expo app
+built on Clean Architecture with a mock-first API.
+
+![Expo SDK 54](https://img.shields.io/badge/Expo-SDK%2054-000020?logo=expo&logoColor=white)
+![React Native 0.81](https://img.shields.io/badge/React%20Native-0.81-61DAFB?logo=react&logoColor=black)
+![TypeScript 5.9](https://img.shields.io/badge/TypeScript-5.9-3178C6?logo=typescript&logoColor=white)
+![three.js](https://img.shields.io/badge/three.js-r187-000000?logo=threedotjs&logoColor=white)
+![Platforms](https://img.shields.io/badge/platforms-iOS%20%C2%B7%20Android%20%C2%B7%20Web-555555)
+
+<img src="assets/demo/cards-3d-demo.gif" width="280" alt="The 3D card flips to its back, reveals the security code, flips back to the full card number, hides it again and turns as it is dragged" />
+&nbsp;&nbsp;
+<img src="assets/demo/home-screen-demo.gif" width="280" alt="Home screen with the balance card, notification badge and recent transactions" />
+
+</div>
 
 ---
 
 ## Table of contents
 
+- [Highlights](#highlights)
+- [Tech stack](#tech-stack)
 - [Get started](#get-started)
-- [Demos](#demos)
 - [Scripts](#scripts)
 - [Environment](#environment)
 - [Project structure](#project-structure)
 - [Auth flow](#auth-flow)
 - [Documentation](#documentation)
+- [Credits](#credits)
 - [Learn more](#learn-more)
+
+---
+
+## Highlights
+
+### A 3D card, not a picture of one
+
+- **A real 3D model.** The card is a GLB model rendered with three.js through React Three Fiber
+  and expo-gl, lit so the chip catches the light as it turns.
+- **The card's own details.** The number, name, expiry and security code were painted out of the
+  model's texture. The app draws them as 3D text, with an embossed number like a physical card.
+- **Private by default.** The number and security code stay masked until you tap the eye.
+- **Tap to flip, drag to turn.** A fling carries its momentum, and on release the card springs to
+  the nearest face. The spring physics run in fixed time steps, so the motion is the same at any
+  frame rate.
+- **Feels native.** A light haptic tap with every flip; vertical drags still scroll the screen.
+- **Accessible.** VoiceOver reads the last four digits, or the full number once revealed, and a
+  double-tap flips the card. With Reduce Motion on, the card turns instantly and without haptics.
+- **Idle when still.** The card renders only while it moves, so the GPU rests with it.
+- **Smooth in the iOS Simulator too.** The Simulator draws GL on the CPU. The card detects that
+  and switches to unlit materials without multisampling, with one frame in flight. That makes it
+  about 55 fps there, instead of about one frame per second.
+- **Never a blank space.** If WebGL or the model fails to load, a 2D flip card takes its place.
+
+### Everyday banking
+
+- **Sign in** with email and password, or with biometrics (Face ID, Touch ID). Tokens are kept in
+  the device's secure storage.
+- **Create an account** from the welcome screen. On launch, an auth gate opens either the welcome
+  screen or the app.
+- **Home:** your balance with a one-tap hide, a notification badge with the unread count, and
+  recent transactions, with loading and error states.
+- **Cards:** the 3D card, a card status switch, one-tap copy of the card number with a toast, and
+  the card's recent transactions.
+
+### Built to grow
+
+- **Clean Architecture:** domain → data → presentation, wired together by dependency injection.
+  Screens never talk to the API directly.
+- **Mock-first:** `npm run dev` starts a local mock API next to the app, so no backend is needed.
+- **Modern React Native:** New Architecture, React Compiler, typed routes with Expo Router, and
+  TanStack Query for server state.
+
+---
+
+## Tech stack
+
+| Area | Libraries |
+|------|-----------|
+| App | Expo SDK 54, React Native 0.81, React 19.1, TypeScript 5.9 |
+| Navigation | Expo Router 6 (typed routes) |
+| 3D | three.js 0.187, React Three Fiber 9, expo-gl |
+| Motion & gestures | Reanimated 4, Gesture Handler 2, expo-haptics |
+| Data | TanStack Query 5, a local mock API (`scripts/mock-server.js`), MSW 2 handlers |
+| Security | expo-secure-store, expo-local-authentication |
 
 ---
 
@@ -28,13 +99,22 @@ Expo (React Native) app with **Clean Architecture** and a local mock API for dev
 npm install
 ```
 
-**2. Run the app (recommended)** — mock API + Expo in one terminal
+**2. Run the app (recommended):** mock API + Expo in one terminal
 
 ```bash
 npm run dev
 ```
 
-Mock API runs at `http://localhost:3099`; in `__DEV__` the app uses it automatically. Press `i` for iOS simulator or `a` for Android.
+The mock API runs at `http://localhost:3099`, and in `__DEV__` the app uses it automatically. Press
+`i` for the iOS Simulator, `a` for Android or `w` for the web.
+
+To skip the sign-in and go straight to the app, start it signed in:
+
+```bash
+EXPO_PUBLIC_MOCK_AUTH=logged_in npm run dev
+```
+
+Then open the **Cards** tab to try the 3D card.
 
 **3. Run without mocks**
 
@@ -46,21 +126,13 @@ To disable mocks: `EXPO_PUBLIC_USE_MOCKS=false`. The app then uses `EXPO_PUBLIC_
 
 ---
 
-## Demos
-
-| Screen | Preview |
-|--------|--------|
-| **Home** | <img src="assets/demo/home-screen-demo.gif" width="280" alt="Home screen demo" /> |
-| **Cards** | <img src="assets/demo/cards-screen-demo.gif" width="280" alt="Cards screen demo" /> |
-
----
-
 ## Scripts
 
 | Script | Description |
 |--------|-------------|
 | `npm run dev` | Mock server + Expo (one terminal) |
 | `npm start` | Expo only |
+| `npm run ios` / `android` / `web` | Expo, opening that platform |
 | `npm run mock:server` | Mock API only (port 3099) |
 | `npm run typecheck` | TypeScript check |
 | `npm run lint` | ESLint (Expo config) |
@@ -82,11 +154,13 @@ To disable mocks: `EXPO_PUBLIC_USE_MOCKS=false`. The app then uses `EXPO_PUBLIC_
 
 | Folder | Role |
 |--------|------|
-| **`app/`** | Expo Router routes: `_layout.tsx`, index auth gate, welcome, `(tabs)`. |
-| **`assets/`** | Static assets. `assets/icons/` — SVG icons (via `react-native-svg-transformer`). See [assets/icons/README.md](assets/icons/README.md). |
-| **`src/`** | Application code (Clean Architecture). See [src/README.md](src/README.md) for folder tree and layer roles. |
+| **`app/`** | Expo Router routes: `_layout.tsx`, index auth gate, welcome, login, create account, `(tabs)`. |
+| **`assets/`** | Static assets. `assets/icons/`: SVG icons (via `react-native-svg-transformer`), see [assets/icons/README.md](assets/icons/README.md). |
+| **`assets/models/card/`** | The 3D card: geometry, base colour and metal/roughness textures. See [assets/models/card/README.md](assets/models/card/README.md). |
+| **`assets/fonts/`** | Inter Bold as a three.js typeface, for the text drawn on the card. |
+| **`src/`** | Application code (Clean Architecture). See [src/README.md](src/README.md) for folder tree and layer roles. The 3D card lives in `src/presentation/components/cards/card-3d/`. |
 
-**Flow:** **domain** (entities, use cases, repository interfaces) → **data** (API client, repository implementations) → **presentation** (screens, components, hooks). **shared** — config, theme, logger, UI primitives. **src/core** — DI (`getRepos`, `getUseCases`, `getAuthStatus`), providers, navigation. **src/mocks** — MSW handlers for Node tests; the app uses the local mock server in `scripts/mock-server.js`.
+**Flow:** **domain** (entities, use cases, repository interfaces) → **data** (API client, repository implementations) → **presentation** (screens, components, hooks). **shared**: config, theme, logger, UI primitives. **src/core**: DI (`getRepos`, `getUseCases`, `getAuthStatus`), providers, navigation. **src/mocks**: MSW handlers for Node tests; the app uses the local mock server in `scripts/mock-server.js`.
 
 ---
 
@@ -106,6 +180,7 @@ EXPO_PUBLIC_MOCK_AUTH=logged_in npm run dev
 | Doc | Description |
 |-----|-------------|
 | [src/README.md](src/README.md) | Clean Architecture folder tree and layer roles |
+| [assets/models/card/README.md](assets/models/card/README.md) | The 3D card model's files, and what to re-measure if you replace it |
 | [docs/msw-setup.md](docs/msw-setup.md) | MSW and mock-first setup (app uses local mock server) |
 | [docs/migration-clean-architecture.md](docs/migration-clean-architecture.md) | Migration plan: Clean Architecture + mocks |
 | [docs/refinement-clean-arch.md](docs/refinement-clean-arch.md) | Refinements and boundaries |
@@ -114,7 +189,17 @@ EXPO_PUBLIC_MOCK_AUTH=logged_in npm run dev
 
 ---
 
+## Credits
+
+- 3D card model generated with [Meshy AI](https://www.meshy.ai/), then edited: the baked-in card
+  number, security code and labels were removed.
+- [Inter](https://github.com/rsms/inter) by The Inter Project Authors, under the SIL Open Font
+  License 1.1 ([assets/fonts/inter-OFL-LICENSE.txt](assets/fonts/inter-OFL-LICENSE.txt)).
+
+---
+
 ## Learn more
 
 - [Expo documentation](https://docs.expo.dev/)
 - [Expo Router](https://docs.expo.dev/router/introduction/)
+- [React Three Fiber](https://r3f.docs.pmnd.rs/)
