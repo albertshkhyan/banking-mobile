@@ -8,10 +8,12 @@ import {
   CardsScreenHeader,
   CardTransactions,
   CopyNumberCard,
-  DebitCreditFlipCard,
+  DebitCreditCard3D,
   type CardTransactionItem,
 } from '../components/cards';
 import { Spacing } from '../../shared/config/theme';
+
+const SCREEN_PADDING = 24;
 
 const SAMPLE_CARD = {
   last4: '4242',
@@ -42,7 +44,7 @@ export function CardsScreen() {
           showsVerticalScrollIndicator={false}
         >
         <View style={styles.cardSection}>
-          <DebitCreditFlipCard data={SAMPLE_CARD} />
+          <DebitCreditCard3D data={SAMPLE_CARD} bleed={SCREEN_PADDING} />
         </View>
         <View style={styles.actionsRow}>
           <CardStatusCard active={cardActive} onToggle={setCardActive} />
@@ -63,10 +65,12 @@ export function CardsScreen() {
 
 const styles = StyleSheet.create({
   wrapper: { flex: 1 },
-  container: { flex: 1, paddingHorizontal: 24 },
-  scroll: { flex: 1 },
-  scrollContent: { paddingBottom: Spacing.xxl },
-  cardSection: { width: '100%', marginTop: 24 },
+  container: { flex: 1, paddingHorizontal: SCREEN_PADDING },
+  // Full-width scroll view (padding moved inside), so it doesn't clip the 3D card's bleed when it turns.
+  scroll: { flex: 1, marginHorizontal: -SCREEN_PADDING },
+  scrollContent: { paddingHorizontal: SCREEN_PADDING, paddingBottom: Spacing.xxl },
+  // The 3D stage already adds vertical room around the card.
+  cardSection: { width: '100%', marginTop: Spacing.sm },
   actionsRow: {
     flexDirection: 'row',
     marginTop: Spacing.xl,

@@ -12,6 +12,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { ThemedText } from '../../../shared/ui';
 import { Spacing } from '../../../shared/config/theme';
 import { CardBack } from './card-back';
+import { displayCardNumber, formatCardExpiry } from './card-display-format';
 
 /** ISO/IEC 7810 ID-1 approximate ratio; slightly shorter to fit back content without clipping */
 const CARD_ASPECT_RATIO = 1.55;
@@ -38,26 +39,6 @@ export interface DebitCreditCardData {
   expiryMonth: number;
   expiryYear: number;
   cvv: string;
-}
-
-function formatExpiry(month: number, year: number): string {
-  const mm = String(month).padStart(2, '0');
-  const yy = String(year).slice(-2);
-  return `${mm}/${yy}`;
-}
-
-function maskNumber(last4: string): string {
-  return `•••• •••• •••• ${last4}`;
-}
-
-/** Format full number as groups of 4 (e.g. 4242 4242 4242 4242). Digits only. */
-function formatFullNumber(fullNumber: string): string {
-  const digits = fullNumber.replace(/\D/g, '');
-  const groups: string[] = [];
-  for (let i = 0; i < digits.length; i += 4) {
-    groups.push(digits.slice(i, i + 4));
-  }
-  return groups.join(' ');
 }
 
 const EYE_ICON_SIZE = 24;
@@ -105,10 +86,7 @@ export function DebitCreditFlipCard({ data }: DebitCreditFlipCardProps) {
     };
   });
 
-  const displayNumber =
-    detailsVisible && data.fullNumber
-      ? formatFullNumber(data.fullNumber)
-      : maskNumber(data.last4);
+  const displayNumber = displayCardNumber(data, detailsVisible);
 
   return (
     <View style={styles.wrapper}>
@@ -163,7 +141,7 @@ export function DebitCreditFlipCard({ data }: DebitCreditFlipCardProps) {
                   EXPIRES
                 </ThemedText>
                 <ThemedText style={styles.holder} lightColor="#FFF" darkColor="#FFF">
-                  {formatExpiry(data.expiryMonth, data.expiryYear)}
+                  {formatCardExpiry(data.expiryMonth, data.expiryYear)}
                 </ThemedText>
               </View>
             </View>
