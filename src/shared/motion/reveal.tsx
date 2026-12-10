@@ -9,7 +9,7 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 
-import { useEntrancesOpen } from './entrance-gate';
+import { useEntrancesOpen, useEntrancesSkipped } from './entrance-gate';
 import { EASE_OUT_CUBIC, MOTION } from './motion-tokens';
 
 const R = MOTION.reveal;
@@ -21,15 +21,17 @@ export type RevealProps = ViewProps & {
 
 /**
  * Entrance for a block of content: rises 16 dp and fades in once, when it first mounts (or when
- * the entrance gate opens). With Reduce Motion on it only fades, quickly, with no stagger.
+ * the entrance gate opens). With Reduce Motion on it only fades, quickly, with no stagger. Under
+ * SkipEntrances it mounts finished.
  */
 export function Reveal({ index = 0, style, children, ...rest }: RevealProps) {
   const open = useEntrancesOpen();
   const reduced = useReducedMotion();
-  const progress = useSharedValue(0);
+  const skipped = useEntrancesSkipped();
+  const progress = useSharedValue(skipped ? 1 : 0);
 
   useEffect(() => {
-    if (!open) return;
+    if (!open || skipped) return;
     const never = ReduceMotion.Never;
     if (reduced) {
       progress.value = withTiming(1, { duration: R.reducedMs, easing: EASE_OUT_CUBIC, reduceMotion: never });
@@ -41,7 +43,7 @@ export function Reveal({ index = 0, style, children, ...rest }: RevealProps) {
       withTiming(1, { duration: R.durationMs, easing: EASE_OUT_CUBIC, reduceMotion: never }),
       never,
     );
-  }, [open, reduced, index, progress]);
+  }, [open, skipped, reduced, index, progress]);
 
   const rise = reduced ? 0 : R.riseDp;
   const animatedStyle = useAnimatedStyle(() => ({

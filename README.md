@@ -2,10 +2,12 @@
 
 # Banking Mobile
 
-**A React Native banking app with a payment card you can pick up and turn over.**
+**A React Native banking app with a payment card you can pick up and turn over, and a dashboard
+pulled into place by hand.**
 
-Flip it, spin it, reveal the number: a real 3D card rendered with three.js, inside an Expo app
-built on Clean Architecture with a mock-first API.
+Flip it, spin it, reveal the number: a real 3D card rendered with three.js. Open the app and a
+hand reaches out from under the Dynamic Island, grips the dashboard like fabric and pulls it up.
+All of it runs in an Expo app built on Clean Architecture with a mock-first API.
 
 ![Expo SDK 54](https://img.shields.io/badge/Expo-SDK%2054-000020?logo=expo&logoColor=white)
 ![React Native 0.81](https://img.shields.io/badge/React%20Native-0.81-61DAFB?logo=react&logoColor=black)
@@ -13,9 +15,11 @@ built on Clean Architecture with a mock-first API.
 ![three.js](https://img.shields.io/badge/three.js-r187-000000?logo=threedotjs&logoColor=white)
 ![Platforms](https://img.shields.io/badge/platforms-iOS%20%C2%B7%20Android%20%C2%B7%20Web-555555)
 
-<img src="assets/demo/cards-3d-demo.gif" width="280" alt="The 3D card flips to its back, reveals the security code, flips back to the full card number, hides it again and turns as it is dragged" />
+<img src="assets/demo/home-hand-pull-demo.gif" width="250" alt="After the SecureBank intro, a hand reaches down from under the Dynamic Island, grips the dashboard so its surface folds around the fingers, pulls the balance card and transactions up into place and lets go" />
 &nbsp;&nbsp;
-<img src="assets/demo/home-screen-demo.gif" width="280" alt="Home screen with the balance card, notification badge and recent transactions" />
+<img src="assets/demo/cards-3d-demo.gif" width="250" alt="The 3D card flips to its back, reveals the security code, flips back to the full card number, hides it again and turns as it is dragged" />
+&nbsp;&nbsp;
+<img src="assets/demo/home-screen-demo.gif" width="250" alt="Home screen with the balance card, notification badge and recent transactions" />
 
 </div>
 
@@ -59,6 +63,26 @@ built on Clean Architecture with a mock-first API.
   about 55 fps there, instead of about one frame per second.
 - **Never a blank space.** If WebGL or the model fails to load, a 2D flip card takes its place.
 
+### Motion with a physical feel
+
+- **A hand pulls the dashboard in.** On the first visit to Home in a session, a hand reaches out
+  from under the Dynamic Island (or the top of the screen on other phones). It grips the
+  dashboard's surface, which folds around its fingers, then pulls the balance card and
+  transactions up into place and lets go.
+- **Made in Blender.** The hand is rigged, the surface is a cloth simulation, and the hand, its
+  soft contact shadow and the folds are rendered as separate passes. They are drawn over the real
+  UI, so the app's own colours and text show through the folds.
+- **One clock.** A single Reanimated timeline drives the sprite frames and the real content's
+  offset, so the content moves exactly when the hand pulls. The whole entrance is 1.25 s and
+  about 1 MB of WebP.
+- **Polite.** It plays once per session and stops cleanly if you switch tabs mid-pull. It is
+  skipped with Reduce Motion, and it is invisible to touches and screen readers.
+- **And the rest of the app:**
+  - a drawn SecureBank intro on cold start;
+  - a tab bar whose selection sinks and rises, with the icon drawn in by a tapered brush;
+  - a balance that rolls like an odometer when it changes;
+  - gentle entrances and press feedback throughout.
+
 ### Everyday banking
 
 - **Sign in** with email and password, or with biometrics (Face ID, Touch ID). Tokens are kept in
@@ -87,7 +111,8 @@ built on Clean Architecture with a mock-first API.
 | App | Expo SDK 54, React Native 0.81, React 19.1, TypeScript 5.9 |
 | Navigation | Expo Router 6 (typed routes) |
 | 3D | three.js 0.187, React Three Fiber 9, expo-gl |
-| Motion & gestures | Reanimated 4, Gesture Handler 2, expo-haptics, lottie-react-native (intro) |
+| Motion & gestures | Reanimated 4, Gesture Handler 2, expo-haptics, lottie-react-native (intro), expo-image (sprite atlases) |
+| Motion assets | Blender 5 (Cycles, cloth simulation), scripted and run headless (`motion/blender/`) |
 | Data | TanStack Query 5, a local mock API (`scripts/mock-server.js`), MSW 2 handlers |
 | Security | expo-secure-store, expo-local-authentication |
 
@@ -204,6 +229,7 @@ EXPO_PUBLIC_MOCK_AUTH=logged_in npm run dev
 | [motion/qa/intro.md](motion/qa/intro.md) | Cold-start intro QA evidence: iOS, Android, web, reduced motion, tap to skip |
 | [motion/qa/elements.md](motion/qa/elements.md) | Element motions QA evidence: entrances, press, toggle, balance reveal, copy confirmation |
 | [motion/qa/card.md](motion/qa/card.md) | 3D card studio QA evidence: reflections, colour calibration, device tilt |
+| [motion/qa/hand-pull.md](motion/qa/hand-pull.md) | Hand-pull entrance QA evidence: Dynamic Island and Android openings, beat timing, leaving mid-pull |
 | [docs/msw-setup.md](docs/msw-setup.md) | MSW and mock-first setup (app uses local mock server) |
 | [docs/migration-clean-architecture.md](docs/migration-clean-architecture.md) | Migration plan: Clean Architecture + mocks |
 | [docs/refinement-clean-arch.md](docs/refinement-clean-arch.md) | Refinements and boundaries |

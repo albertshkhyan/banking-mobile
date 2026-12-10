@@ -20,3 +20,24 @@ export function EntranceGate({ open, children }: EntranceGateProps) {
 export function useEntrancesOpen(): boolean {
   return useContext(EntranceGateContext);
 }
+
+const EntranceSkipContext = createContext(false);
+
+type SkipEntrancesProps = {
+  /** True shows every Reveal below it finished, at once. */
+  skip: boolean;
+  children: ReactNode;
+};
+
+/**
+ * For a screen that brings its content in some other way (Home's hand-pull entrance moves the
+ * content itself), so the usual rise-and-fade does not play on top of it. Read when a Reveal
+ * mounts; turning it off later does not replay anything.
+ */
+export function SkipEntrances({ skip, children }: SkipEntrancesProps) {
+  return <EntranceSkipContext.Provider value={skip}>{children}</EntranceSkipContext.Provider>;
+}
+
+export function useEntrancesSkipped(): boolean {
+  return useContext(EntranceSkipContext);
+}

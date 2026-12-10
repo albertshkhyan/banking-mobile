@@ -418,6 +418,108 @@ ffmpeg -y -i card-turntable.mp4 -vf "fps=24,scale=480:-1:flags=lanczos,split[a][
 
 QA: [qa/card.md](qa/card.md).
 
+## Hand-pull entrance (Home)
+
+The first time Home is shown in an app session, a hand reaches out of the top opening, grips the
+dashboard's surface, pulls the content up into place and lets go. The physical cues come from a
+10.3 s reference clip: the hand is hidden behind the opening's edge, the shadow is soft where the
+hand touches the surface, and the fabric gathers around the grip and stretches towards the pull.
+Nothing from the clip itself is used.
+
+<img src="../assets/demo/home-hand-pull-demo.gif" width="280" alt="A hand reaches out from under the Dynamic Island, grips the dashboard and pulls it into place" />
+
+![Home entrance on the iPhone 17 Pro simulator, 30 fps](qa/evidence/ios-hand-pull-30fps.png)
+
+**Beats** (`motion/hand-pull/markers.json`, also as timeline markers in the `.blend`):
+
+| ms | Beat | Hand | Content |
+| --- | --- | --- | --- |
+| 0–320 | reach | open hand comes down out of the opening | waits 110 dp low |
+| 320–500 | grip | fingers curl into a fist; folds gather around it | holds |
+| 500–950 | pull | fist rises; folds stretch towards the opening | rises with the surface (easeInOutSine), 6 dp past rest |
+| 950–1250 | release, settle | lets go and withdraws in 230 ms; folds relax by 1250 | settles back the 6 dp (easeOutCubic) |
+
+**Blender.** [`blender/hand_pull.py`](blender/hand_pull.py) builds everything from code and runs
+headless with `--factory-startup`:
+
+```bash
+B=/Applications/Blender.app/Contents/MacOS/Blender
+$B --background --factory-startup --python-exit-code 1 --python motion/blender/hand_pull.py -- build
+#   ... -- preview   grip and release frames at half size (hand-pull/preview/), to check before rendering
+#   ... -- render    bakes the cloth, then the three passes for all 39 frames (about 2 min, Metal)
+#   ... -- pack      the app's atlases and hand-pull-data.ts
+#   ... -- all
+```
+
+- **Scene:** `hand-pull/hand-pull.blend` (editable). Fixed orthographic camera over a 400 × 360 dp
+  window, 30 fps, frames 0–38. 1 Blender unit = 100 dp, with the opening at the origin.
+- **Hand:** an armature with five curling fingers, skinned with bone-parented metaballs and a soft
+  skin shader (subsurface and a light coat).
+- **Surface:** a cloth patch in the app's header gradient (#1A3C8B → #0891B2), pinned at all four
+  edges and at a disc under the fingertips. Two hooks do the work: one carries the disc with the
+  fist, the other feeds a little cloth in from the opening so the pull is not one taut sheet. At
+  release the hook strength eases to zero and the cloth springs back.
+- **Bake:** the cloth is baked to its point cache before rendering. An unbaked cache is thrown away
+  when the passes change visibility, which made every fold frame the same.
+
+**Passes** (`hand-pull/renders/{hand,shadow,folds}/`, 800 × 720 PNG, 2 px per dp, same camera and
+frames). The PNG masters (21 MB) are not committed. `render` rebuilds them from the `.blend`.
+
+| Pass | How it is made | Drawn in the app |
+| --- | --- | --- |
+| hand | beauty render on transparency; the surface is a holdout, so cloth that rises over the fingers hides them | above everything, clipped at the opening |
+| shadow | the hand casting but invisible ÷ the same render without the hand, as dark alpha | on the surface, under the hand, clipped at the opening |
+| folds | the cloth ÷ the flat patch, as black (darker) or white (lighter) alpha, feathered 24 dp at the edges | over the content, so the app's own colours show through |
+
+The ratio passes are what let the folds sit on the real UI: a flat surface is fully transparent,
+so only the change in shading is drawn, and the edges disappear into whatever is behind them.
+
+**Runtime assets** (`assets/motion/hand-pull/`, WebP, `-q 90 -alpha_q 100`, 1.06 MB in all):
+
+| Atlas | Cells | Cell (dp) | Size |
+| --- | --- | --- | --- |
+| `hand.webp` | 32, from frame 1 | 180 × 190, a window that follows the wrist | 141 KB |
+| `shadow.webp` | 32, from frame 1, half resolution | 228 × 284 | 242 KB |
+| `folds.webp` | 24, frames 12–35 (the others are flat) | 400 × 360 | 674 KB |
+
+Cells have 4 dp transparent gutters: without them Android's filtering pulled a light line from the
+neighbouring cell under the hand. `pack` also writes
+[`hand-pull-data.ts`](../src/presentation/components/home/hand-pull/hand-pull-data.ts): beats,
+atlas geometry, the hand window's track and the content offset sampled at 60 fps.
+
+**In the app.**
+[`hand-pull-entrance.tsx`](../src/presentation/components/home/hand-pull/hand-pull-entrance.tsx)
+is a hook that Home calls before its loading and error branches.
+
+- **Clock:** one Reanimated value runs from 0 to 1250 ms, linear, on the UI thread. It picks the
+  atlas cells, moves the hand and shadow windows along the track, cross-fades neighbouring fold
+  frames, and gives the content its offset. The content is the wrapper around the header, balance
+  card and transactions, so they move together. The tab bar is outside the screen and stays put.
+- **Start:** Home's first focused entry in a session, once the data is in, the content has laid
+  out, the cold-start intro has handed over, and the atlases have decoded (`Image.loadAsync`, off
+  the JS thread). If the atlases are not ready 1.2 s later, the hand is skipped and the content
+  eases up in 320 ms. The atlases (about 43 MB decoded) are released when the entrance ends.
+- **Opening:** on iOS with a top inset of 55 dp or more, it is the Dynamic Island's centre line, so
+  the hand comes out from under the island. Elsewhere it is the top of the app's content
+  (`insets.top`).
+- **Layers:** the folds are over the content, then the shadow, then the hand. The shadow and hand
+  are clipped at the opening. A backdrop in the header colour fills the gap the lowered content
+  leaves. All layers have `pointerEvents="none"` and are hidden from accessibility.
+- **Ends cleanly:**
+  - Reduce Motion: Home renders at rest.
+  - Leaving Home before the entrance is done, once Home's content has been on screen: it stops and
+    Home is put at rest, so coming back finds it ready.
+  - Coming back later in the session: nothing plays.
+  - While the entrance waits or plays, Home's Reveal entrances mount finished (`SkipEntrances`), so
+    the two motions do not stack.
+
+**Why not blender-mcp.** Same reason as the card studio: without the add-on's Allow Python switch,
+it cannot bake a cloth sim, render passes or run the packing step. Here it was also not approved
+for the session. The script is the reproducible path, and it is what a blender-mcp session would
+run anyway.
+
+QA: [qa/hand-pull.md](qa/hand-pull.md).
+
 ## Conventions
 
 - Commit `project.mgm.json`, `exports/`, `reports/` and the small renders. `.mgm/` (revision

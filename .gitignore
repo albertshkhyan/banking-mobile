@@ -54,3 +54,9 @@ motion/qa/evidence/*-motion.txt
 
 # Blender turntable frames (rebuilt by motion/blender/card_studio.py); the GIF, MP4 and hero stay
 motion/card/renders/turntable-frames/
+
+# Hand-pull float renders, PNG masters (21 MB) and Blender's save backups; all rebuilt by
+# motion/blender/hand_pull.py. The .blend, previews and runtime atlases stay.
+motion/hand-pull/.raw/
+motion/hand-pull/renders/
+*.blend1
