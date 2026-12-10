@@ -107,8 +107,23 @@ npm install
 npm run dev
 ```
 
-The mock API runs at `http://localhost:3099`, and in `__DEV__` the app uses it automatically. Press
-`i` for the iOS Simulator, `a` for Android or `w` for the web.
+The mock API runs on port 3099 of your machine, and in `__DEV__` the app uses it automatically. It
+finds the machine the same way it loads the JavaScript bundle (`10.0.2.2` from the Android
+emulator, your LAN IP from a phone in Expo Go), so no port forwarding is needed. Press `i` for the
+iOS Simulator, `a` for Android or `w` for the web.
+
+**Sign in** with a demo account, or tap **Use demo account** on the login screen (shown only with
+the mock API):
+
+| Email | Password | Name |
+| --- | --- | --- |
+| `demo@securebank.test` | `Demo1234!` | Alex Morgan |
+| `jordan@securebank.test` | `Demo1234!` | Jordan Lee |
+
+The accounts live in [`src/mocks/users.json`](src/mocks/users.json), shared by the mock server and
+the MSW handlers. A wrong password gets "Invalid email or password". **Create Account** adds a user
+you can sign in with until the mock server stops. Every user sees the same mock accounts and
+transactions; only the name differs.
 
 To skip the sign-in and go straight to the app, start it signed in:
 
@@ -146,7 +161,7 @@ To disable mocks: `EXPO_PUBLIC_USE_MOCKS=false`. The app then uses `EXPO_PUBLIC_
 | Variable | Purpose |
 |---------|---------|
 | `EXPO_PUBLIC_USE_MOCKS` | `true` / `false`. In `__DEV__`, mocks default **on** unless set to `false`. |
-| `EXPO_PUBLIC_API_URL` | API base URL. With mocks, default is `http://localhost:3099`. Use your machine IP for a physical device (e.g. `http://192.168.1.x:3099`). |
+| `EXPO_PUBLIC_API_URL` | API base URL. With mocks, default is port 3099 on the machine running Expo (taken from the dev server address). Set it if that is not reachable, e.g. over a tunnel. |
 | `EXPO_PUBLIC_MOCK_AUTH` | Set to `logged_in` so `GET /auth/me` returns 200 and the app opens on (tabs) instead of the welcome screen. |
 | `EXPO_PUBLIC_LOG_LEVEL` | `debug` \| `info` \| `warn` \| `error`. Default: `info` in dev, `warn` otherwise. |
 

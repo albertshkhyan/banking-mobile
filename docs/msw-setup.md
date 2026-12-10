@@ -10,7 +10,7 @@ This project uses a **local Node mock server** for development. MSW is used only
    npm run dev
    ```
 
-   This runs the mock API on `http://localhost:3099` and Expo in one terminal. In `__DEV__`, the app uses this URL automatically.
+   This runs the mock API on port 3099 and Expo in one terminal. In `__DEV__`, the app finds it automatically on the machine running Expo (`10.0.2.2` from the Android emulator, the LAN IP from a phone). Sign in with a demo account from `src/mocks/users.json` (see the root README).
 
 2. **Or start the mock server only**
 
@@ -31,7 +31,7 @@ This project uses a **local Node mock server** for development. MSW is used only
 ## Environment
 
 - **`EXPO_PUBLIC_USE_MOCKS`** – In `__DEV__`, mocks default **on** unless set to `false`. No need to set it for normal dev.
-- **`EXPO_PUBLIC_API_URL`** – When mocks are on, the app uses `http://localhost:3099` by default. For a physical device, set this to your machine IP (e.g. `http://192.168.1.x:3099`).
+- **`EXPO_PUBLIC_API_URL`** – When mocks are on, the app uses port 3099 on the machine running Expo by default. Set this only if that is not reachable (e.g. over a tunnel).
 - **`EXPO_PUBLIC_MOCK_AUTH`** – Set to `logged_in` to make the auth gate return 200. See above.
 
 See the root [README.md](../README.md) for the full env table.
@@ -49,7 +49,7 @@ The server in `scripts/mock-server.js` implements:
 | GET | `/transactions?limit=N` | Recent transactions |
 | GET | `/notifications` | List of notifications |
 
-All app API calls go through `createApiClient(env.apiUrl).get(path)`. When mocks are on, `env.apiUrl` is `http://localhost:3099`, so requests hit the mock server.
+All app API calls go through `createApiClient(env.apiUrl).get(path)`. When mocks are on, `env.apiUrl` is port 3099 on the machine running Expo, so requests hit the mock server.
 
 ## MSW (tests only)
 

@@ -1,9 +1,23 @@
 /**
  * Local mock API for the app when EXPO_PUBLIC_USE_MOCKS is on.
  * Supports access + refresh token flow; protected routes require Bearer token.
+ * Sign in with a demo user from src/mocks/users.json, or one made with Create Account (kept in
+ * memory until the server stops).
  * Run: npm run mock:server (or npm run dev).
  */
 const http = require('http');
+const seed = require('../src/mocks/users.json');
+
+const users = seed.users.map((u) => ({ ...u }));
+
+function findUser(email) {
+  const wanted = String(email ?? '').trim().toLowerCase();
+  return users.find((u) => u.email.toLowerCase() === wanted);
+}
+
+function displayName(user) {
+  return `${user.firstName} ${user.lastName}`.trim();
+}
 
 const PORT = 3099;
 const ACCESS_TOKEN_TTL_MS = 2000;
@@ -25,17 +39,33 @@ const notifications = [
   { id: 'n1', title: 'Payment received', body: 'You received $200.', read: false, createdAt: new Date().toISOString() },
 ];
 
+/** token -> { issuedAt, userId } */
 const accessTokens = new Map();
-const refreshTokens = new Set();
+/** token -> userId */
+const refreshTokens = new Map();
 
 function generateToken(prefix) {
   return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 11)}`;
 }
 
 function isAccessValid(token) {
-  const issuedAt = accessTokens.get(token);
-  if (issuedAt == null) return false;
-  return Date.now() - issuedAt < ACCESS_TOKEN_TTL_MS;
+  const entry = accessTokens.get(token);
+  if (entry == null) return false;
+  return Date.now() - entry.issuedAt < ACCESS_TOKEN_TTL_MS;
+}
+
+/** The signed-in user behind a request's Bearer token (call after requireAuth). */
+function currentUser(req) {
+  const entry = accessTokens.get(getAuthHeader(req));
+  return users.find((u) => u.id === entry?.userId) ?? users[0];
+}
+
+function issueTokens(userId) {
+  const accessToken = generateToken('at');
+  const refreshToken = generateToken('rt');
+  accessTokens.set(accessToken, { issuedAt: Date.now(), userId });
+  refreshTokens.set(refreshToken, userId);
+  return { accessToken, refreshToken };
 }
 
 function getAuthHeader(req) {
@@ -87,18 +117,14 @@ const server = http.createServer(async (req, res) => {
     try {
       const body = await readBody(req);
       const { email, password } = body;
-      if (email && password) {
-        const accessToken = generateToken('at');
-        const refreshToken = generateToken('rt');
-        accessTokens.set(accessToken, Date.now());
-        refreshTokens.add(refreshToken);
+      const user = findUser(email);
+      if (user && password === user.password) {
         send(res, 200, {
-          user: { id: '1', name: 'Mock User', email },
-          accessToken,
-          refreshToken,
+          user: { id: user.id, name: displayName(user), email: user.email },
+          ...issueTokens(user.id),
         });
       } else {
-        send(res, 401, { message: 'Invalid credentials' });
+        send(res, 401, { message: 'Invalid email or password' });
       }
     } catch {
       send(res, 400, { message: 'Bad request' });
@@ -114,12 +140,9 @@ const server = http.createServer(async (req, res) => {
         send(res, 401, { message: 'Invalid or expired refresh token' });
         return;
       }
+      const userId = refreshTokens.get(refreshToken);
       refreshTokens.delete(refreshToken);
-      const newAccess = generateToken('at');
-      const newRefresh = generateToken('rt');
-      accessTokens.set(newAccess, Date.now());
-      refreshTokens.add(newRefresh);
-      send(res, 200, { accessToken: newAccess, refreshToken: newRefresh });
+      send(res, 200, issueTokens(userId));
     } catch {
       send(res, 400, { message: 'Bad request' });
     }
@@ -130,10 +153,15 @@ const server = http.createServer(async (req, res) => {
     try {
       const body = await readBody(req);
       const { name, email, password } = body;
-      if (name && email && password) {
-        send(res, 201, { user: { id: '2', name: name || 'New User', email } });
-      } else {
+      if (!name || !email || !password) {
         send(res, 400, { message: 'Missing required fields' });
+      } else if (findUser(email)) {
+        send(res, 409, { message: 'An account with this email already exists' });
+      } else {
+        const [firstName, ...rest] = String(name).trim().split(/\s+/);
+        const user = { id: String(users.length + 1), email: String(email).trim(), password, firstName, lastName: rest.join(' ') };
+        users.push(user);
+        send(res, 201, { user: { id: user.id, name: displayName(user), email: user.email } });
       }
     } catch {
       send(res, 400, { message: 'Bad request' });
@@ -154,13 +182,15 @@ const server = http.createServer(async (req, res) => {
       res.end();
       return;
     }
-    send(res, 200, { user: { id: '1', name: 'Mock User' } });
+    const user = currentUser(req);
+    send(res, 200, { user: { id: user.id, name: displayName(user), email: user.email } });
     return;
   }
 
   if (path === '/me') {
     if (!requireAuth(res, req)) return;
-    send(res, 200, { id: '1', firstName: 'Mock', lastName: 'User' });
+    const user = currentUser(req);
+    send(res, 200, { id: user.id, firstName: user.firstName, lastName: user.lastName });
     return;
   }
 
@@ -201,4 +231,5 @@ const server = http.createServer(async (req, res) => {
 server.listen(PORT, () => {
   console.log(`[mocks] API http://localhost:${PORT} (token auth: login -> accessToken/refreshToken, protected: /accounts, /transactions, /notifications)`);
   console.log('[mocks] Access token TTL:', ACCESS_TOKEN_TTL_MS, 'ms (401 after expiry to test refresh)');
+  console.log(`[mocks] Demo sign-ins (passwords in src/mocks/users.json): ${seed.users.map((u) => u.email).join(', ')}`);
 });
