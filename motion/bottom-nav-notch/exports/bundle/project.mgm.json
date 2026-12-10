@@ -1,0 +1,1441 @@
+{
+  "specVersion": "1.2.0",
+  "id": "banking-bottom-nav-notch",
+  "name": "Banking bottom nav notch",
+  "description": "Floating tab bar for banking-mobile: Home, Accounts, Cards, Settings. Source of truth for the Reanimated implementation in src/core/navigation/banking-tab-bar.tsx.",
+  "createdAt": "2026-12-10T16:37:23.047Z",
+  "updatedAt": "2026-12-10T16:37:23.089Z",
+  "revision": 10,
+  "settings": {
+    "defaultRenderer": "svg-raster"
+  },
+  "compositions": [
+    {
+      "id": "main",
+      "name": "Main",
+      "width": 1080,
+      "height": 1920,
+      "fps": 60,
+      "duration": 4.6,
+      "background": "#F9FAFB",
+      "layers": [
+        {
+          "id": "content-card-1",
+          "name": "Content card 1",
+          "visible": true,
+          "parentId": null,
+          "inPoint": 0,
+          "outPoint": null,
+          "transform": {
+            "position": [
+              540,
+              340
+            ],
+            "anchor": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          },
+          "opacity": 1,
+          "blendMode": "normal",
+          "effects": [
+            {
+              "type": "dropShadow",
+              "offset": [
+                0,
+                12
+              ],
+              "blur": 36,
+              "color": "rgba(15,23,42,0.08)"
+            }
+          ],
+          "mask": null,
+          "motionPath": null,
+          "tracks": {},
+          "motionBlur": true,
+          "tags": [],
+          "metadata": {},
+          "type": "shape",
+          "shape": {
+            "kind": "rect",
+            "width": 952,
+            "height": 300,
+            "cornerRadius": 48
+          },
+          "fill": "#ffffff",
+          "fillRule": "nonzero",
+          "stroke": null
+        },
+        {
+          "id": "content-card-2",
+          "name": "Content card 2",
+          "visible": true,
+          "parentId": null,
+          "inPoint": 0,
+          "outPoint": null,
+          "transform": {
+            "position": [
+              540,
+              710
+            ],
+            "anchor": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          },
+          "opacity": 1,
+          "blendMode": "normal",
+          "effects": [
+            {
+              "type": "dropShadow",
+              "offset": [
+                0,
+                12
+              ],
+              "blur": 36,
+              "color": "rgba(15,23,42,0.08)"
+            }
+          ],
+          "mask": null,
+          "motionPath": null,
+          "tracks": {},
+          "motionBlur": true,
+          "tags": [],
+          "metadata": {},
+          "type": "shape",
+          "shape": {
+            "kind": "rect",
+            "width": 952,
+            "height": 300,
+            "cornerRadius": 48
+          },
+          "fill": "#ffffff",
+          "fillRule": "nonzero",
+          "stroke": null
+        },
+        {
+          "id": "content-card-3",
+          "name": "Content card 3",
+          "visible": true,
+          "parentId": null,
+          "inPoint": 0,
+          "outPoint": null,
+          "transform": {
+            "position": [
+              540,
+              1080
+            ],
+            "anchor": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          },
+          "opacity": 1,
+          "blendMode": "normal",
+          "effects": [
+            {
+              "type": "dropShadow",
+              "offset": [
+                0,
+                12
+              ],
+              "blur": 36,
+              "color": "rgba(15,23,42,0.08)"
+            }
+          ],
+          "mask": null,
+          "motionPath": null,
+          "tracks": {},
+          "motionBlur": true,
+          "tags": [],
+          "metadata": {},
+          "type": "shape",
+          "shape": {
+            "kind": "rect",
+            "width": 952,
+            "height": 300,
+            "cornerRadius": 48
+          },
+          "fill": "#ffffff",
+          "fillRule": "nonzero",
+          "stroke": null
+        },
+        {
+          "id": "notch-matte",
+          "name": "Notch matte",
+          "visible": true,
+          "parentId": null,
+          "inPoint": 0,
+          "outPoint": null,
+          "transform": {
+            "position": [
+              171,
+              1668
+            ],
+            "anchor": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          },
+          "opacity": 1,
+          "blendMode": "normal",
+          "effects": [],
+          "mask": null,
+          "motionPath": null,
+          "tracks": {
+            "transform.position": {
+              "keyframes": [
+                {
+                  "id": "k0",
+                  "time": 0,
+                  "value": [
+                    171,
+                    1668
+                  ],
+                  "easing": "hold"
+                },
+                {
+                  "id": "k900",
+                  "time": 0.9,
+                  "value": [
+                    171,
+                    1668
+                  ],
+                  "easing": "easeInOutBack"
+                },
+                {
+                  "id": "k1350",
+                  "time": 1.35,
+                  "value": [
+                    663,
+                    1668
+                  ],
+                  "easing": "hold"
+                },
+                {
+                  "id": "k1800",
+                  "time": 1.8,
+                  "value": [
+                    663,
+                    1668
+                  ],
+                  "easing": "easeInOutBack"
+                },
+                {
+                  "id": "k2250",
+                  "time": 2.25,
+                  "value": [
+                    417,
+                    1668
+                  ],
+                  "easing": "hold"
+                },
+                {
+                  "id": "k2700",
+                  "time": 2.7,
+                  "value": [
+                    417,
+                    1668
+                  ],
+                  "easing": "easeInOutBack"
+                },
+                {
+                  "id": "k3150",
+                  "time": 3.1500000000000004,
+                  "value": [
+                    909,
+                    1668
+                  ],
+                  "easing": "hold"
+                },
+                {
+                  "id": "k3600",
+                  "time": 3.6,
+                  "value": [
+                    909,
+                    1668
+                  ],
+                  "easing": "easeInOutBack"
+                },
+                {
+                  "id": "k4050",
+                  "time": 4.05,
+                  "value": [
+                    171,
+                    1668
+                  ],
+                  "easing": "hold"
+                }
+              ],
+              "loop": "none",
+              "modifiers": []
+            }
+          },
+          "motionBlur": true,
+          "tags": [],
+          "metadata": {},
+          "type": "shape",
+          "shape": {
+            "kind": "ellipse",
+            "width": 168,
+            "height": 168
+          },
+          "fill": "#000000",
+          "fillRule": "nonzero",
+          "stroke": null
+        },
+        {
+          "id": "nav-bar",
+          "name": "Nav bar",
+          "visible": true,
+          "parentId": null,
+          "inPoint": 0,
+          "outPoint": null,
+          "transform": {
+            "position": [
+              540,
+              1760
+            ],
+            "anchor": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          },
+          "opacity": 1,
+          "blendMode": "normal",
+          "effects": [
+            {
+              "type": "dropShadow",
+              "offset": [
+                0,
+                20
+              ],
+              "blur": 56,
+              "color": "rgba(15,23,42,0.18)"
+            }
+          ],
+          "mask": {
+            "layerId": "notch-matte",
+            "mode": "alpha",
+            "invert": true
+          },
+          "motionPath": null,
+          "tracks": {},
+          "motionBlur": true,
+          "tags": [],
+          "metadata": {},
+          "type": "shape",
+          "shape": {
+            "kind": "rect",
+            "width": 984,
+            "height": 168,
+            "cornerRadius": 84
+          },
+          "fill": "#FFFFFF",
+          "fillRule": "nonzero",
+          "stroke": null
+        },
+        {
+          "id": "icon-home",
+          "name": "Icon home (Home)",
+          "visible": true,
+          "parentId": null,
+          "inPoint": 0,
+          "outPoint": null,
+          "transform": {
+            "position": [
+              171,
+              1764
+            ],
+            "anchor": [
+              0,
+              0
+            ],
+            "scale": [
+              2.3,
+              2.3
+            ],
+            "rotation": 0
+          },
+          "opacity": 1,
+          "blendMode": "normal",
+          "effects": [],
+          "mask": null,
+          "motionPath": null,
+          "tracks": {
+            "opacity": {
+              "keyframes": [
+                {
+                  "id": "k0",
+                  "time": 0,
+                  "value": 0,
+                  "easing": "hold"
+                },
+                {
+                  "id": "k1035",
+                  "time": 1.0350000000000001,
+                  "value": 0,
+                  "easing": "easeOutCubic"
+                },
+                {
+                  "id": "k1350",
+                  "time": 1.35,
+                  "value": 1,
+                  "easing": "hold"
+                },
+                {
+                  "id": "k3600",
+                  "time": 3.6,
+                  "value": 1,
+                  "easing": "easeOutCubic"
+                },
+                {
+                  "id": "k3825",
+                  "time": 3.825,
+                  "value": 0,
+                  "easing": "hold"
+                }
+              ],
+              "loop": "none",
+              "modifiers": []
+            }
+          },
+          "motionBlur": true,
+          "tags": [],
+          "metadata": {},
+          "type": "shape",
+          "shape": {
+            "kind": "path",
+            "d": "M-10 -1 L0 -10 L10 -1 M-7.5 -3 L-7.5 9 L7.5 9 L7.5 -3",
+            "morph": "auto"
+          },
+          "fill": null,
+          "fillRule": "nonzero",
+          "stroke": {
+            "paint": "#9CA3AF",
+            "width": 2.4,
+            "lineCap": "round",
+            "lineJoin": "round",
+            "trimStart": 0,
+            "trimEnd": 1
+          }
+        },
+        {
+          "id": "icon-search",
+          "name": "Icon wallet (Accounts)",
+          "visible": true,
+          "parentId": null,
+          "inPoint": 0,
+          "outPoint": null,
+          "transform": {
+            "position": [
+              417,
+              1764
+            ],
+            "anchor": [
+              0,
+              0
+            ],
+            "scale": [
+              2.3,
+              2.3
+            ],
+            "rotation": 0
+          },
+          "opacity": 1,
+          "blendMode": "normal",
+          "effects": [],
+          "mask": null,
+          "motionPath": null,
+          "tracks": {
+            "opacity": {
+              "keyframes": [
+                {
+                  "id": "k0",
+                  "time": 0,
+                  "value": 1,
+                  "easing": "hold"
+                },
+                {
+                  "id": "k1800",
+                  "time": 1.8,
+                  "value": 1,
+                  "easing": "easeOutCubic"
+                },
+                {
+                  "id": "k2025",
+                  "time": 2.025,
+                  "value": 0,
+                  "easing": "hold"
+                },
+                {
+                  "id": "k2835",
+                  "time": 2.835,
+                  "value": 0,
+                  "easing": "easeOutCubic"
+                },
+                {
+                  "id": "k3150",
+                  "time": 3.1500000000000004,
+                  "value": 1,
+                  "easing": "hold"
+                }
+              ],
+              "loop": "none",
+              "modifiers": []
+            }
+          },
+          "motionBlur": true,
+          "tags": [],
+          "metadata": {},
+          "type": "shape",
+          "shape": {
+            "kind": "path",
+            "d": "M-10 -5 L-10 7 C-10 8.1 -9.1 9 -8 9 L8 9 C9.1 9 10 8.1 10 7 L10 -3 C10 -4.1 9.1 -5 8 -5 Z M-10 -5 L-10 -7 C-10 -8.1 -9.1 -9 -8 -9 L5 -9 C6.1 -9 7 -8.1 7 -7 L7 -5 M4 2 L10 2",
+            "morph": "auto"
+          },
+          "fill": null,
+          "fillRule": "nonzero",
+          "stroke": {
+            "paint": "#9CA3AF",
+            "width": 2.4,
+            "lineCap": "round",
+            "lineJoin": "round",
+            "trimStart": 0,
+            "trimEnd": 1
+          }
+        },
+        {
+          "id": "icon-heart",
+          "name": "Icon card (Cards)",
+          "visible": true,
+          "parentId": null,
+          "inPoint": 0,
+          "outPoint": null,
+          "transform": {
+            "position": [
+              663,
+              1764
+            ],
+            "anchor": [
+              0,
+              0
+            ],
+            "scale": [
+              2.3,
+              2.3
+            ],
+            "rotation": 0
+          },
+          "opacity": 1,
+          "blendMode": "normal",
+          "effects": [],
+          "mask": null,
+          "motionPath": null,
+          "tracks": {
+            "opacity": {
+              "keyframes": [
+                {
+                  "id": "k0",
+                  "time": 0,
+                  "value": 1,
+                  "easing": "hold"
+                },
+                {
+                  "id": "k900",
+                  "time": 0.9,
+                  "value": 1,
+                  "easing": "easeOutCubic"
+                },
+                {
+                  "id": "k1125",
+                  "time": 1.125,
+                  "value": 0,
+                  "easing": "hold"
+                },
+                {
+                  "id": "k1935",
+                  "time": 1.935,
+                  "value": 0,
+                  "easing": "easeOutCubic"
+                },
+                {
+                  "id": "k2250",
+                  "time": 2.25,
+                  "value": 1,
+                  "easing": "hold"
+                }
+              ],
+              "loop": "none",
+              "modifiers": []
+            }
+          },
+          "motionBlur": true,
+          "tags": [],
+          "metadata": {},
+          "type": "shape",
+          "shape": {
+            "kind": "path",
+            "d": "M-9 -7 L9 -7 C10.1 -7 11 -6.1 11 -5 L11 5 C11 6.1 10.1 7 9 7 L-9 7 C-10.1 7 -11 6.1 -11 5 L-11 -5 C-11 -6.1 -10.1 -7 -9 -7 Z M-11 -2.5 L11 -2.5 M-7 3.5 L-2 3.5",
+            "morph": "auto"
+          },
+          "fill": null,
+          "fillRule": "nonzero",
+          "stroke": {
+            "paint": "#9CA3AF",
+            "width": 2.4,
+            "lineCap": "round",
+            "lineJoin": "round",
+            "trimStart": 0,
+            "trimEnd": 1
+          }
+        },
+        {
+          "id": "icon-user",
+          "name": "Icon gear (Settings)",
+          "visible": true,
+          "parentId": null,
+          "inPoint": 0,
+          "outPoint": null,
+          "transform": {
+            "position": [
+              909,
+              1764
+            ],
+            "anchor": [
+              0,
+              0
+            ],
+            "scale": [
+              2.3,
+              2.3
+            ],
+            "rotation": 0
+          },
+          "opacity": 1,
+          "blendMode": "normal",
+          "effects": [],
+          "mask": null,
+          "motionPath": null,
+          "tracks": {
+            "opacity": {
+              "keyframes": [
+                {
+                  "id": "k0",
+                  "time": 0,
+                  "value": 1,
+                  "easing": "hold"
+                },
+                {
+                  "id": "k2700",
+                  "time": 2.7,
+                  "value": 1,
+                  "easing": "easeOutCubic"
+                },
+                {
+                  "id": "k2925",
+                  "time": 2.9250000000000003,
+                  "value": 0,
+                  "easing": "hold"
+                },
+                {
+                  "id": "k3735",
+                  "time": 3.7350000000000003,
+                  "value": 0,
+                  "easing": "easeOutCubic"
+                },
+                {
+                  "id": "k4050",
+                  "time": 4.05,
+                  "value": 1,
+                  "easing": "hold"
+                }
+              ],
+              "loop": "none",
+              "modifiers": []
+            }
+          },
+          "motionBlur": true,
+          "tags": [],
+          "metadata": {},
+          "type": "shape",
+          "shape": {
+            "kind": "path",
+            "d": "M-0.74 -7.56 L0.98 -9.95 L2.90 -9.57 L3.58 -6.70 L4.82 -5.87 L7.73 -6.34 L8.82 -4.71 L7.27 -2.21 L7.56 -0.74 L9.95 0.98 L9.57 2.90 L6.70 3.58 L5.87 4.82 L6.34 7.73 L4.71 8.82 L2.21 7.27 L0.74 7.56 L-0.98 9.95 L-2.90 9.57 L-3.58 6.70 L-4.82 5.87 L-7.73 6.34 L-8.82 4.71 L-7.27 2.21 L-7.56 0.74 L-9.95 -0.98 L-9.57 -2.90 L-6.70 -3.58 L-5.87 -4.82 L-6.34 -7.73 L-4.71 -8.82 L-2.21 -7.27 Z M0 -3.2 C1.77 -3.2 3.2 -1.77 3.2 0 C3.2 1.77 1.77 3.2 0 3.2 C-1.77 3.2 -3.2 1.77 -3.2 0 C-3.2 -1.77 -1.77 -3.2 0 -3.2 Z",
+            "morph": "auto"
+          },
+          "fill": null,
+          "fillRule": "nonzero",
+          "stroke": {
+            "paint": "#9CA3AF",
+            "width": 2.4,
+            "lineCap": "round",
+            "lineJoin": "round",
+            "trimStart": 0,
+            "trimEnd": 1
+          }
+        },
+        {
+          "id": "active-bubble",
+          "name": "Active bubble",
+          "visible": true,
+          "parentId": null,
+          "inPoint": 0,
+          "outPoint": null,
+          "transform": {
+            "position": [
+              171,
+              1668
+            ],
+            "anchor": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          },
+          "opacity": 1,
+          "blendMode": "normal",
+          "effects": [],
+          "mask": null,
+          "motionPath": null,
+          "tracks": {
+            "transform.position": {
+              "keyframes": [
+                {
+                  "id": "k0",
+                  "time": 0,
+                  "value": [
+                    171,
+                    1668
+                  ],
+                  "easing": "hold"
+                },
+                {
+                  "id": "k900",
+                  "time": 0.9,
+                  "value": [
+                    171,
+                    1668
+                  ],
+                  "easing": "easeInOutSine"
+                },
+                {
+                  "id": "k1125",
+                  "time": 1.125,
+                  "value": [
+                    417,
+                    1720
+                  ],
+                  "easing": "easeOutBack"
+                },
+                {
+                  "id": "k1350",
+                  "time": 1.35,
+                  "value": [
+                    663,
+                    1668
+                  ],
+                  "easing": "hold"
+                },
+                {
+                  "id": "k1800",
+                  "time": 1.8,
+                  "value": [
+                    663,
+                    1668
+                  ],
+                  "easing": "easeInOutSine"
+                },
+                {
+                  "id": "k2025",
+                  "time": 2.025,
+                  "value": [
+                    540,
+                    1720
+                  ],
+                  "easing": "easeOutBack"
+                },
+                {
+                  "id": "k2250",
+                  "time": 2.25,
+                  "value": [
+                    417,
+                    1668
+                  ],
+                  "easing": "hold"
+                },
+                {
+                  "id": "k2700",
+                  "time": 2.7,
+                  "value": [
+                    417,
+                    1668
+                  ],
+                  "easing": "easeInOutSine"
+                },
+                {
+                  "id": "k2925",
+                  "time": 2.9250000000000003,
+                  "value": [
+                    663,
+                    1720
+                  ],
+                  "easing": "easeOutBack"
+                },
+                {
+                  "id": "k3150",
+                  "time": 3.1500000000000004,
+                  "value": [
+                    909,
+                    1668
+                  ],
+                  "easing": "hold"
+                },
+                {
+                  "id": "k3600",
+                  "time": 3.6,
+                  "value": [
+                    909,
+                    1668
+                  ],
+                  "easing": "easeInOutSine"
+                },
+                {
+                  "id": "k3825",
+                  "time": 3.825,
+                  "value": [
+                    540,
+                    1720
+                  ],
+                  "easing": "easeOutBack"
+                },
+                {
+                  "id": "k4050",
+                  "time": 4.05,
+                  "value": [
+                    171,
+                    1668
+                  ],
+                  "easing": "hold"
+                }
+              ],
+              "loop": "none",
+              "modifiers": []
+            },
+            "transform.scale": {
+              "keyframes": [
+                {
+                  "id": "k0",
+                  "time": 0,
+                  "value": [
+                    1,
+                    1
+                  ],
+                  "easing": "hold"
+                },
+                {
+                  "id": "k900",
+                  "time": 0.9,
+                  "value": [
+                    1,
+                    1
+                  ],
+                  "easing": "easeInQuad"
+                },
+                {
+                  "id": "k1125",
+                  "time": 1.125,
+                  "value": [
+                    1.12,
+                    0.86
+                  ],
+                  "easing": "easeOutBack"
+                },
+                {
+                  "id": "k1350",
+                  "time": 1.35,
+                  "value": [
+                    1,
+                    1
+                  ],
+                  "easing": "hold"
+                },
+                {
+                  "id": "k1800",
+                  "time": 1.8,
+                  "value": [
+                    1,
+                    1
+                  ],
+                  "easing": "easeInQuad"
+                },
+                {
+                  "id": "k2025",
+                  "time": 2.025,
+                  "value": [
+                    1.12,
+                    0.86
+                  ],
+                  "easing": "easeOutBack"
+                },
+                {
+                  "id": "k2250",
+                  "time": 2.25,
+                  "value": [
+                    1,
+                    1
+                  ],
+                  "easing": "hold"
+                },
+                {
+                  "id": "k2700",
+                  "time": 2.7,
+                  "value": [
+                    1,
+                    1
+                  ],
+                  "easing": "easeInQuad"
+                },
+                {
+                  "id": "k2925",
+                  "time": 2.9250000000000003,
+                  "value": [
+                    1.12,
+                    0.86
+                  ],
+                  "easing": "easeOutBack"
+                },
+                {
+                  "id": "k3150",
+                  "time": 3.1500000000000004,
+                  "value": [
+                    1,
+                    1
+                  ],
+                  "easing": "hold"
+                },
+                {
+                  "id": "k3600",
+                  "time": 3.6,
+                  "value": [
+                    1,
+                    1
+                  ],
+                  "easing": "easeInQuad"
+                },
+                {
+                  "id": "k3825",
+                  "time": 3.825,
+                  "value": [
+                    1.12,
+                    0.86
+                  ],
+                  "easing": "easeOutBack"
+                },
+                {
+                  "id": "k4050",
+                  "time": 4.05,
+                  "value": [
+                    1,
+                    1
+                  ],
+                  "easing": "hold"
+                }
+              ],
+              "loop": "none",
+              "modifiers": []
+            }
+          },
+          "motionBlur": true,
+          "tags": [],
+          "metadata": {},
+          "type": "group",
+          "clip": null,
+          "children": [
+            {
+              "id": "bubble",
+              "name": "Bubble",
+              "visible": true,
+              "parentId": null,
+              "inPoint": 0,
+              "outPoint": null,
+              "transform": {
+                "position": [
+                  0,
+                  0
+                ],
+                "anchor": [
+                  0,
+                  0
+                ],
+                "scale": [
+                  1,
+                  1
+                ],
+                "rotation": 0
+              },
+              "opacity": 1,
+              "blendMode": "normal",
+              "effects": [
+                {
+                  "type": "dropShadow",
+                  "offset": [
+                    0,
+                    16
+                  ],
+                  "blur": 36,
+                  "color": "rgba(124,58,237,0.45)"
+                }
+              ],
+              "mask": null,
+              "motionPath": null,
+              "tracks": {},
+              "motionBlur": true,
+              "tags": [],
+              "metadata": {},
+              "type": "shape",
+              "shape": {
+                "kind": "ellipse",
+                "width": 120,
+                "height": 120
+              },
+              "fill": "#1E3A5F",
+              "fillRule": "nonzero",
+              "stroke": null
+            },
+            {
+              "id": "active-home",
+              "name": "Active home",
+              "visible": true,
+              "parentId": null,
+              "inPoint": 0,
+              "outPoint": null,
+              "transform": {
+                "position": [
+                  0,
+                  0
+                ],
+                "anchor": [
+                  0,
+                  0
+                ],
+                "scale": [
+                  2.3,
+                  2.3
+                ],
+                "rotation": 0
+              },
+              "opacity": 1,
+              "blendMode": "normal",
+              "effects": [],
+              "mask": null,
+              "motionPath": null,
+              "tracks": {
+                "opacity": {
+                  "keyframes": [
+                    {
+                      "id": "k0",
+                      "time": 0,
+                      "value": 1,
+                      "easing": "hold"
+                    },
+                    {
+                      "id": "k900",
+                      "time": 0.9,
+                      "value": 1,
+                      "easing": "easeOutCubic"
+                    },
+                    {
+                      "id": "k1080",
+                      "time": 1.08,
+                      "value": 0,
+                      "easing": "hold"
+                    },
+                    {
+                      "id": "k3803",
+                      "time": 3.8025,
+                      "value": 0,
+                      "easing": "easeOutCubic"
+                    },
+                    {
+                      "id": "k4050",
+                      "time": 4.05,
+                      "value": 1,
+                      "easing": "hold"
+                    }
+                  ],
+                  "loop": "none",
+                  "modifiers": []
+                }
+              },
+              "motionBlur": true,
+              "tags": [],
+              "metadata": {},
+              "type": "shape",
+              "shape": {
+                "kind": "path",
+                "d": "M-10 -1 L0 -10 L10 -1 M-7.5 -3 L-7.5 9 L7.5 9 L7.5 -3",
+                "morph": "auto"
+              },
+              "fill": null,
+              "fillRule": "nonzero",
+              "stroke": {
+                "paint": "#ffffff",
+                "width": 2.4,
+                "lineCap": "round",
+                "lineJoin": "round",
+                "trimStart": 0,
+                "trimEnd": 1
+              }
+            },
+            {
+              "id": "active-search",
+              "name": "Active wallet (Accounts)",
+              "visible": true,
+              "parentId": null,
+              "inPoint": 0,
+              "outPoint": null,
+              "transform": {
+                "position": [
+                  0,
+                  0
+                ],
+                "anchor": [
+                  0,
+                  0
+                ],
+                "scale": [
+                  2.3,
+                  2.3
+                ],
+                "rotation": 0
+              },
+              "opacity": 0,
+              "blendMode": "normal",
+              "effects": [],
+              "mask": null,
+              "motionPath": null,
+              "tracks": {
+                "opacity": {
+                  "keyframes": [
+                    {
+                      "id": "k0",
+                      "time": 0,
+                      "value": 0,
+                      "easing": "hold"
+                    },
+                    {
+                      "id": "k2003",
+                      "time": 2.0025,
+                      "value": 0,
+                      "easing": "easeOutCubic"
+                    },
+                    {
+                      "id": "k2250",
+                      "time": 2.25,
+                      "value": 1,
+                      "easing": "hold"
+                    },
+                    {
+                      "id": "k2700",
+                      "time": 2.7,
+                      "value": 1,
+                      "easing": "easeOutCubic"
+                    },
+                    {
+                      "id": "k2880",
+                      "time": 2.8800000000000003,
+                      "value": 0,
+                      "easing": "hold"
+                    }
+                  ],
+                  "loop": "none",
+                  "modifiers": []
+                }
+              },
+              "motionBlur": true,
+              "tags": [],
+              "metadata": {},
+              "type": "shape",
+              "shape": {
+                "kind": "path",
+                "d": "M-10 -5 L-10 7 C-10 8.1 -9.1 9 -8 9 L8 9 C9.1 9 10 8.1 10 7 L10 -3 C10 -4.1 9.1 -5 8 -5 Z M-10 -5 L-10 -7 C-10 -8.1 -9.1 -9 -8 -9 L5 -9 C6.1 -9 7 -8.1 7 -7 L7 -5 M4 2 L10 2",
+                "morph": "auto"
+              },
+              "fill": null,
+              "fillRule": "nonzero",
+              "stroke": {
+                "paint": "#ffffff",
+                "width": 2.4,
+                "lineCap": "round",
+                "lineJoin": "round",
+                "trimStart": 0,
+                "trimEnd": 1
+              }
+            },
+            {
+              "id": "active-heart",
+              "name": "Active card (Cards)",
+              "visible": true,
+              "parentId": null,
+              "inPoint": 0,
+              "outPoint": null,
+              "transform": {
+                "position": [
+                  0,
+                  0
+                ],
+                "anchor": [
+                  0,
+                  0
+                ],
+                "scale": [
+                  2.3,
+                  2.3
+                ],
+                "rotation": 0
+              },
+              "opacity": 0,
+              "blendMode": "normal",
+              "effects": [],
+              "mask": null,
+              "motionPath": null,
+              "tracks": {
+                "opacity": {
+                  "keyframes": [
+                    {
+                      "id": "k0",
+                      "time": 0,
+                      "value": 0,
+                      "easing": "hold"
+                    },
+                    {
+                      "id": "k1103",
+                      "time": 1.1025,
+                      "value": 0,
+                      "easing": "easeOutCubic"
+                    },
+                    {
+                      "id": "k1350",
+                      "time": 1.35,
+                      "value": 1,
+                      "easing": "hold"
+                    },
+                    {
+                      "id": "k1800",
+                      "time": 1.8,
+                      "value": 1,
+                      "easing": "easeOutCubic"
+                    },
+                    {
+                      "id": "k1980",
+                      "time": 1.98,
+                      "value": 0,
+                      "easing": "hold"
+                    }
+                  ],
+                  "loop": "none",
+                  "modifiers": []
+                }
+              },
+              "motionBlur": true,
+              "tags": [],
+              "metadata": {},
+              "type": "shape",
+              "shape": {
+                "kind": "path",
+                "d": "M-9 -7 L9 -7 C10.1 -7 11 -6.1 11 -5 L11 5 C11 6.1 10.1 7 9 7 L-9 7 C-10.1 7 -11 6.1 -11 5 L-11 -5 C-11 -6.1 -10.1 -7 -9 -7 Z M-11 -2.5 L11 -2.5 M-7 3.5 L-2 3.5",
+                "morph": "auto"
+              },
+              "fill": null,
+              "fillRule": "nonzero",
+              "stroke": {
+                "paint": "#ffffff",
+                "width": 2.4,
+                "lineCap": "round",
+                "lineJoin": "round",
+                "trimStart": 0,
+                "trimEnd": 1
+              }
+            },
+            {
+              "id": "active-user",
+              "name": "Active gear (Settings)",
+              "visible": true,
+              "parentId": null,
+              "inPoint": 0,
+              "outPoint": null,
+              "transform": {
+                "position": [
+                  0,
+                  0
+                ],
+                "anchor": [
+                  0,
+                  0
+                ],
+                "scale": [
+                  2.3,
+                  2.3
+                ],
+                "rotation": 0
+              },
+              "opacity": 0,
+              "blendMode": "normal",
+              "effects": [],
+              "mask": null,
+              "motionPath": null,
+              "tracks": {
+                "opacity": {
+                  "keyframes": [
+                    {
+                      "id": "k0",
+                      "time": 0,
+                      "value": 0,
+                      "easing": "hold"
+                    },
+                    {
+                      "id": "k2903",
+                      "time": 2.9025000000000003,
+                      "value": 0,
+                      "easing": "easeOutCubic"
+                    },
+                    {
+                      "id": "k3150",
+                      "time": 3.1500000000000004,
+                      "value": 1,
+                      "easing": "hold"
+                    },
+                    {
+                      "id": "k3600",
+                      "time": 3.6,
+                      "value": 1,
+                      "easing": "easeOutCubic"
+                    },
+                    {
+                      "id": "k3780",
+                      "time": 3.7800000000000002,
+                      "value": 0,
+                      "easing": "hold"
+                    }
+                  ],
+                  "loop": "none",
+                  "modifiers": []
+                }
+              },
+              "motionBlur": true,
+              "tags": [],
+              "metadata": {},
+              "type": "shape",
+              "shape": {
+                "kind": "path",
+                "d": "M-0.74 -7.56 L0.98 -9.95 L2.90 -9.57 L3.58 -6.70 L4.82 -5.87 L7.73 -6.34 L8.82 -4.71 L7.27 -2.21 L7.56 -0.74 L9.95 0.98 L9.57 2.90 L6.70 3.58 L5.87 4.82 L6.34 7.73 L4.71 8.82 L2.21 7.27 L0.74 7.56 L-0.98 9.95 L-2.90 9.57 L-3.58 6.70 L-4.82 5.87 L-7.73 6.34 L-8.82 4.71 L-7.27 2.21 L-7.56 0.74 L-9.95 -0.98 L-9.57 -2.90 L-6.70 -3.58 L-5.87 -4.82 L-6.34 -7.73 L-4.71 -8.82 L-2.21 -7.27 Z M0 -3.2 C1.77 -3.2 3.2 -1.77 3.2 0 C3.2 1.77 1.77 3.2 0 3.2 C-1.77 3.2 -3.2 1.77 -3.2 0 C-3.2 -1.77 -1.77 -3.2 0 -3.2 Z",
+                "morph": "auto"
+              },
+              "fill": null,
+              "fillRule": "nonzero",
+              "stroke": {
+                "paint": "#ffffff",
+                "width": 2.4,
+                "lineCap": "round",
+                "lineJoin": "round",
+                "trimStart": 0,
+                "trimEnd": 1
+              }
+            }
+          ]
+        }
+      ],
+      "markers": [
+        {
+          "id": "tab-0-2",
+          "time": 0,
+          "label": "tab-0",
+          "kind": "event"
+        },
+        {
+          "id": "tab-2",
+          "time": 0.9,
+          "label": "tab-2",
+          "kind": "event"
+        },
+        {
+          "id": "tab-1",
+          "time": 1.8,
+          "label": "tab-1",
+          "kind": "event"
+        },
+        {
+          "id": "tab-3",
+          "time": 2.7,
+          "label": "tab-3",
+          "kind": "event"
+        },
+        {
+          "id": "tab-0",
+          "time": 3.6,
+          "label": "tab-0",
+          "kind": "event"
+        }
+      ],
+      "camera": {
+        "position": null,
+        "zoom": 1,
+        "rotation": 0,
+        "tracks": {}
+      },
+      "motionBlur": {
+        "enabled": false,
+        "shutterAngle": 180,
+        "samples": 8
+      },
+      "audio": [],
+      "reducedMotionCompositionId": null,
+      "slots": []
+    }
+  ],
+  "scenes": [
+    {
+      "id": "main-scene",
+      "name": "Main",
+      "compositionId": "main",
+      "duration": null,
+      "transitionIn": {
+        "type": "cut",
+        "duration": 0,
+        "direction": "left",
+        "easing": "easeInOutCubic"
+      }
+    }
+  ],
+  "assets": []
+}

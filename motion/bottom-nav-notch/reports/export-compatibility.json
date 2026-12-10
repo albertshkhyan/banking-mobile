@@ -1,0 +1,401 @@
+{
+  "target": "main",
+  "featuresUsed": [
+    {
+      "feature": "shapes",
+      "locations": [
+        "main/active-heart",
+        "main/active-home",
+        "main/active-search",
+        "main/active-user",
+        "main/bubble",
+        "main/content-card-1",
+        "main/content-card-2",
+        "main/content-card-3",
+        "main/icon-heart",
+        "main/icon-home",
+        "main/icon-search",
+        "main/icon-user",
+        "main/nav-bar",
+        "main/notch-matte"
+      ]
+    },
+    {
+      "feature": "drop-shadow",
+      "locations": [
+        "main/bubble",
+        "main/content-card-1",
+        "main/content-card-2",
+        "main/content-card-3",
+        "main/nav-bar"
+      ]
+    },
+    {
+      "feature": "masks",
+      "locations": [
+        "main/nav-bar (alpha)"
+      ]
+    },
+    {
+      "feature": "strokes",
+      "locations": [
+        "main/active-heart",
+        "main/active-home",
+        "main/active-search",
+        "main/active-user",
+        "main/icon-heart",
+        "main/icon-home",
+        "main/icon-search",
+        "main/icon-user"
+      ]
+    }
+  ],
+  "video": [
+    {
+      "format": "mp4",
+      "compatible": true,
+      "issues": [],
+      "alpha": false,
+      "audio": true
+    },
+    {
+      "format": "webm",
+      "compatible": true,
+      "issues": [],
+      "alpha": true,
+      "audio": true
+    },
+    {
+      "format": "mov",
+      "compatible": true,
+      "issues": [],
+      "alpha": true,
+      "audio": true
+    },
+    {
+      "format": "gif",
+      "compatible": true,
+      "issues": [],
+      "alpha": false,
+      "audio": false
+    },
+    {
+      "format": "png-sequence",
+      "compatible": true,
+      "issues": [],
+      "alpha": true,
+      "audio": false
+    }
+  ],
+  "platforms": [
+    {
+      "platform": "lottie",
+      "overall": "partial",
+      "exporterAvailable": true,
+      "exporterNote": "export_lottie: one composition to Lottie JSON, checked against the Lottie schema and compared frame by frame with Skottie. Images, video, particles, nested compositions, effects and motion blur are not exported yet (reported per layer).",
+      "features": [
+        {
+          "feature": "shapes",
+          "level": "full",
+          "note": "Shape layers.",
+          "locations": [
+            "main/active-heart",
+            "main/active-home",
+            "main/active-search",
+            "main/active-user",
+            "main/bubble",
+            "main/content-card-1",
+            "main/content-card-2",
+            "main/content-card-3",
+            "main/icon-heart",
+            "main/icon-home",
+            "main/icon-search",
+            "main/icon-user",
+            "main/nav-bar",
+            "main/notch-matte"
+          ]
+        },
+        {
+          "feature": "drop-shadow",
+          "level": "partial",
+          "note": "Drop shadow effect support varies.",
+          "locations": [
+            "main/bubble",
+            "main/content-card-1",
+            "main/content-card-2",
+            "main/content-card-3",
+            "main/nav-bar"
+          ]
+        },
+        {
+          "feature": "masks",
+          "level": "full",
+          "note": "Masks and track mattes (performance cost on Android).",
+          "locations": [
+            "main/nav-bar (alpha)"
+          ]
+        },
+        {
+          "feature": "strokes",
+          "level": "full",
+          "note": "",
+          "locations": [
+            "main/active-heart",
+            "main/active-home",
+            "main/active-search",
+            "main/active-user",
+            "main/icon-heart",
+            "main/icon-home",
+            "main/icon-search",
+            "main/icon-user"
+          ]
+        }
+      ],
+      "blockers": []
+    },
+    {
+      "platform": "react-native-reanimated",
+      "overall": "partial",
+      "exporterAvailable": false,
+      "exporterNote": "Code generation is planned for phase 4. The timing-spec export already provides Reanimated withTiming/withSpring calls per segment.",
+      "features": [
+        {
+          "feature": "shapes",
+          "level": "partial",
+          "note": "Views with borderRadius for rect/ellipse; arbitrary paths need react-native-svg or Skia.",
+          "locations": [
+            "main/active-heart",
+            "main/active-home",
+            "main/active-search",
+            "main/active-user",
+            "main/bubble",
+            "main/content-card-1",
+            "main/content-card-2",
+            "main/content-card-3",
+            "main/icon-heart",
+            "main/icon-home",
+            "main/icon-search",
+            "main/icon-user",
+            "main/nav-bar",
+            "main/notch-matte"
+          ]
+        },
+        {
+          "feature": "drop-shadow",
+          "level": "full",
+          "note": "shadow*/elevation styles.",
+          "locations": [
+            "main/bubble",
+            "main/content-card-1",
+            "main/content-card-2",
+            "main/content-card-3",
+            "main/nav-bar"
+          ]
+        },
+        {
+          "feature": "masks",
+          "level": "partial",
+          "note": "@react-native-masked-view/masked-view.",
+          "locations": [
+            "main/nav-bar (alpha)"
+          ]
+        },
+        {
+          "feature": "strokes",
+          "level": "partial",
+          "note": "Borders only; path strokes need SVG/Skia.",
+          "locations": [
+            "main/active-heart",
+            "main/active-home",
+            "main/active-search",
+            "main/active-user",
+            "main/icon-heart",
+            "main/icon-home",
+            "main/icon-search",
+            "main/icon-user"
+          ]
+        }
+      ],
+      "blockers": []
+    },
+    {
+      "platform": "react-native-skia",
+      "overall": "full",
+      "exporterAvailable": false,
+      "exporterNote": "Code generation is planned for phase 4. Use timing-spec + exported SVG path data.",
+      "features": [
+        {
+          "feature": "shapes",
+          "level": "full",
+          "note": "Path/Rect/RoundedRect/Circle.",
+          "locations": [
+            "main/active-heart",
+            "main/active-home",
+            "main/active-search",
+            "main/active-user",
+            "main/bubble",
+            "main/content-card-1",
+            "main/content-card-2",
+            "main/content-card-3",
+            "main/icon-heart",
+            "main/icon-home",
+            "main/icon-search",
+            "main/icon-user",
+            "main/nav-bar",
+            "main/notch-matte"
+          ]
+        },
+        {
+          "feature": "drop-shadow",
+          "level": "full",
+          "note": "Shadow image filter.",
+          "locations": [
+            "main/bubble",
+            "main/content-card-1",
+            "main/content-card-2",
+            "main/content-card-3",
+            "main/nav-bar"
+          ]
+        },
+        {
+          "feature": "masks",
+          "level": "full",
+          "note": "Mask component (alpha/luminance).",
+          "locations": [
+            "main/nav-bar (alpha)"
+          ]
+        },
+        {
+          "feature": "strokes",
+          "level": "full",
+          "note": "style=\"stroke\".",
+          "locations": [
+            "main/active-heart",
+            "main/active-home",
+            "main/active-search",
+            "main/active-user",
+            "main/icon-heart",
+            "main/icon-home",
+            "main/icon-search",
+            "main/icon-user"
+          ]
+        }
+      ],
+      "blockers": []
+    },
+    {
+      "platform": "css",
+      "overall": "partial",
+      "exporterAvailable": false,
+      "exporterNote": "CSS keyframe generation is planned for phase 4. timing-spec includes CSS timing functions.",
+      "features": [
+        {
+          "feature": "shapes",
+          "level": "partial",
+          "note": "SVG or border-radius boxes.",
+          "locations": [
+            "main/active-heart",
+            "main/active-home",
+            "main/active-search",
+            "main/active-user",
+            "main/bubble",
+            "main/content-card-1",
+            "main/content-card-2",
+            "main/content-card-3",
+            "main/icon-heart",
+            "main/icon-home",
+            "main/icon-search",
+            "main/icon-user",
+            "main/nav-bar",
+            "main/notch-matte"
+          ]
+        },
+        {
+          "feature": "drop-shadow",
+          "level": "full",
+          "note": "filter: drop-shadow().",
+          "locations": [
+            "main/bubble",
+            "main/content-card-1",
+            "main/content-card-2",
+            "main/content-card-3",
+            "main/nav-bar"
+          ]
+        },
+        {
+          "feature": "masks",
+          "level": "full",
+          "note": "mask-image / clip-path.",
+          "locations": [
+            "main/nav-bar (alpha)"
+          ]
+        },
+        {
+          "feature": "strokes",
+          "level": "full",
+          "note": "SVG.",
+          "locations": [
+            "main/active-heart",
+            "main/active-home",
+            "main/active-search",
+            "main/active-user",
+            "main/icon-heart",
+            "main/icon-home",
+            "main/icon-search",
+            "main/icon-user"
+          ]
+        }
+      ],
+      "blockers": []
+    }
+  ],
+  "recommendations": [
+    "This scene uses only vector features available in Lottie and Skia; it is a good candidate for an interactive implementation.",
+    "Cinematic sequences (multiple scenes, camera moves, heavy effects) are usually better shipped as video; reserve interactive code for UI micro-interactions driven by gestures/state."
+  ],
+  "easings": [
+    {
+      "source": "hold",
+      "css": "steps(1, end)",
+      "reanimated": "withDelay(duration, withTiming(target, { duration: 0 }))",
+      "maxError": 0,
+      "exact": true,
+      "note": "Value jumps at the next keyframe."
+    },
+    {
+      "source": "easeInOutBack",
+      "css": "cubic-bezier(0.68, -0.6, 0.32, 1.6)",
+      "reanimated": "withTiming(target, { duration: 450, easing: Easing.bezier(0.68, -0.6, 0.32, 1.6) })",
+      "maxError": 0.0355,
+      "exact": false
+    },
+    {
+      "source": "easeOutCubic",
+      "css": "cubic-bezier(0.33, 1, 0.68, 1)",
+      "reanimated": "withTiming(target, { duration: 315, easing: Easing.bezier(0.33, 1, 0.68, 1) })",
+      "maxError": 0.0028,
+      "exact": false
+    },
+    {
+      "source": "easeInOutSine",
+      "css": "cubic-bezier(0.37, 0, 0.63, 1)",
+      "reanimated": "withTiming(target, { duration: 225, easing: Easing.bezier(0.37, 0, 0.63, 1) })",
+      "maxError": 0.002,
+      "exact": false
+    },
+    {
+      "source": "easeOutBack",
+      "css": "cubic-bezier(0.34, 1.56, 0.64, 1)",
+      "reanimated": "withTiming(target, { duration: 225, easing: Easing.bezier(0.34, 1.56, 0.64, 1) })",
+      "maxError": 0.0049,
+      "exact": false
+    },
+    {
+      "source": "easeInQuad",
+      "css": "cubic-bezier(0.11, 0, 0.5, 0)",
+      "reanimated": "withTiming(target, { duration: 225, easing: Easing.bezier(0.11, 0, 0.5, 0) })",
+      "maxError": 0.0019,
+      "exact": false
+    }
+  ]
+}

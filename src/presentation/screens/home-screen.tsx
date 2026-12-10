@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import { useRouter } from 'expo-router';
@@ -7,6 +7,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 
 import { Colors, Spacing } from '../../shared/config/theme';
 import { useThemeColor } from '../../shared/hooks/use-theme-color';
+import { Reveal } from '../../shared/motion';
 import { useMeQuery } from '../hooks/use-me-query';
 import { useAccountsSummaryQuery } from '../hooks/use-accounts-summary-query';
 import { useUnreadCountQuery } from '../hooks/use-unread-count-query';
@@ -24,6 +25,7 @@ const RECENT_TRANSACTIONS_LIMIT = 5;
 /**
  * Home dashboard: welcome header, balance card, notification badge, recent transactions.
  * Composes home components; data from GET /me, /accounts/summary, /notifications/unread-count, /transactions.
+ * Pull to refresh refetches all four; a changed balance rolls to its new value on the card.
  */
 export function HomeScreen() {
   const router = useRouter();
@@ -38,6 +40,21 @@ export function HomeScreen() {
   const summaryQuery = useAccountsSummaryQuery();
   const unreadQuery = useUnreadCountQuery();
   const transactionsQuery = useRecentTransactionsQuery(RECENT_TRANSACTIONS_LIMIT);
+  const [refreshing, setRefreshing] = useState(false);
+
+  const refresh = async () => {
+    setRefreshing(true);
+    try {
+      await Promise.all([
+        meQuery.refetch(),
+        summaryQuery.refetch(),
+        unreadQuery.refetch(),
+        transactionsQuery.refetch(),
+      ]);
+    } finally {
+      setRefreshing(false);
+    }
+  };
 
   const isLoading =
     meQuery.isLoading ||
@@ -85,27 +102,40 @@ export function HomeScreen() {
           style={styles.scroll}
           contentContainerStyle={styles.scrollContent}
           showsVerticalScrollIndicator={false}
+          refreshControl={
+            <RefreshControl
+              refreshing={refreshing}
+              onRefresh={refresh}
+              tintColor={String(gradientStart)}
+              colors={[String(gradientStart)]}
+            />
+          }
         >
           <LinearGradient
             colors={[String(gradientStart), String(gradientEnd)]}
             style={[styles.gradientBlock, { paddingTop: insets.top }]}
           >
-            <HomeHeader
-              firstName={firstName}
-              unreadCount={unreadCount}
-              onNotificationsPress={() => router.push('/(tabs)/settings')}
-            />
-            {summary && (
-              <BalanceCard
-                summary={summary}
-                balanceVisible={balanceVisible}
-                onToggleVisibility={() => setBalanceVisible((v) => !v)}
+            <Reveal index={0}>
+              <HomeHeader
+                firstName={firstName}
+                unreadCount={unreadCount}
+                onNotificationsPress={() => router.push('/(tabs)/settings')}
               />
+            </Reveal>
+            {summary && (
+              <Reveal index={1}>
+                <BalanceCard
+                  summary={summary}
+                  balanceVisible={balanceVisible}
+                  onToggleVisibility={() => setBalanceVisible((v) => !v)}
+                />
+              </Reveal>
             )}
           </LinearGradient>
           <RecentTransactionsSection
             transactions={transactions}
             onViewAll={() => router.push('/(tabs)/accounts')}
+            revealIndex={2}
           />
         </ScrollView>
       </SafeAreaView>

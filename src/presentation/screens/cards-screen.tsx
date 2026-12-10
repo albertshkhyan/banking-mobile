@@ -12,6 +12,7 @@ import {
   type CardTransactionItem,
 } from '../components/cards';
 import { Spacing } from '../../shared/config/theme';
+import { Reveal } from '../../shared/motion';
 
 const SCREEN_PADDING = 24;
 
@@ -46,17 +47,18 @@ export function CardsScreen() {
         <View style={styles.cardSection}>
           <DebitCreditCard3D data={SAMPLE_CARD} bleed={SCREEN_PADDING} />
         </View>
-        <View style={styles.actionsRow}>
+        {/* Everything below the 3D card enters in order; the card has its own presentation. */}
+        <Reveal index={0} style={styles.actionsRow}>
           <CardStatusCard active={cardActive} onToggle={setCardActive} />
           <View style={styles.actionsGap} />
           <CopyNumberCard cardNumber={SAMPLE_CARD.fullNumber} />
-        </View>
-        <View style={styles.pillsSection}>
+        </Reveal>
+        <Reveal index={1} style={styles.pillsSection}>
           <CardActionPills />
-        </View>
-        <View style={styles.transactionsSection}>
-          <CardTransactions transactions={SAMPLE_TRANSACTIONS} />
-        </View>
+        </Reveal>
+        <Reveal index={2} style={styles.transactionsSection}>
+          <CardTransactions transactions={SAMPLE_TRANSACTIONS} revealIndex={3} />
+        </Reveal>
         </ScrollView>
       </ThemedView>
     </SafeAreaView>

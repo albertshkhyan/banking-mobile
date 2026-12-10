@@ -5,6 +5,7 @@ import { ThemedText } from '../../../shared/ui';
 import { BorderRadius, Colors, Spacing } from '../../../shared/config/theme';
 import { useThemeColor } from '../../../shared/hooks/use-theme-color';
 import { useColorScheme } from '../../../shared/hooks/use-color-scheme';
+import { Reveal } from '../../../shared/motion';
 
 export interface CardTransactionItem {
   id: string;
@@ -27,11 +28,14 @@ function formatAmount(amount: number): string {
 export interface CardTransactionsProps {
   title?: string;
   transactions: CardTransactionItem[];
+  /** Entrance order of the first row; each row after it is one step later. */
+  revealIndex?: number;
 }
 
 export function CardTransactions({
   title = 'Card Transactions',
   transactions,
+  revealIndex = 0,
 }: CardTransactionsProps) {
   const surface = useThemeColor({}, 'surface');
   const textSecondary = useThemeColor({}, 'textSecondary');
@@ -48,7 +52,7 @@ export function CardTransactions({
       </ThemedText>
       <View style={[styles.card, { backgroundColor: surface }]}>
         {transactions.map((item, index) => (
-          <View key={item.id}>
+          <Reveal key={item.id} index={revealIndex + index}>
             <View style={styles.row}>
               <View style={[styles.iconWrap, { backgroundColor: iconBg }]}>
                 <Ionicons
@@ -77,7 +81,7 @@ export function CardTransactions({
             {index < transactions.length - 1 ? (
               <View style={[styles.divider, { backgroundColor: border }]} />
             ) : null}
-          </View>
+          </Reveal>
         ))}
       </View>
     </View>

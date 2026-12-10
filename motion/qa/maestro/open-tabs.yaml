@@ -1,0 +1,15 @@
+# Walks from the welcome screen to the tab screens. The app must already be open in Expo Go
+# (motion/qa/run-tab-bar-qa.sh opens it with simctl / adb, which is more reliable than openLink
+# on the Android emulator).
+#   maestro test -e APP_ID=host.exp.Exponent motion/qa/maestro/open-tabs.yaml
+# APP_ID: host.exp.Exponent (iOS Expo Go) or host.exp.exponent (Android Expo Go).
+appId: ${APP_ID}
+---
+- extendedWaitUntil:
+    visible: "View Components"
+    timeout: 60000
+- tapOn: "View Components"
+- extendedWaitUntil:
+    visible:
+      id: "tab-index"
+    timeout: 20000

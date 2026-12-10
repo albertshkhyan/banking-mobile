@@ -1,65 +1,49 @@
-import { useEffect } from 'react';
-import { View, StyleSheet, Pressable } from 'react-native';
-import Animated, {
-  useSharedValue,
-  useAnimatedStyle,
-  withSpring,
-} from 'react-native-reanimated';
+import { View, StyleSheet } from 'react-native';
 
 import { Card, ThemedText } from '../../../shared/ui';
 import { Spacing } from '../../../shared/config/theme';
+import { PressableScale, Reveal } from '../../../shared/motion';
 import { TransactionRow } from './transaction-row';
 import type { Transaction } from '../../../domain/entities/transaction';
-
-const SLIDE_DISTANCE = 56;
-const SPRING_CONFIG = {
-  damping: 16,
-  stiffness: 68,
-  mass: 0.95,
-};
 
 export interface RecentTransactionsSectionProps {
   transactions: Transaction[];
   onViewAll: () => void;
+  /** Entrance order of the section header; the rows follow one step each. */
+  revealIndex?: number;
 }
 
 export function RecentTransactionsSection({
   transactions,
   onViewAll,
+  revealIndex = 0,
 }: RecentTransactionsSectionProps) {
-  const progress = useSharedValue(0);
-
-  useEffect(() => {
-    progress.value = withSpring(1, SPRING_CONFIG);
-  }, [progress]);
-
-  const animatedStyle = useAnimatedStyle(() => ({
-    opacity: progress.value,
-    transform: [{ translateX: -SLIDE_DISTANCE * (1 - progress.value) }],
-  }));
-
   return (
-    <Animated.View style={[styles.section, animatedStyle]}>
-      <View style={styles.sectionHeader}>
+    <View style={styles.section}>
+      <Reveal index={revealIndex} style={styles.sectionHeader}>
         <ThemedText type="heading">Recent Transactions</ThemedText>
-        <Pressable onPress={onViewAll} accessibilityRole="link">
+        <PressableScale onPress={onViewAll} accessibilityRole="link">
           <ThemedText type="link">View All</ThemedText>
-        </Pressable>
-      </View>
+        </PressableScale>
+      </Reveal>
       {transactions.length === 0 ? (
-        <Card variant="surface" style={styles.emptyCard}>
-          <ThemedText type="default" lightColor="#6B7280" darkColor="#9CA3AF">
-            No recent transactions
-          </ThemedText>
-        </Card>
+        <Reveal index={revealIndex + 1}>
+          <Card variant="surface" style={styles.emptyCard}>
+            <ThemedText type="default" lightColor="#6B7280" darkColor="#9CA3AF">
+              No recent transactions
+            </ThemedText>
+          </Card>
+        </Reveal>
       ) : (
         <Card variant="surface" style={styles.transactionsCard}>
-          {transactions.map((t) => (
-            <TransactionRow key={t.id} transaction={t} />
+          {transactions.map((t, i) => (
+            <Reveal key={t.id} index={revealIndex + 1 + i}>
+              <TransactionRow transaction={t} />
+            </Reveal>
           ))}
         </Card>
       )}
-    </Animated.View>
+    </View>
   );
 }
 

@@ -44,3 +44,13 @@ app-example
 # generated native folders
 /ios
 /android
+
+# motion-graphics-mcp working files (revision history and raw frame caches); sources and renders stay
+motion/*/.mgm/
+motion/*/renders/previews/
+motion/qa/evidence/*.mov
+motion/qa/evidence/*.mp4
+motion/qa/evidence/*-motion.txt
+
+# Blender turntable frames (rebuilt by motion/blender/card_studio.py); the GIF, MP4 and hero stay
+motion/card/renders/turntable-frames/

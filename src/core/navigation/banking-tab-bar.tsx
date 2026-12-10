@@ -1,97 +1,412 @@
 import type { BottomTabBarProps } from '@react-navigation/bottom-tabs';
-import React from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import * as Haptics from 'expo-haptics';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { Platform, Pressable, StyleSheet, View } from 'react-native';
+import Animated, {
+  Easing,
+  useAnimatedProps,
+  useAnimatedReaction,
+  useAnimatedStyle,
+  useReducedMotion,
+  useSharedValue,
+  withDelay,
+  withSequence,
+  withSpring,
+  withTiming,
+} from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import Svg, { Path } from 'react-native-svg';
 
-import { BorderRadius, Colors } from '../../shared/config/theme';
+import { Colors } from '../../shared/config/theme';
 import { useColorScheme } from '../../shared/hooks/use-color-scheme';
+import { EASE_IN_CUBIC, EASE_OUT_CUBIC } from '../../shared/motion';
+import {
+  EASE_IN_OUT_CUBIC,
+  MOTION,
+  RISE_SPRING,
+  TAB_BAR,
+  circleOpacity,
+  notchedBarPath,
+  slotCenter,
+  travelMs,
+} from './tab-bar-motion';
 
-export function BankingTabBar({
-  state,
-  descriptors,
-  navigation,
-}: BottomTabBarProps) {
+const AnimatedPath = Animated.createAnimatedComponent(Path);
+
+/** Everything above the pill that the bubble can occupy (its lifted top plus its shadow). */
+const OVERFLOW_TOP = TAB_BAR.bubble / 2 + TAB_BAR.bubbleLift + 8;
+
+/** How far the sunk circle sits below its rest position (dp). */
+const SINK_DP = TAB_BAR.bubble * MOTION.sinkDepth;
+
+/**
+ * Floating bottom tab bar: a pill with a U-shaped cutout at the active tab and a raised circle in
+ * it carrying the active icon. On a tab change the circle sinks into the bar, the cutout travels
+ * on its own, and the circle rises at the new tab with a small spring.
+ *
+ * Design source: motion/bottom-nav-sink (see tab-bar-motion.ts for the timing mapping).
+ * Everything runs on the UI thread. The circle is drawn under the pill, so sinking hides it
+ * behind the pill's surface; it shows wherever the cutout is.
+ */
+export function BankingTabBar({ state, descriptors, navigation }: BottomTabBarProps) {
   const insets = useSafeAreaInsets();
   const colorScheme = useColorScheme() ?? 'light';
   const colors = Colors[colorScheme];
+  const reduceMotion = useReducedMotion();
+  const count = state.routes.length;
+  const activeIndex = state.index;
+
+  const [barWidth, setBarWidth] = useState(0);
+  const width = useSharedValue(0);
+  /** Cutout position as a (fractional) slot index. */
+  const notchX = useSharedValue(activeIndex);
+  /** Slot the circle sits at; it changes only while the circle is out of sight. */
+  const circleAt = useSharedValue(activeIndex);
+  /** 0 = circle up in the cutout, 1 = sunk under the pill. */
+  const sink = useSharedValue(0);
+  /** Tab the current transition is heading to, and its travel time (0 = instant). */
+  const toIndex = useSharedValue(activeIndex);
+  const travel = useSharedValue(0);
+  /** Time (ms) until the circle is out of sight, from the start of the current transition. */
+  const leaveMs = useSharedValue(0);
+  const previousIndex = useRef(activeIndex);
+  /** When the sink in progress ends (Date.now() ms); 0 when the circle is not sinking. */
+  const sinkEndsAt = useRef(0);
+
+  // Follow navigation state (tab presses, deep links, programmatic navigation alike).
+  useEffect(() => {
+    if (previousIndex.current === activeIndex) return;
+    previousIndex.current = activeIndex;
+
+    if (reduceMotion) {
+      sinkEndsAt.current = 0;
+      travel.value = 0;
+      toIndex.value = activeIndex;
+      notchX.value = activeIndex;
+      circleAt.value = activeIndex;
+      sink.value = 0;
+      return;
+    }
+
+    const ms = travelMs(Math.abs(activeIndex - notchX.value));
+    notchX.value = withTiming(activeIndex, { duration: ms, easing: EASE_IN_OUT_CUBIC });
+
+    if (activeIndex === circleAt.value && sink.value < 1) {
+      // Back to the tab the circle has not left yet: it just comes back up.
+      sinkEndsAt.current = 0;
+      leaveMs.value = 0;
+      travel.value = ms;
+      toIndex.value = activeIndex;
+      circleAt.value = activeIndex;
+      sink.value = withSpring(0, RISE_SPRING);
+      return;
+    }
+    // Sink (a sink already under way keeps its finish time rather than easing in again), move
+    // the circle while it is out of sight, then rise just before the cutout arrives.
+    const now = Date.now();
+    const continuing = sinkEndsAt.current > now;
+    const sinkMs = continuing
+      ? sinkEndsAt.current - now
+      : MOTION.sinkMs * (1 - Math.min(Math.max(sink.value, 0), 1));
+    sinkEndsAt.current = now + sinkMs;
+    leaveMs.value = sinkMs;
+    travel.value = ms;
+    toIndex.value = activeIndex;
+    circleAt.value = withDelay(sinkMs, withTiming(activeIndex, { duration: 0 }));
+    sink.value = withSequence(
+      withTiming(1, { duration: sinkMs, easing: continuing ? Easing.linear : EASE_IN_CUBIC }),
+      withDelay(Math.max(ms - MOTION.riseLeadMs - sinkMs, 0), withSpring(0, RISE_SPRING)),
+    );
+  }, [activeIndex, circleAt, leaveMs, notchX, reduceMotion, sink, toIndex, travel]);
+
+  const onLayout = useCallback(
+    (e: { nativeEvent: { layout: { width: number } } }) => {
+      const w = e.nativeEvent.layout.width;
+      width.value = w;
+      setBarWidth(w);
+    },
+    [width],
+  );
+
+  const barProps = useAnimatedProps(() => {
+    const w = width.value;
+    return { d: w > 0 ? notchedBarPath(slotCenter(notchX.value, count, w), w) : '' };
+  });
+
+  const bubbleStyle = useAnimatedStyle(() => {
+    const s = sink.value;
+    const scale = 1 + (MOTION.sunkScale - 1) * s;
+    return {
+      opacity: circleOpacity(s),
+      transform: [
+        { translateX: slotCenter(circleAt.value, count, width.value) - TAB_BAR.bubble / 2 },
+        { translateY: s * SINK_DP },
+        { scale },
+      ],
+    };
+  });
 
   return (
     <View
       style={[
         styles.container,
         {
-          backgroundColor: colors.surface,
-          paddingBottom: insets.bottom,
-          borderTopColor: colors.border,
+          backgroundColor: colors.background,
+          paddingBottom: Math.max(insets.bottom, TAB_BAR.marginBottom) + TAB_BAR.marginBottom,
         },
       ]}
+      pointerEvents="box-none"
     >
-      {state.routes.map((route, index) => {
-        const { options } = descriptors[route.key];
-        const focused = state.index === index;
-        const label =
-          (typeof options.tabBarLabel === 'string'
-            ? options.tabBarLabel
-            : options.title) ?? route.name;
-        const color = focused ? colors.tabIconSelected : colors.tabIconDefault;
-        const icon = options.tabBarIcon?.({
-          focused,
-          color,
-          size: 24,
-        });
+      <View style={styles.bar} onLayout={onLayout}>
+        {/* Under the pill, so it can sink out of sight. boxShadow rather than Android elevation,
+            which would lift it above the pill whatever the order. */}
+        <Animated.View
+          pointerEvents="none"
+          style={[
+            styles.bubble,
+            { backgroundColor: colors.primary, boxShadow: `0px 6px 12px ${colors.primary}59` },
+            bubbleStyle,
+          ]}
+        >
+          {state.routes.map((route, index) => (
+            <ActiveIcon
+              key={route.key}
+              index={index}
+              circleAt={circleAt}
+              icon={descriptors[route.key].options.tabBarIcon?.({
+                focused: true,
+                color: colors.primaryContrast,
+                size: TAB_BAR.iconSize,
+              })}
+            />
+          ))}
+        </Animated.View>
 
-        const onPress = () => {
-          const event = navigation.emit({
-            type: 'tabPress',
-            target: route.key,
-            canPreventDefault: true,
-          });
-          if (!focused && !event.defaultPrevented) {
-            navigation.navigate(route.name, route.params);
-          }
-        };
+        <Svg
+          width="100%"
+          height={TAB_BAR.height}
+          style={StyleSheet.absoluteFill}
+          pointerEvents="none"
+        >
+          <AnimatedPath
+            animatedProps={barProps}
+            fill={colors.surface}
+            stroke={colors.border}
+            strokeWidth={StyleSheet.hairlineWidth * 2}
+          />
+        </Svg>
 
-        return (
-          <Pressable
+        {state.routes.map((route, index) => (
+          <TabSlot
             key={route.key}
-            onPress={onPress}
-            style={[
-              styles.tab,
-              focused && {
-                backgroundColor: colors.tabBarActivePill,
-                borderRadius: BorderRadius.xl,
-              },
-            ]}
-            accessibilityRole="button"
-            accessibilityState={{ selected: focused }}
-            accessibilityLabel={options.tabBarAccessibilityLabel ?? label}
-          >
-            {icon}
-            <Text style={[styles.label, { color }]} numberOfLines={1}>
-              {label}
-            </Text>
-          </Pressable>
-        );
-      })}
+            index={index}
+            count={count}
+            barWidth={barWidth}
+            toIndex={toIndex}
+            travel={travel}
+            circleAt={circleAt}
+            leaveMs={leaveMs}
+            focused={activeIndex === index}
+            colors={colors}
+            options={descriptors[route.key].options}
+            routeName={route.name}
+            onPress={() => {
+              const event = navigation.emit({
+                type: 'tabPress',
+                target: route.key,
+                canPreventDefault: true,
+              });
+              if (!event.defaultPrevented) {
+                if (Platform.OS !== 'web') {
+                  Haptics.selectionAsync().catch(() => undefined);
+                }
+                if (activeIndex !== index) {
+                  navigation.navigate(route.name, route.params);
+                }
+              }
+            }}
+            onLongPress={() => {
+              navigation.emit({ type: 'tabLongPress', target: route.key });
+            }}
+          />
+        ))}
+      </View>
     </View>
   );
 }
 
+type SharedNumber = ReturnType<typeof useSharedValue<number>>;
+
+type TabSlotProps = {
+  index: number;
+  count: number;
+  barWidth: number;
+  toIndex: SharedNumber;
+  travel: SharedNumber;
+  circleAt: SharedNumber;
+  leaveMs: SharedNumber;
+  focused: boolean;
+  colors: (typeof Colors)['light'];
+  options: BottomTabBarProps['descriptors'][string]['options'];
+  routeName: string;
+  onPress: () => void;
+  onLongPress: () => void;
+};
+
+/** One tab's touch target, bar icon and label. Laid out around its slot centre. */
+function TabSlot({
+  index,
+  count,
+  barWidth,
+  toIndex,
+  travel,
+  circleAt,
+  leaveMs,
+  focused,
+  colors,
+  options,
+  routeName,
+  onPress,
+  onLongPress,
+}: TabSlotProps) {
+  const label =
+    (typeof options.tabBarLabel === 'string' ? options.tabBarLabel : options.title) ?? routeName;
+
+  // Touch regions meet halfway between neighbouring slot centres and cover the pill's full height.
+  const center = slotCenter(index, count, barWidth);
+  const left = index === 0 ? 0 : (slotCenter(index - 1, count, barWidth) + center) / 2;
+  const right =
+    index === count - 1 ? barWidth : (center + slotCenter(index + 1, count, barWidth)) / 2;
+
+  const barIcon = useSharedValue(focused ? 0 : 1);
+  const labelIn = useSharedValue(focused ? 1 : 0);
+
+  // Each transition restarts these from their current values, so interruptions stay continuous.
+  useAnimatedReaction(
+    () => toIndex.value,
+    (to, previous) => {
+      if (previous === null || to === previous) return;
+      const ms = travel.value;
+      const target = to === index;
+      if (ms === 0) {
+        barIcon.value = target ? 0 : 1;
+        labelIn.value = target ? 1 : 0;
+        return;
+      }
+      if (target) {
+        barIcon.value = withDelay(
+          Math.max(ms - MOTION.barIconOutLeadMs, 0),
+          withTiming(0, { duration: MOTION.barIconOutMs, easing: EASE_IN_CUBIC }),
+        );
+        labelIn.value = withDelay(
+          ms - MOTION.riseLeadMs + MOTION.labelInDelayMs,
+          withTiming(1, { duration: MOTION.labelInMs, easing: EASE_OUT_CUBIC }),
+        );
+      } else {
+        // The tab the circle is leaving gets its icon back as the circle goes out of sight (it
+        // is drawn over the circle); any other, say an interrupted target, returns at once.
+        const leaving = circleAt.value === index;
+        barIcon.value = withDelay(
+          leaving ? Math.max(leaveMs.value - MOTION.barIconInLeadMs, 0) : 0,
+          withTiming(1, { duration: MOTION.barIconInMs, easing: EASE_OUT_CUBIC }),
+        );
+        labelIn.value = withTiming(0, { duration: MOTION.labelOutMs });
+      }
+    },
+  );
+
+  const inactiveStyle = useAnimatedStyle(() => ({ opacity: barIcon.value }));
+  const labelStyle = useAnimatedStyle(() => ({
+    opacity: labelIn.value,
+    transform: [{ translateY: (1 - labelIn.value) * 4 }],
+  }));
+
+  return (
+    <Pressable
+      onPress={onPress}
+      onLongPress={onLongPress}
+      accessibilityRole="button"
+      accessibilityState={{ selected: focused }}
+      accessibilityLabel={options.tabBarAccessibilityLabel ?? label}
+      testID={options.tabBarButtonTestID ?? `tab-${routeName}`}
+      hitSlop={{ top: OVERFLOW_TOP, bottom: TAB_BAR.marginBottom }}
+      style={[styles.slot, { left, width: right - left }]}
+    >
+      <Animated.View style={[styles.inactiveIcon, inactiveStyle]}>
+        {options.tabBarIcon?.({
+          focused: false,
+          color: colors.tabIconDefault,
+          size: TAB_BAR.iconSize,
+        })}
+      </Animated.View>
+      <Animated.Text
+        style={[styles.label, { color: colors.primary }, labelStyle]}
+        numberOfLines={1}
+        accessibilityElementsHidden
+        importantForAccessibility="no"
+      >
+        {label}
+      </Animated.Text>
+    </Pressable>
+  );
+}
+
+type ActiveIconProps = {
+  index: number;
+  circleAt: SharedNumber;
+  icon: React.ReactNode;
+};
+
+/** The active-state icon inside the circle: shown for the tab the circle sits at. */
+function ActiveIcon({ index, circleAt, icon }: ActiveIconProps) {
+  const style = useAnimatedStyle(() => ({ opacity: circleAt.value === index ? 1 : 0 }));
+  return <Animated.View style={[styles.activeIcon, style]}>{icon}</Animated.View>;
+}
+
 const styles = StyleSheet.create({
   container: {
-    flexDirection: 'row',
-    paddingTop: 12,
-    paddingHorizontal: 8,
-    borderTopWidth: StyleSheet.hairlineWidth,
+    paddingTop: OVERFLOW_TOP,
+    paddingHorizontal: TAB_BAR.marginH,
   },
-  tab: {
-    flex: 1,
+  bar: {
+    height: TAB_BAR.height,
+  },
+  slot: {
+    position: 'absolute',
+    top: 0,
+    height: TAB_BAR.height,
     alignItems: 'center',
     justifyContent: 'center',
-    paddingVertical: 8,
+  },
+  inactiveIcon: {
+    width: TAB_BAR.iconSize,
+    height: TAB_BAR.iconSize,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   label: {
-    fontSize: 12,
-    marginTop: 4,
+    position: 'absolute',
+    bottom: 6,
+    fontSize: 11,
+    fontWeight: '600',
+    textAlign: 'center',
+    width: '100%',
+  },
+  bubble: {
+    position: 'absolute',
+    top: -(TAB_BAR.bubble / 2) - TAB_BAR.bubbleLift,
+    left: 0,
+    width: TAB_BAR.bubble,
+    height: TAB_BAR.bubble,
+    borderRadius: TAB_BAR.bubble / 2,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  activeIcon: {
+    position: 'absolute',
+    width: TAB_BAR.iconSize,
+    height: TAB_BAR.iconSize,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
 });

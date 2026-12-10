@@ -1,0 +1,11 @@
+{
+  "$comment": "Design tokens for motion previews. Mirrors src/shared/config/theme.ts (light): surface, primary, tabIconDefault, background, gradientStart, gradientEnd.",
+  "bar": "#FFFFFF",
+  "accent": "#1E3A5F",
+  "icon": "#9CA3AF",
+  "screen": "#F9FAFB",
+  "gradientStart": "#1A3C8B",
+  "gradientEnd": "#0891B2",
+  "onBrand": "#FFFFFF",
+  "tileOnBrand": "rgba(255,255,255,0.2)"
+}

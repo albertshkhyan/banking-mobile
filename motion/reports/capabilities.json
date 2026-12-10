@@ -1,0 +1,3308 @@
+{
+  "tools": [
+    "create_project",
+    "open_project",
+    "inspect_project",
+    "save_project",
+    "duplicate_project",
+    "get_project_status",
+    "restore_project_revision",
+    "create_scene",
+    "update_scene",
+    "duplicate_scene",
+    "remove_scene",
+    "create_composition",
+    "update_composition",
+    "set_scene_transition",
+    "add_marker",
+    "add_layer",
+    "update_layer",
+    "remove_layer",
+    "group_layers",
+    "set_layer_parent",
+    "reorder_layers",
+    "add_keyframe",
+    "update_keyframe",
+    "remove_keyframe",
+    "set_easing",
+    "animate_property",
+    "create_motion_path",
+    "morph_shape",
+    "apply_animation_preset",
+    "create_particle_system",
+    "animate_character",
+    "animate_text",
+    "synchronize_audio",
+    "import_asset",
+    "list_assets",
+    "generate_procedural_asset",
+    "update_asset_license",
+    "render_video",
+    "render_frame_range",
+    "get_render_progress",
+    "cancel_render",
+    "preview_scene",
+    "generate_contact_sheet",
+    "export_project",
+    "render_frame",
+    "capture_frame",
+    "compare_frames",
+    "inspect_animation",
+    "detect_clipping",
+    "detect_missing_assets",
+    "validate_timeline",
+    "analyze_motion",
+    "critique_animation",
+    "generate_qa_report",
+    "set_slot",
+    "remove_slot",
+    "export_lottie",
+    "import_lottie",
+    "validate_lottie",
+    "preview_lottie",
+    "list_renderers",
+    "get_renderer_status",
+    "list_capabilities",
+    "list_presets",
+    "check_dependencies",
+    "get_export_compatibility",
+    "list_motion_principles",
+    "check_render_compatibility"
+  ],
+  "capabilities": {
+    "specVersion": "1.2.0",
+    "renderer": {
+      "id": "svg-raster",
+      "name": "SVG Raster (resvg + FFmpeg)",
+      "description": "Evaluates the SceneSpec into SVG per frame, rasterises it with resvg (Rust, no browser) and encodes with FFmpeg. Deterministic and cross-platform.",
+      "dimensions": "2d",
+      "deterministic": true,
+      "features": {
+        "shapes": {
+          "level": "full"
+        },
+        "text": {
+          "level": "full",
+          "notes": "Rendered as glyph outlines from registered fonts (deterministic)."
+        },
+        "images": {
+          "level": "full"
+        },
+        "svg-images": {
+          "level": "full"
+        },
+        "video-layers": {
+          "level": "partial",
+          "notes": "Frames are extracted with FFmpeg per output frame (slow); the clip's own audio is not mixed."
+        },
+        "gradients": {
+          "level": "full"
+        },
+        "strokes": {
+          "level": "full"
+        },
+        "trim-paths": {
+          "level": "full"
+        },
+        "shape-morphing": {
+          "level": "full"
+        },
+        "motion-paths": {
+          "level": "full"
+        },
+        "masks": {
+          "level": "full"
+        },
+        "group-clipping": {
+          "level": "full"
+        },
+        "blend-modes": {
+          "level": "full"
+        },
+        "blur": {
+          "level": "full"
+        },
+        "drop-shadow": {
+          "level": "full"
+        },
+        "glow": {
+          "level": "full"
+        },
+        "motion-blur": {
+          "level": "full",
+          "notes": "Temporal supersampling (true sub-frame accumulation)."
+        },
+        "particles": {
+          "level": "full"
+        },
+        "nested-compositions": {
+          "level": "full"
+        },
+        "camera-2d": {
+          "level": "full"
+        },
+        "transitions": {
+          "level": "full"
+        },
+        "sprite-sheets": {
+          "level": "full"
+        },
+        "text-animators": {
+          "level": "full"
+        },
+        "procedural-modifiers": {
+          "level": "full"
+        },
+        "audio": {
+          "level": "full",
+          "notes": "Mixed by FFmpeg into mp4/webm/mov outputs."
+        },
+        "transparency": {
+          "level": "full"
+        }
+      },
+      "formats": [
+        "mp4",
+        "webm",
+        "mov",
+        "gif",
+        "png-sequence",
+        "png",
+        "svg"
+      ],
+      "maxWidth": 8192,
+      "maxHeight": 8192,
+      "maxFps": 120,
+      "requires": [
+        "ffmpeg (video formats)",
+        "ffprobe (verification)"
+      ],
+      "license": "resvg-js: MPL-2.0; FFmpeg: LGPL/GPL (external binary)"
+    },
+    "formats": {
+      "mp4": {
+        "format": "mp4",
+        "container": "mp4",
+        "videoCodec": "h264 (libx264)",
+        "alpha": false,
+        "audio": true,
+        "description": "Universal delivery format (H.264, yuv420p)."
+      },
+      "webm": {
+        "format": "webm",
+        "container": "webm",
+        "videoCodec": "vp9 (libvpx-vp9)",
+        "alpha": true,
+        "audio": true,
+        "description": "Web video with alpha channel support (VP9 yuva420p)."
+      },
+      "mov": {
+        "format": "mov",
+        "container": "mov",
+        "videoCodec": "prores 4444 (prores_ks)",
+        "alpha": true,
+        "audio": true,
+        "description": "Editing/mastering format with alpha (ProRes 4444)."
+      },
+      "gif": {
+        "format": "gif",
+        "container": "gif",
+        "videoCodec": "gif",
+        "alpha": false,
+        "audio": false,
+        "description": "Animated GIF with generated palette (1-bit transparency is not used)."
+      },
+      "png-sequence": {
+        "format": "png-sequence",
+        "container": "directory",
+        "videoCodec": null,
+        "alpha": true,
+        "audio": false,
+        "description": "Numbered PNG frames with alpha."
+      },
+      "png": {
+        "format": "png",
+        "container": "png",
+        "videoCodec": null,
+        "alpha": true,
+        "audio": false,
+        "description": "Single still frame."
+      },
+      "svg": {
+        "format": "svg",
+        "container": "svg",
+        "videoCodec": null,
+        "alpha": true,
+        "audio": false,
+        "description": "Single vector frame (SVG source as rendered)."
+      }
+    },
+    "layerTypes": [
+      "shape",
+      "text",
+      "image",
+      "video",
+      "composition",
+      "particles",
+      "group"
+    ],
+    "properties": {
+      "shape": [
+        {
+          "path": "transform.position",
+          "kind": "vec2",
+          "description": "Anchor position in parent space (px)."
+        },
+        {
+          "path": "transform.anchor",
+          "kind": "vec2",
+          "description": "Pivot in local space (px)."
+        },
+        {
+          "path": "transform.scale",
+          "kind": "vec2",
+          "description": "Scale factors [x, y]; 1 = 100%."
+        },
+        {
+          "path": "transform.rotation",
+          "kind": "number",
+          "description": "Rotation in degrees (clockwise)."
+        },
+        {
+          "path": "opacity",
+          "kind": "number",
+          "description": "Layer opacity 0..1.",
+          "min": 0,
+          "max": 1
+        },
+        {
+          "path": "motionPath.progress",
+          "kind": "number",
+          "description": "Progress along the motion path 0..1.",
+          "min": 0,
+          "max": 1
+        },
+        {
+          "path": "effects.blur.radius",
+          "kind": "number",
+          "description": "Radius of the first blur effect.",
+          "min": 0
+        },
+        {
+          "path": "fill",
+          "kind": "color",
+          "description": "Solid fill colour."
+        },
+        {
+          "path": "stroke.paint",
+          "kind": "color",
+          "description": "Solid stroke colour."
+        },
+        {
+          "path": "stroke.width",
+          "kind": "number",
+          "description": "Stroke width (px).",
+          "min": 0
+        },
+        {
+          "path": "stroke.trimStart",
+          "kind": "number",
+          "description": "Trim path start 0..1.",
+          "min": 0,
+          "max": 1
+        },
+        {
+          "path": "stroke.trimEnd",
+          "kind": "number",
+          "description": "Trim path end 0..1.",
+          "min": 0,
+          "max": 1
+        },
+        {
+          "path": "shape.width",
+          "kind": "number",
+          "description": "Rect/ellipse width.",
+          "min": 0
+        },
+        {
+          "path": "shape.height",
+          "kind": "number",
+          "description": "Rect/ellipse height.",
+          "min": 0
+        },
+        {
+          "path": "shape.cornerRadius",
+          "kind": "number",
+          "description": "Rect corner radius.",
+          "min": 0
+        },
+        {
+          "path": "shape.radius",
+          "kind": "number",
+          "description": "Polygon radius.",
+          "min": 0
+        },
+        {
+          "path": "shape.innerRadius",
+          "kind": "number",
+          "description": "Star inner radius.",
+          "min": 0
+        },
+        {
+          "path": "shape.outerRadius",
+          "kind": "number",
+          "description": "Star outer radius.",
+          "min": 0
+        },
+        {
+          "path": "shape.d",
+          "kind": "path",
+          "description": "SVG path data; keyframing different paths morphs between them."
+        }
+      ],
+      "text": [
+        {
+          "path": "transform.position",
+          "kind": "vec2",
+          "description": "Anchor position in parent space (px)."
+        },
+        {
+          "path": "transform.anchor",
+          "kind": "vec2",
+          "description": "Pivot in local space (px)."
+        },
+        {
+          "path": "transform.scale",
+          "kind": "vec2",
+          "description": "Scale factors [x, y]; 1 = 100%."
+        },
+        {
+          "path": "transform.rotation",
+          "kind": "number",
+          "description": "Rotation in degrees (clockwise)."
+        },
+        {
+          "path": "opacity",
+          "kind": "number",
+          "description": "Layer opacity 0..1.",
+          "min": 0,
+          "max": 1
+        },
+        {
+          "path": "motionPath.progress",
+          "kind": "number",
+          "description": "Progress along the motion path 0..1.",
+          "min": 0,
+          "max": 1
+        },
+        {
+          "path": "effects.blur.radius",
+          "kind": "number",
+          "description": "Radius of the first blur effect.",
+          "min": 0
+        },
+        {
+          "path": "fill",
+          "kind": "color",
+          "description": "Solid fill colour."
+        },
+        {
+          "path": "stroke.paint",
+          "kind": "color",
+          "description": "Solid stroke colour."
+        },
+        {
+          "path": "stroke.width",
+          "kind": "number",
+          "description": "Stroke width (px).",
+          "min": 0
+        },
+        {
+          "path": "stroke.trimStart",
+          "kind": "number",
+          "description": "Trim path start 0..1.",
+          "min": 0,
+          "max": 1
+        },
+        {
+          "path": "stroke.trimEnd",
+          "kind": "number",
+          "description": "Trim path end 0..1.",
+          "min": 0,
+          "max": 1
+        },
+        {
+          "path": "text.fontSize",
+          "kind": "number",
+          "description": "Font size (px).",
+          "min": 1
+        },
+        {
+          "path": "text.letterSpacing",
+          "kind": "number",
+          "description": "Extra spacing between glyphs (px)."
+        }
+      ],
+      "image": [
+        {
+          "path": "transform.position",
+          "kind": "vec2",
+          "description": "Anchor position in parent space (px)."
+        },
+        {
+          "path": "transform.anchor",
+          "kind": "vec2",
+          "description": "Pivot in local space (px)."
+        },
+        {
+          "path": "transform.scale",
+          "kind": "vec2",
+          "description": "Scale factors [x, y]; 1 = 100%."
+        },
+        {
+          "path": "transform.rotation",
+          "kind": "number",
+          "description": "Rotation in degrees (clockwise)."
+        },
+        {
+          "path": "opacity",
+          "kind": "number",
+          "description": "Layer opacity 0..1.",
+          "min": 0,
+          "max": 1
+        },
+        {
+          "path": "motionPath.progress",
+          "kind": "number",
+          "description": "Progress along the motion path 0..1.",
+          "min": 0,
+          "max": 1
+        },
+        {
+          "path": "effects.blur.radius",
+          "kind": "number",
+          "description": "Radius of the first blur effect.",
+          "min": 0
+        }
+      ],
+      "video": [
+        {
+          "path": "transform.position",
+          "kind": "vec2",
+          "description": "Anchor position in parent space (px)."
+        },
+        {
+          "path": "transform.anchor",
+          "kind": "vec2",
+          "description": "Pivot in local space (px)."
+        },
+        {
+          "path": "transform.scale",
+          "kind": "vec2",
+          "description": "Scale factors [x, y]; 1 = 100%."
+        },
+        {
+          "path": "transform.rotation",
+          "kind": "number",
+          "description": "Rotation in degrees (clockwise)."
+        },
+        {
+          "path": "opacity",
+          "kind": "number",
+          "description": "Layer opacity 0..1.",
+          "min": 0,
+          "max": 1
+        },
+        {
+          "path": "motionPath.progress",
+          "kind": "number",
+          "description": "Progress along the motion path 0..1.",
+          "min": 0,
+          "max": 1
+        },
+        {
+          "path": "effects.blur.radius",
+          "kind": "number",
+          "description": "Radius of the first blur effect.",
+          "min": 0
+        }
+      ],
+      "composition": [
+        {
+          "path": "transform.position",
+          "kind": "vec2",
+          "description": "Anchor position in parent space (px)."
+        },
+        {
+          "path": "transform.anchor",
+          "kind": "vec2",
+          "description": "Pivot in local space (px)."
+        },
+        {
+          "path": "transform.scale",
+          "kind": "vec2",
+          "description": "Scale factors [x, y]; 1 = 100%."
+        },
+        {
+          "path": "transform.rotation",
+          "kind": "number",
+          "description": "Rotation in degrees (clockwise)."
+        },
+        {
+          "path": "opacity",
+          "kind": "number",
+          "description": "Layer opacity 0..1.",
+          "min": 0,
+          "max": 1
+        },
+        {
+          "path": "motionPath.progress",
+          "kind": "number",
+          "description": "Progress along the motion path 0..1.",
+          "min": 0,
+          "max": 1
+        },
+        {
+          "path": "effects.blur.radius",
+          "kind": "number",
+          "description": "Radius of the first blur effect.",
+          "min": 0
+        }
+      ],
+      "particles": [
+        {
+          "path": "transform.position",
+          "kind": "vec2",
+          "description": "Anchor position in parent space (px)."
+        },
+        {
+          "path": "transform.anchor",
+          "kind": "vec2",
+          "description": "Pivot in local space (px)."
+        },
+        {
+          "path": "transform.scale",
+          "kind": "vec2",
+          "description": "Scale factors [x, y]; 1 = 100%."
+        },
+        {
+          "path": "transform.rotation",
+          "kind": "number",
+          "description": "Rotation in degrees (clockwise)."
+        },
+        {
+          "path": "opacity",
+          "kind": "number",
+          "description": "Layer opacity 0..1.",
+          "min": 0,
+          "max": 1
+        },
+        {
+          "path": "motionPath.progress",
+          "kind": "number",
+          "description": "Progress along the motion path 0..1.",
+          "min": 0,
+          "max": 1
+        },
+        {
+          "path": "effects.blur.radius",
+          "kind": "number",
+          "description": "Radius of the first blur effect.",
+          "min": 0
+        }
+      ],
+      "group": [
+        {
+          "path": "transform.position",
+          "kind": "vec2",
+          "description": "Anchor position in parent space (px)."
+        },
+        {
+          "path": "transform.anchor",
+          "kind": "vec2",
+          "description": "Pivot in local space (px)."
+        },
+        {
+          "path": "transform.scale",
+          "kind": "vec2",
+          "description": "Scale factors [x, y]; 1 = 100%."
+        },
+        {
+          "path": "transform.rotation",
+          "kind": "number",
+          "description": "Rotation in degrees (clockwise)."
+        },
+        {
+          "path": "opacity",
+          "kind": "number",
+          "description": "Layer opacity 0..1.",
+          "min": 0,
+          "max": 1
+        },
+        {
+          "path": "motionPath.progress",
+          "kind": "number",
+          "description": "Progress along the motion path 0..1.",
+          "min": 0,
+          "max": 1
+        },
+        {
+          "path": "effects.blur.radius",
+          "kind": "number",
+          "description": "Radius of the first blur effect.",
+          "min": 0
+        }
+      ],
+      "camera": [
+        {
+          "path": "camera.position",
+          "kind": "vec2",
+          "description": "Point at frame centre."
+        },
+        {
+          "path": "camera.zoom",
+          "kind": "number",
+          "description": "Zoom factor.",
+          "min": 0.01
+        },
+        {
+          "path": "camera.rotation",
+          "kind": "number",
+          "description": "Camera roll in degrees."
+        }
+      ]
+    },
+    "easings": {
+      "named": [
+        "linear",
+        "hold",
+        "easeInSine",
+        "easeOutSine",
+        "easeInOutSine",
+        "easeInQuad",
+        "easeOutQuad",
+        "easeInOutQuad",
+        "easeInCubic",
+        "easeOutCubic",
+        "easeInOutCubic",
+        "easeInQuart",
+        "easeOutQuart",
+        "easeInOutQuart",
+        "easeInQuint",
+        "easeOutQuint",
+        "easeInOutQuint",
+        "easeInExpo",
+        "easeOutExpo",
+        "easeInOutExpo",
+        "easeInCirc",
+        "easeOutCirc",
+        "easeInOutCirc",
+        "easeInBack",
+        "easeOutBack",
+        "easeInOutBack",
+        "easeInElastic",
+        "easeOutElastic",
+        "easeInOutElastic",
+        "easeInBounce",
+        "easeOutBounce",
+        "easeInOutBounce"
+      ],
+      "parametric": [
+        "{type:\"cubicBezier\",points:[x1,y1,x2,y2]}",
+        "{type:\"spring\",stiffness,damping,mass,velocity}",
+        "{type:\"steps\",count,position:\"start\"|\"end\"}"
+      ]
+    },
+    "transitions": [
+      "cut",
+      "crossfade",
+      "slide",
+      "push",
+      "wipe",
+      "zoom",
+      "blur"
+    ],
+    "blendModes": [
+      "normal",
+      "multiply",
+      "screen",
+      "overlay",
+      "darken",
+      "lighten",
+      "color-dodge",
+      "color-burn",
+      "hard-light",
+      "soft-light",
+      "difference",
+      "exclusion"
+    ],
+    "coordinateSystem": "Composition pixels: [0,0] is the top-left corner, [width/2,height/2] the centre; +x right, +y down. Layer geometry is centred on the layer position (and anchor). Rotation in degrees clockwise; times in seconds.",
+    "tools": [
+      {
+        "name": "create_project",
+        "title": "Create project",
+        "description": "Create a new motion graphics project folder (project.mgm.json + assets/, renders/, reports/, .mgm/history) inside the workspace and open it. Creates one composition and one scene.",
+        "category": "project"
+      },
+      {
+        "name": "open_project",
+        "title": "Open project",
+        "description": "Open an existing project directory (or its project.mgm.json) so later tools can omit \"project\".",
+        "category": "project"
+      },
+      {
+        "name": "inspect_project",
+        "title": "Inspect project",
+        "description": "Return the project overview (scenes, compositions, layer tree, assets). Pass full: true for the complete SceneSpec JSON, or compositionId to get one composition in full.",
+        "category": "project"
+      },
+      {
+        "name": "save_project",
+        "title": "Save project snapshot",
+        "description": "Every edit is already saved as a revision. This records an explicit named checkpoint (a new revision) that can be restored later.",
+        "category": "project"
+      },
+      {
+        "name": "duplicate_project",
+        "title": "Duplicate project",
+        "description": "Copy a project (spec + assets, without renders or history) to a new directory inside the workspace.",
+        "category": "project"
+      },
+      {
+        "name": "get_project_status",
+        "title": "Project status",
+        "description": "Revision history, render jobs, recent activity and output files of a project.",
+        "category": "project"
+      },
+      {
+        "name": "restore_project_revision",
+        "title": "Restore revision",
+        "description": "Restore an earlier revision. Non-destructive: the restored state is saved as a NEW revision, so the current state stays in history.",
+        "category": "project"
+      },
+      {
+        "name": "create_scene",
+        "title": "Create scene",
+        "description": "Append a scene to the sequence. Creates a new composition (inheriting size/fps from the first one) unless compositionId is given.",
+        "category": "project"
+      },
+      {
+        "name": "update_scene",
+        "title": "Update scene",
+        "description": "Rename, retime (duration overrides the composition duration; null to clear), reorder or re-point a scene to another composition.",
+        "category": "project"
+      },
+      {
+        "name": "duplicate_scene",
+        "title": "Duplicate scene",
+        "description": "Duplicate a scene and deep-copy its composition (new ids), inserted right after the original.",
+        "category": "project"
+      },
+      {
+        "name": "remove_scene",
+        "title": "Remove scene",
+        "description": "Remove a scene from the sequence (and optionally its composition if nothing else uses it). Destructive: requires confirm: true. The previous state remains restorable from history.",
+        "category": "project"
+      },
+      {
+        "name": "create_composition",
+        "title": "Create composition",
+        "description": "Create a composition not placed in the sequence: use it as a nested composition (precomp) layer, or as a reduced-motion alternative.",
+        "category": "project"
+      },
+      {
+        "name": "update_composition",
+        "title": "Update composition",
+        "description": "Change composition size, fps, duration, background, motion blur, camera base transform or reduced-motion alternative.",
+        "category": "project"
+      },
+      {
+        "name": "set_scene_transition",
+        "title": "Set scene transition",
+        "description": "Set the transition INTO a scene from the previous one: cut, crossfade, slide, push, wipe, zoom or blur, with duration (overlap seconds), direction and easing.",
+        "category": "project"
+      },
+      {
+        "name": "add_marker",
+        "title": "Add marker",
+        "description": "Add a named timeline marker (cue, beat, section or note) to a composition.",
+        "category": "project"
+      },
+      {
+        "name": "add_layer",
+        "title": "Add layer",
+        "description": "Add a layer to a composition (or inside a group). Layers are ordered back-to-front. Coordinates are composition pixels from the top-left; geometry is centred on the layer and placed with transform.position. A top-level layer without transform.position is placed at the frame centre; children of groups default to [0,0] (the group origin).\nTypes and key fields:\n- shape: shape {kind: rect{width,height,cornerRadius}|ellipse{width,height}|polygon{sides,radius}|star{points,innerRadius,outerRadius}|path{d}}, fill (colour/gradient/null), stroke {paint,width,trimStart,trimEnd,lineCap,lineJoin,dash}\n- text: text {content,fontFamily(Poppins built in or an imported font),fontWeight,fontSize,lineHeight,letterSpacing,align,maxWidth}, fill, stroke, animators\n- image: assetId (SVG/PNG/JPG/WebP), width, height, fit, spriteSheet\n- video: assetId, width, height, sourceStart, playbackRate, loop\n- composition: compositionId (nested comp), timeOffset, timeScale\n- particles: emitter (see create_particle_system)\n- group: clip, children\nCommon: name, transform {position,anchor,scale,rotation}, opacity, inPoint, outPoint, blendMode, effects {blur,dropShadow,glow}, mask {layerId,mode:alpha|luma|clip,invert}, parentId, motionBlur, tags.",
+        "category": "layer"
+      },
+      {
+        "name": "update_layer",
+        "title": "Update layer",
+        "description": "Deep-merge a patch into a layer (e.g. {\"transform\":{\"position\":[0,100]}}, {\"fill\":\"#ff0055\"}, {\"text\":{\"content\":\"Hi\"}}). Arrays are replaced. id, type and children cannot change. Animated properties are driven by tracks; use animate_property to change those.",
+        "category": "layer"
+      },
+      {
+        "name": "remove_layer",
+        "title": "Remove layer",
+        "description": "Remove a layer (and its children if a group). Destructive: requires confirm: true. References from parentId/mask are detached and reported. Undo with restore_project_revision.",
+        "category": "layer"
+      },
+      {
+        "name": "group_layers",
+        "title": "Group layers",
+        "description": "Move sibling layers into a new group layer (keeps their stacking order). Transform the group to move them together.",
+        "category": "layer"
+      },
+      {
+        "name": "set_layer_parent",
+        "title": "Set layer parent",
+        "description": "Parent a layer to a sibling (transform-only parenting, like After Effects pick-whip). Pass parentId null to unparent. Cycles are rejected.",
+        "category": "layer"
+      },
+      {
+        "name": "reorder_layers",
+        "title": "Reorder layer",
+        "description": "Move a layer within its stack: front, back, forward, backward, or an explicit index (0 = back).",
+        "category": "layer"
+      },
+      {
+        "name": "add_keyframe",
+        "title": "Add keyframe",
+        "description": "Add (or replace at the same time) one keyframe on a layer or camera property. Value type depends on the property: number, [x,y], colour string, or SVG path string.",
+        "category": "animation"
+      },
+      {
+        "name": "update_keyframe",
+        "title": "Update keyframe",
+        "description": "Change the time, value or easing of an existing keyframe (selected by keyframeId or time).",
+        "category": "animation"
+      },
+      {
+        "name": "remove_keyframe",
+        "title": "Remove keyframe",
+        "description": "Remove a keyframe (selected by keyframeId or time). The previous state remains in history.",
+        "category": "animation"
+      },
+      {
+        "name": "set_easing",
+        "title": "Set easing",
+        "description": "Set the easing of one keyframe (by id/time) or all segments of a property (all: true). Easing: a named curve (linear, easeInOutCubic, easeOutBack, easeOutElastic, easeOutBounce, hold, …), {type:\"cubicBezier\",points:[x1,y1,x2,y2]}, {type:\"spring\",stiffness,damping,mass,velocity} or {type:\"steps\",count,position}.",
+        "category": "animation"
+      },
+      {
+        "name": "animate_property",
+        "title": "Animate property",
+        "description": "Set a whole keyframe track in one call (mode replace by default, or merge). Supports loop (none|cycle|pingpong) and procedural modifiers: {type:\"wiggle\",frequency,amplitude,seed,octaves,start,end} or {type:\"oscillate\",frequency,amplitude,phase,start,end}.",
+        "category": "animation"
+      },
+      {
+        "name": "create_motion_path",
+        "title": "Create motion path",
+        "description": "Move a layer along an SVG path (in parent coordinates) between start and end times, optionally auto-orienting it to the path tangent.",
+        "category": "animation"
+      },
+      {
+        "name": "morph_shape",
+        "title": "Morph shape",
+        "description": "Morph a shape layer through a sequence of paths. Each step is a time plus an SVG path (centred on 0,0) or a built-in shape name (circle, square, star, heart, triangle, hexagon, blob, drop). Rect/ellipse/polygon/star layers are converted to paths first. Paths with different point counts are resampled and aligned automatically; pass match \"direct\" to move vertex N to vertex N instead (Lottie / After Effects behaviour, for paths with the same structure).",
+        "category": "animation"
+      },
+      {
+        "name": "apply_animation_preset",
+        "title": "Apply animation preset",
+        "description": "Apply a preset by id. Layer presets (fade-in, pop-in, bounce-in, draw-on, text-rise, typewriter, float-loop, …) animate an existing layer: pass layerId. Template presets (logo-reveal, kinetic-typography, ui-bottom-nav-notch, character-emerge-from-phone, shape-morph-loop, …) build editable layers. Use list_presets for ids and parameter schemas.",
+        "category": "animation"
+      },
+      {
+        "name": "create_particle_system",
+        "title": "Create particle system",
+        "description": "Add a deterministic (seeded, analytic) particle emitter layer. Start from a preset (confetti, sparks, snow, dust, bubbles, fireworks) and override any emitter field: burst, rate, emitDuration, area, lifetime, speed, angle (0=right, 90=down), gravity, drag, size, sizeEnd, spin, colors, shape (circle|square|triangle|star|line), fadeOut, seed.",
+        "category": "animation"
+      },
+      {
+        "name": "animate_character",
+        "title": "Animate character",
+        "description": "Create a rigged vector character (action \"create\") or apply an action to an existing one (groupId): blink, wave, idle, jump, look, emerge, happy. Actions write ordinary keyframes onto rig parts, so the result stays editable.",
+        "category": "animation"
+      },
+      {
+        "name": "animate_text",
+        "title": "Animate text",
+        "description": "Per-character, per-word or per-line text animation. Adds a text animator to an existing text layer (layerId) or creates a new text layer (content). Animator: unit (char|word|line), direction (in|out), start, duration (per unit), stagger, order (forward|reverse|center|edges|random), easing, from {opacity, offset:[x,y], scale, rotation}.",
+        "category": "animation"
+      },
+      {
+        "name": "synchronize_audio",
+        "title": "Synchronize audio",
+        "description": "Place an imported audio asset on a composition, detect beats/onsets locally (FFmpeg decode + spectral-flux onset detection, no network), add beat markers, and optionally snap animation: \"pulse\" adds a scale pulse on each beat to the given layers, \"align-keyframes\" shifts each listed layer's first keyframes so motion starts on the nearest beat.",
+        "category": "animation"
+      },
+      {
+        "name": "import_asset",
+        "title": "Import asset",
+        "description": "Copy a local file (inside the authorized workspace) into the project's assets/ folder. Verifies the file signature, records SHA-256, size, dimensions/duration (via resvg/ffprobe/font parser) and license. Supported: .svg, .png, .jpg, .jpeg, .webp, .gif, .mp4, .mov, .webm, .wav, .mp3, .m4a, .ogg, .gltf, .glb, .ttf, .otf. Fonts become usable by fontFamily in text layers.",
+        "category": "assets"
+      },
+      {
+        "name": "list_assets",
+        "title": "List assets",
+        "description": "List project assets with kind, path, size, dimensions, source (imported/procedural) and license. attribution: true also returns the credits text.",
+        "category": "assets"
+      },
+      {
+        "name": "generate_procedural_asset",
+        "title": "Generate procedural asset",
+        "description": "Generate an SVG asset with a deterministic, seeded algorithm (no AI, no network): gradient-mesh, dot-grid, blobs, waves, noise-grain. Recorded with source.type \"procedural\", the generator name and parameters, and license CC0-1.0. Use it as an image layer (assetId).",
+        "category": "assets"
+      },
+      {
+        "name": "update_asset_license",
+        "title": "Update asset license",
+        "description": "Record or correct an asset's license (SPDX id), attribution text and source URL. License data feeds attribution exports and QA warnings.",
+        "category": "assets"
+      },
+      {
+        "name": "render_video",
+        "title": "Render video",
+        "description": "Render the sequence or a composition to mp4 (H.264), webm (VP9, alpha), mov (ProRes 4444, alpha), gif or a png-sequence. Unsupported features fail with alternatives (never silently downgraded). Every render is verified with ffprobe (size, fps, decoded frame count) and returns a contact-sheet preview.",
+        "category": "render"
+      },
+      {
+        "name": "render_frame_range",
+        "title": "Render frame range",
+        "description": "Render a range of frames as a PNG sequence (default) or short video clip. Same verification as render_video.",
+        "category": "render"
+      },
+      {
+        "name": "get_render_progress",
+        "title": "Render progress",
+        "description": "Status, progress (frames done, ETA) and result of a render job. Omit jobId to list all jobs of this server session.",
+        "category": "render"
+      },
+      {
+        "name": "cancel_render",
+        "title": "Cancel render",
+        "description": "Cancel a queued or running render job. Partial output files are removed.",
+        "category": "render"
+      },
+      {
+        "name": "preview_scene",
+        "title": "Preview scene",
+        "description": "Fast visual preview without encoding video: a labelled contact sheet of evenly spaced frames (default 8) returned as an image and saved under renders/previews/.",
+        "category": "render"
+      },
+      {
+        "name": "generate_contact_sheet",
+        "title": "Generate contact sheet",
+        "description": "Render chosen frames (explicit list or evenly spaced count) into one labelled PNG grid at a given path.",
+        "category": "render"
+      },
+      {
+        "name": "export_project",
+        "title": "Export project",
+        "description": "Export project data: bundle, timing-spec, svg-frames, sprite-sheet, png-sequence, attribution. bundle = portable folder (SceneSpec + assets + attribution); timing-spec = JSON of every keyframe with CSS/Reanimated easing equivalents and measured error; svg-frames / png-sequence = per-frame files; sprite-sheet = PNG grid + JSON atlas; attribution = license/credits markdown.",
+        "category": "render"
+      },
+      {
+        "name": "render_frame",
+        "title": "Render frame",
+        "description": "Render one frame from the SceneSpec as PNG (returned as an image) or SVG source. Optionally save it to a file.",
+        "category": "qa"
+      },
+      {
+        "name": "capture_frame",
+        "title": "Capture frame from render",
+        "description": "Decode a frame from a RENDERED video file with FFmpeg (checks the actual output, not the spec). Returns the PNG image; optionally saves it.",
+        "category": "qa"
+      },
+      {
+        "name": "compare_frames",
+        "title": "Compare frames",
+        "description": "Pixel-compare two images: two PNG files (a.file/b.file), two frames of the project (a.frame/b.frame), or the same frame across two revisions (a.revision/b.revision). Returns changed-pixel ratio, mean absolute error, PSNR and a diff image.",
+        "category": "qa"
+      },
+      {
+        "name": "inspect_animation",
+        "title": "Inspect animation",
+        "description": "Show every keyframe, easing, loop, modifier and sampled values of a layer's animated properties at chosen times (default: 11 evenly spaced samples).",
+        "category": "qa"
+      },
+      {
+        "name": "detect_clipping",
+        "title": "Detect clipping",
+        "description": "Find layers cut off by the frame edge, visible layers fully off-screen, and text outside the title-safe area (by evaluating world bounds every frame). Optionally checks audio peaks of a rendered file for clipping (> -0.1 dBFS).",
+        "category": "qa"
+      },
+      {
+        "name": "detect_missing_assets",
+        "title": "Detect asset problems",
+        "description": "Check assets: missing files, hash mismatch (modified outside the tool), corrupted files, unknown licenses, unreferenced assets, and layers referencing unknown assets.",
+        "category": "qa"
+      },
+      {
+        "name": "validate_timeline",
+        "title": "Validate timeline",
+        "description": "Static validation: schema, duplicate ids, broken parent/mask/asset/composition references, cycles, keyframes outside the composition, value types, empty tracks, scene/transition timing.",
+        "category": "qa"
+      },
+      {
+        "name": "analyze_motion",
+        "title": "Analyze motion",
+        "description": "Measure motion: movement segments per layer (distance, peak speed, abruptness of start/stop, speed variation, overshoot), opacity pops, simultaneous starts, idle spans and time to first motion.",
+        "category": "qa"
+      },
+      {
+        "name": "critique_animation",
+        "title": "Critique animation",
+        "description": "Motion-design critique grounded in measurements: easing, anticipation, follow-through, staging, timing, readability (text on screen long enough, contrast), flashing (WCAG 2.3.1), reduced-motion support. Each recommendation names the principle and, when possible, a concrete tool call that applies the fix.",
+        "category": "qa"
+      },
+      {
+        "name": "generate_qa_report",
+        "title": "Generate QA report",
+        "description": "Run all QA checks (timeline, assets, clipping, motion analysis, critique), render a contact sheet, optionally verify a rendered file with ffprobe, and write a scored Markdown + JSON report to reports/.",
+        "category": "qa"
+      },
+      {
+        "name": "set_slot",
+        "title": "Set slot",
+        "description": "Make a value editable at runtime in the exported Lottie file (a Lottie slot), so an app can change it without a new file: a brand colour, an opacity, a position. One slot drives one or more properties of the same kind: fill or stroke.paint (solid colours), opacity, stroke.width, transform.rotation, transform.position, transform.scale, or text.content (the string of a text layer; exported only with export_lottie text: \"native\"). The targets must not be animated and must hold the same value now (it becomes the default). Creates the slot, or replaces the one with the same id. export_lottie writes each target with the slot id and its value, so players without slot support draw the default, and checks each slot by changing it in Skottie. Checked in Skottie only; test other players before relying on them.",
+        "category": "lottie"
+      },
+      {
+        "name": "remove_slot",
+        "title": "Remove slot",
+        "description": "Remove a slot: the next export_lottie writes its targets as plain values. Apps that set the slot by id will no longer change anything. Destructive: requires confirm: true. Undo with restore_project_revision.",
+        "category": "lottie"
+      },
+      {
+        "name": "export_lottie",
+        "title": "Export Lottie",
+        "description": "Export one composition to Lottie JSON (bodymovin 5.12 / Lottie 1.0) for lottie-web, lottie-ios/android, lottie-react-native and Skottie. Exports shapes, paths and morphs, fills, strokes, gradients, trim paths, dashes, transforms and parenting, groups (with clip and opacity), track mattes (alpha/luma, inverted), blend modes, text (as glyph outlines by default, text animators included; or, with text: \"native\", as native text layers that need the fonts shipped with the app), camera, motion paths, loops and modifiers. Easings become cubic-bezier keyframes within a measured tolerance; what has no Lottie equivalent (springs that need too many pieces, bounce, colour blending, loops) is sampled per frame. Images, video, particles, nested compositions, effects (blur, shadow, glow) and motion blur are not exported: the report lists every omission per layer. The file is checked against the official Lottie schema, and with verify (default) frames are rendered with Skottie and compared with the engine; the worst frame comes back as an image (reference | Lottie | difference).",
+        "category": "lottie"
+      },
+      {
+        "name": "import_lottie",
+        "title": "Import Lottie",
+        "description": "Turn a Lottie JSON file (After Effects/Bodymovin, LottieFiles, or export_lottie) into an editable project: layers, shape groups, paths, rectangles, ellipses, stars, fills, strokes, gradients, dashes, trim paths, masks, track mattes (alpha/luma), parenting, precompositions (time offset and stretch), solids, images, text (editable text layers: font, size, line height, alignment, text boxes, fill and stroke, and text that changes over time), blend modes, markers and slots (each slot is read with its value; slots on fills, stroke colour and width, opacity, position, scale and rotation stay editable). Keyframes keep their bezier easing; curved motion becomes a motion path; what SceneSpec cannot express exactly (colour blending, per-dimension easing, animated group transforms under a shared fill) is sampled per frame and listed. Text animators, text on a path, effects, layer styles, repeaters, expressions and time remapping are not imported: the report lists every omission and approximation. Text needs its fonts: pass the font files in fonts and those the text uses become font assets; a family the project lacks keeps its name and is drawn with Poppins until the font is imported. Creates a new project (dir) or adds the compositions to an existing one (project). With verify (default) the imported composition is rendered by the engine and compared frame by frame with Skottie playing the original file, and each editable slot is changed in both and compared again (Skottie gets the built-in fonts, the project's font assets and any files passed in fonts); the worst frame comes back as an image (engine | Skottie | difference).",
+        "category": "lottie"
+      },
+      {
+        "name": "validate_lottie",
+        "title": "Validate Lottie",
+        "description": "Check a Lottie JSON file against the official Lottie 1.0 JSON schema (lottie-specs) and load it in Skottie. Returns schema errors and warnings with JSON paths and spec links, the bodymovin extensions it relies on, size, frame rate and duration, and its slots (id, value type, how many properties use each, and the value). For text layers it lists which font Skottie uses for each of the file's fonts: the built-in Poppins weights and any files passed in fonts. Works on any Lottie file in the workspace, not only exported ones.",
+        "category": "lottie"
+      },
+      {
+        "name": "preview_lottie",
+        "title": "Preview Lottie",
+        "description": "Render frames of a Lottie JSON file with Skottie (Skia's Lottie player) and return them as one contact-sheet image, so you can see what a Lottie file actually shows. Transparent areas appear as a checkerboard. Text layers are drawn with the built-in Poppins weights and any font files passed in fonts; a family not supplied is drawn with another font, and a warning says so. Works on any Lottie file in the workspace.",
+        "category": "lottie"
+      },
+      {
+        "name": "list_renderers",
+        "title": "List renderers",
+        "description": "Renderers that are implemented and usable now, plus planned adapters with the reason they are not available yet.",
+        "category": "utilities"
+      },
+      {
+        "name": "get_renderer_status",
+        "title": "Renderer status",
+        "description": "Check whether a renderer can run right now: dependency versions, formats available given installed encoders, and problems.",
+        "category": "utilities"
+      },
+      {
+        "name": "list_capabilities",
+        "title": "List capabilities",
+        "description": "What the engine and a renderer support: per-feature support level (full/partial/none) with notes, output formats, layer types, animatable property paths per layer type, easings, transitions, blend modes, and the tool catalogue. schema: true adds the full SceneSpec JSON Schema.",
+        "category": "utilities"
+      },
+      {
+        "name": "list_presets",
+        "title": "List presets",
+        "description": "Animation presets and templates with category, the motion principles they demonstrate, JSON-Schema parameters, and paths to their rendered preview (contact sheet + MP4) in the repository.",
+        "category": "utilities"
+      },
+      {
+        "name": "check_dependencies",
+        "title": "Check dependencies",
+        "description": "Detect optional external programs (FFmpeg, FFprobe, Blender, Manim, Inkscape) with versions and install hints. Only allowlisted binaries are ever executed, without a shell.",
+        "category": "utilities"
+      },
+      {
+        "name": "get_export_compatibility",
+        "title": "Export compatibility",
+        "description": "Report which features of a scene can go where: each video format (alpha/audio), and platforms (Lottie, React Native Reanimated, React Native Skia, CSS) with per-feature support, blockers and recommendations. Also maps each keyframe easing to CSS / Reanimated with the measured curve error. Cinematic scenes are often NOT convertible to interactive code; the report says so instead of pretending.",
+        "category": "utilities"
+      },
+      {
+        "name": "list_motion_principles",
+        "title": "Motion principles",
+        "description": "The motion-design knowledge base used by critique_animation: classic animation principles, choreography, hierarchy, timing, UI motion, accessibility (reduced motion, flashing), performance; each with guidance, how it is detected and which tools implement it.",
+        "category": "utilities"
+      },
+      {
+        "name": "check_render_compatibility",
+        "title": "Check render compatibility",
+        "description": "Before rendering: which features the scene uses and whether a renderer + format supports them (errors block rendering; warnings explain partial support), with alternatives.",
+        "category": "utilities"
+      }
+    ],
+    "toolsets": {
+      "enabled": [
+        "project",
+        "layer",
+        "animation",
+        "assets",
+        "render",
+        "qa",
+        "lottie",
+        "utilities"
+      ],
+      "disabled": []
+    }
+  },
+  "dependencies": {
+    "node": "v22.23.3",
+    "platform": "darwin-arm64",
+    "binaries": [
+      {
+        "name": "ffmpeg",
+        "found": true,
+        "path": "/opt/homebrew/bin/ffmpeg",
+        "version": "9.0.2",
+        "usedBy": "video encoding (required for mp4/webm/mov/gif), audio decoding"
+      },
+      {
+        "name": "ffprobe",
+        "found": true,
+        "path": "/opt/homebrew/bin/ffprobe",
+        "version": "9.0.2",
+        "usedBy": "render verification, media metadata"
+      },
+      {
+        "name": "blender",
+        "found": true,
+        "path": "/opt/homebrew/bin/blender",
+        "version": "Blender 5.2.3 LTS",
+        "usedBy": "planned 3D renderer (phase 3)"
+      },
+      {
+        "name": "manim",
+        "found": true,
+        "path": "/opt/homebrew/bin/manim",
+        "version": "Manim Community v0.22.1",
+        "usedBy": "planned math renderer (phase 3)"
+      },
+      {
+        "name": "inkscape",
+        "found": false,
+        "path": null,
+        "version": null,
+        "hint": "Install Inkscape from https://inkscape.org/ or set MGM_INKSCAPE_PATH.",
+        "usedBy": "not required (SVG is rasterised with bundled resvg)"
+      }
+    ],
+    "encoders": [
+      "gif",
+      "libx264",
+      "png",
+      "prores_ks",
+      "libvpx-vp9",
+      "aac",
+      "libopus"
+    ]
+  },
+  "presets": {
+    "count": 30,
+    "categories": [
+      "entrance",
+      "exit",
+      "loop",
+      "emphasis",
+      "text",
+      "typography",
+      "cinematic",
+      "logo",
+      "background",
+      "particles",
+      "shape",
+      "social",
+      "explainer",
+      "ui",
+      "character",
+      "transition"
+    ],
+    "presets": [
+      {
+        "id": "fade-in",
+        "name": "Fade in",
+        "category": "entrance",
+        "kind": "layer",
+        "description": "Opacity 0 → 1 with ease-out.",
+        "principles": [
+          "slow-in-slow-out"
+        ],
+        "targets": null,
+        "parameters": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "start": {
+              "default": 0,
+              "description": "Start time in seconds",
+              "type": "number",
+              "minimum": 0
+            },
+            "duration": {
+              "default": 0.6,
+              "description": "Duration in seconds",
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "easing": {
+              "default": "easeOutCubic",
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "linear",
+                    "hold",
+                    "easeInSine",
+                    "easeOutSine",
+                    "easeInOutSine",
+                    "easeInQuad",
+                    "easeOutQuad",
+                    "easeInOutQuad",
+                    "easeInCubic",
+                    "easeOutCubic",
+                    "easeInOutCubic",
+                    "easeInQuart",
+                    "easeOutQuart",
+                    "easeInOutQuart",
+                    "easeInQuint",
+                    "easeOutQuint",
+                    "easeInOutQuint",
+                    "easeInExpo",
+                    "easeOutExpo",
+                    "easeInOutExpo",
+                    "easeInCirc",
+                    "easeOutCirc",
+                    "easeInOutCirc",
+                    "easeInBack",
+                    "easeOutBack",
+                    "easeInOutBack",
+                    "easeInElastic",
+                    "easeOutElastic",
+                    "easeInOutElastic",
+                    "easeInBounce",
+                    "easeOutBounce",
+                    "easeInOutBounce"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "cubicBezier"
+                    },
+                    "points": {
+                      "type": "array",
+                      "prefixItems": [
+                        {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        {
+                          "type": "number"
+                        }
+                      ],
+                      "items": false,
+                      "minItems": 4,
+                      "maxItems": 4
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "points"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "spring"
+                    },
+                    "stiffness": {
+                      "default": 170,
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "damping": {
+                      "default": 26,
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "mass": {
+                      "default": 1,
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "velocity": {
+                      "default": 0,
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "type"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "steps"
+                    },
+                    "count": {
+                      "type": "integer",
+                      "exclusiveMinimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "position": {
+                      "default": "end",
+                      "type": "string",
+                      "enum": [
+                        "start",
+                        "end"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "count"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "preview": {
+          "width": 960,
+          "height": 540,
+          "duration": 2,
+          "contactSheet": "packages/presets/previews/fade-in.png",
+          "video": "packages/presets/previews/fade-in.mp4"
+        }
+      },
+      {
+        "id": "fade-out",
+        "name": "Fade out",
+        "category": "exit",
+        "kind": "layer",
+        "description": "Opacity 1 → 0 with ease-in (exits accelerate away).",
+        "principles": [
+          "slow-in-slow-out"
+        ],
+        "targets": null,
+        "parameters": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "start": {
+              "default": 0,
+              "description": "Start time in seconds",
+              "type": "number",
+              "minimum": 0
+            },
+            "duration": {
+              "default": 0.6,
+              "description": "Duration in seconds",
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "easing": {
+              "default": "easeInCubic",
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "linear",
+                    "hold",
+                    "easeInSine",
+                    "easeOutSine",
+                    "easeInOutSine",
+                    "easeInQuad",
+                    "easeOutQuad",
+                    "easeInOutQuad",
+                    "easeInCubic",
+                    "easeOutCubic",
+                    "easeInOutCubic",
+                    "easeInQuart",
+                    "easeOutQuart",
+                    "easeInOutQuart",
+                    "easeInQuint",
+                    "easeOutQuint",
+                    "easeInOutQuint",
+                    "easeInExpo",
+                    "easeOutExpo",
+                    "easeInOutExpo",
+                    "easeInCirc",
+                    "easeOutCirc",
+                    "easeInOutCirc",
+                    "easeInBack",
+                    "easeOutBack",
+                    "easeInOutBack",
+                    "easeInElastic",
+                    "easeOutElastic",
+                    "easeInOutElastic",
+                    "easeInBounce",
+                    "easeOutBounce",
+                    "easeInOutBounce"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "cubicBezier"
+                    },
+                    "points": {
+                      "type": "array",
+                      "prefixItems": [
+                        {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        {
+                          "type": "number"
+                        }
+                      ],
+                      "items": false,
+                      "minItems": 4,
+                      "maxItems": 4
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "points"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "spring"
+                    },
+                    "stiffness": {
+                      "default": 170,
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "damping": {
+                      "default": 26,
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "mass": {
+                      "default": 1,
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "velocity": {
+                      "default": 0,
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "type"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "steps"
+                    },
+                    "count": {
+                      "type": "integer",
+                      "exclusiveMinimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "position": {
+                      "default": "end",
+                      "type": "string",
+                      "enum": [
+                        "start",
+                        "end"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "count"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "preview": {
+          "width": 960,
+          "height": 540,
+          "duration": 2,
+          "contactSheet": "packages/presets/previews/fade-out.png",
+          "video": "packages/presets/previews/fade-out.mp4"
+        }
+      },
+      {
+        "id": "slide-in",
+        "name": "Slide in",
+        "category": "entrance",
+        "kind": "layer",
+        "description": "Slides from an offset into the current position while fading in; decelerates into place.",
+        "principles": [
+          "slow-in-slow-out",
+          "staging"
+        ],
+        "targets": null,
+        "parameters": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "start": {
+              "default": 0,
+              "description": "Start time in seconds",
+              "type": "number",
+              "minimum": 0
+            },
+            "duration": {
+              "default": 0.6,
+              "description": "Duration in seconds",
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "direction": {
+              "default": "up",
+              "type": "string",
+              "enum": [
+                "left",
+                "right",
+                "up",
+                "down"
+              ]
+            },
+            "distance": {
+              "default": 120,
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "easing": {
+              "default": "easeOutQuart",
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "linear",
+                    "hold",
+                    "easeInSine",
+                    "easeOutSine",
+                    "easeInOutSine",
+                    "easeInQuad",
+                    "easeOutQuad",
+                    "easeInOutQuad",
+                    "easeInCubic",
+                    "easeOutCubic",
+                    "easeInOutCubic",
+                    "easeInQuart",
+                    "easeOutQuart",
+                    "easeInOutQuart",
+                    "easeInQuint",
+                    "easeOutQuint",
+                    "easeInOutQuint",
+                    "easeInExpo",
+                    "easeOutExpo",
+                    "easeInOutExpo",
+                    "easeInCirc",
+                    "easeOutCirc",
+                    "easeInOutCirc",
+                    "easeInBack",
+                    "easeOutBack",
+                    "easeInOutBack",
+                    "easeInElastic",
+                    "easeOutElastic",
+                    "easeInOutElastic",
+                    "easeInBounce",
+                    "easeOutBounce",
+                    "easeInOutBounce"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "cubicBezier"
+                    },
+                    "points": {
+                      "type": "array",
+                      "prefixItems": [
+                        {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        {
+                          "type": "number"
+                        }
+                      ],
+                      "items": false,
+                      "minItems": 4,
+                      "maxItems": 4
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "points"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "spring"
+                    },
+                    "stiffness": {
+                      "default": 170,
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "damping": {
+                      "default": 26,
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "mass": {
+                      "default": 1,
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "velocity": {
+                      "default": 0,
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "type"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "steps"
+                    },
+                    "count": {
+                      "type": "integer",
+                      "exclusiveMinimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "position": {
+                      "default": "end",
+                      "type": "string",
+                      "enum": [
+                        "start",
+                        "end"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "count"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "preview": {
+          "width": 960,
+          "height": 540,
+          "duration": 2,
+          "contactSheet": "packages/presets/previews/slide-in.png",
+          "video": "packages/presets/previews/slide-in.mp4"
+        }
+      },
+      {
+        "id": "pop-in",
+        "name": "Pop in (overshoot)",
+        "category": "entrance",
+        "kind": "layer",
+        "description": "Scales from 0 with a spring overshoot and settle: lively follow-through for icons, badges and buttons.",
+        "principles": [
+          "follow-through",
+          "exaggeration"
+        ],
+        "targets": null,
+        "parameters": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "start": {
+              "default": 0,
+              "description": "Start time in seconds",
+              "type": "number",
+              "minimum": 0
+            },
+            "duration": {
+              "default": 0.6,
+              "description": "Duration in seconds",
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "stiffness": {
+              "default": 220,
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "damping": {
+              "default": 14,
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          }
+        },
+        "preview": {
+          "width": 960,
+          "height": 540,
+          "duration": 2,
+          "contactSheet": "packages/presets/previews/pop-in.png",
+          "video": "packages/presets/previews/pop-in.mp4"
+        }
+      },
+      {
+        "id": "bounce-in",
+        "name": "Drop and bounce (squash & stretch)",
+        "category": "entrance",
+        "kind": "layer",
+        "description": "Drops from above, stretches while falling, squashes on impact and settles. Volume is preserved (sx·sy≈1).",
+        "principles": [
+          "squash-stretch",
+          "follow-through",
+          "timing"
+        ],
+        "targets": null,
+        "parameters": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "start": {
+              "default": 0,
+              "description": "Start time in seconds",
+              "type": "number",
+              "minimum": 0
+            },
+            "duration": {
+              "default": 1.1,
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "height": {
+              "default": 400,
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          }
+        },
+        "preview": {
+          "width": 960,
+          "height": 540,
+          "duration": 2,
+          "contactSheet": "packages/presets/previews/bounce-in.png",
+          "video": "packages/presets/previews/bounce-in.mp4"
+        }
+      },
+      {
+        "id": "spin-in",
+        "name": "Spin in",
+        "category": "entrance",
+        "kind": "layer",
+        "description": "Rotates and scales into place with a back-out ease.",
+        "principles": [
+          "anticipation",
+          "follow-through"
+        ],
+        "targets": null,
+        "parameters": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "start": {
+              "default": 0,
+              "description": "Start time in seconds",
+              "type": "number",
+              "minimum": 0
+            },
+            "duration": {
+              "default": 0.8,
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "turns": {
+              "default": 0.5,
+              "type": "number"
+            }
+          }
+        },
+        "preview": {
+          "width": 960,
+          "height": 540,
+          "duration": 2,
+          "contactSheet": "packages/presets/previews/spin-in.png",
+          "video": "packages/presets/previews/spin-in.mp4"
+        }
+      },
+      {
+        "id": "float-loop",
+        "name": "Float (idle loop)",
+        "category": "loop",
+        "kind": "layer",
+        "description": "Gentle vertical bob and slight rotation using procedural oscillators (no keyframes to manage).",
+        "principles": [
+          "secondary-action",
+          "appeal"
+        ],
+        "targets": null,
+        "parameters": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "amplitude": {
+              "default": 12,
+              "type": "number"
+            },
+            "frequency": {
+              "default": 0.5,
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "rotation": {
+              "default": 2,
+              "type": "number"
+            }
+          }
+        },
+        "preview": {
+          "width": 960,
+          "height": 540,
+          "duration": 2,
+          "contactSheet": "packages/presets/previews/float-loop.png",
+          "video": "packages/presets/previews/float-loop.mp4"
+        }
+      },
+      {
+        "id": "pulse-loop",
+        "name": "Pulse (breathing loop)",
+        "category": "emphasis",
+        "kind": "layer",
+        "description": "Looping scale pulse for calls to action; keep it subtle (≤ 6%).",
+        "principles": [
+          "secondary-action",
+          "ui-accessibility"
+        ],
+        "targets": null,
+        "parameters": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "start": {
+              "default": 0,
+              "type": "number",
+              "minimum": 0
+            },
+            "period": {
+              "default": 1.2,
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "amount": {
+              "default": 0.06,
+              "type": "number",
+              "minimum": 0,
+              "maximum": 0.5
+            }
+          }
+        },
+        "preview": {
+          "width": 960,
+          "height": 540,
+          "duration": 2,
+          "contactSheet": "packages/presets/previews/pulse-loop.png",
+          "video": "packages/presets/previews/pulse-loop.mp4"
+        }
+      },
+      {
+        "id": "wiggle",
+        "name": "Wiggle",
+        "category": "emphasis",
+        "kind": "layer",
+        "description": "Seeded noise on position/rotation for handheld or nervous energy.",
+        "principles": [
+          "secondary-action"
+        ],
+        "targets": null,
+        "parameters": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "frequency": {
+              "default": 3,
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "amplitude": {
+              "default": 10,
+              "type": "number",
+              "minimum": 0
+            },
+            "rotation": {
+              "default": 3,
+              "type": "number",
+              "minimum": 0
+            },
+            "seed": {
+              "default": 1,
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            }
+          }
+        },
+        "preview": {
+          "width": 960,
+          "height": 540,
+          "duration": 2,
+          "contactSheet": "packages/presets/previews/wiggle.png",
+          "video": "packages/presets/previews/wiggle.mp4"
+        }
+      },
+      {
+        "id": "draw-on",
+        "name": "Draw on (stroke trim)",
+        "category": "entrance",
+        "kind": "layer",
+        "description": "Animates the stroke trim from 0 to 1 so the outline draws itself; optionally fades the fill in afterwards.",
+        "principles": [
+          "staging",
+          "slow-in-slow-out"
+        ],
+        "targets": [
+          "shape",
+          "text"
+        ],
+        "parameters": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "start": {
+              "default": 0,
+              "description": "Start time in seconds",
+              "type": "number",
+              "minimum": 0
+            },
+            "duration": {
+              "default": 1.2,
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "fillAfter": {
+              "default": false,
+              "type": "boolean"
+            }
+          }
+        },
+        "preview": {
+          "width": 960,
+          "height": 540,
+          "duration": 2,
+          "contactSheet": "packages/presets/previews/draw-on.png",
+          "video": "packages/presets/previews/draw-on.mp4"
+        }
+      },
+      {
+        "id": "text-rise",
+        "name": "Text rise (per character)",
+        "category": "text",
+        "kind": "layer",
+        "description": "Characters rise and fade in with a stagger and soft overshoot.",
+        "principles": [
+          "staggering",
+          "follow-through"
+        ],
+        "targets": [
+          "text"
+        ],
+        "parameters": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "start": {
+              "default": 0,
+              "type": "number",
+              "minimum": 0
+            },
+            "duration": {
+              "default": 0.6,
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "stagger": {
+              "default": 0.035,
+              "type": "number",
+              "minimum": 0
+            },
+            "offset": {
+              "default": 60,
+              "type": "number"
+            },
+            "order": {
+              "default": "forward",
+              "type": "string",
+              "enum": [
+                "forward",
+                "reverse",
+                "center",
+                "edges",
+                "random"
+              ]
+            }
+          }
+        },
+        "preview": {
+          "width": 960,
+          "height": 540,
+          "duration": 2,
+          "contactSheet": "packages/presets/previews/text-rise.png",
+          "video": "packages/presets/previews/text-rise.mp4"
+        }
+      },
+      {
+        "id": "text-slam",
+        "name": "Kinetic slam (per word)",
+        "category": "typography",
+        "kind": "layer",
+        "description": "Words slam in from oversized scale with an expo ease: bold kinetic typography.",
+        "principles": [
+          "exaggeration",
+          "staggering",
+          "timing"
+        ],
+        "targets": [
+          "text"
+        ],
+        "parameters": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "start": {
+              "default": 0,
+              "type": "number",
+              "minimum": 0
+            },
+            "duration": {
+              "default": 0.45,
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "stagger": {
+              "default": 0.18,
+              "type": "number",
+              "minimum": 0
+            },
+            "fromScale": {
+              "default": 2.4,
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          }
+        },
+        "preview": {
+          "width": 960,
+          "height": 540,
+          "duration": 2,
+          "contactSheet": "packages/presets/previews/text-slam.png",
+          "video": "packages/presets/previews/text-slam.mp4"
+        }
+      },
+      {
+        "id": "typewriter",
+        "name": "Typewriter",
+        "category": "text",
+        "kind": "layer",
+        "description": "Characters appear one by one with no easing (stepped), like typing.",
+        "principles": [
+          "timing"
+        ],
+        "targets": [
+          "text"
+        ],
+        "parameters": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "start": {
+              "default": 0,
+              "type": "number",
+              "minimum": 0
+            },
+            "charsPerSecond": {
+              "default": 18,
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          }
+        },
+        "preview": {
+          "width": 960,
+          "height": 540,
+          "duration": 2,
+          "contactSheet": "packages/presets/previews/typewriter.png",
+          "video": "packages/presets/previews/typewriter.mp4"
+        }
+      },
+      {
+        "id": "text-tracking-in",
+        "name": "Cinematic tracking in",
+        "category": "cinematic",
+        "kind": "layer",
+        "description": "Letter spacing tightens from wide to normal while fading in: a classic film-title move.",
+        "principles": [
+          "slow-in-slow-out",
+          "staging"
+        ],
+        "targets": [
+          "text"
+        ],
+        "parameters": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "start": {
+              "default": 0,
+              "type": "number",
+              "minimum": 0
+            },
+            "duration": {
+              "default": 2.5,
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "fromSpacing": {
+              "default": 40,
+              "type": "number"
+            }
+          }
+        },
+        "preview": {
+          "width": 960,
+          "height": 540,
+          "duration": 2,
+          "contactSheet": "packages/presets/previews/text-tracking-in.png",
+          "video": "packages/presets/previews/text-tracking-in.mp4"
+        }
+      },
+      {
+        "id": "glitch",
+        "name": "Glitch jitter",
+        "category": "emphasis",
+        "kind": "layer",
+        "description": "Short bursts of stepped horizontal jitter and skewed scale. Flicker is limited to ≤ 3 flashes per second (WCAG 2.3.1).",
+        "principles": [
+          "exaggeration",
+          "flashing"
+        ],
+        "targets": null,
+        "parameters": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "start": {
+              "default": 0,
+              "type": "number",
+              "minimum": 0
+            },
+            "bursts": {
+              "default": 2,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 6
+            },
+            "interval": {
+              "default": 0.7,
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "intensity": {
+              "default": 18,
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "seed": {
+              "default": 3,
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            }
+          }
+        },
+        "preview": {
+          "width": 960,
+          "height": 540,
+          "duration": 2,
+          "contactSheet": "packages/presets/previews/glitch.png",
+          "video": "packages/presets/previews/glitch.mp4"
+        }
+      },
+      {
+        "id": "logo-reveal",
+        "name": "Logo reveal",
+        "category": "logo",
+        "kind": "template",
+        "description": "Ring draws on, the mark springs in with a morph from a circle, a particle burst and glow accent the hit, then the wordmark and tagline stagger in under a slow camera push.",
+        "principles": [
+          "anticipation",
+          "follow-through",
+          "staging",
+          "secondary-action",
+          "staggering"
+        ],
+        "targets": null,
+        "parameters": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "start": {
+              "default": 0,
+              "description": "Start time (seconds)",
+              "type": "number",
+              "minimum": 0
+            },
+            "wordmark": {
+              "default": "NOVA",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 40
+            },
+            "tagline": {
+              "default": "Motion, by design",
+              "type": "string",
+              "maxLength": 80
+            },
+            "primary": {
+              "default": "#7c3aed",
+              "type": "string"
+            },
+            "secondary": {
+              "default": "#22d3ee",
+              "type": "string"
+            },
+            "textColor": {
+              "default": "#ffffff",
+              "type": "string"
+            },
+            "mark": {
+              "default": "star",
+              "type": "string",
+              "enum": [
+                "star",
+                "hexagon",
+                "heart",
+                "drop",
+                "triangle"
+              ]
+            },
+            "position": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "items": false,
+              "minItems": 2,
+              "maxItems": 2
+            }
+          }
+        },
+        "preview": {
+          "width": 1280,
+          "height": 720,
+          "duration": 3.5,
+          "contactSheet": "packages/presets/previews/logo-reveal.png",
+          "video": "packages/presets/previews/logo-reveal.mp4"
+        }
+      },
+      {
+        "id": "kinetic-typography",
+        "name": "Kinetic typography",
+        "category": "typography",
+        "kind": "template",
+        "description": "Lines of copy slam in word by word on a beat; each previous line is pushed up and dimmed, an accent bar draws under the key line, and the camera rolls slightly.",
+        "principles": [
+          "staggering",
+          "exaggeration",
+          "visual-hierarchy",
+          "choreography",
+          "timing"
+        ],
+        "targets": null,
+        "parameters": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "start": {
+              "default": 0,
+              "description": "Start time (seconds)",
+              "type": "number",
+              "minimum": 0
+            },
+            "lines": {
+              "default": [
+                "MOTION",
+                "IS A",
+                "LANGUAGE"
+              ],
+              "minItems": 1,
+              "maxItems": 6,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 40
+              }
+            },
+            "beat": {
+              "default": 0.8,
+              "description": "Seconds between lines",
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "colors": {
+              "default": [
+                "#ffffff",
+                "#fbbf24",
+                "#22d3ee"
+              ],
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "accentLine": {
+              "default": 2,
+              "description": "Index of the line that gets the underline accent",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "fontSize": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          }
+        },
+        "preview": {
+          "width": 1280,
+          "height": 720,
+          "duration": 3.6,
+          "contactSheet": "packages/presets/previews/kinetic-typography.png",
+          "video": "packages/presets/previews/kinetic-typography.mp4"
+        }
+      },
+      {
+        "id": "animated-gradient",
+        "name": "Animated gradient background",
+        "category": "background",
+        "kind": "template",
+        "description": "Large blurred colour fields drifting with seamless procedural motion over a base gradient (screen blend).",
+        "principles": [
+          "secondary-action",
+          "appeal"
+        ],
+        "targets": null,
+        "parameters": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "colors": {
+              "default": [
+                "#7c3aed",
+                "#22d3ee",
+                "#f43f5e"
+              ],
+              "minItems": 2,
+              "maxItems": 5,
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "base": {
+              "default": "#0d0b1f",
+              "type": "string"
+            },
+            "speed": {
+              "default": 0.12,
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "blur": {
+              "default": 120,
+              "type": "number",
+              "minimum": 0
+            },
+            "index": {
+              "default": 0,
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          }
+        },
+        "preview": {
+          "width": 960,
+          "height": 540,
+          "duration": 4,
+          "contactSheet": "packages/presets/previews/animated-gradient.png",
+          "video": "packages/presets/previews/animated-gradient.mp4"
+        }
+      },
+      {
+        "id": "particle-explosion",
+        "name": "Particle explosion",
+        "category": "particles",
+        "kind": "template",
+        "description": "Flash core, expanding shockwave ring and a two-layer particle burst (sparks + debris) with gravity and drag.",
+        "principles": [
+          "anticipation",
+          "secondary-action",
+          "timing"
+        ],
+        "targets": null,
+        "parameters": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "start": {
+              "default": 0,
+              "description": "Start time (seconds)",
+              "type": "number",
+              "minimum": 0
+            },
+            "position": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "items": false,
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "colors": {
+              "default": [
+                "#fbbf24",
+                "#f43f5e",
+                "#ffffff"
+              ],
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "power": {
+              "default": 1,
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "seed": {
+              "default": 5,
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            }
+          }
+        },
+        "preview": {
+          "width": 960,
+          "height": 540,
+          "duration": 2.5,
+          "contactSheet": "packages/presets/previews/particle-explosion.png",
+          "video": "packages/presets/previews/particle-explosion.mp4"
+        }
+      },
+      {
+        "id": "liquid-blob",
+        "name": "Liquid blob loop",
+        "category": "shape",
+        "kind": "template",
+        "description": "An organic blob that continuously morphs between seeded shapes with a soft glow: a seamless loop.",
+        "principles": [
+          "appeal",
+          "secondary-action"
+        ],
+        "targets": null,
+        "parameters": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "position": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "items": false,
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "size": {
+              "default": 1.6,
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "colors": {
+              "default": [
+                "#f43f5e",
+                "#7c3aed"
+              ],
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "string"
+                }
+              ],
+              "items": false,
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "period": {
+              "default": 3,
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "seed": {
+              "default": 4,
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            }
+          }
+        },
+        "preview": {
+          "width": 960,
+          "height": 540,
+          "duration": 4.8,
+          "contactSheet": "packages/presets/previews/liquid-blob.png",
+          "video": "packages/presets/previews/liquid-blob.mp4"
+        }
+      },
+      {
+        "id": "shape-morph-loop",
+        "name": "Shape morph sequence",
+        "category": "shape",
+        "kind": "template",
+        "description": "A shape morphs through a sequence (e.g. circle → star → heart → square) with spring timing, colour shifts and a delayed outline echo (overlapping action).",
+        "principles": [
+          "follow-through",
+          "squash-stretch",
+          "timing"
+        ],
+        "targets": null,
+        "parameters": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "start": {
+              "default": 0,
+              "description": "Start time (seconds)",
+              "type": "number",
+              "minimum": 0
+            },
+            "shapes": {
+              "default": [
+                "circle",
+                "star",
+                "heart",
+                "square",
+                "circle"
+              ],
+              "minItems": 2,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "circle",
+                  "square",
+                  "star",
+                  "heart",
+                  "triangle",
+                  "hexagon",
+                  "blob",
+                  "drop"
+                ]
+              }
+            },
+            "colors": {
+              "default": [
+                "#22d3ee",
+                "#fbbf24",
+                "#f43f5e",
+                "#7c3aed",
+                "#22d3ee"
+              ],
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "step": {
+              "default": 0.9,
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "size": {
+              "default": 1.4,
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "position": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "items": false,
+              "minItems": 2,
+              "maxItems": 2
+            }
+          }
+        },
+        "preview": {
+          "width": 960,
+          "height": 540,
+          "duration": 4,
+          "contactSheet": "packages/presets/previews/shape-morph-loop.png",
+          "video": "packages/presets/previews/shape-morph-loop.mp4"
+        }
+      },
+      {
+        "id": "parallax-layers",
+        "name": "Parallax landscape",
+        "category": "background",
+        "kind": "template",
+        "description": "Layered hills, stars and a moon move at different speeds as the camera pans: depth from motion alone.",
+        "principles": [
+          "cinematic-composition",
+          "secondary-action"
+        ],
+        "targets": null,
+        "parameters": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "start": {
+              "default": 0,
+              "description": "Start time (seconds)",
+              "type": "number",
+              "minimum": 0
+            },
+            "duration": {
+              "default": 5,
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "distance": {
+              "default": 400,
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "colors": {
+              "default": [
+                "#1e1b4b",
+                "#312e81",
+                "#4c1d95",
+                "#7c3aed"
+              ],
+              "minItems": 3,
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "preview": {
+          "width": 960,
+          "height": 540,
+          "duration": 4,
+          "contactSheet": "packages/presets/previews/parallax-layers.png",
+          "video": "packages/presets/previews/parallax-layers.mp4"
+        }
+      },
+      {
+        "id": "glitch-title",
+        "name": "Glitch title (RGB split)",
+        "category": "typography",
+        "kind": "template",
+        "description": "Title with red/cyan channel copies in screen blend that jitter apart in short stepped bursts; flicker stays within WCAG flash limits.",
+        "principles": [
+          "exaggeration",
+          "flashing"
+        ],
+        "targets": null,
+        "parameters": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "start": {
+              "default": 0,
+              "description": "Start time (seconds)",
+              "type": "number",
+              "minimum": 0
+            },
+            "text": {
+              "default": "SYSTEM ERROR",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 40
+            },
+            "fontSize": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "color": {
+              "default": "#ffffff",
+              "type": "string"
+            },
+            "bursts": {
+              "default": 3,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 6
+            },
+            "interval": {
+              "default": 0.8,
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "seed": {
+              "default": 9,
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            }
+          }
+        },
+        "preview": {
+          "width": 960,
+          "height": 540,
+          "duration": 3,
+          "contactSheet": "packages/presets/previews/glitch-title.png",
+          "video": "packages/presets/previews/glitch-title.mp4"
+        }
+      },
+      {
+        "id": "cinematic-intro",
+        "name": "Cinematic intro",
+        "category": "cinematic",
+        "kind": "template",
+        "description": "Letterbox bars slide in, a title fades in with tracking-in, light leaks drift, and the camera slowly pushes in.",
+        "principles": [
+          "cinematic-composition",
+          "slow-in-slow-out",
+          "staging"
+        ],
+        "targets": null,
+        "parameters": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "start": {
+              "default": 0,
+              "description": "Start time (seconds)",
+              "type": "number",
+              "minimum": 0
+            },
+            "title": {
+              "default": "THE LAST LIGHT",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 60
+            },
+            "subtitle": {
+              "default": "A film by Studio North",
+              "type": "string",
+              "maxLength": 80
+            },
+            "accent": {
+              "default": "#f59e0b",
+              "type": "string"
+            },
+            "duration": {
+              "default": 5,
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          }
+        },
+        "preview": {
+          "width": 1280,
+          "height": 720,
+          "duration": 4,
+          "contactSheet": "packages/presets/previews/cinematic-intro.png",
+          "video": "packages/presets/previews/cinematic-intro.mp4"
+        }
+      },
+      {
+        "id": "social-ad",
+        "name": "Social media ad (vertical)",
+        "category": "social",
+        "kind": "template",
+        "description": "Vertical ad layout: hook headline slams in, product card rises with a soft shadow, price badge pops, CTA button pulses. Best at 1080×1920.",
+        "principles": [
+          "visual-hierarchy",
+          "staggering",
+          "follow-through",
+          "storytelling"
+        ],
+        "targets": null,
+        "parameters": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "start": {
+              "default": 0,
+              "description": "Start time (seconds)",
+              "type": "number",
+              "minimum": 0
+            },
+            "headline": {
+              "default": "NEW DROP",
+              "type": "string",
+              "maxLength": 40
+            },
+            "product": {
+              "default": "Aero Runner",
+              "type": "string",
+              "maxLength": 40
+            },
+            "price": {
+              "default": "$129",
+              "type": "string",
+              "maxLength": 12
+            },
+            "cta": {
+              "default": "Shop now",
+              "type": "string",
+              "maxLength": 24
+            },
+            "primary": {
+              "default": "#f43f5e",
+              "type": "string"
+            },
+            "secondary": {
+              "default": "#fbbf24",
+              "type": "string"
+            }
+          }
+        },
+        "preview": {
+          "width": 540,
+          "height": 960,
+          "duration": 4,
+          "contactSheet": "packages/presets/previews/social-ad.png",
+          "video": "packages/presets/previews/social-ad.mp4"
+        }
+      },
+      {
+        "id": "explainer-steps",
+        "name": "Explainer steps",
+        "category": "explainer",
+        "kind": "template",
+        "description": "Numbered steps appear one by one: a connector line draws on, numbered circles pop, labels slide in.",
+        "principles": [
+          "staging",
+          "staggering",
+          "storytelling"
+        ],
+        "targets": null,
+        "parameters": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "start": {
+              "default": 0,
+              "description": "Start time (seconds)",
+              "type": "number",
+              "minimum": 0
+            },
+            "steps": {
+              "default": [
+                "Describe the idea",
+                "Generate a scene",
+                "Review the render",
+                "Ship it"
+              ],
+              "minItems": 2,
+              "maxItems": 6,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 40
+              }
+            },
+            "interval": {
+              "default": 0.7,
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "accent": {
+              "default": "#6366f1",
+              "type": "string"
+            }
+          }
+        },
+        "preview": {
+          "width": 1280,
+          "height": 720,
+          "duration": 4.2,
+          "contactSheet": "packages/presets/previews/explainer-steps.png",
+          "video": "packages/presets/previews/explainer-steps.mp4"
+        }
+      },
+      {
+        "id": "ui-bottom-nav-notch",
+        "name": "Floating bottom navigation with animated notch",
+        "category": "ui",
+        "kind": "template",
+        "description": "A floating tab bar whose notch (an inverted alpha mask) slides to the active tab; the active bubble dips through the notch on an arc with overshoot, icons swap and the label fades. Targets React Native implementation (see get_export_compatibility).",
+        "principles": [
+          "follow-through",
+          "arcs",
+          "ui-accessibility",
+          "timing"
+        ],
+        "targets": null,
+        "parameters": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "start": {
+              "default": 0,
+              "description": "Start time (seconds)",
+              "type": "number",
+              "minimum": 0
+            },
+            "icons": {
+              "default": [
+                "home",
+                "search",
+                "heart",
+                "user"
+              ],
+              "minItems": 2,
+              "maxItems": 5,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "home",
+                  "search",
+                  "heart",
+                  "user",
+                  "bell",
+                  "plus"
+                ]
+              }
+            },
+            "sequence": {
+              "default": [
+                0,
+                2,
+                1,
+                3,
+                0
+              ],
+              "description": "Active tab indices in order",
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "hold": {
+              "default": 0.9,
+              "description": "Seconds each tab stays active",
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "move": {
+              "default": 0.45,
+              "description": "Notch travel duration (UI timing 300–500 ms)",
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "barColor": {
+              "default": "#ffffff",
+              "type": "string"
+            },
+            "accent": {
+              "default": "#7c3aed",
+              "type": "string"
+            },
+            "iconColor": {
+              "default": "#94a3b8",
+              "type": "string"
+            },
+            "screenColor": {
+              "default": "#eef0f6",
+              "type": "string"
+            }
+          }
+        },
+        "preview": {
+          "width": 540,
+          "height": 960,
+          "duration": 4.6,
+          "contactSheet": "packages/presets/previews/ui-bottom-nav-notch.png",
+          "video": "packages/presets/previews/ui-bottom-nav-notch.mp4"
+        }
+      },
+      {
+        "id": "character-mascot",
+        "name": "Character mascot (rigged)",
+        "category": "character",
+        "kind": "template",
+        "description": "Creates a rigged vector mascot (body, eyes with parented pupils, arms with shoulder pivots, antenna, mouth) ready for animate_character, with an entrance, idle, blink and wave.",
+        "principles": [
+          "squash-stretch",
+          "secondary-action",
+          "appeal",
+          "follow-through"
+        ],
+        "targets": null,
+        "parameters": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "start": {
+              "default": 0,
+              "description": "Start time (seconds)",
+              "type": "number",
+              "minimum": 0
+            },
+            "position": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "items": false,
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "scale": {
+              "default": 1,
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "bodyColor": {
+              "default": "#7c3aed",
+              "type": "string"
+            },
+            "bodyColor2": {
+              "default": "#a78bfa",
+              "type": "string"
+            },
+            "accentColor": {
+              "default": "#fbbf24",
+              "type": "string"
+            },
+            "animate": {
+              "default": true,
+              "type": "boolean"
+            }
+          }
+        },
+        "preview": {
+          "width": 960,
+          "height": 720,
+          "duration": 3.5,
+          "contactSheet": "packages/presets/previews/character-mascot.png",
+          "video": "packages/presets/previews/character-mascot.mp4"
+        }
+      },
+      {
+        "id": "character-emerge-from-phone",
+        "name": "Character emerging from a phone screen",
+        "category": "character",
+        "kind": "template",
+        "description": "A phone with a glowing screen; a rigged mascot rises out of the display (hidden by the bezel below the screen top via a custom matte), stretches on the way out, lands with follow-through, sparkles burst, then it looks around, blinks and waves.",
+        "principles": [
+          "squash-stretch",
+          "anticipation",
+          "follow-through",
+          "secondary-action",
+          "staging"
+        ],
+        "targets": null,
+        "parameters": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "start": {
+              "default": 0,
+              "description": "Start time (seconds)",
+              "type": "number",
+              "minimum": 0
+            },
+            "bodyColor": {
+              "default": "#7c3aed",
+              "type": "string"
+            },
+            "screenColors": {
+              "default": [
+                "#22d3ee",
+                "#6366f1"
+              ],
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "string"
+                }
+              ],
+              "items": false,
+              "minItems": 2,
+              "maxItems": 2
+            }
+          }
+        },
+        "preview": {
+          "width": 720,
+          "height": 1280,
+          "duration": 5,
+          "contactSheet": "packages/presets/previews/character-emerge-from-phone.png",
+          "video": "packages/presets/previews/character-emerge-from-phone.mp4"
+        }
+      },
+      {
+        "id": "liquid-wipe",
+        "name": "Liquid wipe transition",
+        "category": "transition",
+        "kind": "template",
+        "description": "A wavy liquid edge sweeps up and covers the frame, then drains away: use between two halves of a composition or over a scene cut.",
+        "principles": [
+          "storytelling",
+          "slow-in-slow-out"
+        ],
+        "targets": null,
+        "parameters": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "start": {
+              "default": 0,
+              "description": "Start time (seconds)",
+              "type": "number",
+              "minimum": 0
+            },
+            "duration": {
+              "default": 1.2,
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "color": {
+              "default": "#7c3aed",
+              "type": "string"
+            },
+            "color2": {
+              "default": "#22d3ee",
+              "type": "string"
+            }
+          }
+        },
+        "preview": {
+          "width": 960,
+          "height": 540,
+          "duration": 2,
+          "contactSheet": "packages/presets/previews/liquid-wipe.png",
+          "video": "packages/presets/previews/liquid-wipe.mp4"
+        }
+      }
+    ]
+  }
+}

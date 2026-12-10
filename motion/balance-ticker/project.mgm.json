@@ -1,0 +1,2916 @@
+{
+  "specVersion": "1.2.0",
+  "id": "balance-ticker",
+  "name": "Balance ticker",
+  "description": "Balance changes: changed digits roll to their new value, staggered from the right, and the amount tints green or red for a moment. Source of truth for MOTION.ticker in src/shared/motion/motion-tokens.ts.",
+  "createdAt": "2026-12-10T19:57:56.301Z",
+  "updatedAt": "2026-12-10T19:57:56.418Z",
+  "revision": 60,
+  "settings": {
+    "defaultRenderer": "svg-raster"
+  },
+  "compositions": [
+    {
+      "id": "main",
+      "name": "Main",
+      "width": 780,
+      "height": 600,
+      "fps": 60,
+      "duration": 3.2,
+      "background": "#1A3C8B",
+      "layers": [
+        {
+          "id": "label",
+          "name": "Label",
+          "visible": true,
+          "parentId": null,
+          "inPoint": 0,
+          "outPoint": null,
+          "transform": {
+            "position": [
+              390,
+              80
+            ],
+            "anchor": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          },
+          "opacity": 1,
+          "blendMode": "normal",
+          "effects": [],
+          "mask": null,
+          "motionPath": null,
+          "tracks": {},
+          "motionBlur": true,
+          "tags": [],
+          "metadata": {},
+          "type": "text",
+          "text": {
+            "content": "TICKER · roll 600 ms · stagger 40 ms",
+            "fontFamily": "Poppins",
+            "fontWeight": 600,
+            "fontSize": 24,
+            "lineHeight": 1.15,
+            "letterSpacing": 0,
+            "align": "center",
+            "maxWidth": null
+          },
+          "fill": "#E0F2FE",
+          "stroke": null,
+          "animators": []
+        },
+        {
+          "id": "balance-card",
+          "name": "Balance card",
+          "visible": true,
+          "parentId": null,
+          "inPoint": 0,
+          "outPoint": null,
+          "transform": {
+            "position": [
+              390,
+              320
+            ],
+            "anchor": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          },
+          "opacity": 1,
+          "blendMode": "normal",
+          "effects": [],
+          "mask": null,
+          "motionPath": null,
+          "tracks": {},
+          "motionBlur": true,
+          "tags": [],
+          "metadata": {},
+          "type": "shape",
+          "shape": {
+            "kind": "rect",
+            "width": 684,
+            "height": 300,
+            "cornerRadius": 48
+          },
+          "fill": {
+            "type": "linearGradient",
+            "from": [
+              0,
+              -150
+            ],
+            "to": [
+              0,
+              150
+            ],
+            "stops": [
+              {
+                "offset": 0,
+                "color": "#1A3C8B"
+              },
+              {
+                "offset": 1,
+                "color": "#0E7490"
+              }
+            ]
+          },
+          "fillRule": "nonzero",
+          "stroke": null
+        },
+        {
+          "id": "total-balance",
+          "name": "Total Balance",
+          "visible": true,
+          "parentId": null,
+          "inPoint": 0,
+          "outPoint": null,
+          "transform": {
+            "position": [
+              96,
+              240
+            ],
+            "anchor": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          },
+          "opacity": 1,
+          "blendMode": "normal",
+          "effects": [],
+          "mask": null,
+          "motionPath": null,
+          "tracks": {},
+          "motionBlur": true,
+          "tags": [],
+          "metadata": {},
+          "type": "text",
+          "text": {
+            "content": "Total Balance",
+            "fontFamily": "Poppins",
+            "fontWeight": 600,
+            "fontSize": 28,
+            "lineHeight": 1.15,
+            "letterSpacing": 0,
+            "align": "left",
+            "maxWidth": null
+          },
+          "fill": "#E0F2FE",
+          "stroke": null,
+          "animators": []
+        },
+        {
+          "id": "char-0",
+          "name": "Char 0 \"$\"",
+          "visible": true,
+          "parentId": null,
+          "inPoint": 0,
+          "outPoint": null,
+          "transform": {
+            "position": [
+              120.32,
+              344
+            ],
+            "anchor": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          },
+          "opacity": 1,
+          "blendMode": "normal",
+          "effects": [],
+          "mask": null,
+          "motionPath": null,
+          "tracks": {
+            "fill": {
+              "keyframes": [
+                {
+                  "id": "k0",
+                  "time": 0,
+                  "value": "#FFFFFF",
+                  "easing": "hold"
+                },
+                {
+                  "id": "k400",
+                  "time": 0.4,
+                  "value": "#FFFFFF",
+                  "easing": "easeOutCubic"
+                },
+                {
+                  "id": "k550",
+                  "time": 0.55,
+                  "value": "#86EFAC",
+                  "easing": "hold"
+                },
+                {
+                  "id": "k1150",
+                  "time": 1.15,
+                  "value": "#86EFAC",
+                  "easing": "easeInOutCubic"
+                },
+                {
+                  "id": "k1550",
+                  "time": 1.5499999999999998,
+                  "value": "#FFFFFF",
+                  "easing": "hold"
+                },
+                {
+                  "id": "k1900",
+                  "time": 1.9,
+                  "value": "#FFFFFF",
+                  "easing": "easeOutCubic"
+                },
+                {
+                  "id": "k2050",
+                  "time": 2.05,
+                  "value": "#FCA5A5",
+                  "easing": "hold"
+                },
+                {
+                  "id": "k2650",
+                  "time": 2.65,
+                  "value": "#FCA5A5",
+                  "easing": "easeInOutCubic"
+                },
+                {
+                  "id": "k3050",
+                  "time": 3.05,
+                  "value": "#FFFFFF",
+                  "easing": "hold"
+                }
+              ],
+              "loop": "none",
+              "modifiers": []
+            }
+          },
+          "motionBlur": true,
+          "tags": [],
+          "metadata": {},
+          "type": "text",
+          "text": {
+            "content": "$",
+            "fontFamily": "Poppins",
+            "fontWeight": 700,
+            "fontSize": 76,
+            "lineHeight": 1.15,
+            "letterSpacing": 0,
+            "align": "center",
+            "maxWidth": null
+          },
+          "fill": "#FFFFFF",
+          "stroke": null,
+          "animators": []
+        },
+        {
+          "id": "char-1-6",
+          "name": "Char 1 \"6\"",
+          "visible": true,
+          "parentId": null,
+          "inPoint": 0,
+          "outPoint": null,
+          "transform": {
+            "position": [
+              168.95999999999998,
+              344
+            ],
+            "anchor": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          },
+          "opacity": 1,
+          "blendMode": "normal",
+          "effects": [],
+          "mask": null,
+          "motionPath": null,
+          "tracks": {
+            "fill": {
+              "keyframes": [
+                {
+                  "id": "k0",
+                  "time": 0,
+                  "value": "#FFFFFF",
+                  "easing": "hold"
+                },
+                {
+                  "id": "k400",
+                  "time": 0.4,
+                  "value": "#FFFFFF",
+                  "easing": "easeOutCubic"
+                },
+                {
+                  "id": "k550",
+                  "time": 0.55,
+                  "value": "#86EFAC",
+                  "easing": "hold"
+                },
+                {
+                  "id": "k1150",
+                  "time": 1.15,
+                  "value": "#86EFAC",
+                  "easing": "easeInOutCubic"
+                },
+                {
+                  "id": "k1550",
+                  "time": 1.5499999999999998,
+                  "value": "#FFFFFF",
+                  "easing": "hold"
+                },
+                {
+                  "id": "k1900",
+                  "time": 1.9,
+                  "value": "#FFFFFF",
+                  "easing": "easeOutCubic"
+                },
+                {
+                  "id": "k2050",
+                  "time": 2.05,
+                  "value": "#FCA5A5",
+                  "easing": "hold"
+                },
+                {
+                  "id": "k2650",
+                  "time": 2.65,
+                  "value": "#FCA5A5",
+                  "easing": "easeInOutCubic"
+                },
+                {
+                  "id": "k3050",
+                  "time": 3.05,
+                  "value": "#FFFFFF",
+                  "easing": "hold"
+                }
+              ],
+              "loop": "none",
+              "modifiers": []
+            }
+          },
+          "motionBlur": true,
+          "tags": [],
+          "metadata": {},
+          "type": "text",
+          "text": {
+            "content": "6",
+            "fontFamily": "Poppins",
+            "fontWeight": 700,
+            "fontSize": 76,
+            "lineHeight": 1.15,
+            "letterSpacing": 0,
+            "align": "center",
+            "maxWidth": null
+          },
+          "fill": "#FFFFFF",
+          "stroke": null,
+          "animators": []
+        },
+        {
+          "id": "column-2",
+          "name": "Column 2",
+          "visible": true,
+          "parentId": null,
+          "inPoint": 0,
+          "outPoint": null,
+          "transform": {
+            "position": [
+              217.59999999999997,
+              344
+            ],
+            "anchor": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          },
+          "opacity": 1,
+          "blendMode": "normal",
+          "effects": [],
+          "mask": null,
+          "motionPath": null,
+          "tracks": {},
+          "motionBlur": true,
+          "tags": [],
+          "metadata": {},
+          "type": "group",
+          "clip": {
+            "width": 56.64,
+            "height": 88,
+            "cornerRadius": 0
+          },
+          "children": [
+            {
+              "id": "strip-2",
+              "name": "Strip 2",
+              "visible": true,
+              "parentId": null,
+              "inPoint": 0,
+              "outPoint": null,
+              "transform": {
+                "position": [
+                  0,
+                  -176
+                ],
+                "anchor": [
+                  0,
+                  0
+                ],
+                "scale": [
+                  1,
+                  1
+                ],
+                "rotation": 0
+              },
+              "opacity": 1,
+              "blendMode": "normal",
+              "effects": [],
+              "mask": null,
+              "motionPath": null,
+              "tracks": {
+                "transform.position": {
+                  "keyframes": [
+                    {
+                      "id": "k0",
+                      "time": 0,
+                      "value": [
+                        0,
+                        -176
+                      ],
+                      "easing": "hold"
+                    },
+                    {
+                      "id": "k600",
+                      "time": 0.6000000000000001,
+                      "value": [
+                        0,
+                        -176
+                      ],
+                      "easing": "easeOutCubic"
+                    },
+                    {
+                      "id": "k1200",
+                      "time": 1.2000000000000002,
+                      "value": [
+                        0,
+                        -264
+                      ],
+                      "easing": "hold"
+                    },
+                    {
+                      "id": "k2100",
+                      "time": 2.1,
+                      "value": [
+                        0,
+                        -264
+                      ],
+                      "easing": "easeOutCubic"
+                    },
+                    {
+                      "id": "k2700",
+                      "time": 2.7,
+                      "value": [
+                        0,
+                        -176
+                      ],
+                      "easing": "hold"
+                    }
+                  ],
+                  "loop": "none",
+                  "modifiers": []
+                }
+              },
+              "motionBlur": true,
+              "tags": [],
+              "metadata": {},
+              "type": "group",
+              "clip": null,
+              "children": [
+                {
+                  "id": "strip-2-digit-2",
+                  "name": "Strip 2 digit 2",
+                  "visible": true,
+                  "parentId": null,
+                  "inPoint": 0,
+                  "outPoint": null,
+                  "transform": {
+                    "position": [
+                      0,
+                      176
+                    ],
+                    "anchor": [
+                      0,
+                      0
+                    ],
+                    "scale": [
+                      1,
+                      1
+                    ],
+                    "rotation": 0
+                  },
+                  "opacity": 1,
+                  "blendMode": "normal",
+                  "effects": [],
+                  "mask": null,
+                  "motionPath": null,
+                  "tracks": {
+                    "fill": {
+                      "keyframes": [
+                        {
+                          "id": "k0",
+                          "time": 0,
+                          "value": "#FFFFFF",
+                          "easing": "hold"
+                        },
+                        {
+                          "id": "k400",
+                          "time": 0.4,
+                          "value": "#FFFFFF",
+                          "easing": "easeOutCubic"
+                        },
+                        {
+                          "id": "k550",
+                          "time": 0.55,
+                          "value": "#86EFAC",
+                          "easing": "hold"
+                        },
+                        {
+                          "id": "k1150",
+                          "time": 1.15,
+                          "value": "#86EFAC",
+                          "easing": "easeInOutCubic"
+                        },
+                        {
+                          "id": "k1550",
+                          "time": 1.5499999999999998,
+                          "value": "#FFFFFF",
+                          "easing": "hold"
+                        },
+                        {
+                          "id": "k1900",
+                          "time": 1.9,
+                          "value": "#FFFFFF",
+                          "easing": "easeOutCubic"
+                        },
+                        {
+                          "id": "k2050",
+                          "time": 2.05,
+                          "value": "#FCA5A5",
+                          "easing": "hold"
+                        },
+                        {
+                          "id": "k2650",
+                          "time": 2.65,
+                          "value": "#FCA5A5",
+                          "easing": "easeInOutCubic"
+                        },
+                        {
+                          "id": "k3050",
+                          "time": 3.05,
+                          "value": "#FFFFFF",
+                          "easing": "hold"
+                        }
+                      ],
+                      "loop": "none",
+                      "modifiers": []
+                    }
+                  },
+                  "motionBlur": true,
+                  "tags": [],
+                  "metadata": {},
+                  "type": "text",
+                  "text": {
+                    "content": "2",
+                    "fontFamily": "Poppins",
+                    "fontWeight": 700,
+                    "fontSize": 76,
+                    "lineHeight": 1.15,
+                    "letterSpacing": 0,
+                    "align": "center",
+                    "maxWidth": null
+                  },
+                  "fill": "#FFFFFF",
+                  "stroke": null,
+                  "animators": []
+                },
+                {
+                  "id": "strip-2-digit-3",
+                  "name": "Strip 2 digit 3",
+                  "visible": true,
+                  "parentId": null,
+                  "inPoint": 0,
+                  "outPoint": null,
+                  "transform": {
+                    "position": [
+                      0,
+                      264
+                    ],
+                    "anchor": [
+                      0,
+                      0
+                    ],
+                    "scale": [
+                      1,
+                      1
+                    ],
+                    "rotation": 0
+                  },
+                  "opacity": 1,
+                  "blendMode": "normal",
+                  "effects": [],
+                  "mask": null,
+                  "motionPath": null,
+                  "tracks": {
+                    "fill": {
+                      "keyframes": [
+                        {
+                          "id": "k0",
+                          "time": 0,
+                          "value": "#FFFFFF",
+                          "easing": "hold"
+                        },
+                        {
+                          "id": "k400",
+                          "time": 0.4,
+                          "value": "#FFFFFF",
+                          "easing": "easeOutCubic"
+                        },
+                        {
+                          "id": "k550",
+                          "time": 0.55,
+                          "value": "#86EFAC",
+                          "easing": "hold"
+                        },
+                        {
+                          "id": "k1150",
+                          "time": 1.15,
+                          "value": "#86EFAC",
+                          "easing": "easeInOutCubic"
+                        },
+                        {
+                          "id": "k1550",
+                          "time": 1.5499999999999998,
+                          "value": "#FFFFFF",
+                          "easing": "hold"
+                        },
+                        {
+                          "id": "k1900",
+                          "time": 1.9,
+                          "value": "#FFFFFF",
+                          "easing": "easeOutCubic"
+                        },
+                        {
+                          "id": "k2050",
+                          "time": 2.05,
+                          "value": "#FCA5A5",
+                          "easing": "hold"
+                        },
+                        {
+                          "id": "k2650",
+                          "time": 2.65,
+                          "value": "#FCA5A5",
+                          "easing": "easeInOutCubic"
+                        },
+                        {
+                          "id": "k3050",
+                          "time": 3.05,
+                          "value": "#FFFFFF",
+                          "easing": "hold"
+                        }
+                      ],
+                      "loop": "none",
+                      "modifiers": []
+                    }
+                  },
+                  "motionBlur": true,
+                  "tags": [],
+                  "metadata": {},
+                  "type": "text",
+                  "text": {
+                    "content": "3",
+                    "fontFamily": "Poppins",
+                    "fontWeight": 700,
+                    "fontSize": 76,
+                    "lineHeight": 1.15,
+                    "letterSpacing": 0,
+                    "align": "center",
+                    "maxWidth": null
+                  },
+                  "fill": "#FFFFFF",
+                  "stroke": null,
+                  "animators": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "char-3",
+          "name": "Char 3 \",\"",
+          "visible": true,
+          "parentId": null,
+          "inPoint": 0,
+          "outPoint": null,
+          "transform": {
+            "position": [
+              253.31999999999996,
+              344
+            ],
+            "anchor": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          },
+          "opacity": 1,
+          "blendMode": "normal",
+          "effects": [],
+          "mask": null,
+          "motionPath": null,
+          "tracks": {
+            "fill": {
+              "keyframes": [
+                {
+                  "id": "k0",
+                  "time": 0,
+                  "value": "#FFFFFF",
+                  "easing": "hold"
+                },
+                {
+                  "id": "k400",
+                  "time": 0.4,
+                  "value": "#FFFFFF",
+                  "easing": "easeOutCubic"
+                },
+                {
+                  "id": "k550",
+                  "time": 0.55,
+                  "value": "#86EFAC",
+                  "easing": "hold"
+                },
+                {
+                  "id": "k1150",
+                  "time": 1.15,
+                  "value": "#86EFAC",
+                  "easing": "easeInOutCubic"
+                },
+                {
+                  "id": "k1550",
+                  "time": 1.5499999999999998,
+                  "value": "#FFFFFF",
+                  "easing": "hold"
+                },
+                {
+                  "id": "k1900",
+                  "time": 1.9,
+                  "value": "#FFFFFF",
+                  "easing": "easeOutCubic"
+                },
+                {
+                  "id": "k2050",
+                  "time": 2.05,
+                  "value": "#FCA5A5",
+                  "easing": "hold"
+                },
+                {
+                  "id": "k2650",
+                  "time": 2.65,
+                  "value": "#FCA5A5",
+                  "easing": "easeInOutCubic"
+                },
+                {
+                  "id": "k3050",
+                  "time": 3.05,
+                  "value": "#FFFFFF",
+                  "easing": "hold"
+                }
+              ],
+              "loop": "none",
+              "modifiers": []
+            }
+          },
+          "motionBlur": true,
+          "tags": [],
+          "metadata": {},
+          "type": "text",
+          "text": {
+            "content": ",",
+            "fontFamily": "Poppins",
+            "fontWeight": 700,
+            "fontSize": 76,
+            "lineHeight": 1.15,
+            "letterSpacing": 0,
+            "align": "center",
+            "maxWidth": null
+          },
+          "fill": "#FFFFFF",
+          "stroke": null,
+          "animators": []
+        },
+        {
+          "id": "column-4",
+          "name": "Column 4",
+          "visible": true,
+          "parentId": null,
+          "inPoint": 0,
+          "outPoint": null,
+          "transform": {
+            "position": [
+              289.03999999999996,
+              344
+            ],
+            "anchor": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          },
+          "opacity": 1,
+          "blendMode": "normal",
+          "effects": [],
+          "mask": null,
+          "motionPath": null,
+          "tracks": {},
+          "motionBlur": true,
+          "tags": [],
+          "metadata": {},
+          "type": "group",
+          "clip": {
+            "width": 56.64,
+            "height": 88,
+            "cornerRadius": 0
+          },
+          "children": [
+            {
+              "id": "strip-4",
+              "name": "Strip 4",
+              "visible": true,
+              "parentId": null,
+              "inPoint": 0,
+              "outPoint": null,
+              "transform": {
+                "position": [
+                  0,
+                  -440
+                ],
+                "anchor": [
+                  0,
+                  0
+                ],
+                "scale": [
+                  1,
+                  1
+                ],
+                "rotation": 0
+              },
+              "opacity": 1,
+              "blendMode": "normal",
+              "effects": [],
+              "mask": null,
+              "motionPath": null,
+              "tracks": {
+                "transform.position": {
+                  "keyframes": [
+                    {
+                      "id": "k0",
+                      "time": 0,
+                      "value": [
+                        0,
+                        -440
+                      ],
+                      "easing": "hold"
+                    },
+                    {
+                      "id": "k560",
+                      "time": 0.56,
+                      "value": [
+                        0,
+                        -440
+                      ],
+                      "easing": "easeOutCubic"
+                    },
+                    {
+                      "id": "k1160",
+                      "time": 1.1600000000000001,
+                      "value": [
+                        0,
+                        -528
+                      ],
+                      "easing": "hold"
+                    },
+                    {
+                      "id": "k2060",
+                      "time": 2.06,
+                      "value": [
+                        0,
+                        -528
+                      ],
+                      "easing": "easeOutCubic"
+                    },
+                    {
+                      "id": "k2660",
+                      "time": 2.66,
+                      "value": [
+                        0,
+                        -440
+                      ],
+                      "easing": "hold"
+                    }
+                  ],
+                  "loop": "none",
+                  "modifiers": []
+                }
+              },
+              "motionBlur": true,
+              "tags": [],
+              "metadata": {},
+              "type": "group",
+              "clip": null,
+              "children": [
+                {
+                  "id": "strip-4-digit-5",
+                  "name": "Strip 4 digit 5",
+                  "visible": true,
+                  "parentId": null,
+                  "inPoint": 0,
+                  "outPoint": null,
+                  "transform": {
+                    "position": [
+                      0,
+                      440
+                    ],
+                    "anchor": [
+                      0,
+                      0
+                    ],
+                    "scale": [
+                      1,
+                      1
+                    ],
+                    "rotation": 0
+                  },
+                  "opacity": 1,
+                  "blendMode": "normal",
+                  "effects": [],
+                  "mask": null,
+                  "motionPath": null,
+                  "tracks": {
+                    "fill": {
+                      "keyframes": [
+                        {
+                          "id": "k0",
+                          "time": 0,
+                          "value": "#FFFFFF",
+                          "easing": "hold"
+                        },
+                        {
+                          "id": "k400",
+                          "time": 0.4,
+                          "value": "#FFFFFF",
+                          "easing": "easeOutCubic"
+                        },
+                        {
+                          "id": "k550",
+                          "time": 0.55,
+                          "value": "#86EFAC",
+                          "easing": "hold"
+                        },
+                        {
+                          "id": "k1150",
+                          "time": 1.15,
+                          "value": "#86EFAC",
+                          "easing": "easeInOutCubic"
+                        },
+                        {
+                          "id": "k1550",
+                          "time": 1.5499999999999998,
+                          "value": "#FFFFFF",
+                          "easing": "hold"
+                        },
+                        {
+                          "id": "k1900",
+                          "time": 1.9,
+                          "value": "#FFFFFF",
+                          "easing": "easeOutCubic"
+                        },
+                        {
+                          "id": "k2050",
+                          "time": 2.05,
+                          "value": "#FCA5A5",
+                          "easing": "hold"
+                        },
+                        {
+                          "id": "k2650",
+                          "time": 2.65,
+                          "value": "#FCA5A5",
+                          "easing": "easeInOutCubic"
+                        },
+                        {
+                          "id": "k3050",
+                          "time": 3.05,
+                          "value": "#FFFFFF",
+                          "easing": "hold"
+                        }
+                      ],
+                      "loop": "none",
+                      "modifiers": []
+                    }
+                  },
+                  "motionBlur": true,
+                  "tags": [],
+                  "metadata": {},
+                  "type": "text",
+                  "text": {
+                    "content": "5",
+                    "fontFamily": "Poppins",
+                    "fontWeight": 700,
+                    "fontSize": 76,
+                    "lineHeight": 1.15,
+                    "letterSpacing": 0,
+                    "align": "center",
+                    "maxWidth": null
+                  },
+                  "fill": "#FFFFFF",
+                  "stroke": null,
+                  "animators": []
+                },
+                {
+                  "id": "strip-4-digit-6",
+                  "name": "Strip 4 digit 6",
+                  "visible": true,
+                  "parentId": null,
+                  "inPoint": 0,
+                  "outPoint": null,
+                  "transform": {
+                    "position": [
+                      0,
+                      528
+                    ],
+                    "anchor": [
+                      0,
+                      0
+                    ],
+                    "scale": [
+                      1,
+                      1
+                    ],
+                    "rotation": 0
+                  },
+                  "opacity": 1,
+                  "blendMode": "normal",
+                  "effects": [],
+                  "mask": null,
+                  "motionPath": null,
+                  "tracks": {
+                    "fill": {
+                      "keyframes": [
+                        {
+                          "id": "k0",
+                          "time": 0,
+                          "value": "#FFFFFF",
+                          "easing": "hold"
+                        },
+                        {
+                          "id": "k400",
+                          "time": 0.4,
+                          "value": "#FFFFFF",
+                          "easing": "easeOutCubic"
+                        },
+                        {
+                          "id": "k550",
+                          "time": 0.55,
+                          "value": "#86EFAC",
+                          "easing": "hold"
+                        },
+                        {
+                          "id": "k1150",
+                          "time": 1.15,
+                          "value": "#86EFAC",
+                          "easing": "easeInOutCubic"
+                        },
+                        {
+                          "id": "k1550",
+                          "time": 1.5499999999999998,
+                          "value": "#FFFFFF",
+                          "easing": "hold"
+                        },
+                        {
+                          "id": "k1900",
+                          "time": 1.9,
+                          "value": "#FFFFFF",
+                          "easing": "easeOutCubic"
+                        },
+                        {
+                          "id": "k2050",
+                          "time": 2.05,
+                          "value": "#FCA5A5",
+                          "easing": "hold"
+                        },
+                        {
+                          "id": "k2650",
+                          "time": 2.65,
+                          "value": "#FCA5A5",
+                          "easing": "easeInOutCubic"
+                        },
+                        {
+                          "id": "k3050",
+                          "time": 3.05,
+                          "value": "#FFFFFF",
+                          "easing": "hold"
+                        }
+                      ],
+                      "loop": "none",
+                      "modifiers": []
+                    }
+                  },
+                  "motionBlur": true,
+                  "tags": [],
+                  "metadata": {},
+                  "type": "text",
+                  "text": {
+                    "content": "6",
+                    "fontFamily": "Poppins",
+                    "fontWeight": 700,
+                    "fontSize": 76,
+                    "lineHeight": 1.15,
+                    "letterSpacing": 0,
+                    "align": "center",
+                    "maxWidth": null
+                  },
+                  "fill": "#FFFFFF",
+                  "stroke": null,
+                  "animators": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "column-5",
+          "name": "Column 5",
+          "visible": true,
+          "parentId": null,
+          "inPoint": 0,
+          "outPoint": null,
+          "transform": {
+            "position": [
+              337.67999999999995,
+              344
+            ],
+            "anchor": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          },
+          "opacity": 1,
+          "blendMode": "normal",
+          "effects": [],
+          "mask": null,
+          "motionPath": null,
+          "tracks": {},
+          "motionBlur": true,
+          "tags": [],
+          "metadata": {},
+          "type": "group",
+          "clip": {
+            "width": 56.64,
+            "height": 88,
+            "cornerRadius": 0
+          },
+          "children": [
+            {
+              "id": "strip-5",
+              "name": "Strip 5",
+              "visible": true,
+              "parentId": null,
+              "inPoint": 0,
+              "outPoint": null,
+              "transform": {
+                "position": [
+                  0,
+                  0
+                ],
+                "anchor": [
+                  0,
+                  0
+                ],
+                "scale": [
+                  1,
+                  1
+                ],
+                "rotation": 0
+              },
+              "opacity": 1,
+              "blendMode": "normal",
+              "effects": [],
+              "mask": null,
+              "motionPath": null,
+              "tracks": {
+                "transform.position": {
+                  "keyframes": [
+                    {
+                      "id": "k0",
+                      "time": 0,
+                      "value": [
+                        0,
+                        0
+                      ],
+                      "easing": "hold"
+                    },
+                    {
+                      "id": "k520",
+                      "time": 0.52,
+                      "value": [
+                        0,
+                        0
+                      ],
+                      "easing": "easeOutCubic"
+                    },
+                    {
+                      "id": "k1120",
+                      "time": 1.12,
+                      "value": [
+                        0,
+                        -88
+                      ],
+                      "easing": "hold"
+                    },
+                    {
+                      "id": "k2020",
+                      "time": 2.02,
+                      "value": [
+                        0,
+                        -88
+                      ],
+                      "easing": "easeOutCubic"
+                    },
+                    {
+                      "id": "k2620",
+                      "time": 2.62,
+                      "value": [
+                        0,
+                        0
+                      ],
+                      "easing": "hold"
+                    }
+                  ],
+                  "loop": "none",
+                  "modifiers": []
+                }
+              },
+              "motionBlur": true,
+              "tags": [],
+              "metadata": {},
+              "type": "group",
+              "clip": null,
+              "children": [
+                {
+                  "id": "strip-5-digit-0",
+                  "name": "Strip 5 digit 0",
+                  "visible": true,
+                  "parentId": null,
+                  "inPoint": 0,
+                  "outPoint": null,
+                  "transform": {
+                    "position": [
+                      0,
+                      0
+                    ],
+                    "anchor": [
+                      0,
+                      0
+                    ],
+                    "scale": [
+                      1,
+                      1
+                    ],
+                    "rotation": 0
+                  },
+                  "opacity": 1,
+                  "blendMode": "normal",
+                  "effects": [],
+                  "mask": null,
+                  "motionPath": null,
+                  "tracks": {
+                    "fill": {
+                      "keyframes": [
+                        {
+                          "id": "k0",
+                          "time": 0,
+                          "value": "#FFFFFF",
+                          "easing": "hold"
+                        },
+                        {
+                          "id": "k400",
+                          "time": 0.4,
+                          "value": "#FFFFFF",
+                          "easing": "easeOutCubic"
+                        },
+                        {
+                          "id": "k550",
+                          "time": 0.55,
+                          "value": "#86EFAC",
+                          "easing": "hold"
+                        },
+                        {
+                          "id": "k1150",
+                          "time": 1.15,
+                          "value": "#86EFAC",
+                          "easing": "easeInOutCubic"
+                        },
+                        {
+                          "id": "k1550",
+                          "time": 1.5499999999999998,
+                          "value": "#FFFFFF",
+                          "easing": "hold"
+                        },
+                        {
+                          "id": "k1900",
+                          "time": 1.9,
+                          "value": "#FFFFFF",
+                          "easing": "easeOutCubic"
+                        },
+                        {
+                          "id": "k2050",
+                          "time": 2.05,
+                          "value": "#FCA5A5",
+                          "easing": "hold"
+                        },
+                        {
+                          "id": "k2650",
+                          "time": 2.65,
+                          "value": "#FCA5A5",
+                          "easing": "easeInOutCubic"
+                        },
+                        {
+                          "id": "k3050",
+                          "time": 3.05,
+                          "value": "#FFFFFF",
+                          "easing": "hold"
+                        }
+                      ],
+                      "loop": "none",
+                      "modifiers": []
+                    }
+                  },
+                  "motionBlur": true,
+                  "tags": [],
+                  "metadata": {},
+                  "type": "text",
+                  "text": {
+                    "content": "0",
+                    "fontFamily": "Poppins",
+                    "fontWeight": 700,
+                    "fontSize": 76,
+                    "lineHeight": 1.15,
+                    "letterSpacing": 0,
+                    "align": "center",
+                    "maxWidth": null
+                  },
+                  "fill": "#FFFFFF",
+                  "stroke": null,
+                  "animators": []
+                },
+                {
+                  "id": "strip-5-digit-1",
+                  "name": "Strip 5 digit 1",
+                  "visible": true,
+                  "parentId": null,
+                  "inPoint": 0,
+                  "outPoint": null,
+                  "transform": {
+                    "position": [
+                      0,
+                      88
+                    ],
+                    "anchor": [
+                      0,
+                      0
+                    ],
+                    "scale": [
+                      1,
+                      1
+                    ],
+                    "rotation": 0
+                  },
+                  "opacity": 1,
+                  "blendMode": "normal",
+                  "effects": [],
+                  "mask": null,
+                  "motionPath": null,
+                  "tracks": {
+                    "fill": {
+                      "keyframes": [
+                        {
+                          "id": "k0",
+                          "time": 0,
+                          "value": "#FFFFFF",
+                          "easing": "hold"
+                        },
+                        {
+                          "id": "k400",
+                          "time": 0.4,
+                          "value": "#FFFFFF",
+                          "easing": "easeOutCubic"
+                        },
+                        {
+                          "id": "k550",
+                          "time": 0.55,
+                          "value": "#86EFAC",
+                          "easing": "hold"
+                        },
+                        {
+                          "id": "k1150",
+                          "time": 1.15,
+                          "value": "#86EFAC",
+                          "easing": "easeInOutCubic"
+                        },
+                        {
+                          "id": "k1550",
+                          "time": 1.5499999999999998,
+                          "value": "#FFFFFF",
+                          "easing": "hold"
+                        },
+                        {
+                          "id": "k1900",
+                          "time": 1.9,
+                          "value": "#FFFFFF",
+                          "easing": "easeOutCubic"
+                        },
+                        {
+                          "id": "k2050",
+                          "time": 2.05,
+                          "value": "#FCA5A5",
+                          "easing": "hold"
+                        },
+                        {
+                          "id": "k2650",
+                          "time": 2.65,
+                          "value": "#FCA5A5",
+                          "easing": "easeInOutCubic"
+                        },
+                        {
+                          "id": "k3050",
+                          "time": 3.05,
+                          "value": "#FFFFFF",
+                          "easing": "hold"
+                        }
+                      ],
+                      "loop": "none",
+                      "modifiers": []
+                    }
+                  },
+                  "motionBlur": true,
+                  "tags": [],
+                  "metadata": {},
+                  "type": "text",
+                  "text": {
+                    "content": "1",
+                    "fontFamily": "Poppins",
+                    "fontWeight": 700,
+                    "fontSize": 76,
+                    "lineHeight": 1.15,
+                    "letterSpacing": 0,
+                    "align": "center",
+                    "maxWidth": null
+                  },
+                  "fill": "#FFFFFF",
+                  "stroke": null,
+                  "animators": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "column-6",
+          "name": "Column 6",
+          "visible": true,
+          "parentId": null,
+          "inPoint": 0,
+          "outPoint": null,
+          "transform": {
+            "position": [
+              386.31999999999994,
+              344
+            ],
+            "anchor": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          },
+          "opacity": 1,
+          "blendMode": "normal",
+          "effects": [],
+          "mask": null,
+          "motionPath": null,
+          "tracks": {},
+          "motionBlur": true,
+          "tags": [],
+          "metadata": {},
+          "type": "group",
+          "clip": {
+            "width": 56.64,
+            "height": 88,
+            "cornerRadius": 0
+          },
+          "children": [
+            {
+              "id": "strip-6",
+              "name": "Strip 6",
+              "visible": true,
+              "parentId": null,
+              "inPoint": 0,
+              "outPoint": null,
+              "transform": {
+                "position": [
+                  0,
+                  0
+                ],
+                "anchor": [
+                  0,
+                  0
+                ],
+                "scale": [
+                  1,
+                  1
+                ],
+                "rotation": 0
+              },
+              "opacity": 1,
+              "blendMode": "normal",
+              "effects": [],
+              "mask": null,
+              "motionPath": null,
+              "tracks": {
+                "transform.position": {
+                  "keyframes": [
+                    {
+                      "id": "k0",
+                      "time": 0,
+                      "value": [
+                        0,
+                        0
+                      ],
+                      "easing": "hold"
+                    },
+                    {
+                      "id": "k480",
+                      "time": 0.48000000000000004,
+                      "value": [
+                        0,
+                        0
+                      ],
+                      "easing": "easeOutCubic"
+                    },
+                    {
+                      "id": "k1080",
+                      "time": 1.08,
+                      "value": [
+                        0,
+                        -88
+                      ],
+                      "easing": "hold"
+                    },
+                    {
+                      "id": "k1980",
+                      "time": 1.98,
+                      "value": [
+                        0,
+                        -88
+                      ],
+                      "easing": "easeOutCubic"
+                    },
+                    {
+                      "id": "k2580",
+                      "time": 2.58,
+                      "value": [
+                        0,
+                        0
+                      ],
+                      "easing": "hold"
+                    }
+                  ],
+                  "loop": "none",
+                  "modifiers": []
+                }
+              },
+              "motionBlur": true,
+              "tags": [],
+              "metadata": {},
+              "type": "group",
+              "clip": null,
+              "children": [
+                {
+                  "id": "strip-6-digit-0",
+                  "name": "Strip 6 digit 0",
+                  "visible": true,
+                  "parentId": null,
+                  "inPoint": 0,
+                  "outPoint": null,
+                  "transform": {
+                    "position": [
+                      0,
+                      0
+                    ],
+                    "anchor": [
+                      0,
+                      0
+                    ],
+                    "scale": [
+                      1,
+                      1
+                    ],
+                    "rotation": 0
+                  },
+                  "opacity": 1,
+                  "blendMode": "normal",
+                  "effects": [],
+                  "mask": null,
+                  "motionPath": null,
+                  "tracks": {
+                    "fill": {
+                      "keyframes": [
+                        {
+                          "id": "k0",
+                          "time": 0,
+                          "value": "#FFFFFF",
+                          "easing": "hold"
+                        },
+                        {
+                          "id": "k400",
+                          "time": 0.4,
+                          "value": "#FFFFFF",
+                          "easing": "easeOutCubic"
+                        },
+                        {
+                          "id": "k550",
+                          "time": 0.55,
+                          "value": "#86EFAC",
+                          "easing": "hold"
+                        },
+                        {
+                          "id": "k1150",
+                          "time": 1.15,
+                          "value": "#86EFAC",
+                          "easing": "easeInOutCubic"
+                        },
+                        {
+                          "id": "k1550",
+                          "time": 1.5499999999999998,
+                          "value": "#FFFFFF",
+                          "easing": "hold"
+                        },
+                        {
+                          "id": "k1900",
+                          "time": 1.9,
+                          "value": "#FFFFFF",
+                          "easing": "easeOutCubic"
+                        },
+                        {
+                          "id": "k2050",
+                          "time": 2.05,
+                          "value": "#FCA5A5",
+                          "easing": "hold"
+                        },
+                        {
+                          "id": "k2650",
+                          "time": 2.65,
+                          "value": "#FCA5A5",
+                          "easing": "easeInOutCubic"
+                        },
+                        {
+                          "id": "k3050",
+                          "time": 3.05,
+                          "value": "#FFFFFF",
+                          "easing": "hold"
+                        }
+                      ],
+                      "loop": "none",
+                      "modifiers": []
+                    }
+                  },
+                  "motionBlur": true,
+                  "tags": [],
+                  "metadata": {},
+                  "type": "text",
+                  "text": {
+                    "content": "0",
+                    "fontFamily": "Poppins",
+                    "fontWeight": 700,
+                    "fontSize": 76,
+                    "lineHeight": 1.15,
+                    "letterSpacing": 0,
+                    "align": "center",
+                    "maxWidth": null
+                  },
+                  "fill": "#FFFFFF",
+                  "stroke": null,
+                  "animators": []
+                },
+                {
+                  "id": "strip-6-digit-1",
+                  "name": "Strip 6 digit 1",
+                  "visible": true,
+                  "parentId": null,
+                  "inPoint": 0,
+                  "outPoint": null,
+                  "transform": {
+                    "position": [
+                      0,
+                      88
+                    ],
+                    "anchor": [
+                      0,
+                      0
+                    ],
+                    "scale": [
+                      1,
+                      1
+                    ],
+                    "rotation": 0
+                  },
+                  "opacity": 1,
+                  "blendMode": "normal",
+                  "effects": [],
+                  "mask": null,
+                  "motionPath": null,
+                  "tracks": {
+                    "fill": {
+                      "keyframes": [
+                        {
+                          "id": "k0",
+                          "time": 0,
+                          "value": "#FFFFFF",
+                          "easing": "hold"
+                        },
+                        {
+                          "id": "k400",
+                          "time": 0.4,
+                          "value": "#FFFFFF",
+                          "easing": "easeOutCubic"
+                        },
+                        {
+                          "id": "k550",
+                          "time": 0.55,
+                          "value": "#86EFAC",
+                          "easing": "hold"
+                        },
+                        {
+                          "id": "k1150",
+                          "time": 1.15,
+                          "value": "#86EFAC",
+                          "easing": "easeInOutCubic"
+                        },
+                        {
+                          "id": "k1550",
+                          "time": 1.5499999999999998,
+                          "value": "#FFFFFF",
+                          "easing": "hold"
+                        },
+                        {
+                          "id": "k1900",
+                          "time": 1.9,
+                          "value": "#FFFFFF",
+                          "easing": "easeOutCubic"
+                        },
+                        {
+                          "id": "k2050",
+                          "time": 2.05,
+                          "value": "#FCA5A5",
+                          "easing": "hold"
+                        },
+                        {
+                          "id": "k2650",
+                          "time": 2.65,
+                          "value": "#FCA5A5",
+                          "easing": "easeInOutCubic"
+                        },
+                        {
+                          "id": "k3050",
+                          "time": 3.05,
+                          "value": "#FFFFFF",
+                          "easing": "hold"
+                        }
+                      ],
+                      "loop": "none",
+                      "modifiers": []
+                    }
+                  },
+                  "motionBlur": true,
+                  "tags": [],
+                  "metadata": {},
+                  "type": "text",
+                  "text": {
+                    "content": "1",
+                    "fontFamily": "Poppins",
+                    "fontWeight": 700,
+                    "fontSize": 76,
+                    "lineHeight": 1.15,
+                    "letterSpacing": 0,
+                    "align": "center",
+                    "maxWidth": null
+                  },
+                  "fill": "#FFFFFF",
+                  "stroke": null,
+                  "animators": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "char-7",
+          "name": "Char 7 \".\"",
+          "visible": true,
+          "parentId": null,
+          "inPoint": 0,
+          "outPoint": null,
+          "transform": {
+            "position": [
+              422.0399999999999,
+              344
+            ],
+            "anchor": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          },
+          "opacity": 1,
+          "blendMode": "normal",
+          "effects": [],
+          "mask": null,
+          "motionPath": null,
+          "tracks": {
+            "fill": {
+              "keyframes": [
+                {
+                  "id": "k0",
+                  "time": 0,
+                  "value": "#FFFFFF",
+                  "easing": "hold"
+                },
+                {
+                  "id": "k400",
+                  "time": 0.4,
+                  "value": "#FFFFFF",
+                  "easing": "easeOutCubic"
+                },
+                {
+                  "id": "k550",
+                  "time": 0.55,
+                  "value": "#86EFAC",
+                  "easing": "hold"
+                },
+                {
+                  "id": "k1150",
+                  "time": 1.15,
+                  "value": "#86EFAC",
+                  "easing": "easeInOutCubic"
+                },
+                {
+                  "id": "k1550",
+                  "time": 1.5499999999999998,
+                  "value": "#FFFFFF",
+                  "easing": "hold"
+                },
+                {
+                  "id": "k1900",
+                  "time": 1.9,
+                  "value": "#FFFFFF",
+                  "easing": "easeOutCubic"
+                },
+                {
+                  "id": "k2050",
+                  "time": 2.05,
+                  "value": "#FCA5A5",
+                  "easing": "hold"
+                },
+                {
+                  "id": "k2650",
+                  "time": 2.65,
+                  "value": "#FCA5A5",
+                  "easing": "easeInOutCubic"
+                },
+                {
+                  "id": "k3050",
+                  "time": 3.05,
+                  "value": "#FFFFFF",
+                  "easing": "hold"
+                }
+              ],
+              "loop": "none",
+              "modifiers": []
+            }
+          },
+          "motionBlur": true,
+          "tags": [],
+          "metadata": {},
+          "type": "text",
+          "text": {
+            "content": ".",
+            "fontFamily": "Poppins",
+            "fontWeight": 700,
+            "fontSize": 76,
+            "lineHeight": 1.15,
+            "letterSpacing": 0,
+            "align": "center",
+            "maxWidth": null
+          },
+          "fill": "#FFFFFF",
+          "stroke": null,
+          "animators": []
+        },
+        {
+          "id": "column-8",
+          "name": "Column 8",
+          "visible": true,
+          "parentId": null,
+          "inPoint": 0,
+          "outPoint": null,
+          "transform": {
+            "position": [
+              457.75999999999993,
+              344
+            ],
+            "anchor": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          },
+          "opacity": 1,
+          "blendMode": "normal",
+          "effects": [],
+          "mask": null,
+          "motionPath": null,
+          "tracks": {},
+          "motionBlur": true,
+          "tags": [],
+          "metadata": {},
+          "type": "group",
+          "clip": {
+            "width": 56.64,
+            "height": 88,
+            "cornerRadius": 0
+          },
+          "children": [
+            {
+              "id": "strip-8",
+              "name": "Strip 8",
+              "visible": true,
+              "parentId": null,
+              "inPoint": 0,
+              "outPoint": null,
+              "transform": {
+                "position": [
+                  0,
+                  -440
+                ],
+                "anchor": [
+                  0,
+                  0
+                ],
+                "scale": [
+                  1,
+                  1
+                ],
+                "rotation": 0
+              },
+              "opacity": 1,
+              "blendMode": "normal",
+              "effects": [],
+              "mask": null,
+              "motionPath": null,
+              "tracks": {
+                "transform.position": {
+                  "keyframes": [
+                    {
+                      "id": "k0",
+                      "time": 0,
+                      "value": [
+                        0,
+                        -440
+                      ],
+                      "easing": "hold"
+                    },
+                    {
+                      "id": "k440",
+                      "time": 0.44,
+                      "value": [
+                        0,
+                        -440
+                      ],
+                      "easing": "easeOutCubic"
+                    },
+                    {
+                      "id": "k1040",
+                      "time": 1.04,
+                      "value": [
+                        0,
+                        -616
+                      ],
+                      "easing": "hold"
+                    },
+                    {
+                      "id": "k1940",
+                      "time": 1.94,
+                      "value": [
+                        0,
+                        -616
+                      ],
+                      "easing": "easeOutCubic"
+                    },
+                    {
+                      "id": "k2540",
+                      "time": 2.54,
+                      "value": [
+                        0,
+                        -440
+                      ],
+                      "easing": "hold"
+                    }
+                  ],
+                  "loop": "none",
+                  "modifiers": []
+                }
+              },
+              "motionBlur": true,
+              "tags": [],
+              "metadata": {},
+              "type": "group",
+              "clip": null,
+              "children": [
+                {
+                  "id": "strip-8-digit-5",
+                  "name": "Strip 8 digit 5",
+                  "visible": true,
+                  "parentId": null,
+                  "inPoint": 0,
+                  "outPoint": null,
+                  "transform": {
+                    "position": [
+                      0,
+                      440
+                    ],
+                    "anchor": [
+                      0,
+                      0
+                    ],
+                    "scale": [
+                      1,
+                      1
+                    ],
+                    "rotation": 0
+                  },
+                  "opacity": 1,
+                  "blendMode": "normal",
+                  "effects": [],
+                  "mask": null,
+                  "motionPath": null,
+                  "tracks": {
+                    "fill": {
+                      "keyframes": [
+                        {
+                          "id": "k0",
+                          "time": 0,
+                          "value": "#FFFFFF",
+                          "easing": "hold"
+                        },
+                        {
+                          "id": "k400",
+                          "time": 0.4,
+                          "value": "#FFFFFF",
+                          "easing": "easeOutCubic"
+                        },
+                        {
+                          "id": "k550",
+                          "time": 0.55,
+                          "value": "#86EFAC",
+                          "easing": "hold"
+                        },
+                        {
+                          "id": "k1150",
+                          "time": 1.15,
+                          "value": "#86EFAC",
+                          "easing": "easeInOutCubic"
+                        },
+                        {
+                          "id": "k1550",
+                          "time": 1.5499999999999998,
+                          "value": "#FFFFFF",
+                          "easing": "hold"
+                        },
+                        {
+                          "id": "k1900",
+                          "time": 1.9,
+                          "value": "#FFFFFF",
+                          "easing": "easeOutCubic"
+                        },
+                        {
+                          "id": "k2050",
+                          "time": 2.05,
+                          "value": "#FCA5A5",
+                          "easing": "hold"
+                        },
+                        {
+                          "id": "k2650",
+                          "time": 2.65,
+                          "value": "#FCA5A5",
+                          "easing": "easeInOutCubic"
+                        },
+                        {
+                          "id": "k3050",
+                          "time": 3.05,
+                          "value": "#FFFFFF",
+                          "easing": "hold"
+                        }
+                      ],
+                      "loop": "none",
+                      "modifiers": []
+                    }
+                  },
+                  "motionBlur": true,
+                  "tags": [],
+                  "metadata": {},
+                  "type": "text",
+                  "text": {
+                    "content": "5",
+                    "fontFamily": "Poppins",
+                    "fontWeight": 700,
+                    "fontSize": 76,
+                    "lineHeight": 1.15,
+                    "letterSpacing": 0,
+                    "align": "center",
+                    "maxWidth": null
+                  },
+                  "fill": "#FFFFFF",
+                  "stroke": null,
+                  "animators": []
+                },
+                {
+                  "id": "strip-8-digit-6",
+                  "name": "Strip 8 digit 6",
+                  "visible": true,
+                  "parentId": null,
+                  "inPoint": 0,
+                  "outPoint": null,
+                  "transform": {
+                    "position": [
+                      0,
+                      528
+                    ],
+                    "anchor": [
+                      0,
+                      0
+                    ],
+                    "scale": [
+                      1,
+                      1
+                    ],
+                    "rotation": 0
+                  },
+                  "opacity": 1,
+                  "blendMode": "normal",
+                  "effects": [],
+                  "mask": null,
+                  "motionPath": null,
+                  "tracks": {
+                    "fill": {
+                      "keyframes": [
+                        {
+                          "id": "k0",
+                          "time": 0,
+                          "value": "#FFFFFF",
+                          "easing": "hold"
+                        },
+                        {
+                          "id": "k400",
+                          "time": 0.4,
+                          "value": "#FFFFFF",
+                          "easing": "easeOutCubic"
+                        },
+                        {
+                          "id": "k550",
+                          "time": 0.55,
+                          "value": "#86EFAC",
+                          "easing": "hold"
+                        },
+                        {
+                          "id": "k1150",
+                          "time": 1.15,
+                          "value": "#86EFAC",
+                          "easing": "easeInOutCubic"
+                        },
+                        {
+                          "id": "k1550",
+                          "time": 1.5499999999999998,
+                          "value": "#FFFFFF",
+                          "easing": "hold"
+                        },
+                        {
+                          "id": "k1900",
+                          "time": 1.9,
+                          "value": "#FFFFFF",
+                          "easing": "easeOutCubic"
+                        },
+                        {
+                          "id": "k2050",
+                          "time": 2.05,
+                          "value": "#FCA5A5",
+                          "easing": "hold"
+                        },
+                        {
+                          "id": "k2650",
+                          "time": 2.65,
+                          "value": "#FCA5A5",
+                          "easing": "easeInOutCubic"
+                        },
+                        {
+                          "id": "k3050",
+                          "time": 3.05,
+                          "value": "#FFFFFF",
+                          "easing": "hold"
+                        }
+                      ],
+                      "loop": "none",
+                      "modifiers": []
+                    }
+                  },
+                  "motionBlur": true,
+                  "tags": [],
+                  "metadata": {},
+                  "type": "text",
+                  "text": {
+                    "content": "6",
+                    "fontFamily": "Poppins",
+                    "fontWeight": 700,
+                    "fontSize": 76,
+                    "lineHeight": 1.15,
+                    "letterSpacing": 0,
+                    "align": "center",
+                    "maxWidth": null
+                  },
+                  "fill": "#FFFFFF",
+                  "stroke": null,
+                  "animators": []
+                },
+                {
+                  "id": "strip-8-digit-7",
+                  "name": "Strip 8 digit 7",
+                  "visible": true,
+                  "parentId": null,
+                  "inPoint": 0,
+                  "outPoint": null,
+                  "transform": {
+                    "position": [
+                      0,
+                      616
+                    ],
+                    "anchor": [
+                      0,
+                      0
+                    ],
+                    "scale": [
+                      1,
+                      1
+                    ],
+                    "rotation": 0
+                  },
+                  "opacity": 1,
+                  "blendMode": "normal",
+                  "effects": [],
+                  "mask": null,
+                  "motionPath": null,
+                  "tracks": {
+                    "fill": {
+                      "keyframes": [
+                        {
+                          "id": "k0",
+                          "time": 0,
+                          "value": "#FFFFFF",
+                          "easing": "hold"
+                        },
+                        {
+                          "id": "k400",
+                          "time": 0.4,
+                          "value": "#FFFFFF",
+                          "easing": "easeOutCubic"
+                        },
+                        {
+                          "id": "k550",
+                          "time": 0.55,
+                          "value": "#86EFAC",
+                          "easing": "hold"
+                        },
+                        {
+                          "id": "k1150",
+                          "time": 1.15,
+                          "value": "#86EFAC",
+                          "easing": "easeInOutCubic"
+                        },
+                        {
+                          "id": "k1550",
+                          "time": 1.5499999999999998,
+                          "value": "#FFFFFF",
+                          "easing": "hold"
+                        },
+                        {
+                          "id": "k1900",
+                          "time": 1.9,
+                          "value": "#FFFFFF",
+                          "easing": "easeOutCubic"
+                        },
+                        {
+                          "id": "k2050",
+                          "time": 2.05,
+                          "value": "#FCA5A5",
+                          "easing": "hold"
+                        },
+                        {
+                          "id": "k2650",
+                          "time": 2.65,
+                          "value": "#FCA5A5",
+                          "easing": "easeInOutCubic"
+                        },
+                        {
+                          "id": "k3050",
+                          "time": 3.05,
+                          "value": "#FFFFFF",
+                          "easing": "hold"
+                        }
+                      ],
+                      "loop": "none",
+                      "modifiers": []
+                    }
+                  },
+                  "motionBlur": true,
+                  "tags": [],
+                  "metadata": {},
+                  "type": "text",
+                  "text": {
+                    "content": "7",
+                    "fontFamily": "Poppins",
+                    "fontWeight": 700,
+                    "fontSize": 76,
+                    "lineHeight": 1.15,
+                    "letterSpacing": 0,
+                    "align": "center",
+                    "maxWidth": null
+                  },
+                  "fill": "#FFFFFF",
+                  "stroke": null,
+                  "animators": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "column-9",
+          "name": "Column 9",
+          "visible": true,
+          "parentId": null,
+          "inPoint": 0,
+          "outPoint": null,
+          "transform": {
+            "position": [
+              506.3999999999999,
+              344
+            ],
+            "anchor": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          },
+          "opacity": 1,
+          "blendMode": "normal",
+          "effects": [],
+          "mask": null,
+          "motionPath": null,
+          "tracks": {},
+          "motionBlur": true,
+          "tags": [],
+          "metadata": {},
+          "type": "group",
+          "clip": {
+            "width": 56.64,
+            "height": 88,
+            "cornerRadius": 0
+          },
+          "children": [
+            {
+              "id": "strip-9",
+              "name": "Strip 9",
+              "visible": true,
+              "parentId": null,
+              "inPoint": 0,
+              "outPoint": null,
+              "transform": {
+                "position": [
+                  0,
+                  0
+                ],
+                "anchor": [
+                  0,
+                  0
+                ],
+                "scale": [
+                  1,
+                  1
+                ],
+                "rotation": 0
+              },
+              "opacity": 1,
+              "blendMode": "normal",
+              "effects": [],
+              "mask": null,
+              "motionPath": null,
+              "tracks": {
+                "transform.position": {
+                  "keyframes": [
+                    {
+                      "id": "k0",
+                      "time": 0,
+                      "value": [
+                        0,
+                        0
+                      ],
+                      "easing": "hold"
+                    },
+                    {
+                      "id": "k400",
+                      "time": 0.4,
+                      "value": [
+                        0,
+                        0
+                      ],
+                      "easing": "easeOutCubic"
+                    },
+                    {
+                      "id": "k1000",
+                      "time": 1,
+                      "value": [
+                        0,
+                        -176
+                      ],
+                      "easing": "hold"
+                    },
+                    {
+                      "id": "k1900",
+                      "time": 1.9,
+                      "value": [
+                        0,
+                        -176
+                      ],
+                      "easing": "easeOutCubic"
+                    },
+                    {
+                      "id": "k2500",
+                      "time": 2.5,
+                      "value": [
+                        0,
+                        0
+                      ],
+                      "easing": "hold"
+                    }
+                  ],
+                  "loop": "none",
+                  "modifiers": []
+                }
+              },
+              "motionBlur": true,
+              "tags": [],
+              "metadata": {},
+              "type": "group",
+              "clip": null,
+              "children": [
+                {
+                  "id": "strip-9-digit-0",
+                  "name": "Strip 9 digit 0",
+                  "visible": true,
+                  "parentId": null,
+                  "inPoint": 0,
+                  "outPoint": null,
+                  "transform": {
+                    "position": [
+                      0,
+                      0
+                    ],
+                    "anchor": [
+                      0,
+                      0
+                    ],
+                    "scale": [
+                      1,
+                      1
+                    ],
+                    "rotation": 0
+                  },
+                  "opacity": 1,
+                  "blendMode": "normal",
+                  "effects": [],
+                  "mask": null,
+                  "motionPath": null,
+                  "tracks": {
+                    "fill": {
+                      "keyframes": [
+                        {
+                          "id": "k0",
+                          "time": 0,
+                          "value": "#FFFFFF",
+                          "easing": "hold"
+                        },
+                        {
+                          "id": "k400",
+                          "time": 0.4,
+                          "value": "#FFFFFF",
+                          "easing": "easeOutCubic"
+                        },
+                        {
+                          "id": "k550",
+                          "time": 0.55,
+                          "value": "#86EFAC",
+                          "easing": "hold"
+                        },
+                        {
+                          "id": "k1150",
+                          "time": 1.15,
+                          "value": "#86EFAC",
+                          "easing": "easeInOutCubic"
+                        },
+                        {
+                          "id": "k1550",
+                          "time": 1.5499999999999998,
+                          "value": "#FFFFFF",
+                          "easing": "hold"
+                        },
+                        {
+                          "id": "k1900",
+                          "time": 1.9,
+                          "value": "#FFFFFF",
+                          "easing": "easeOutCubic"
+                        },
+                        {
+                          "id": "k2050",
+                          "time": 2.05,
+                          "value": "#FCA5A5",
+                          "easing": "hold"
+                        },
+                        {
+                          "id": "k2650",
+                          "time": 2.65,
+                          "value": "#FCA5A5",
+                          "easing": "easeInOutCubic"
+                        },
+                        {
+                          "id": "k3050",
+                          "time": 3.05,
+                          "value": "#FFFFFF",
+                          "easing": "hold"
+                        }
+                      ],
+                      "loop": "none",
+                      "modifiers": []
+                    }
+                  },
+                  "motionBlur": true,
+                  "tags": [],
+                  "metadata": {},
+                  "type": "text",
+                  "text": {
+                    "content": "0",
+                    "fontFamily": "Poppins",
+                    "fontWeight": 700,
+                    "fontSize": 76,
+                    "lineHeight": 1.15,
+                    "letterSpacing": 0,
+                    "align": "center",
+                    "maxWidth": null
+                  },
+                  "fill": "#FFFFFF",
+                  "stroke": null,
+                  "animators": []
+                },
+                {
+                  "id": "strip-9-digit-1",
+                  "name": "Strip 9 digit 1",
+                  "visible": true,
+                  "parentId": null,
+                  "inPoint": 0,
+                  "outPoint": null,
+                  "transform": {
+                    "position": [
+                      0,
+                      88
+                    ],
+                    "anchor": [
+                      0,
+                      0
+                    ],
+                    "scale": [
+                      1,
+                      1
+                    ],
+                    "rotation": 0
+                  },
+                  "opacity": 1,
+                  "blendMode": "normal",
+                  "effects": [],
+                  "mask": null,
+                  "motionPath": null,
+                  "tracks": {
+                    "fill": {
+                      "keyframes": [
+                        {
+                          "id": "k0",
+                          "time": 0,
+                          "value": "#FFFFFF",
+                          "easing": "hold"
+                        },
+                        {
+                          "id": "k400",
+                          "time": 0.4,
+                          "value": "#FFFFFF",
+                          "easing": "easeOutCubic"
+                        },
+                        {
+                          "id": "k550",
+                          "time": 0.55,
+                          "value": "#86EFAC",
+                          "easing": "hold"
+                        },
+                        {
+                          "id": "k1150",
+                          "time": 1.15,
+                          "value": "#86EFAC",
+                          "easing": "easeInOutCubic"
+                        },
+                        {
+                          "id": "k1550",
+                          "time": 1.5499999999999998,
+                          "value": "#FFFFFF",
+                          "easing": "hold"
+                        },
+                        {
+                          "id": "k1900",
+                          "time": 1.9,
+                          "value": "#FFFFFF",
+                          "easing": "easeOutCubic"
+                        },
+                        {
+                          "id": "k2050",
+                          "time": 2.05,
+                          "value": "#FCA5A5",
+                          "easing": "hold"
+                        },
+                        {
+                          "id": "k2650",
+                          "time": 2.65,
+                          "value": "#FCA5A5",
+                          "easing": "easeInOutCubic"
+                        },
+                        {
+                          "id": "k3050",
+                          "time": 3.05,
+                          "value": "#FFFFFF",
+                          "easing": "hold"
+                        }
+                      ],
+                      "loop": "none",
+                      "modifiers": []
+                    }
+                  },
+                  "motionBlur": true,
+                  "tags": [],
+                  "metadata": {},
+                  "type": "text",
+                  "text": {
+                    "content": "1",
+                    "fontFamily": "Poppins",
+                    "fontWeight": 700,
+                    "fontSize": 76,
+                    "lineHeight": 1.15,
+                    "letterSpacing": 0,
+                    "align": "center",
+                    "maxWidth": null
+                  },
+                  "fill": "#FFFFFF",
+                  "stroke": null,
+                  "animators": []
+                },
+                {
+                  "id": "strip-9-digit-2",
+                  "name": "Strip 9 digit 2",
+                  "visible": true,
+                  "parentId": null,
+                  "inPoint": 0,
+                  "outPoint": null,
+                  "transform": {
+                    "position": [
+                      0,
+                      176
+                    ],
+                    "anchor": [
+                      0,
+                      0
+                    ],
+                    "scale": [
+                      1,
+                      1
+                    ],
+                    "rotation": 0
+                  },
+                  "opacity": 1,
+                  "blendMode": "normal",
+                  "effects": [],
+                  "mask": null,
+                  "motionPath": null,
+                  "tracks": {
+                    "fill": {
+                      "keyframes": [
+                        {
+                          "id": "k0",
+                          "time": 0,
+                          "value": "#FFFFFF",
+                          "easing": "hold"
+                        },
+                        {
+                          "id": "k400",
+                          "time": 0.4,
+                          "value": "#FFFFFF",
+                          "easing": "easeOutCubic"
+                        },
+                        {
+                          "id": "k550",
+                          "time": 0.55,
+                          "value": "#86EFAC",
+                          "easing": "hold"
+                        },
+                        {
+                          "id": "k1150",
+                          "time": 1.15,
+                          "value": "#86EFAC",
+                          "easing": "easeInOutCubic"
+                        },
+                        {
+                          "id": "k1550",
+                          "time": 1.5499999999999998,
+                          "value": "#FFFFFF",
+                          "easing": "hold"
+                        },
+                        {
+                          "id": "k1900",
+                          "time": 1.9,
+                          "value": "#FFFFFF",
+                          "easing": "easeOutCubic"
+                        },
+                        {
+                          "id": "k2050",
+                          "time": 2.05,
+                          "value": "#FCA5A5",
+                          "easing": "hold"
+                        },
+                        {
+                          "id": "k2650",
+                          "time": 2.65,
+                          "value": "#FCA5A5",
+                          "easing": "easeInOutCubic"
+                        },
+                        {
+                          "id": "k3050",
+                          "time": 3.05,
+                          "value": "#FFFFFF",
+                          "easing": "hold"
+                        }
+                      ],
+                      "loop": "none",
+                      "modifiers": []
+                    }
+                  },
+                  "motionBlur": true,
+                  "tags": [],
+                  "metadata": {},
+                  "type": "text",
+                  "text": {
+                    "content": "2",
+                    "fontFamily": "Poppins",
+                    "fontWeight": 700,
+                    "fontSize": 76,
+                    "lineHeight": 1.15,
+                    "letterSpacing": 0,
+                    "align": "center",
+                    "maxWidth": null
+                  },
+                  "fill": "#FFFFFF",
+                  "stroke": null,
+                  "animators": []
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "markers": [
+        {
+          "id": "balance-up",
+          "time": 0.4,
+          "label": "balance up",
+          "kind": "event"
+        },
+        {
+          "id": "balance-down",
+          "time": 1.9,
+          "label": "balance down",
+          "kind": "event"
+        }
+      ],
+      "camera": {
+        "position": null,
+        "zoom": 1,
+        "rotation": 0,
+        "tracks": {}
+      },
+      "motionBlur": {
+        "enabled": false,
+        "shutterAngle": 180,
+        "samples": 8
+      },
+      "audio": [],
+      "reducedMotionCompositionId": null,
+      "slots": []
+    }
+  ],
+  "scenes": [
+    {
+      "id": "main-scene",
+      "name": "Main",
+      "compositionId": "main",
+      "duration": null,
+      "transitionIn": {
+        "type": "cut",
+        "duration": 0,
+        "direction": "left",
+        "easing": "easeInOutCubic"
+      }
+    }
+  ],
+  "assets": []
+}

@@ -1,8 +1,9 @@
-import { View, StyleSheet, Pressable } from 'react-native';
+import { View, StyleSheet } from 'react-native';
 
 import { ThemedText } from '../../../shared/ui';
 import { BorderRadius, Spacing } from '../../../shared/config/theme';
 import { useThemeColor } from '../../../shared/hooks/use-theme-color';
+import { PressableScale } from '../../../shared/motion';
 
 export interface CardActionPillItem {
   id: string;
@@ -28,19 +29,15 @@ export function CardActionPills({ items = DEFAULT_PILLS }: CardActionPillsProps)
   return (
     <View style={styles.row}>
       {items.map((item) => (
-        <Pressable
+        <PressableScale
           key={item.id}
           onPress={item.onPress}
-          style={({ pressed }) => [
-            styles.pill,
-            { backgroundColor: pillBg },
-            pressed && styles.pillPressed,
-          ]}
+          style={[styles.pill, { backgroundColor: pillBg }]}
           accessibilityRole="button"
           accessibilityLabel={item.label}
         >
           <ThemedText style={[styles.label, { color: pillText }]}>{item.label}</ThemedText>
-        </Pressable>
+        </PressableScale>
       ))}
     </View>
   );
@@ -60,9 +57,6 @@ const styles = StyleSheet.create({
     minHeight: 44,
     justifyContent: 'center',
     alignItems: 'center',
-  },
-  pillPressed: {
-    opacity: 0.8,
   },
   label: {
     fontSize: 15,

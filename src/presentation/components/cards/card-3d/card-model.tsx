@@ -25,10 +25,12 @@ const BASE_COLOR_MAP = require('../../../../../assets/models/card/card-base-colo
 const METAL_ROUGHNESS_MAP = require('../../../../../assets/models/card/card-metal-roughness.png');
 
 /**
- * Scales the chip's metalness down. Without an environment map a fully metallic surface has no
- * diffuse light and renders almost black; at 0.4 the chip keeps its gold and still catches highlights.
+ * The chip's metalness. With the studio environment it is fully metallic and mirrors the softboxes.
+ * Without one a fully metallic surface has nothing to reflect and renders almost black, so it is
+ * scaled down: at 0.4 the chip keeps its gold and still catches highlights.
  */
-const METALNESS = 0.4;
+const METALNESS = 1;
+const METALNESS_WITHOUT_ENVIRONMENT = 0.4;
 const MAX_ANISOTROPY = 8;
 /** Printed text floats this far above the face to avoid z-fighting. */
 const PRINT_OFFSET = 0.0006;
@@ -84,11 +86,19 @@ export interface CardModelProps {
    * colours, and anisotropic filtering. Lit, a frame there takes about a second.
    */
   softwareRendered?: boolean;
+  /** The scene has studio reflections (see card-environment.tsx). */
+  environment?: boolean;
   onReady?: () => void;
 }
 
 /** The Meshy card model with the card's own details printed on it. Suspends while assets load. */
-export function CardModel({ data, detailsVisible, softwareRendered = false, onReady }: CardModelProps) {
+export function CardModel({
+  data,
+  detailsVisible,
+  softwareRendered = false,
+  environment = false,
+  onReady,
+}: CardModelProps) {
   const gltf = useLoader(GLTFLoader, toLoaderUrl(MODEL));
   const [baseColor, metalRoughness] = useLoader(TextureLoader, [
     toLoaderUrl(BASE_COLOR_MAP),
@@ -111,9 +121,9 @@ export function CardModel({ data, detailsVisible, softwareRendered = false, onRe
       roughnessMap: metalRoughness,
       metalnessMap: metalRoughness,
       roughness: 1,
-      metalness: METALNESS,
+      metalness: environment ? METALNESS : METALNESS_WITHOUT_ENVIRONMENT,
     });
-  }, [baseColor, metalRoughness, maxAnisotropy, softwareRendered]);
+  }, [baseColor, metalRoughness, maxAnisotropy, softwareRendered, environment]);
 
   const textMaterials = useMemo(() => {
     const material = (color: string, roughness: number, metalness = 0) =>

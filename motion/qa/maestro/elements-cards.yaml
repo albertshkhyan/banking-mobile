@@ -1,0 +1,17 @@
+# Cards screen element motions without logging in (for the Android emulator, which cannot reach
+# the mock API): enters the tabs through "View Components", then toggles the card status and
+# copies the number. Run: maestro test -e APP_ID=host.exp.exponent motion/qa/maestro/elements-cards.yaml
+appId: ${APP_ID}
+---
+- runFlow: open-tabs.yaml
+- tapOn:
+    id: tab-cards
+- extendedWaitUntil:
+    visible: "Card Transactions"
+    timeout: 10000
+- waitForAnimationToEnd
+- tapOn: "Card active"
+- waitForAnimationToEnd
+- tapOn: "Card inactive"
+- tapOn: "Copy card number"
+- waitForAnimationToEnd

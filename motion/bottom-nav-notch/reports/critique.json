@@ -1,0 +1,109 @@
+{
+  "recommendations": [
+    {
+      "principle": "staggering",
+      "severity": "minor",
+      "layerId": null,
+      "message": "3 layers start moving at 0.90s simultaneously (bubble, active-home, active-bubble)",
+      "suggestion": "Offset their start times by 40–80 ms in order of importance (staging / visual hierarchy)."
+    },
+    {
+      "principle": "reduced-motion",
+      "severity": "minor",
+      "layerId": null,
+      "message": "Large movement or camera zoom without a reduced-motion alternative",
+      "suggestion": "duplicate_scene, replace slides/zooms with short cross-fades, and set reducedMotionCompositionId on the original composition."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "active-home",
+      "message": "Fast movement (2.86 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "active-home",
+      "message": "Fast movement (2.86 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "bubble",
+      "message": "Fast movement (2.86 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "bubble",
+      "message": "Fast movement (2.86 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "bubble",
+      "message": "Fast movement (2.86 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "bubble",
+      "message": "Fast movement (2.86 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "active-user",
+      "message": "Fast movement (1.93 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "active-user",
+      "message": "Fast movement (1.93 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "active-heart",
+      "message": "Fast movement (1.93 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "active-search",
+      "message": "Fast movement (1.02 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "active-search",
+      "message": "Fast movement (1.02 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    }
+  ],
+  "measured": {
+    "layers": 14,
+    "simultaneousStarts": [
+      {
+        "time": 0.9,
+        "layerIds": [
+          "bubble",
+          "active-home",
+          "active-bubble"
+        ]
+      }
+    ],
+    "timeToFirstMotion": 0.9
+  }
+}

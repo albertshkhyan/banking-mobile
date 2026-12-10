@@ -1,0 +1,55 @@
+# Element motions: logs in against the mock API (it accepts any credentials; these are throwaway
+# QA values), then exercises the home entrance, the balance reveal, the cards screen entrance, the
+# status toggle and the copy confirmation. Record the screen while it runs to review the motion.
+# Run: maestro test -e APP_ID=host.exp.Exponent -e URL=exp://localhost:8081 motion/qa/maestro/elements.yaml
+appId: ${APP_ID}
+env:
+  QA_EMAIL: motion-qa@example.test
+  QA_PASSWORD: motion-qa-pass-1
+---
+- stopApp
+- openLink: ${URL}
+# A stored session skips the welcome screen; log in only when it appears.
+- extendedWaitUntil:
+    visible: "Create Account|Recent Transactions"
+    timeout: 60000
+- runFlow:
+    when:
+      visible: "Create Account"
+    commands:
+      - tapOn: "Login"
+      - extendedWaitUntil:
+          visible: "your.email@example.com"
+          timeout: 10000
+      - tapOn: "your.email@example.com"
+      - inputText: ${QA_EMAIL}
+      - tapOn: "Enter your password"
+      - inputText: ${QA_PASSWORD}
+      - hideKeyboard
+      # Hiding the keyboard can submit the form on iOS; tap Login only if it is still there.
+      - tapOn:
+          text: "Login"
+          optional: true
+- extendedWaitUntil:
+    visible: "Recent Transactions"
+    timeout: 20000
+# Decline the iOS "Save Password?" sheet for the throwaway QA login.
+- tapOn:
+    text: "Not Now"
+    optional: true
+- waitForAnimationToEnd
+- tapOn: "Show balance"
+- waitForAnimationToEnd
+- tapOn: "Hide balance"
+- waitForAnimationToEnd
+- tapOn:
+    id: tab-cards
+- extendedWaitUntil:
+    visible: "Card Transactions"
+    timeout: 10000
+- waitForAnimationToEnd
+- tapOn: "Card active"
+- waitForAnimationToEnd
+- tapOn: "Card inactive"
+- tapOn: "Copy card number"
+- waitForAnimationToEnd

@@ -1,12 +1,15 @@
+import * as Haptics from 'expo-haptics';
 import { useEffect } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Platform, Pressable, StyleSheet } from 'react-native';
 import Animated, {
+  interpolateColor,
   useAnimatedStyle,
   useSharedValue,
-  withTiming,
+  withSpring,
 } from 'react-native-reanimated';
 
 import { useThemeColor } from '../../../shared/hooks/use-theme-color';
+import { MOTION } from '../../../shared/motion';
 
 const TRACK_WIDTH = 36;
 const TRACK_HEIGHT = 20;
@@ -30,6 +33,13 @@ export interface CardStatusToggleProps {
   accessibilityLabel?: string;
 }
 
+const STRETCH = MOTION.toggle.stretchDp;
+
+/**
+ * Switch following the "toggle" element motion (motion/elements): the thumb springs across in
+ * 300 ms, stretches 4 dp at mid-travel, and the track colour follows the same progress. With
+ * Reduce Motion on, the spring completes at once.
+ */
 export function CardStatusToggle({
   value,
   onValueChange,
@@ -39,23 +49,39 @@ export function CardStatusToggle({
   const position = useSharedValue(value ? 1 : 0);
 
   useEffect(() => {
-    position.value = withTiming(value ? 1 : 0, { duration: 200 });
+    position.value = withSpring(value ? 1 : 0, MOTION.toggle.spring);
   }, [value, position]);
 
   const trackStyle = useAnimatedStyle(
     () => ({
-      backgroundColor: position.value === 1 ? primary : TRACK_OFF_COLOR,
+      backgroundColor: interpolateColor(
+        Math.min(Math.max(position.value, 0), 1),
+        [0, 1],
+        [TRACK_OFF_COLOR, primary],
+      ),
     }),
     [primary]
   );
 
-  const thumbStyle = useAnimatedStyle(() => ({
-    transform: [{ translateX: position.value * THUMB_TRAVEL }],
-  }));
+  const thumbStyle = useAnimatedStyle(() => {
+    const p = Math.min(Math.max(position.value, 0), 1);
+    // Wider in the middle of the travel; the left edge shifts back by the same amount times p,
+    // so the thumb stays inside the track at both ends.
+    const extra = STRETCH * Math.sin(Math.PI * p);
+    return {
+      width: THUMB_SIZE + extra,
+      transform: [{ translateX: p * THUMB_TRAVEL - extra * p }],
+    };
+  });
+
+  const toggle = () => {
+    if (Platform.OS !== 'web') Haptics.selectionAsync().catch(() => undefined);
+    onValueChange(!value);
+  };
 
   return (
     <Pressable
-      onPress={() => onValueChange(!value)}
+      onPress={toggle}
       accessibilityRole="switch"
       accessibilityState={{ checked: value }}
       accessibilityLabel={accessibilityLabel}

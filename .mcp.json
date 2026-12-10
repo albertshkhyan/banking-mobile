@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "motion-graphics": {
+      "command": "node",
+      "args": [
+        "/Users/albert/motion-graphics-mcp/apps/mcp-server/dist/index.js",
+        "--root",
+        "/Users/albert/banking-mobile/motion"
+      ],
+      "env": { "MGM_LOG_LEVEL": "warn" }
+    },
+    "blender": {
+      "command": "uv",
+      "args": ["--directory", "/Users/albert/blender-mcp", "run", "blender-mcp"]
+    }
+  }
+}

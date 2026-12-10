@@ -1,0 +1,41 @@
+{
+  "recommendations": [
+    {
+      "principle": "timing",
+      "severity": "minor",
+      "layerId": "bank-icon",
+      "message": "A 33px move at 0.43s lasts only 33 ms and will read as a jump",
+      "suggestion": "Stretch the move to at least 150–250 ms."
+    },
+    {
+      "principle": "timing",
+      "severity": "minor",
+      "layerId": "bank-icon",
+      "message": "A 27px move at 0.73s lasts only 33 ms and will read as a jump",
+      "suggestion": "Stretch the move to at least 150–250 ms."
+    },
+    {
+      "principle": "staggering",
+      "severity": "minor",
+      "layerId": null,
+      "message": "5 layers start moving at 1.15s simultaneously (column-1, column-2, column-3, column-4, roof)",
+      "suggestion": "Offset their start times by 40–80 ms in order of importance (staging / visual hierarchy)."
+    }
+  ],
+  "measured": {
+    "layers": 12,
+    "simultaneousStarts": [
+      {
+        "time": 1.15,
+        "layerIds": [
+          "column-1",
+          "column-2",
+          "column-3",
+          "column-4",
+          "roof"
+        ]
+      }
+    ],
+    "timeToFirstMotion": 0.3
+  }
+}

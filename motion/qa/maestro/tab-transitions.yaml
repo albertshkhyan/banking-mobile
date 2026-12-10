@@ -1,0 +1,54 @@
+# Exercises every ordered pair of tabs (12 transitions), then rapid presses that interrupt the
+# running animation. Run after open-tabs.yaml, with the dev server on port 8081.
+#   maestro test motion/qa/maestro/tab-transitions.yaml
+# Tab ids come from the tab bar's testID: tab-<route name>.
+# APP_ID: host.exp.Exponent (iOS Expo Go) or host.exp.exponent (Android Expo Go).
+appId: ${APP_ID}
+---
+- extendedWaitUntil:
+    visible:
+      id: "tab-index"
+    timeout: 20000
+# Home ↔ each other tab (adjacent and non-adjacent)
+- tapOn: { id: "tab-accounts" }
+- waitForAnimationToEnd: { timeout: 1500 }
+- tapOn: { id: "tab-index" }
+- waitForAnimationToEnd: { timeout: 1500 }
+- tapOn: { id: "tab-cards" }
+- waitForAnimationToEnd: { timeout: 1500 }
+- tapOn: { id: "tab-index" }
+- waitForAnimationToEnd: { timeout: 1500 }
+- tapOn: { id: "tab-settings" }
+- waitForAnimationToEnd: { timeout: 1500 }
+- tapOn: { id: "tab-index" }
+- waitForAnimationToEnd: { timeout: 1500 }
+# Accounts ↔ Cards, Accounts ↔ Settings
+- tapOn: { id: "tab-accounts" }
+- waitForAnimationToEnd: { timeout: 1500 }
+- tapOn: { id: "tab-cards" }
+- waitForAnimationToEnd: { timeout: 1500 }
+- tapOn: { id: "tab-accounts" }
+- waitForAnimationToEnd: { timeout: 1500 }
+- tapOn: { id: "tab-settings" }
+- waitForAnimationToEnd: { timeout: 1500 }
+- tapOn: { id: "tab-accounts" }
+- waitForAnimationToEnd: { timeout: 1500 }
+# Cards ↔ Settings
+- tapOn: { id: "tab-cards" }
+- waitForAnimationToEnd: { timeout: 1500 }
+- tapOn: { id: "tab-settings" }
+- waitForAnimationToEnd: { timeout: 1500 }
+- tapOn: { id: "tab-cards" }
+- waitForAnimationToEnd: { timeout: 1500 }
+# Rapid, interrupting presses (no waits between them)
+- tapOn: { id: "tab-index" }
+- tapOn: { id: "tab-settings" }
+- tapOn: { id: "tab-accounts" }
+- tapOn: { id: "tab-cards" }
+- tapOn: { id: "tab-index" }
+- tapOn: { id: "tab-index" }
+- waitForAnimationToEnd: { timeout: 2000 }
+# Navigation state must match the last press
+- assertVisible:
+    id: "tab-index"
+    selected: true

@@ -2,6 +2,7 @@ import { Suspense, useEffect, useLayoutEffect, useRef, type ReactNode } from 're
 import { Platform } from 'react-native';
 import { type Group, MathUtils, PerspectiveCamera } from 'three';
 
+import { CardEnvironment, ENVIRONMENT_DIFFUSE } from './card-environment';
 import { CARD_WIDTH } from './card-layout';
 import { CardModel, type CardModelProps } from './card-model';
 import type { CardMotion } from './card-motion';
@@ -30,6 +31,15 @@ const REST_EPSILON = 5e-4;
 const RESUME_FRAME_TIME = 1 / 60;
 /** Longest step per frame: below 10 fps the animation slows down rather than jumping. */
 const MAX_FRAME_TIME = 0.1;
+
+/**
+ * Light levels, in physical units. Without the studio environment, ambient + key ≈ π shows the
+ * texture at its designed colours (a face turned to the viewer gets ≈ 1.04 × its base colour). The
+ * environment adds about ENVIRONMENT_DIFFUSE × base colour of its own, so the ambient light gives
+ * that much back: (0.525 − 0.26) × π ≈ 0.83.
+ */
+const AMBIENT = 1.65;
+const AMBIENT_WITH_ENVIRONMENT = AMBIENT - ENVIRONMENT_DIFFUSE * Math.PI;
 
 /** Places the camera so the card, at rest, spans `cardWidthPx` of the canvas width. */
 function CameraRig({ cardWidthPx }: { cardWidthPx: number }) {
@@ -110,7 +120,12 @@ function MotionRig({
     }
 
     const edgeOn = Math.abs(Math.sin(angle.value));
-    node.rotation.set(tilt.value + edgeOn * FLIP_TILT, angle.value, 0);
+    // The phone's own movement (DeviceTilt) adds a few degrees on top, already smoothed.
+    node.rotation.set(
+      tilt.value + edgeOn * FLIP_TILT + motion.deviceTiltX,
+      angle.value + motion.deviceTiltY,
+      0
+    );
     node.position.z = -edgeOn * FLIP_PUSH_BACK;
 
     resting.current = settled && !motion.dragging;
@@ -172,26 +187,38 @@ function PresentLastFrame() {
 
 export interface CardSceneProps extends CardModelProps {
   motion: CardMotion;
+  /** Studio reflections (see card-environment.tsx); off on GPUs that can't prefilter them. */
+  environment: boolean;
   reduceMotion: boolean;
   /** Card width at rest, in canvas pixels. */
   cardWidthPx: number;
   background: string;
 }
 
-export function CardScene({ motion, reduceMotion, cardWidthPx, background, ...model }: CardSceneProps) {
+export function CardScene({
+  motion,
+  reduceMotion,
+  cardWidthPx,
+  background,
+  environment,
+  ...model
+}: CardSceneProps) {
+  const lit = environment && !model.softwareRendered;
   return (
     <>
       {model.softwareRendered && <RenderOneFrameAtATime />}
       {Platform.OS === 'ios' && <PresentLastFrame />}
       <color attach="background" args={[background]} />
       <CameraRig cardWidthPx={cardWidthPx} />
-      {/* Intensities are in physical units: ambient + key ≈ π keeps the texture at its designed colours. */}
-      <ambientLight intensity={1.65} />
+      <ambientLight intensity={lit ? AMBIENT_WITH_ENVIRONMENT : AMBIENT} />
       <directionalLight position={[-2, 3, 5]} intensity={1.75} />
       <directionalLight position={[3, -1, 2]} intensity={0.35} />
+      {/* The studio map loads in the model's boundary: the card first shows (and reports ready)
+          with its reflections in place, never with the lowered ambient light and nothing to mirror. */}
       <Suspense fallback={null}>
+        {lit && <CardEnvironment />}
         <MotionRig motion={motion} reduceMotion={reduceMotion}>
-          <CardModel {...model} />
+          <CardModel {...model} environment={lit} />
         </MotionRig>
       </Suspense>
     </>

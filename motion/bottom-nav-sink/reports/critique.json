@@ -1,0 +1,25 @@
+{
+  "recommendations": [
+    {
+      "principle": "staggering",
+      "severity": "minor",
+      "layerId": null,
+      "message": "3 layers start moving at 0.12s simultaneously (circle, active-swap, active-circle)",
+      "suggestion": "Offset their start times by 40–80 ms in order of importance (staging / visual hierarchy)."
+    }
+  ],
+  "measured": {
+    "layers": 22,
+    "simultaneousStarts": [
+      {
+        "time": 0.11666666666666667,
+        "layerIds": [
+          "circle",
+          "active-swap",
+          "active-circle"
+        ]
+      }
+    ],
+    "timeToFirstMotion": 0.11666666666666667
+  }
+}
