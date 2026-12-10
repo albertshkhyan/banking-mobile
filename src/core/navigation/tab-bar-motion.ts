@@ -14,7 +14,7 @@
  * | bar icon, old tab     | fades in 0.12 → 0.36 s (as the circle goes)     | `barIconIn*`                        |
  * | bar icon, new tab     | fades out 0.26 → 0.08 s before arrival          | `barIconOut*`                       |
  * | cutout stretch        | (app only) leading shoulder +12 dp on long jumps | `stretch*`, `stretchDp(distance)`   |
- * | active icon drawn     | (app only) brush strokes from halfway up, 230 ms | `brushStartSink`, tab-icon-drawings.ts |
+ * | active icon drawn     | (app only) 60 ms after the circle settles, 550 ms | `brush*`, tab-icon-drawings.ts     |
  *
  * The circle's tab changes only while it is out of sight under the bar, so its icon simply
  * follows the tab it sits at. Every track is its own animation from its current value, so a
@@ -64,10 +64,13 @@ export const MOTION = {
   /** The new tab's bar icon clears before the circle rises: lead before arrival and fade (ms). */
   barIconOutLeadMs: 260,
   barIconOutMs: 180,
-  /** The active icon starts drawing itself on the first frame the rising circle is this far up
-   *  (sink amount: 1 sunk, 0 up), so halfway. Its strokes and the drawing window are generated
-   *  (BRUSH in tab-icon-drawings.ts). App only: the design loop shows its icons whole. */
-  brushStartSink: 0.5,
+  /** The active icon draws itself `brushDelayMs` after its circle settles: back within
+   *  `brushSettledSink` of rest (about 0.4 dp) and moving less than `brushSettledStep` a frame.
+   *  Its strokes and timing are generated (BRUSH in tab-icon-drawings.ts: 550 ms of drawing,
+   *  then the finished glyph fades in). App only: the design loop shows its icons whole. */
+  brushDelayMs: 60,
+  brushSettledSink: 0.01,
+  brushSettledStep: 0.002,
   /** On a jump of more than one slot the cutout's leading shoulder reaches further in the
    *  direction of travel: up to `stretchMaxDp` from three slots, eased in over this share of the
    *  travel, and back to the resting curve over `stretchOutMs` as the circle rises. */

@@ -103,50 +103,59 @@ pill, so the pill's own surface hides it as it sinks; it shows wherever the cuto
 | Bar icon of the new tab | fades out 0.26 → 0.08 s before arrival | same |
 
 **Brush-drawn selection (app only).** A tab change reads as one gesture: the cutout travels, the
-circle rises, and the icon draws itself inside it with a brush, then fills in. The finished icon is
-the Ionicons glyph at the same size and position (measured within 0.2 px of the font icon on both
-platforms). The design loop shows its icons whole; this lives only in the app.
+circle rises and settles, and then the icon draws itself inside it with a brush and fills in. The
+finished icon is the Ionicons glyph at the same size and position (measured within 0.2 px of the
+font icon on both platforms). The design loop shows its icons whole; this lives only in the app.
 
 ![Brush drawing on iOS, Home → Accounts, 60 fps](qa/evidence/ios-brush-reveal-60fps.png)
+
+[Cards → Accounts on Android at normal speed](qa/evidence/android-accounts-brush-realtime.gif)
 
 - **Gestures.** [`scripts/tab-icon-strokes.mjs`](scripts/tab-icon-strokes.mjs) reads the glyphs
   from `Ionicons.ttf` (opentype.js from the motion-graphics-mcp checkout, like `build.mjs`) and
   writes [`src/core/navigation/tab-icon-drawings.ts`](../src/core/navigation/tab-icon-drawings.ts).
-  Each outline is one continuous gesture:
-  - Accounts: the wallet's outer shape from the top-left corner (down, along the bottom, up the
-    right, into and out of the slot, over the flap), then a short stroke for the clasp as the
-    outline closes.
-  - Home: the roof from the left eave over the peak and chimney and back along the underside, then
-    the walls from the gable through the doorway, 45 ms later.
-  - Cards: the top band, the body 45 ms later, and the chip as the body closes.
-  - Settings: the gear tooth by tooth from the top, then the ring and the hub.
+  Strokes run one after another, with a short lift between them. The longest stroke gets the
+  largest share of the 550 ms:
+
+  | Tab | Strokes (start + duration) |
+  | --- | --- |
+  | Accounts | outer contour from the top-left corner (down, along the bottom, up the right, into and out of the slot, over the flap) 0 + 400 ms; lift 40 ms; clasp 440 + 110 ms |
+  | Home | roof from the left eave over the peak and chimney 0 + 220 ms; lift 40 ms; walls from the gable through the doorway 260 + 290 ms |
+  | Cards | top band 0 + 150 ms; body 180 + 260 ms; chip 470 + 80 ms (30 ms lifts) |
+  | Settings | gear tooth by tooth from the top 0 + 340 ms; ring 380 + 80 ms; hub 490 + 60 ms |
+
 - **Brush.** Each stroke is a filled, tapered shape along its centreline: 30 % of full width where
   the brush touches down, swelling over 60 units to a slightly wider middle, thinning to 25 % over
   the last 80 units as it lifts. It is revealed by a mask, its centreline stroked a little wider
-  than the brush, with `strokeDashoffset` running from the length to 0. A dot at the head, as wide
-  as the brush there, is the tip the eye follows. All of it is clipped to the glyph, so the drawing
-  never leaves the icon's silhouette.
-- **Speed.** Each stroke speeds up out of its start, runs fastest along straight stretches and slows
-  where the outline bends (turn angle per unit length, smoothed over about 20 units). The generator
-  stores the drawn share at 13 evenly spaced times; the app interpolates it.
-- **Timing.** The drawing starts on the first frame the rising circle is halfway up
-  (`MOTION.brushStartSink`, 0.5), read from the circle's live position, so it holds for any jump
-  length and after interruptions. It runs for 230 ms: strokes land 15 ms before the end, and the
-  fill floods in over the last 60 ms, which ends as the circle settles from its spring. Then the
-  strokes go, so the icon at rest is exactly the glyph, crisp at 24 dp.
+  than the brush, with `strokeDashoffset` running from the length to 0, and clipped to the glyph so
+  the drawing never leaves the icon's silhouette. A dot at the head, as wide as the brush there, is
+  the tip the eye follows; it sits outside the clip so it stays round on thin parts of the outline.
+- **Speed.** Near-linear, so the drawing is easy to follow: each stroke eases in and out a little
+  (from 75 % and down to 85 % of its cruising speed) and slows only gently where the outline bends
+  (turn angle per unit length, smoothed over about 20 units). The generator stores the drawn share
+  at 17 evenly spaced times; the app interpolates it.
+- **Timing.** The drawing has its own animation, separate from the cutout and the circle. It waits
+  until the risen circle has settled at the destination (its sink value within 0.01 of rest and
+  moving less than 0.002 a frame, read from the live position so it holds for any jump length),
+  then starts 60 ms later (`MOTION.brushDelayMs`). The strokes take 550 ms and the fill floods in
+  over the next 90 ms; until then the finished glyph stays hidden. Then the strokes go, so the icon
+  at rest is exactly the glyph, crisp at 24 dp. On Android the circle settles about 235 ms after it
+  starts rising, so the icon is whole about 0.95 s after it rises.
 - **Cutout stretch.** On a jump of more than one slot the cutout's leading shoulder reaches further
   in the direction of travel: 6 dp for two slots, 12 dp from three (`stretchDp`), eased in over the
   first 45 % of the travel. It returns to its resting curve over 220 ms as the circle rises.
 - **Interruptions.** Only the destination icon draws; bar icons never do, including the tabs the
-  cutout sweeps across. A new press redirects everything to the latest tab. An icon whose drawing
-  was cut short shows whole as its circle sinks, and the new tab draws from the beginning. With
-  Reduce Motion on, the finished icon shows at once and the cutout does not stretch.
+  cutout sweeps across. A new press cancels any pending delay or unfinished drawing: the icon it
+  belonged to shows whole as its circle sinks, and the latest tab draws from the beginning once its
+  circle settles. Navigation itself is never held back. With Reduce Motion on, the finished icon
+  shows at once and the cutout does not stretch.
 - **Rebuild.** `node motion/scripts/tab-icon-strokes.mjs --preview` regenerates the data and writes
   [`qa/brush/stroke-order.png`](qa/brush/stroke-order.png) (each stroke's brush shape and
   centreline, with dots at equal time steps, closer together where the brush slows),
-  [`qa/brush/reveal-frames.png`](qa/brush/reveal-frames.png) (every icon every 20 ms) and
-  [`qa/brush/wallet-frames.png`](qa/brush/wallet-frames.png) (the wallet every 10 ms), all drawn
-  with the app's mask technique. A tab whose icon has no drawing shows its plain icon.
+  [`qa/brush/reveal-frames.png`](qa/brush/reveal-frames.png) (every icon every 50 ms) and
+  [`qa/brush/wallet-frames.png`](qa/brush/wallet-frames.png) (the wallet every 25 ms), all drawn
+  with the app's mask technique. The generator checks that every icon's strokes add up to the same
+  550 ms. A tab whose icon has no drawing shows its plain icon.
 
 Every track is its own animation that starts from its current value, so a press that lands
 mid-transition carries on from wherever things are: the cutout turns around, a sink under way keeps

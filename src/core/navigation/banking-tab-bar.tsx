@@ -81,8 +81,9 @@ export function BankingTabBar({ state, descriptors, navigation }: BottomTabBarPr
   /** When the sink in progress ends (Date.now() ms); 0 when the circle is not sinking. */
   const sinkEndsAt = useRef(0);
   /** Brush reveal: the tab whose active icon is being drawn (-1: none, every icon whole), how far
-   *  into the drawing it is (ms, 0 → BRUSH.totalMs), and whether it waits for the circle (1) to
-   *  come halfway up before it starts. */
+   *  into it it is (ms, 0 → BRUSH.totalMs, its own animation, so it runs on after the cutout has
+   *  arrived), and what it waits for: 1 the circle rising at the new tab, 2 the circle settling,
+   *  0 nothing (running or done). */
   const brushAt = useSharedValue(-1);
   const brush = useSharedValue<number>(BRUSH.totalMs);
   const brushArmed = useSharedValue(0);
@@ -159,8 +160,8 @@ export function BankingTabBar({ state, descriptors, navigation }: BottomTabBarPr
         withTiming(0, { duration: MOTION.stretchOutMs, easing: EASE_OUT_CUBIC }),
       ),
     );
-    // Only the new tab's icon draws, from the start, once its circle is halfway up (see the
-    // reaction below). This cancels a drawing still running for an earlier tab: that icon shows
+    // Only the new tab's icon draws, from the start, once its circle has settled (see the reaction
+    // below). This cancels a pending or unfinished drawing for an earlier tab: that icon shows
     // whole again, as brushAt no longer points at it.
     cancelAnimation(brush);
     brushAt.value = activeIndex;
@@ -181,18 +182,25 @@ export function BankingTabBar({ state, descriptors, navigation }: BottomTabBarPr
     travel,
   ]);
 
-  // Start the drawing from the circle's actual rise: the first frame it is halfway up at the new
-  // tab. Reading the live value keeps it in step for any jump length and after interruptions.
+  // Start the drawing from the circle's actual motion: once it is rising at the new tab, wait for
+  // it to settle (back at rest and barely moving, which the spring reaches well before its own
+  // completion), then draw after a short beat. Reading the live value keeps this in step for any
+  // jump length and after interruptions.
   useAnimatedReaction(
     () => sink.value,
     (s, previous) => {
-      if (brushArmed.value !== 1 || previous === null) return;
-      if (s < previous && s <= MOTION.brushStartSink && circleAt.value === brushAt.value) {
+      if (brushArmed.value === 0 || previous === null) return;
+      if (circleAt.value !== brushAt.value) return;
+      if (brushArmed.value === 1) {
+        if (s < previous && s <= 0.5) brushArmed.value = 2;
+        return;
+      }
+      if (Math.abs(s) <= MOTION.brushSettledSink && Math.abs(s - previous) <= MOTION.brushSettledStep) {
         brushArmed.value = 0;
-        brush.value = withTiming(BRUSH.totalMs, {
-          duration: BRUSH.totalMs,
-          easing: Easing.linear,
-        });
+        brush.value = withDelay(
+          MOTION.brushDelayMs,
+          withTiming(BRUSH.totalMs, { duration: BRUSH.totalMs, easing: Easing.linear }),
+        );
       }
     },
   );
@@ -491,10 +499,11 @@ function strokeShare(
 /**
  * The glyph drawn by hand. Each stroke is a tapered brush shape laid along the outline, revealed
  * through a mask: its centreline stroked wide, with strokeDashoffset running from the length to
- * 0. A dot at the head, as wide as the brush there, is the tip the eye follows. Everything is
- * clipped to the glyph, so the drawing never leaves its silhouette; the glyph's fill floods in at
- * the end and the strokes go, so the finished icon is exactly the glyph, crisp at 24 dp and where
- * the Ionicons one was (same box, shifted to the font's line ascender).
+ * 0. The strokes are clipped to the glyph, so the line never leaves its silhouette; a round dot at
+ * the head, as wide as the brush there and not clipped, is the tip the eye follows. The finished
+ * glyph stays hidden until the strokes are done, then fades in and the strokes go, so the icon at
+ * rest is exactly the glyph, crisp at 24 dp and where the Ionicons one was (same box, shifted to
+ * the font's line ascender).
  */
 function BrushIcon({ drawing, index, brushAt, brush, idPrefix, color }: BrushIconProps) {
   const fillProps = useAnimatedProps(() => {
@@ -540,6 +549,16 @@ function BrushIcon({ drawing, index, brushAt, brush, idPrefix, color }: BrushIco
           />
         ))}
       </G>
+      {drawing.strokes.map((stroke, i) => (
+        <BrushTip
+          key={i}
+          stroke={stroke}
+          index={index}
+          brushAt={brushAt}
+          brush={brush}
+          color={color}
+        />
+      ))}
       <AnimatedPath d={drawing.glyph} fill={color} animatedProps={fillProps} />
     </Svg>
   );
@@ -572,7 +591,7 @@ function BrushMaskPath({ stroke, index, brushAt, brush }: BrushStrokeProps) {
   );
 }
 
-/** The stroke's tapered brush shape (through its mask) and the brush tip at its head. */
+/** The stroke's tapered brush shape, through its mask. */
 function BrushStrokeShape({
   stroke,
   maskId,
@@ -581,13 +600,26 @@ function BrushStrokeShape({
   brush,
   color,
 }: BrushStrokeProps & { maskId: string; color: string }) {
-  const { length, startMs, durationMs, ease, tip } = stroke;
+  const { startMs, durationMs, ease } = stroke;
   const shapeProps = useAnimatedProps(() => {
     const ms = revealMs(index, brushAt, brush);
     const drawn = strokeShare(ms, startMs, durationMs, ease);
     // Nothing before the brush touches down, and gone once the fill is whole.
     return { opacity: drawn > 0 && ms < BRUSH.totalMs ? 1 : 0 };
   });
+  return (
+    <AnimatedPath
+      d={stroke.shape}
+      fill={color}
+      mask={`url(#${maskId})`}
+      animatedProps={shapeProps}
+    />
+  );
+}
+
+/** The brush tip: a round dot at the stroke's head while it is being drawn. */
+function BrushTip({ stroke, index, brushAt, brush, color }: BrushStrokeProps & { color: string }) {
+  const { length, startMs, durationMs, ease, tip } = stroke;
   const tipProps = useAnimatedProps(() => {
     const ms = revealMs(index, brushAt, brush);
     const drawn = strokeShare(ms, startMs, durationMs, ease);
@@ -604,17 +636,7 @@ function BrushStrokeShape({
       opacity: drawn > 0 && drawn < 1 && ms < BRUSH.totalMs ? 1 : 0,
     };
   });
-  return (
-    <>
-      <AnimatedPath
-        d={stroke.shape}
-        fill={color}
-        mask={`url(#${maskId})`}
-        animatedProps={shapeProps}
-      />
-      <AnimatedCircle fill={color} animatedProps={tipProps} />
-    </>
-  );
+  return <AnimatedCircle fill={color} animatedProps={tipProps} />;
 }
 
 const styles = StyleSheet.create({
