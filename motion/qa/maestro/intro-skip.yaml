@@ -1,0 +1,17 @@
+# Cold-start intro: it appears, a tap skips it, and the first screen is usable.
+# Run: maestro test -e APP_ID=host.exp.Exponent -e URL=exp://localhost:8081 motion/qa/maestro/intro-skip.yaml
+appId: ${APP_ID}
+---
+- stopApp
+- openLink: ${URL}
+- extendedWaitUntil:
+    visible:
+      id: intro-overlay
+    timeout: 30000
+- tapOn:
+    id: intro-overlay
+- extendedWaitUntil:
+    notVisible:
+      id: intro-overlay
+    timeout: 2000
+- assertVisible: "Login"

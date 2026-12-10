@@ -1,0 +1,1780 @@
+{
+  "specVersion": "1.2.0",
+  "id": "element-motions",
+  "name": "Element motions",
+  "description": "Shared element motions for banking-mobile: reveal (entrance stagger), press, toggle, value reveal and confirm. Source of truth for src/shared/motion/motion-tokens.ts.",
+  "createdAt": "2026-12-10T18:04:25.941Z",
+  "updatedAt": "2026-12-10T18:04:26.019Z",
+  "revision": 59,
+  "settings": {
+    "defaultRenderer": "svg-raster"
+  },
+  "compositions": [
+    {
+      "id": "main",
+      "name": "Main",
+      "width": 780,
+      "height": 1688,
+      "fps": 60,
+      "duration": 5.1,
+      "background": "#F9FAFB",
+      "layers": [
+        {
+          "id": "label-reveal-16-dp-rise-420-ms-60-ms-sta",
+          "name": "Label: REVEAL · 16 dp rise · 420 ms · 60 ms stagger",
+          "visible": true,
+          "parentId": null,
+          "inPoint": 0,
+          "outPoint": null,
+          "transform": {
+            "position": [
+              390,
+              80
+            ],
+            "anchor": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          },
+          "opacity": 1,
+          "blendMode": "normal",
+          "effects": [],
+          "mask": null,
+          "motionPath": null,
+          "tracks": {},
+          "motionBlur": true,
+          "tags": [],
+          "metadata": {},
+          "type": "text",
+          "text": {
+            "content": "REVEAL · 16 dp rise · 420 ms · 60 ms stagger",
+            "fontFamily": "Poppins",
+            "fontWeight": 600,
+            "fontSize": 24,
+            "lineHeight": 1.15,
+            "letterSpacing": 0,
+            "align": "center",
+            "maxWidth": null
+          },
+          "fill": "#4B5563",
+          "stroke": null,
+          "animators": []
+        },
+        {
+          "id": "reveal-1",
+          "name": "Reveal 1",
+          "visible": true,
+          "parentId": null,
+          "inPoint": 0,
+          "outPoint": null,
+          "transform": {
+            "position": [
+              390,
+              184
+            ],
+            "anchor": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          },
+          "opacity": 0,
+          "blendMode": "normal",
+          "effects": [],
+          "mask": null,
+          "motionPath": null,
+          "tracks": {
+            "opacity": {
+              "keyframes": [
+                {
+                  "id": "k300",
+                  "time": 0.3,
+                  "value": 0,
+                  "easing": "easeOutCubic"
+                },
+                {
+                  "id": "k720",
+                  "time": 0.72,
+                  "value": 1,
+                  "easing": "linear"
+                }
+              ],
+              "loop": "none",
+              "modifiers": []
+            },
+            "transform.position": {
+              "keyframes": [
+                {
+                  "id": "k300",
+                  "time": 0.3,
+                  "value": [
+                    390,
+                    216
+                  ],
+                  "easing": "easeOutCubic"
+                },
+                {
+                  "id": "k720",
+                  "time": 0.72,
+                  "value": [
+                    390,
+                    184
+                  ],
+                  "easing": "linear"
+                }
+              ],
+              "loop": "none",
+              "modifiers": []
+            }
+          },
+          "motionBlur": true,
+          "tags": [],
+          "metadata": {},
+          "type": "shape",
+          "shape": {
+            "kind": "rect",
+            "width": 684,
+            "height": 128,
+            "cornerRadius": 32
+          },
+          "fill": "#FFFFFF",
+          "fillRule": "nonzero",
+          "stroke": {
+            "paint": "#E5E7EB",
+            "width": 2,
+            "lineCap": "round",
+            "lineJoin": "round",
+            "trimStart": 0,
+            "trimEnd": 1
+          }
+        },
+        {
+          "id": "reveal-2",
+          "name": "Reveal 2",
+          "visible": true,
+          "parentId": null,
+          "inPoint": 0,
+          "outPoint": null,
+          "transform": {
+            "position": [
+              390,
+              336
+            ],
+            "anchor": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          },
+          "opacity": 0,
+          "blendMode": "normal",
+          "effects": [],
+          "mask": null,
+          "motionPath": null,
+          "tracks": {
+            "opacity": {
+              "keyframes": [
+                {
+                  "id": "k360",
+                  "time": 0.36,
+                  "value": 0,
+                  "easing": "easeOutCubic"
+                },
+                {
+                  "id": "k780",
+                  "time": 0.78,
+                  "value": 1,
+                  "easing": "linear"
+                }
+              ],
+              "loop": "none",
+              "modifiers": []
+            },
+            "transform.position": {
+              "keyframes": [
+                {
+                  "id": "k360",
+                  "time": 0.36,
+                  "value": [
+                    390,
+                    368
+                  ],
+                  "easing": "easeOutCubic"
+                },
+                {
+                  "id": "k780",
+                  "time": 0.78,
+                  "value": [
+                    390,
+                    336
+                  ],
+                  "easing": "linear"
+                }
+              ],
+              "loop": "none",
+              "modifiers": []
+            }
+          },
+          "motionBlur": true,
+          "tags": [],
+          "metadata": {},
+          "type": "shape",
+          "shape": {
+            "kind": "rect",
+            "width": 684,
+            "height": 128,
+            "cornerRadius": 32
+          },
+          "fill": "#FFFFFF",
+          "fillRule": "nonzero",
+          "stroke": {
+            "paint": "#E5E7EB",
+            "width": 2,
+            "lineCap": "round",
+            "lineJoin": "round",
+            "trimStart": 0,
+            "trimEnd": 1
+          }
+        },
+        {
+          "id": "reveal-3",
+          "name": "Reveal 3",
+          "visible": true,
+          "parentId": null,
+          "inPoint": 0,
+          "outPoint": null,
+          "transform": {
+            "position": [
+              390,
+              488
+            ],
+            "anchor": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          },
+          "opacity": 0,
+          "blendMode": "normal",
+          "effects": [],
+          "mask": null,
+          "motionPath": null,
+          "tracks": {
+            "opacity": {
+              "keyframes": [
+                {
+                  "id": "k420",
+                  "time": 0.42,
+                  "value": 0,
+                  "easing": "easeOutCubic"
+                },
+                {
+                  "id": "k840",
+                  "time": 0.84,
+                  "value": 1,
+                  "easing": "linear"
+                }
+              ],
+              "loop": "none",
+              "modifiers": []
+            },
+            "transform.position": {
+              "keyframes": [
+                {
+                  "id": "k420",
+                  "time": 0.42,
+                  "value": [
+                    390,
+                    520
+                  ],
+                  "easing": "easeOutCubic"
+                },
+                {
+                  "id": "k840",
+                  "time": 0.84,
+                  "value": [
+                    390,
+                    488
+                  ],
+                  "easing": "linear"
+                }
+              ],
+              "loop": "none",
+              "modifiers": []
+            }
+          },
+          "motionBlur": true,
+          "tags": [],
+          "metadata": {},
+          "type": "shape",
+          "shape": {
+            "kind": "rect",
+            "width": 684,
+            "height": 128,
+            "cornerRadius": 32
+          },
+          "fill": "#FFFFFF",
+          "fillRule": "nonzero",
+          "stroke": {
+            "paint": "#E5E7EB",
+            "width": 2,
+            "lineCap": "round",
+            "lineJoin": "round",
+            "trimStart": 0,
+            "trimEnd": 1
+          }
+        },
+        {
+          "id": "label-press-0-97-in-90-ms-spring-back-30",
+          "name": "Label: PRESS · 0.97 in 90 ms · spring back 300 ms",
+          "visible": true,
+          "parentId": null,
+          "inPoint": 0,
+          "outPoint": null,
+          "transform": {
+            "position": [
+              390,
+              660
+            ],
+            "anchor": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          },
+          "opacity": 1,
+          "blendMode": "normal",
+          "effects": [],
+          "mask": null,
+          "motionPath": null,
+          "tracks": {},
+          "motionBlur": true,
+          "tags": [],
+          "metadata": {},
+          "type": "text",
+          "text": {
+            "content": "PRESS · 0.97 in 90 ms · spring back 300 ms",
+            "fontFamily": "Poppins",
+            "fontWeight": 600,
+            "fontSize": 24,
+            "lineHeight": 1.15,
+            "letterSpacing": 0,
+            "align": "center",
+            "maxWidth": null
+          },
+          "fill": "#4B5563",
+          "stroke": null,
+          "animators": []
+        },
+        {
+          "id": "button",
+          "name": "Button",
+          "visible": true,
+          "parentId": null,
+          "inPoint": 0,
+          "outPoint": null,
+          "transform": {
+            "position": [
+              390,
+              760
+            ],
+            "anchor": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          },
+          "opacity": 1,
+          "blendMode": "normal",
+          "effects": [],
+          "mask": null,
+          "motionPath": null,
+          "tracks": {
+            "transform.scale": {
+              "keyframes": [
+                {
+                  "id": "k1000",
+                  "time": 1,
+                  "value": [
+                    1,
+                    1
+                  ],
+                  "easing": "easeOutQuad"
+                },
+                {
+                  "id": "k1090",
+                  "time": 1.09,
+                  "value": [
+                    0.97,
+                    0.97
+                  ],
+                  "easing": "hold"
+                },
+                {
+                  "id": "k1250",
+                  "time": 1.25,
+                  "value": [
+                    0.97,
+                    0.97
+                  ],
+                  "easing": "easeOutBack"
+                },
+                {
+                  "id": "k1550",
+                  "time": 1.55,
+                  "value": [
+                    1,
+                    1
+                  ],
+                  "easing": "linear"
+                }
+              ],
+              "loop": "none",
+              "modifiers": []
+            }
+          },
+          "motionBlur": true,
+          "tags": [],
+          "metadata": {},
+          "type": "shape",
+          "shape": {
+            "kind": "rect",
+            "width": 684,
+            "height": 104,
+            "cornerRadius": 32
+          },
+          "fill": "#1E3A5F",
+          "fillRule": "nonzero",
+          "stroke": null
+        },
+        {
+          "id": "label-toggle-300-ms-spring-4-dp-stretch",
+          "name": "Label: TOGGLE · 300 ms spring · 4 dp stretch",
+          "visible": true,
+          "parentId": null,
+          "inPoint": 0,
+          "outPoint": null,
+          "transform": {
+            "position": [
+              390,
+              900
+            ],
+            "anchor": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          },
+          "opacity": 1,
+          "blendMode": "normal",
+          "effects": [],
+          "mask": null,
+          "motionPath": null,
+          "tracks": {},
+          "motionBlur": true,
+          "tags": [],
+          "metadata": {},
+          "type": "text",
+          "text": {
+            "content": "TOGGLE · 300 ms spring · 4 dp stretch",
+            "fontFamily": "Poppins",
+            "fontWeight": 600,
+            "fontSize": 24,
+            "lineHeight": 1.15,
+            "letterSpacing": 0,
+            "align": "center",
+            "maxWidth": null
+          },
+          "fill": "#4B5563",
+          "stroke": null,
+          "animators": []
+        },
+        {
+          "id": "toggle-track",
+          "name": "Toggle track",
+          "visible": true,
+          "parentId": null,
+          "inPoint": 0,
+          "outPoint": null,
+          "transform": {
+            "position": [
+              390,
+              1020
+            ],
+            "anchor": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          },
+          "opacity": 1,
+          "blendMode": "normal",
+          "effects": [],
+          "mask": null,
+          "motionPath": null,
+          "tracks": {
+            "fill": {
+              "keyframes": [
+                {
+                  "id": "k1700",
+                  "time": 1.7,
+                  "value": "#E0E0E0",
+                  "easing": "easeOutCubic"
+                },
+                {
+                  "id": "k2000",
+                  "time": 2,
+                  "value": "#1E3A5F",
+                  "easing": "linear"
+                }
+              ],
+              "loop": "none",
+              "modifiers": []
+            }
+          },
+          "motionBlur": true,
+          "tags": [],
+          "metadata": {},
+          "type": "shape",
+          "shape": {
+            "kind": "rect",
+            "width": 216,
+            "height": 120,
+            "cornerRadius": 60
+          },
+          "fill": "#E0E0E0",
+          "fillRule": "nonzero",
+          "stroke": null
+        },
+        {
+          "id": "toggle-thumb",
+          "name": "Toggle thumb",
+          "visible": true,
+          "parentId": null,
+          "inPoint": 0,
+          "outPoint": null,
+          "transform": {
+            "position": [
+              342,
+              1020
+            ],
+            "anchor": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          },
+          "opacity": 1,
+          "blendMode": "normal",
+          "effects": [],
+          "mask": null,
+          "motionPath": null,
+          "tracks": {
+            "transform.position": {
+              "keyframes": [
+                {
+                  "id": "k1700",
+                  "time": 1.7,
+                  "value": [
+                    342,
+                    1020
+                  ],
+                  "easing": "easeOutBack"
+                },
+                {
+                  "id": "k2000",
+                  "time": 2,
+                  "value": [
+                    438,
+                    1020
+                  ],
+                  "easing": "linear"
+                }
+              ],
+              "loop": "none",
+              "modifiers": []
+            },
+            "shape.width": {
+              "keyframes": [
+                {
+                  "id": "k1700",
+                  "time": 1.7,
+                  "value": 96,
+                  "easing": "easeOutSine"
+                },
+                {
+                  "id": "k1835",
+                  "time": 1.835,
+                  "value": 120,
+                  "easing": "easeInOutSine"
+                },
+                {
+                  "id": "k2000",
+                  "time": 2,
+                  "value": 96,
+                  "easing": "linear"
+                }
+              ],
+              "loop": "none",
+              "modifiers": []
+            }
+          },
+          "motionBlur": true,
+          "tags": [],
+          "metadata": {},
+          "type": "shape",
+          "shape": {
+            "kind": "rect",
+            "width": 96,
+            "height": 96,
+            "cornerRadius": 48
+          },
+          "fill": "#FFFFFF",
+          "fillRule": "nonzero",
+          "stroke": null
+        },
+        {
+          "id": "label-value-dots-out-150-ms-rise-6-dp-70",
+          "name": "Label: VALUE · dots out 150 ms · rise 6 dp, 700 ms",
+          "visible": true,
+          "parentId": null,
+          "inPoint": 0,
+          "outPoint": null,
+          "transform": {
+            "position": [
+              390,
+              1180
+            ],
+            "anchor": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          },
+          "opacity": 1,
+          "blendMode": "normal",
+          "effects": [],
+          "mask": null,
+          "motionPath": null,
+          "tracks": {},
+          "motionBlur": true,
+          "tags": [],
+          "metadata": {},
+          "type": "text",
+          "text": {
+            "content": "VALUE · dots out 150 ms · rise 6 dp, 700 ms",
+            "fontFamily": "Poppins",
+            "fontWeight": 600,
+            "fontSize": 24,
+            "lineHeight": 1.15,
+            "letterSpacing": 0,
+            "align": "center",
+            "maxWidth": null
+          },
+          "fill": "#4B5563",
+          "stroke": null,
+          "animators": []
+        },
+        {
+          "id": "balance-card",
+          "name": "Balance card",
+          "visible": true,
+          "parentId": null,
+          "inPoint": 0,
+          "outPoint": null,
+          "transform": {
+            "position": [
+              390,
+              1340
+            ],
+            "anchor": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          },
+          "opacity": 1,
+          "blendMode": "normal",
+          "effects": [],
+          "mask": null,
+          "motionPath": null,
+          "tracks": {},
+          "motionBlur": true,
+          "tags": [],
+          "metadata": {},
+          "type": "shape",
+          "shape": {
+            "kind": "rect",
+            "width": 684,
+            "height": 220,
+            "cornerRadius": 48
+          },
+          "fill": {
+            "type": "linearGradient",
+            "from": [
+              0,
+              -110
+            ],
+            "to": [
+              0,
+              110
+            ],
+            "stops": [
+              {
+                "offset": 0,
+                "color": "#1A3C8B"
+              },
+              {
+                "offset": 1,
+                "color": "#0E7490"
+              }
+            ]
+          },
+          "fillRule": "nonzero",
+          "stroke": null
+        },
+        {
+          "id": "mask-dot-1",
+          "name": "Mask dot 1",
+          "visible": true,
+          "parentId": null,
+          "inPoint": 0,
+          "outPoint": null,
+          "transform": {
+            "position": [
+              106,
+              1340
+            ],
+            "anchor": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          },
+          "opacity": 1,
+          "blendMode": "normal",
+          "effects": [],
+          "mask": null,
+          "motionPath": null,
+          "tracks": {
+            "transform.scale": {
+              "keyframes": [
+                {
+                  "id": "k2200",
+                  "time": 2.2,
+                  "value": [
+                    1,
+                    1
+                  ],
+                  "easing": "easeInCubic"
+                },
+                {
+                  "id": "k2350",
+                  "time": 2.35,
+                  "value": [
+                    0.2,
+                    0.2
+                  ],
+                  "easing": "linear"
+                }
+              ],
+              "loop": "none",
+              "modifiers": []
+            },
+            "opacity": {
+              "keyframes": [
+                {
+                  "id": "k2200",
+                  "time": 2.2,
+                  "value": 1,
+                  "easing": "easeInCubic"
+                },
+                {
+                  "id": "k2350",
+                  "time": 2.35,
+                  "value": 0,
+                  "easing": "linear"
+                }
+              ],
+              "loop": "none",
+              "modifiers": []
+            }
+          },
+          "motionBlur": true,
+          "tags": [],
+          "metadata": {},
+          "type": "shape",
+          "shape": {
+            "kind": "ellipse",
+            "width": 20,
+            "height": 20
+          },
+          "fill": "#FFFFFF",
+          "fillRule": "nonzero",
+          "stroke": null
+        },
+        {
+          "id": "mask-dot-2",
+          "name": "Mask dot 2",
+          "visible": true,
+          "parentId": null,
+          "inPoint": 0,
+          "outPoint": null,
+          "transform": {
+            "position": [
+              142,
+              1340
+            ],
+            "anchor": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          },
+          "opacity": 1,
+          "blendMode": "normal",
+          "effects": [],
+          "mask": null,
+          "motionPath": null,
+          "tracks": {
+            "transform.scale": {
+              "keyframes": [
+                {
+                  "id": "k2200",
+                  "time": 2.2,
+                  "value": [
+                    1,
+                    1
+                  ],
+                  "easing": "easeInCubic"
+                },
+                {
+                  "id": "k2350",
+                  "time": 2.35,
+                  "value": [
+                    0.2,
+                    0.2
+                  ],
+                  "easing": "linear"
+                }
+              ],
+              "loop": "none",
+              "modifiers": []
+            },
+            "opacity": {
+              "keyframes": [
+                {
+                  "id": "k2200",
+                  "time": 2.2,
+                  "value": 1,
+                  "easing": "easeInCubic"
+                },
+                {
+                  "id": "k2350",
+                  "time": 2.35,
+                  "value": 0,
+                  "easing": "linear"
+                }
+              ],
+              "loop": "none",
+              "modifiers": []
+            }
+          },
+          "motionBlur": true,
+          "tags": [],
+          "metadata": {},
+          "type": "shape",
+          "shape": {
+            "kind": "ellipse",
+            "width": 20,
+            "height": 20
+          },
+          "fill": "#FFFFFF",
+          "fillRule": "nonzero",
+          "stroke": null
+        },
+        {
+          "id": "mask-dot-3",
+          "name": "Mask dot 3",
+          "visible": true,
+          "parentId": null,
+          "inPoint": 0,
+          "outPoint": null,
+          "transform": {
+            "position": [
+              178,
+              1340
+            ],
+            "anchor": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          },
+          "opacity": 1,
+          "blendMode": "normal",
+          "effects": [],
+          "mask": null,
+          "motionPath": null,
+          "tracks": {
+            "transform.scale": {
+              "keyframes": [
+                {
+                  "id": "k2200",
+                  "time": 2.2,
+                  "value": [
+                    1,
+                    1
+                  ],
+                  "easing": "easeInCubic"
+                },
+                {
+                  "id": "k2350",
+                  "time": 2.35,
+                  "value": [
+                    0.2,
+                    0.2
+                  ],
+                  "easing": "linear"
+                }
+              ],
+              "loop": "none",
+              "modifiers": []
+            },
+            "opacity": {
+              "keyframes": [
+                {
+                  "id": "k2200",
+                  "time": 2.2,
+                  "value": 1,
+                  "easing": "easeInCubic"
+                },
+                {
+                  "id": "k2350",
+                  "time": 2.35,
+                  "value": 0,
+                  "easing": "linear"
+                }
+              ],
+              "loop": "none",
+              "modifiers": []
+            }
+          },
+          "motionBlur": true,
+          "tags": [],
+          "metadata": {},
+          "type": "shape",
+          "shape": {
+            "kind": "ellipse",
+            "width": 20,
+            "height": 20
+          },
+          "fill": "#FFFFFF",
+          "fillRule": "nonzero",
+          "stroke": null
+        },
+        {
+          "id": "mask-dot-4",
+          "name": "Mask dot 4",
+          "visible": true,
+          "parentId": null,
+          "inPoint": 0,
+          "outPoint": null,
+          "transform": {
+            "position": [
+              214,
+              1340
+            ],
+            "anchor": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          },
+          "opacity": 1,
+          "blendMode": "normal",
+          "effects": [],
+          "mask": null,
+          "motionPath": null,
+          "tracks": {
+            "transform.scale": {
+              "keyframes": [
+                {
+                  "id": "k2200",
+                  "time": 2.2,
+                  "value": [
+                    1,
+                    1
+                  ],
+                  "easing": "easeInCubic"
+                },
+                {
+                  "id": "k2350",
+                  "time": 2.35,
+                  "value": [
+                    0.2,
+                    0.2
+                  ],
+                  "easing": "linear"
+                }
+              ],
+              "loop": "none",
+              "modifiers": []
+            },
+            "opacity": {
+              "keyframes": [
+                {
+                  "id": "k2200",
+                  "time": 2.2,
+                  "value": 1,
+                  "easing": "easeInCubic"
+                },
+                {
+                  "id": "k2350",
+                  "time": 2.35,
+                  "value": 0,
+                  "easing": "linear"
+                }
+              ],
+              "loop": "none",
+              "modifiers": []
+            }
+          },
+          "motionBlur": true,
+          "tags": [],
+          "metadata": {},
+          "type": "shape",
+          "shape": {
+            "kind": "ellipse",
+            "width": 20,
+            "height": 20
+          },
+          "fill": "#FFFFFF",
+          "fillRule": "nonzero",
+          "stroke": null
+        },
+        {
+          "id": "mask-dot-5",
+          "name": "Mask dot 5",
+          "visible": true,
+          "parentId": null,
+          "inPoint": 0,
+          "outPoint": null,
+          "transform": {
+            "position": [
+              250,
+              1340
+            ],
+            "anchor": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          },
+          "opacity": 1,
+          "blendMode": "normal",
+          "effects": [],
+          "mask": null,
+          "motionPath": null,
+          "tracks": {
+            "transform.scale": {
+              "keyframes": [
+                {
+                  "id": "k2200",
+                  "time": 2.2,
+                  "value": [
+                    1,
+                    1
+                  ],
+                  "easing": "easeInCubic"
+                },
+                {
+                  "id": "k2350",
+                  "time": 2.35,
+                  "value": [
+                    0.2,
+                    0.2
+                  ],
+                  "easing": "linear"
+                }
+              ],
+              "loop": "none",
+              "modifiers": []
+            },
+            "opacity": {
+              "keyframes": [
+                {
+                  "id": "k2200",
+                  "time": 2.2,
+                  "value": 1,
+                  "easing": "easeInCubic"
+                },
+                {
+                  "id": "k2350",
+                  "time": 2.35,
+                  "value": 0,
+                  "easing": "linear"
+                }
+              ],
+              "loop": "none",
+              "modifiers": []
+            }
+          },
+          "motionBlur": true,
+          "tags": [],
+          "metadata": {},
+          "type": "shape",
+          "shape": {
+            "kind": "ellipse",
+            "width": 20,
+            "height": 20
+          },
+          "fill": "#FFFFFF",
+          "fillRule": "nonzero",
+          "stroke": null
+        },
+        {
+          "id": "mask-dot-6",
+          "name": "Mask dot 6",
+          "visible": true,
+          "parentId": null,
+          "inPoint": 0,
+          "outPoint": null,
+          "transform": {
+            "position": [
+              286,
+              1340
+            ],
+            "anchor": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          },
+          "opacity": 1,
+          "blendMode": "normal",
+          "effects": [],
+          "mask": null,
+          "motionPath": null,
+          "tracks": {
+            "transform.scale": {
+              "keyframes": [
+                {
+                  "id": "k2200",
+                  "time": 2.2,
+                  "value": [
+                    1,
+                    1
+                  ],
+                  "easing": "easeInCubic"
+                },
+                {
+                  "id": "k2350",
+                  "time": 2.35,
+                  "value": [
+                    0.2,
+                    0.2
+                  ],
+                  "easing": "linear"
+                }
+              ],
+              "loop": "none",
+              "modifiers": []
+            },
+            "opacity": {
+              "keyframes": [
+                {
+                  "id": "k2200",
+                  "time": 2.2,
+                  "value": 1,
+                  "easing": "easeInCubic"
+                },
+                {
+                  "id": "k2350",
+                  "time": 2.35,
+                  "value": 0,
+                  "easing": "linear"
+                }
+              ],
+              "loop": "none",
+              "modifiers": []
+            }
+          },
+          "motionBlur": true,
+          "tags": [],
+          "metadata": {},
+          "type": "shape",
+          "shape": {
+            "kind": "ellipse",
+            "width": 20,
+            "height": 20
+          },
+          "fill": "#FFFFFF",
+          "fillRule": "nonzero",
+          "stroke": null
+        },
+        {
+          "id": "amount-native-in-app-counts-up",
+          "name": "Amount (native in app, counts up)",
+          "visible": true,
+          "parentId": null,
+          "inPoint": 0,
+          "outPoint": null,
+          "transform": {
+            "position": [
+              390,
+              1340
+            ],
+            "anchor": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          },
+          "opacity": 0,
+          "blendMode": "normal",
+          "effects": [],
+          "mask": null,
+          "motionPath": null,
+          "tracks": {
+            "opacity": {
+              "keyframes": [
+                {
+                  "id": "k2350",
+                  "time": 2.35,
+                  "value": 0,
+                  "easing": "easeOutCubic"
+                },
+                {
+                  "id": "k2600",
+                  "time": 2.6,
+                  "value": 1,
+                  "easing": "linear"
+                }
+              ],
+              "loop": "none",
+              "modifiers": []
+            },
+            "transform.position": {
+              "keyframes": [
+                {
+                  "id": "k2350",
+                  "time": 2.35,
+                  "value": [
+                    390,
+                    1352
+                  ],
+                  "easing": "easeOutCubic"
+                },
+                {
+                  "id": "k3050",
+                  "time": 3.05,
+                  "value": [
+                    390,
+                    1340
+                  ],
+                  "easing": "linear"
+                }
+              ],
+              "loop": "none",
+              "modifiers": []
+            }
+          },
+          "motionBlur": true,
+          "tags": [],
+          "metadata": {},
+          "type": "text",
+          "text": {
+            "content": "$12,480.50",
+            "fontFamily": "Poppins",
+            "fontWeight": 700,
+            "fontSize": 68,
+            "lineHeight": 1.15,
+            "letterSpacing": 0,
+            "align": "center",
+            "maxWidth": null
+          },
+          "fill": "#FFFFFF",
+          "stroke": null,
+          "animators": []
+        },
+        {
+          "id": "label-copied-check-pops-250-ms-holds-1-2",
+          "name": "Label: COPIED · check pops 250 ms · holds 1.2 s",
+          "visible": true,
+          "parentId": null,
+          "inPoint": 0,
+          "outPoint": null,
+          "transform": {
+            "position": [
+              390,
+              1540
+            ],
+            "anchor": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          },
+          "opacity": 1,
+          "blendMode": "normal",
+          "effects": [],
+          "mask": null,
+          "motionPath": null,
+          "tracks": {},
+          "motionBlur": true,
+          "tags": [],
+          "metadata": {},
+          "type": "text",
+          "text": {
+            "content": "COPIED · check pops 250 ms · holds 1.2 s",
+            "fontFamily": "Poppins",
+            "fontWeight": 600,
+            "fontSize": 24,
+            "lineHeight": 1.15,
+            "letterSpacing": 0,
+            "align": "center",
+            "maxWidth": null
+          },
+          "fill": "#4B5563",
+          "stroke": null,
+          "animators": []
+        },
+        {
+          "id": "copy-icon",
+          "name": "Copy icon",
+          "visible": true,
+          "parentId": null,
+          "inPoint": 0,
+          "outPoint": null,
+          "transform": {
+            "position": [
+              390,
+              1620
+            ],
+            "anchor": [
+              0,
+              0
+            ],
+            "scale": [
+              5,
+              5
+            ],
+            "rotation": 0
+          },
+          "opacity": 1,
+          "blendMode": "normal",
+          "effects": [],
+          "mask": null,
+          "motionPath": null,
+          "tracks": {
+            "opacity": {
+              "keyframes": [
+                {
+                  "id": "k3200",
+                  "time": 3.2,
+                  "value": 1,
+                  "easing": "easeInCubic"
+                },
+                {
+                  "id": "k3300",
+                  "time": 3.3000000000000003,
+                  "value": 0,
+                  "easing": "hold"
+                },
+                {
+                  "id": "k4650",
+                  "time": 4.65,
+                  "value": 0,
+                  "easing": "easeOutCubic"
+                },
+                {
+                  "id": "k4850",
+                  "time": 4.8500000000000005,
+                  "value": 1,
+                  "easing": "linear"
+                }
+              ],
+              "loop": "none",
+              "modifiers": []
+            }
+          },
+          "motionBlur": true,
+          "tags": [],
+          "metadata": {},
+          "type": "group",
+          "clip": null,
+          "children": [
+            {
+              "id": "copy-back",
+              "name": "Copy back",
+              "visible": true,
+              "parentId": null,
+              "inPoint": 0,
+              "outPoint": null,
+              "transform": {
+                "position": [
+                  0,
+                  0
+                ],
+                "anchor": [
+                  0,
+                  0
+                ],
+                "scale": [
+                  1,
+                  1
+                ],
+                "rotation": 0
+              },
+              "opacity": 1,
+              "blendMode": "normal",
+              "effects": [],
+              "mask": null,
+              "motionPath": null,
+              "tracks": {},
+              "motionBlur": true,
+              "tags": [],
+              "metadata": {},
+              "type": "shape",
+              "shape": {
+                "kind": "path",
+                "d": "M-3 -9 H7 A2 2 0 0 1 9 -7 V3",
+                "morph": "auto"
+              },
+              "fill": null,
+              "fillRule": "nonzero",
+              "stroke": {
+                "paint": "#1E3A5F",
+                "width": 2,
+                "lineCap": "round",
+                "lineJoin": "round",
+                "trimStart": 0,
+                "trimEnd": 1
+              }
+            },
+            {
+              "id": "copy-front",
+              "name": "Copy front",
+              "visible": true,
+              "parentId": null,
+              "inPoint": 0,
+              "outPoint": null,
+              "transform": {
+                "position": [
+                  0,
+                  0
+                ],
+                "anchor": [
+                  0,
+                  0
+                ],
+                "scale": [
+                  1,
+                  1
+                ],
+                "rotation": 0
+              },
+              "opacity": 1,
+              "blendMode": "normal",
+              "effects": [],
+              "mask": null,
+              "motionPath": null,
+              "tracks": {},
+              "motionBlur": true,
+              "tags": [],
+              "metadata": {},
+              "type": "shape",
+              "shape": {
+                "kind": "path",
+                "d": "M-9 -3 A2 2 0 0 1 -7 -5 H1 A2 2 0 0 1 3 -3 V7 A2 2 0 0 1 1 9 H-7 A2 2 0 0 1 -9 7 Z",
+                "morph": "auto"
+              },
+              "fill": null,
+              "fillRule": "nonzero",
+              "stroke": {
+                "paint": "#1E3A5F",
+                "width": 2,
+                "lineCap": "round",
+                "lineJoin": "round",
+                "trimStart": 0,
+                "trimEnd": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "checkmark",
+          "name": "Checkmark",
+          "visible": true,
+          "parentId": null,
+          "inPoint": 0,
+          "outPoint": null,
+          "transform": {
+            "position": [
+              390,
+              1620
+            ],
+            "anchor": [
+              0,
+              0
+            ],
+            "scale": [
+              3,
+              3
+            ],
+            "rotation": 0
+          },
+          "opacity": 0,
+          "blendMode": "normal",
+          "effects": [],
+          "mask": null,
+          "motionPath": null,
+          "tracks": {
+            "opacity": {
+              "keyframes": [
+                {
+                  "id": "k3200",
+                  "time": 3.2,
+                  "value": 0,
+                  "easing": "easeOutCubic"
+                },
+                {
+                  "id": "k3300",
+                  "time": 3.3000000000000003,
+                  "value": 1,
+                  "easing": "hold"
+                },
+                {
+                  "id": "k4650",
+                  "time": 4.65,
+                  "value": 1,
+                  "easing": "easeInCubic"
+                },
+                {
+                  "id": "k4850",
+                  "time": 4.8500000000000005,
+                  "value": 0,
+                  "easing": "linear"
+                }
+              ],
+              "loop": "none",
+              "modifiers": []
+            },
+            "transform.scale": {
+              "keyframes": [
+                {
+                  "id": "k3200",
+                  "time": 3.2,
+                  "value": [
+                    3,
+                    3
+                  ],
+                  "easing": "easeOutBack"
+                },
+                {
+                  "id": "k3450",
+                  "time": 3.45,
+                  "value": [
+                    5,
+                    5
+                  ],
+                  "easing": "linear"
+                }
+              ],
+              "loop": "none",
+              "modifiers": []
+            },
+            "stroke.trimEnd": {
+              "keyframes": [
+                {
+                  "id": "k3200",
+                  "time": 3.2,
+                  "value": 0,
+                  "easing": "easeOutCubic"
+                },
+                {
+                  "id": "k3450",
+                  "time": 3.45,
+                  "value": 1,
+                  "easing": "linear"
+                }
+              ],
+              "loop": "none",
+              "modifiers": []
+            }
+          },
+          "motionBlur": true,
+          "tags": [],
+          "metadata": {},
+          "type": "shape",
+          "shape": {
+            "kind": "path",
+            "d": "M-8 0 L-2 6 L9 -6",
+            "morph": "auto"
+          },
+          "fill": null,
+          "fillRule": "nonzero",
+          "stroke": {
+            "paint": "#059669",
+            "width": 2.5,
+            "lineCap": "round",
+            "lineJoin": "round",
+            "trimStart": 0,
+            "trimEnd": 0
+          }
+        }
+      ],
+      "markers": [
+        {
+          "id": "reveal",
+          "time": 0.3,
+          "label": "reveal",
+          "kind": "cue"
+        },
+        {
+          "id": "press-in",
+          "time": 1,
+          "label": "press-in",
+          "kind": "cue"
+        },
+        {
+          "id": "press-out",
+          "time": 1.25,
+          "label": "press-out",
+          "kind": "cue"
+        },
+        {
+          "id": "toggle",
+          "time": 1.7,
+          "label": "toggle",
+          "kind": "cue"
+        },
+        {
+          "id": "value-reveal",
+          "time": 2.2,
+          "label": "value-reveal",
+          "kind": "cue"
+        },
+        {
+          "id": "confirm",
+          "time": 3.2,
+          "label": "confirm",
+          "kind": "cue"
+        },
+        {
+          "id": "confirm-back",
+          "time": 4.65,
+          "label": "confirm-back",
+          "kind": "cue"
+        }
+      ],
+      "camera": {
+        "position": null,
+        "zoom": 1,
+        "rotation": 0,
+        "tracks": {}
+      },
+      "motionBlur": {
+        "enabled": false,
+        "shutterAngle": 180,
+        "samples": 8
+      },
+      "audio": [],
+      "reducedMotionCompositionId": null,
+      "slots": []
+    }
+  ],
+  "scenes": [
+    {
+      "id": "main-scene",
+      "name": "Main",
+      "compositionId": "main",
+      "duration": null,
+      "transitionIn": {
+        "type": "cut",
+        "duration": 0,
+        "direction": "left",
+        "easing": "easeInOutCubic"
+      }
+    }
+  ],
+  "assets": []
+}

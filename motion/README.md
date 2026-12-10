@@ -1,0 +1,318 @@
+# Motion design pipeline
+
+Animations for this app are designed in [motion-graphics-mcp](https://github.com/albertshkhyan/motion-graphics-mcp)
+as editable, versioned projects, reviewed as rendered previews, and only then implemented in
+React Native. The design project is the source of truth for timing; the Reanimated code quotes it.
+
+```
+motion/
+├── README.md                  this guide
+├── theme.json                 colours the previews use (mirrors src/shared/config/theme.ts)
+├── scripts/build.mjs          rebuilds every project through MCP tool calls (reproducible)
+├── reports/capabilities.json  what the server offered when last checked (tools, presets, binaries)
+├── bottom-nav-notch/          one folder per animation
+│   ├── project.mgm.json       the editable source (layers, keyframes, easings, markers)
+│   ├── renders/               verified MP4 + GIF + contact sheet
+│   ├── exports/timing-spec/   every keyframe with CSS and Reanimated equivalents
+│   ├── exports/bundle/        portable copy of the project with attribution
+│   └── reports/               QA report, critique, export-compatibility report
+├── intro/                     cold-start intro; also exports the Lottie in exports/lottie/
+├── elements/                  shared element motions: reveal, press, toggle, value, confirm
+├── blender/card_studio.py     bakes the 3D card's reflection map; renders its hero still and turntable
+├── card/renders/              the card's hero still and turntable, lit by the same studio
+└── qa/                        Maestro flows, QA runner and the evidence it produced
+```
+
+## Setup
+
+Both servers are registered in [`.mcp.json`](../.mcp.json) (Claude Code) and `.cursor/mcp.json`
+(Cursor, git-ignored, same content):
+
+| Server | Command | Needs |
+| --- | --- | --- |
+| `motion-graphics` | `node ~/motion-graphics-mcp/apps/mcp-server/dist/index.js --root <repo>/motion` | Node 22, FFmpeg |
+| `blender` | `uv --directory ~/blender-mcp run blender-mcp` | Blender 4.2+ with the `blender_mcp` add-on, a scene open |
+
+The `--root` flag confines the motion server to this folder: it cannot read or write anything
+else in the repo. Check the setup any time with:
+
+```bash
+node motion/scripts/build.mjs --check    # connects, lists tools, presets and binaries
+```
+
+The Blender add-on is installed in Blender 5.2. The Blender server connects to a running Blender
+window on first use; it reads its token from `~/.blender-mcp/token-9876`, which Blender writes on
+start. Nothing in the app uses Blender yet (it is reserved for 3D asset work on the card).
+
+## Workflow for a new animation
+
+1. **Brief.** Decide what the motion must communicate and which UI element owns it. Pick a
+   template from `list_presets` if one fits (30 ship with the server, e.g. `logo-reveal`,
+   `ui-bottom-nav-notch`, `text-rise`).
+2. **Build.** Add an entry to `PROJECTS` in [`scripts/build.mjs`](scripts/build.mjs): create the
+   project with the app's canvas (1080×1920 at 60 fps for mobile UI), apply presets, patch layers
+   with the app's icons and colours from `theme.json`. Or do the same interactively from Cursor or
+   Claude Code by asking the agent; the script is how the result stays reproducible.
+3. **Review.** `preview_scene` returns a contact sheet; look at it. `critique_animation` and
+   `generate_qa_report` score timing, easing, clipping, flashing and reduced-motion support and
+   name the tool call that fixes each finding. Iterate on the project, not on app code.
+4. **Export.** `export_project kind=timing-spec` writes every keyframe with its Reanimated
+   equivalent and the measured curve error. `get_export_compatibility` says what the target
+   platform can and cannot reproduce. For non-interactive motion, `export_lottie` produces a Lottie
+   file (shadows, blur and glow are dropped and listed in its report).
+5. **Implement.** Interactive motion is written natively (Reanimated 4 + react-native-svg) using
+   the timing spec. Keep one shared value per interaction so every track derives from the same
+   progress and can be interrupted. Quote the spec in a constants module next to the component
+   (see [`src/core/navigation/tab-bar-motion.ts`](../src/core/navigation/tab-bar-motion.ts)).
+6. **Verify.** Record the real thing with the Maestro flows in `qa/` and compare transition
+   durations with the spec.
+
+`node motion/scripts/build.mjs [project]` reruns steps 2 to 4 for one or every project and writes
+`reports/last-build.json`.
+
+## Bottom navigation (shipped)
+
+Design: [`bottom-nav-notch/project.mgm.json`](bottom-nav-notch/project.mgm.json), built from the
+`ui-bottom-nav-notch` template with the app's four tabs and colours, and a sequence that visits
+adjacent and non-adjacent tabs (Home → Cards → Accounts → Settings → Home).
+
+![Bottom navigation design render](bottom-nav-notch/renders/bottom-nav-notch.gif)
+
+| Artefact | Where |
+| --- | --- |
+| Verified render (540×960, 60 fps, 276 frames) | `bottom-nav-notch/renders/bottom-nav-notch.mp4` |
+| Timing spec | `bottom-nav-notch/exports/timing-spec/main.timing.json` |
+| QA report (score 91/100, no errors) | `bottom-nav-notch/reports/qa-main-r10.md` |
+| Implementation | `src/core/navigation/banking-tab-bar.tsx`, `tab-bar-motion.ts` |
+| Device evidence | [`qa/README.md`](qa/README.md) |
+
+What the spec says and how the code follows it:
+
+| Track | Timing spec | Implementation |
+| --- | --- | --- |
+| Notch and bubble travel | 450 ms, easeInOutBack `cubic-bezier(0.68, -0.6, 0.32, 1.6)` | `withSpring` 450 ms, damping ratio 0.68: physical overshoot that survives interruption |
+| Bubble arc | dips 26 design units at mid-travel | `dip · sin(π · progress)` |
+| Squash and stretch | scale `[1.12, 0.86]` at mid-travel | `1 + 0.12·s`, `1 − 0.14·s` |
+| Inactive icon out / in | 0–50 % / 30–100 % of travel, easeOutCubic | interpolated from the same progress |
+| Active icon out / in | 0–40 % / 45–100 % of travel | same |
+
+The critique asked for squash and stretch on the moving layer and a reduced-motion variant. Both are
+answered in the implementation: the bubble stretches along its travel axis, and the spring uses
+`ReduceMotion.System`, so with the OS setting on every track snaps in one frame.
+
+## Cold-start intro (shipped)
+
+Design: [`intro/project.mgm.json`](intro/project.mgm.json), built by `setupIntro()` in
+`scripts/build.mjs`. The bank mark assembles inside its tile (tile and ripple, base, four columns,
+roof draw, one pulse), then the wordmark and tagline rise in. It plays once, over the first screen,
+while that screen loads.
+
+![Intro design render](intro/renders/intro.gif)
+
+The project has three compositions:
+
+| Composition | Use |
+| --- | --- |
+| `main` (1080×1920, 2.4 s) | Full-screen preview with gradient and words, for review only |
+| `mark` (480×480, transparent, 1.6 s) | Exported as Lottie: `assets/lottie/intro-mark.json` |
+| `mark-reduced` (480×480, 0.6 s) | Fade only, the reduced-motion variant: `assets/lottie/intro-mark-reduced.json` |
+
+Only the mark is a Lottie. The gradient and the words are native (`GradientView`, `ThemedText`),
+timed with Reanimated from the spec, so text stays sharp, scales with the system font size, and
+uses the app's own font. The preview's words use Poppins, the server's built-in font, as a stand-in.
+
+| Artefact | Where |
+| --- | --- |
+| Verified render (60 fps) | `intro/renders/intro.mp4` |
+| Timing spec | `intro/exports/timing-spec/main.timing.json` |
+| QA report (score 94, no errors) | `intro/reports/qa-main-r67.md` |
+| Lottie reports (schema, Skottie check) | `intro/reports/lottie-mark.json`, `lottie-mark-reduced.json` |
+| Implementation | `src/presentation/components/intro/`, mounted in `app/_layout.tsx` |
+| Device evidence | [`qa/intro.md`](qa/intro.md) |
+
+| Track | Spec | Implementation |
+| --- | --- | --- |
+| Mark | 0–1.6 s, pulse at 1.15 s | `LottieView` plays `intro-mark.json` once |
+| Title | rises 12 dp and fades in, 1.05–1.55 s, easeOutCubic | `withDelay` + `withTiming`, `EASE_OUT_CUBIC` |
+| Tagline | same move, 1.30–1.80 s | same |
+| Hold | lockup complete until 2.2 s | timer, then waits for the first screen (at most 4 s more) |
+| Exit | not in the design | lockup fades 180 ms, then the gradient 220 ms |
+| Reduced motion | `mark-reduced`: 0.3 s fade | reduced Lottie, words fade without rising, done at 0.9 s |
+
+Constants live in [`intro-timing.ts`](../src/presentation/components/intro/intro-timing.ts).
+A tap anywhere skips to the end; the overlay is one accessible element labelled
+"SecureBank. Banking made simple." with a hint to double-tap to skip.
+
+### Things the intro taught the pipeline
+
+- **lottie-ios needs `st` on every layer.** motion-graphics-mcp leaves out layer fields that equal
+  the spec default (`st`, `sr`, `ddd`, `ao`, `bm`). Skottie and lottie-web accept that; lottie-ios
+  silently refuses the file, with no load, failure or finish callback. `build.mjs` therefore runs
+  `normalizeForLottieIos` after every export and records the fields it added in
+  `reports/last-build.json`. This is worth fixing in the exporter upstream.
+- **`onAnimationLoaded` never fires in Expo Go on iOS** (lottie-react-native 7.3). The mark reports
+  ready from `onLayout` as well, and the overlay starts anyway after 800 ms.
+- **Web uses a static mark.** lottie-react-native on web needs `@lottiefiles/dotlottie-react`.
+  Rather than add a dependency for one screen, `intro-mark.web.tsx` shows the finished mark with a
+  Reanimated fade and scale.
+- **Exit in two steps.** The welcome screen repeats the logo on the same gradient. A single
+  crossfade showed both logos for about 250 ms; fading the lockup first, then the gradient, leaves
+  one empty gradient frame between them.
+- **Review notes.** The critique flagged two 33 ms jumps on the icon group and five layers starting
+  together at 1.15 s. The jumps are the group's bounds growing as columns and roof appear; the five
+  layers are the mark's single pulse. Both were left as designed.
+- **Skottie verification of `intro-mark.json` fails narrowly**: worst frame 41, mean absolute error
+  1.70 against a 1.5 limit, with no pixels over the difference threshold. The error sits on the
+  round caps of strokes while they draw. The reduced file passes. On device the mark matches the
+  render.
+- **Splash screen.** `app.json` still has Expo's placeholder splash. Replacing it with the mark on
+  `#1A3C8B` would make the native splash hand off to the intro without a white flash. That is a
+  branding change and was left out of this work.
+
+## Element motions (shipped)
+
+Design: [`elements/project.mgm.json`](elements/project.mgm.json), built by `setupElements()` in
+`scripts/build.mjs`. One storyboard plays the five small moves every screen shares, one after
+another, on a 390 × 844 dp phone at 2×.
+
+![Element motions design render](elements/renders/elements.gif)
+
+| Motion | Spec | Code | Where it is used |
+| --- | --- | --- | --- |
+| Reveal | rise 16 dp + fade, 420 ms easeOutCubic, 60 ms stagger (capped after 8 steps) | `Reveal` | welcome, home, cards screens |
+| Press | 0.97 in 90 ms easeOutQuad, spring back 300 ms (damping ratio 0.6) | `PressableScale` | every `Button`, action pills, balance eye, bell, View All, copy |
+| Toggle | 300 ms spring, thumb stretches 4 dp mid-travel, track colour follows | `CardStatusToggle` | card status, plus a selection haptic |
+| Value | dots shrink out 150 ms, amount rises 6 dp and counts up over 700 ms | `BalanceCard`, `MaskedBalanceDots` | home balance |
+| Confirm | check pops 250 ms easeOutBack, holds 1.2 s, crossfades back 200 ms | `CopyNumberCard` | copy card number; the status lock pops the same way |
+
+The primitives live in [`src/shared/motion/`](../src/shared/motion/), and
+[`motion-tokens.ts`](../src/shared/motion/motion-tokens.ts) quotes the numbers above. Like the
+tab bar, the design shows overshoot with easeOutBack and the code uses duration-based springs, so
+a press released mid-dip, or a toggle flipped twice, carries on from where it is.
+
+**Entrance gate.** The intro covers the first screen on a cold start, so an entrance on mount would
+play unseen. The root layout wraps the navigator in `EntranceGate`, closed while the intro plays
+and opened when the intro's background starts to fade (`onUncover`). Every `Reveal` waits for
+it; screens visited later play on mount.
+
+**Reduce Motion.** `Reveal` becomes a 200 ms fade with no rise or stagger; the balance amount
+fades in at its final value without counting; springs (press, toggle) and Reanimated layout
+animations (dots, check, lock) complete at once.
+
+**Review notes.** The design QA scored 91. The critique's remaining items were checked and left:
+the amount's 1.05:1 contrast is measured against the page, not the dark card it sits on; the
+toggle thumb's stretch is a width animation, which the analyser does not count as squash and
+stretch; and the 1.8 s without motion at the end is the confirmation's intended hold. An earlier
+build lost the F of "CONFIRM" to Poppins' ligature in the renderer, so that label reads "COPIED".
+
+Behaviour changes that came with the motion: the card status lock now shows closed when the card
+is inactive (it always showed open), and `Button` presses scale instead of dimming. `Button` still
+ignores its `style` prop, as before; fixing that would move the welcome and login layouts, so it is
+left for a separate change.
+
+## 3D card studio (shipped)
+
+The 3D card was lit by an ambient light and two directional lights, which make no reflections: the
+chip read as flat brown, and turning the card changed its shading only slightly. This pass gives it a
+studio to reflect, and lets the phone's own movement turn it a little.
+
+![The card in the studio, turning](card/renders/card-turntable.gif)
+
+**The studio.** [`blender/card_studio.py`](blender/card_studio.py) builds a dark gradient room
+with four soft-edged light panels (a broad key just above the viewer, a cool strip on the right,
+a warm kicker on the left and a top fill), and bakes it with Cycles into
+[`assets/models/card/card-env.jpg`](../assets/models/card/card-env.jpg): a 1024 × 512
+equirectangular map, 20 KB. It runs headless with `--factory-startup`, so the user's own Blender
+setup is never touched:
+
+```bash
+/Applications/Blender.app/Contents/MacOS/Blender --background --factory-startup \
+    --python-exit-code 1 --python motion/blender/card_studio.py -- env        # the reflection map
+#   ... -- hero        the still in card/renders/card-hero.png
+#   ... -- turntable   the still and 72 frames in card/renders/turntable-frames/ (ignored);
+#                      encode them as shown under "Turntable" below
+```
+
+Two details make the bake line up with three.js. The panorama camera and the axes are converted
+(three's `(x, y, z)` is Blender's `(x, −z, y)`), which was checked by baking coloured markers on
+each axis and finding them where three's equirect lookup expects them. The view transform is
+Standard, because AgX washes the panels towards white.
+
+**In the app.** [`card-environment.tsx`](../src/presentation/components/cards/card-3d/card-environment.tsx)
+loads the map as `scene.environment`. With it the chip is fully metallic and mirrors the
+softboxes, while the face stays a satin dielectric (roughness 0.44) with a soft sheen. Measured
+against the map:
+
+| Direction the surface mirrors | Map value |
+| --- | --- |
+| Straight back at the viewer (the card at rest) | 1.0, the key softbox's centre |
+| Card turned 8° | 0.31, the softbox's soft edge |
+| Card tipped −8° | 0.12, the dark room |
+
+So a few degrees of tilt sweep the chip from bright to dark. The environment also lights the face
+diffusely, by 0.26 of its albedo, so the ambient light is lowered to match
+(`AMBIENT_WITH_ENVIRONMENT`) and the face keeps its designed colours.
+
+The environment is used only where three can prefilter it (PMREM): WebGL2 with
+`EXT_color_buffer_float` or `EXT_color_buffer_half_float`. Elsewhere, and on the iOS Simulator's
+software renderer (which stays unlit with `MeshBasicMaterial`), the card renders as before.
+
+Measured on web (Chrome, hardware GL) against the old lighting, at rest:
+
+| Region | Old lighting (sRGB) | Studio (sRGB) |
+| --- | --- | --- |
+| Face, top | 52, 81, 139 | 67, 90, 145 |
+| Face, middle | 51, 91, 138 | 65, 99, 144 |
+| Chip | 192, 157, 81 | 234, 189, 95 |
+
+The face's change is an even sheen of about 0.02 (linear) from the key softbox, not a colour shift:
+a diffuse change would scale the three channels alike. It fades as the card turns away.
+
+**Device tilt.** [`device-tilt.tsx`](../src/presentation/components/cards/card-3d/device-tilt.tsx)
+reads the gyroscope on the UI thread (Reanimated `useAnimatedSensor`) and turns the card against
+the phone's rotation, as if it were partly holding still behind the glass:
+
+| Constant | Value | Why |
+| --- | --- | --- |
+| `GAIN` | 0.6 | share of the phone's turn the card answers with |
+| `MAX_TILT` | 0.12 rad (7°) | keeps the card under its eye button |
+| `RECENTER_SECONDS` | 0.9 s | the tilt leaks back to zero once the phone is still |
+| `DEADBAND` | 0.002 rad | smaller changes request no frame, so a still phone renders nothing |
+
+It integrates the rotation rate rather than reading gravity, so only recent movement counts,
+whatever angle the phone is held at. The rates have the same axes and signs on iOS and Android,
+while Reanimated's gravity sensor has opposite signs on the two. The tilt is added to the drag and
+flip rotation, so the gestures behave as before. `DeviceTilt` is mounted only when the card is
+ready, the Cards screen is focused, Reduce Motion is off, rendering is hardware and the platform is
+native. Unmounting stops the sensor and puts the card back flat.
+
+**No re-bevel.** The plan allowed for remodelling the card's edge. Measured in Blender, the model
+already has 884 vertices, rounded corners with a 10-step rounded edge, and a thickness in true
+proportion to its width (1.903 × 1.232 × 0.017; a real card is 85.6 mm wide and 0.76 mm thick). A new edge would also move the UVs
+and text slots that `card-layout.ts` measures, so the mesh is unchanged.
+
+**Why not blender-mcp.** Its tools edit a live scene, but without the add-on's Allow Python switch
+it cannot render, export or build a world. A bake should be reproducible from a file anyway, so the
+script runs Blender directly. Render, export and world tools in blender-mcp would let this run
+through MCP.
+
+**Turntable.** The hero still is rendered on a transparent background, for GitHub's light and dark
+pages. The studio has no ambient fill (the app adds its own), so it opens up one stop. The
+turntable frames are composited onto the app's dark background (#111827) and encoded with ffmpeg:
+
+```bash
+cd motion/card/renders
+ffmpeg -y -framerate 24 -i turntable-frames/%03d.png -f lavfi -i color=c=0x111827:s=960x640 \
+  -filter_complex "[1][0]overlay=shortest=1,format=yuv420p" -c:v libx264 -crf 20 card-turntable.mp4
+ffmpeg -y -i card-turntable.mp4 -vf "fps=24,scale=480:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=128[p];[b][p]paletteuse=dither=sierra2_4a" card-turntable.gif
+```
+
+QA: [qa/card.md](qa/card.md).
+
+## Conventions
+
+- Commit `project.mgm.json`, `exports/`, `reports/` and the small renders. `.mgm/` (revision
+  history) and `renders/previews/` are ignored.
+- Colours in `theme.json` must match `src/shared/config/theme.ts`; update both together.
+- A design that changes timing must regenerate the timing spec and update the constants module
+  that quotes it, in the same change.

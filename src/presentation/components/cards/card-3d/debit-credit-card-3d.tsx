@@ -8,6 +8,7 @@ import {
   type LayoutChangeEvent,
 } from 'react-native';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
+import { useIsFocused } from '@react-navigation/native';
 import Animated, {
   FadeOut,
   useAnimatedStyle,
@@ -26,8 +27,10 @@ import { useThemeColor } from '../../../../shared/hooks';
 import { DebitCreditFlipCard, type DebitCreditCardData } from '../debit-credit-flip-card';
 import { displayCardNumber, formatCardExpiry } from '../card-display-format';
 import { CARD_ASPECT, type CardFace } from './card-layout';
+import { supportsEnvironment } from './card-environment';
 import { CardMotion } from './card-motion';
 import { CardScene } from './card-scene';
+import { DeviceTilt } from './device-tilt';
 import { Canvas } from './r3f';
 import { createCardRenderer, isSoftwareRendered } from './software-rendering';
 
@@ -76,6 +79,10 @@ function Card3D({ data, bleed = 0 }: DebitCreditCard3DProps) {
   const eyeOpacity = useSharedValue(1);
   // GL drawn on the CPU, e.g. in the iOS Simulator: see software-rendering.ts.
   const [softwareRendered, setSoftwareRendered] = useState(false);
+  // Studio reflections need a GPU that can prefilter them (see card-environment.tsx).
+  const [environment, setEnvironment] = useState(false);
+  // The card answers the phone's movement only while this screen is in front.
+  const focused = useIsFocused();
 
   useEffect(
     () =>
@@ -96,10 +103,11 @@ function Card3D({ data, bleed = 0 }: DebitCreditCard3DProps) {
   const flip = useCallback(() => motion.flip(), [motion]);
   const toggleDetails = useCallback(() => setDetailsVisible((visible) => !visible), []);
   const handleReady = useCallback(() => setReady(true), []);
-  const handleCreated = useCallback(
-    ({ gl }: { gl: WebGLRenderer }) => setSoftwareRendered(isSoftwareRendered(gl.getContext())),
-    []
-  );
+  const handleCreated = useCallback(({ gl }: { gl: WebGLRenderer }) => {
+    const software = isSoftwareRendered(gl.getContext());
+    setSoftwareRendered(software);
+    setEnvironment(!software && supportsEnvironment(gl));
+  }, []);
   const onLayout = useCallback((e: LayoutChangeEvent) => setCardWidth(e.nativeEvent.layout.width), []);
 
   const gesture = useMemo(() => {
@@ -155,6 +163,7 @@ function Card3D({ data, bleed = 0 }: DebitCreditCard3DProps) {
                     motion={motion}
                     reduceMotion={reduceMotion}
                     softwareRendered={softwareRendered}
+                    environment={environment}
                     cardWidthPx={cardWidth}
                     background={background}
                     data={data}
@@ -166,6 +175,11 @@ function Card3D({ data, bleed = 0 }: DebitCreditCard3DProps) {
             )}
           </View>
         </GestureDetector>
+
+        {/* Tilt with the phone: a native-only, GPU-lit effect; off with Reduce Motion. */}
+        {ready && focused && !reduceMotion && !softwareRendered && Platform.OS !== 'web' ? (
+          <DeviceTilt motion={motion} />
+        ) : null}
 
         <View style={styles.cardFrame} pointerEvents="box-none">
           {!ready && (

@@ -1,9 +1,11 @@
 import { View, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import Animated, { FadeIn, LayoutAnimationConfig, ZoomIn } from 'react-native-reanimated';
 
 import { ThemedText } from '../../../shared/ui';
 import { BorderRadius, Spacing } from '../../../shared/config/theme';
 import { useThemeColor } from '../../../shared/hooks/use-theme-color';
+import { EASE_OUT_BACK, EASE_OUT_CUBIC, MOTION } from '../../../shared/motion';
 import { CardStatusToggle } from './card-status-toggle';
 
 export interface CardStatusCardProps {
@@ -28,12 +30,22 @@ export function CardStatusCard({ active, onToggle }: CardStatusCardProps) {
           accessibilityLabel={active ? 'Card active' : 'Card inactive'}
         />
       </View>
-      <View style={styles.subtitleRow}>
-        <Ionicons name="lock-open-outline" size={14} color={textSecondary} />
-        <ThemedText type="caption" style={[styles.subtitle, { color: textSecondary }]}>
-          {active ? 'Active' : 'Inactive'}
-        </ThemedText>
-      </View>
+      {/* The lock and the label change with a small pop when the status flips (not on mount). */}
+      <LayoutAnimationConfig skipEntering>
+        <View style={styles.subtitleRow}>
+          <Animated.View
+            key={active ? 'lock-open' : 'lock-closed'}
+            entering={ZoomIn.duration(MOTION.confirm.popMs).easing(EASE_OUT_BACK)}
+          >
+            <Ionicons name={active ? 'lock-open-outline' : 'lock-closed-outline'} size={14} color={textSecondary} />
+          </Animated.View>
+          <Animated.View key={active ? 'active' : 'inactive'} entering={FadeIn.duration(MOTION.value.fadeInMs).easing(EASE_OUT_CUBIC)}>
+            <ThemedText type="caption" style={[styles.subtitle, { color: textSecondary }]}>
+              {active ? 'Active' : 'Inactive'}
+            </ThemedText>
+          </Animated.View>
+        </View>
+      </LayoutAnimationConfig>
     </View>
   );
 }

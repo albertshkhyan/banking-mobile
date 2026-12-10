@@ -1,0 +1,1720 @@
+{
+  "at": "2026-12-10T18:04:33.705Z",
+  "results": {
+    "intro": {
+      "validation": {
+        "ok": true,
+        "issues": []
+      },
+      "critique": {
+        "recommendations": [
+          {
+            "principle": "timing",
+            "severity": "minor",
+            "layerId": "bank-icon",
+            "message": "A 33px move at 0.43s lasts only 33 ms and will read as a jump",
+            "suggestion": "Stretch the move to at least 150–250 ms."
+          },
+          {
+            "principle": "timing",
+            "severity": "minor",
+            "layerId": "bank-icon",
+            "message": "A 27px move at 0.73s lasts only 33 ms and will read as a jump",
+            "suggestion": "Stretch the move to at least 150–250 ms."
+          },
+          {
+            "principle": "staggering",
+            "severity": "minor",
+            "layerId": null,
+            "message": "5 layers start moving at 1.15s simultaneously (column-1, column-2, column-3, column-4, roof)",
+            "suggestion": "Offset their start times by 40–80 ms in order of importance (staging / visual hierarchy)."
+          }
+        ],
+        "measured": {
+          "layers": 12,
+          "simultaneousStarts": [
+            {
+              "time": 1.15,
+              "layerIds": [
+                "column-1",
+                "column-2",
+                "column-3",
+                "column-4",
+                "roof"
+              ]
+            }
+          ],
+          "timeToFirstMotion": 0.3
+        }
+      },
+      "compat": {
+        "target": "main",
+        "featuresUsed": [
+          {
+            "feature": "shapes",
+            "locations": [
+              "main/base",
+              "main/brand-gradient",
+              "main/column-1",
+              "main/column-2",
+              "main/column-3",
+              "main/column-4",
+              "main/ripple",
+              "main/roof",
+              "main/tile"
+            ]
+          },
+          {
+            "feature": "gradients",
+            "locations": [
+              "main/brand-gradient"
+            ]
+          },
+          {
+            "feature": "strokes",
+            "locations": [
+              "main/base",
+              "main/column-1",
+              "main/column-2",
+              "main/column-3",
+              "main/column-4",
+              "main/ripple",
+              "main/roof"
+            ]
+          },
+          {
+            "feature": "trim-paths",
+            "locations": [
+              "main/base",
+              "main/column-1",
+              "main/column-2",
+              "main/column-3",
+              "main/column-4",
+              "main/roof"
+            ]
+          },
+          {
+            "feature": "text",
+            "locations": [
+              "main/tagline-native-in-app",
+              "main/title-native-in-app"
+            ]
+          }
+        ],
+        "video": [
+          {
+            "format": "mp4",
+            "compatible": true,
+            "issues": [],
+            "alpha": false,
+            "audio": true
+          },
+          {
+            "format": "webm",
+            "compatible": true,
+            "issues": [],
+            "alpha": true,
+            "audio": true
+          },
+          {
+            "format": "mov",
+            "compatible": true,
+            "issues": [],
+            "alpha": true,
+            "audio": true
+          },
+          {
+            "format": "gif",
+            "compatible": true,
+            "issues": [],
+            "alpha": false,
+            "audio": false
+          },
+          {
+            "format": "png-sequence",
+            "compatible": true,
+            "issues": [],
+            "alpha": true,
+            "audio": false
+          }
+        ],
+        "platforms": [
+          {
+            "platform": "lottie",
+            "overall": "partial",
+            "exporterAvailable": true,
+            "exporterNote": "export_lottie: one composition to Lottie JSON, checked against the Lottie schema and compared frame by frame with Skottie. Images, video, particles, nested compositions, effects and motion blur are not exported yet (reported per layer).",
+            "features": [
+              {
+                "feature": "shapes",
+                "level": "full",
+                "note": "Shape layers.",
+                "locations": [
+                  "main/base",
+                  "main/brand-gradient",
+                  "main/column-1",
+                  "main/column-2",
+                  "main/column-3",
+                  "main/column-4",
+                  "main/ripple",
+                  "main/roof",
+                  "main/tile"
+                ]
+              },
+              {
+                "feature": "gradients",
+                "level": "full",
+                "note": "Gradient fills/strokes.",
+                "locations": [
+                  "main/brand-gradient"
+                ]
+              },
+              {
+                "feature": "strokes",
+                "level": "full",
+                "note": "",
+                "locations": [
+                  "main/base",
+                  "main/column-1",
+                  "main/column-2",
+                  "main/column-3",
+                  "main/column-4",
+                  "main/ripple",
+                  "main/roof"
+                ]
+              },
+              {
+                "feature": "trim-paths",
+                "level": "full",
+                "note": "Trim paths.",
+                "locations": [
+                  "main/base",
+                  "main/column-1",
+                  "main/column-2",
+                  "main/column-3",
+                  "main/column-4",
+                  "main/roof"
+                ]
+              },
+              {
+                "feature": "text",
+                "level": "partial",
+                "note": "export_lottie writes glyph outlines, so no fonts are needed on device; animated font size or letter spacing is not exported.",
+                "locations": [
+                  "main/tagline-native-in-app",
+                  "main/title-native-in-app"
+                ]
+              }
+            ],
+            "blockers": []
+          },
+          {
+            "platform": "react-native-reanimated",
+            "overall": "partial",
+            "exporterAvailable": false,
+            "exporterNote": "Code generation is planned for phase 4. The timing-spec export already provides Reanimated withTiming/withSpring calls per segment.",
+            "features": [
+              {
+                "feature": "shapes",
+                "level": "partial",
+                "note": "Views with borderRadius for rect/ellipse; arbitrary paths need react-native-svg or Skia.",
+                "locations": [
+                  "main/base",
+                  "main/brand-gradient",
+                  "main/column-1",
+                  "main/column-2",
+                  "main/column-3",
+                  "main/column-4",
+                  "main/ripple",
+                  "main/roof",
+                  "main/tile"
+                ]
+              },
+              {
+                "feature": "gradients",
+                "level": "partial",
+                "note": "expo-linear-gradient / react-native-linear-gradient.",
+                "locations": [
+                  "main/brand-gradient"
+                ]
+              },
+              {
+                "feature": "strokes",
+                "level": "partial",
+                "note": "Borders only; path strokes need SVG/Skia.",
+                "locations": [
+                  "main/base",
+                  "main/column-1",
+                  "main/column-2",
+                  "main/column-3",
+                  "main/column-4",
+                  "main/ripple",
+                  "main/roof"
+                ]
+              },
+              {
+                "feature": "trim-paths",
+                "level": "partial",
+                "note": "react-native-svg strokeDashoffset via useAnimatedProps.",
+                "locations": [
+                  "main/base",
+                  "main/column-1",
+                  "main/column-2",
+                  "main/column-3",
+                  "main/column-4",
+                  "main/roof"
+                ]
+              },
+              {
+                "feature": "text",
+                "level": "full",
+                "note": "Text components (uses device fonts).",
+                "locations": [
+                  "main/tagline-native-in-app",
+                  "main/title-native-in-app"
+                ]
+              }
+            ],
+            "blockers": []
+          },
+          {
+            "platform": "react-native-skia",
+            "overall": "full",
+            "exporterAvailable": false,
+            "exporterNote": "Code generation is planned for phase 4. Use timing-spec + exported SVG path data.",
+            "features": [
+              {
+                "feature": "shapes",
+                "level": "full",
+                "note": "Path/Rect/RoundedRect/Circle.",
+                "locations": [
+                  "main/base",
+                  "main/brand-gradient",
+                  "main/column-1",
+                  "main/column-2",
+                  "main/column-3",
+                  "main/column-4",
+                  "main/ripple",
+                  "main/roof",
+                  "main/tile"
+                ]
+              },
+              {
+                "feature": "gradients",
+                "level": "full",
+                "note": "LinearGradient/RadialGradient shaders.",
+                "locations": [
+                  "main/brand-gradient"
+                ]
+              },
+              {
+                "feature": "strokes",
+                "level": "full",
+                "note": "style=\"stroke\".",
+                "locations": [
+                  "main/base",
+                  "main/column-1",
+                  "main/column-2",
+                  "main/column-3",
+                  "main/column-4",
+                  "main/ripple",
+                  "main/roof"
+                ]
+              },
+              {
+                "feature": "trim-paths",
+                "level": "full",
+                "note": "Path start/end props.",
+                "locations": [
+                  "main/base",
+                  "main/column-1",
+                  "main/column-2",
+                  "main/column-3",
+                  "main/column-4",
+                  "main/roof"
+                ]
+              },
+              {
+                "feature": "text",
+                "level": "full",
+                "note": "Text/Glyphs with bundled fonts (useFont).",
+                "locations": [
+                  "main/tagline-native-in-app",
+                  "main/title-native-in-app"
+                ]
+              }
+            ],
+            "blockers": []
+          },
+          {
+            "platform": "css",
+            "overall": "partial",
+            "exporterAvailable": false,
+            "exporterNote": "CSS keyframe generation is planned for phase 4. timing-spec includes CSS timing functions.",
+            "features": [
+              {
+                "feature": "shapes",
+                "level": "partial",
+                "note": "SVG or border-radius boxes.",
+                "locations": [
+                  "main/base",
+                  "main/brand-gradient",
+                  "main/column-1",
+                  "main/column-2",
+                  "main/column-3",
+                  "main/column-4",
+                  "main/ripple",
+                  "main/roof",
+                  "main/tile"
+                ]
+              },
+              {
+                "feature": "gradients",
+                "level": "full",
+                "note": "",
+                "locations": [
+                  "main/brand-gradient"
+                ]
+              },
+              {
+                "feature": "strokes",
+                "level": "full",
+                "note": "SVG.",
+                "locations": [
+                  "main/base",
+                  "main/column-1",
+                  "main/column-2",
+                  "main/column-3",
+                  "main/column-4",
+                  "main/ripple",
+                  "main/roof"
+                ]
+              },
+              {
+                "feature": "trim-paths",
+                "level": "full",
+                "note": "stroke-dashoffset.",
+                "locations": [
+                  "main/base",
+                  "main/column-1",
+                  "main/column-2",
+                  "main/column-3",
+                  "main/column-4",
+                  "main/roof"
+                ]
+              },
+              {
+                "feature": "text",
+                "level": "full",
+                "note": "",
+                "locations": [
+                  "main/tagline-native-in-app",
+                  "main/title-native-in-app"
+                ]
+              }
+            ],
+            "blockers": []
+          }
+        ],
+        "recommendations": [
+          "This scene uses only vector features available in Lottie and Skia; it is a good candidate for an interactive implementation.",
+          "Cinematic sequences (multiple scenes, camera moves, heavy effects) are usually better shipped as video; reserve interactive code for UI micro-interactions driven by gestures/state."
+        ],
+        "easings": [
+          {
+            "source": "easeOutCubic",
+            "css": "cubic-bezier(0.33, 1, 0.68, 1)",
+            "reanimated": "withTiming(target, { duration: 650, easing: Easing.bezier(0.33, 1, 0.68, 1) })",
+            "maxError": 0.0028,
+            "exact": false
+          },
+          {
+            "source": "easeOutSine",
+            "css": "cubic-bezier(0.61, 1, 0.88, 1)",
+            "reanimated": "withTiming(target, { duration: 100, easing: Easing.bezier(0.61, 1, 0.88, 1) })",
+            "maxError": 0.0076,
+            "exact": false
+          },
+          {
+            "source": "easeOutBack",
+            "css": "cubic-bezier(0.34, 1.56, 0.64, 1)",
+            "reanimated": "withTiming(target, { duration: 400, easing: Easing.bezier(0.34, 1.56, 0.64, 1) })",
+            "maxError": 0.0049,
+            "exact": false
+          },
+          {
+            "source": "hold",
+            "css": "steps(1, end)",
+            "reanimated": "withDelay(duration, withTiming(target, { duration: 0 }))",
+            "maxError": 0,
+            "exact": true,
+            "note": "Value jumps at the next keyframe."
+          },
+          {
+            "source": "easeInOutSine",
+            "css": "cubic-bezier(0.37, 0, 0.63, 1)",
+            "reanimated": "withTiming(target, { duration: 230, easing: Easing.bezier(0.37, 0, 0.63, 1) })",
+            "maxError": 0.002,
+            "exact": false
+          }
+        ]
+      },
+      "mp4": {
+        "jobId": "b25bfa5c",
+        "output": "/Users/albert/banking-mobile/motion/intro/renders/intro.mp4",
+        "format": "mp4",
+        "width": 540,
+        "height": 960,
+        "fps": 60,
+        "frames": 144,
+        "duration": 2.4,
+        "elapsedMs": 375,
+        "warnings": [],
+        "compatibility": {
+          "compatible": true,
+          "issues": []
+        },
+        "revision": 67,
+        "verification": {
+          "ok": true,
+          "problems": [],
+          "probe": {
+            "file": "/Users/albert/banking-mobile/motion/intro/renders/intro.mp4",
+            "container": "mov,mp4,m4a,3gp,3g2,mj2",
+            "codec": "h264",
+            "width": 540,
+            "height": 960,
+            "fps": 60,
+            "frames": 144,
+            "duration": 2.4,
+            "pixelFormat": "yuv420p",
+            "hasAlpha": false,
+            "audioCodec": null,
+            "sizeBytes": 74455
+          },
+          "decodedFrames": 144,
+          "expected": {
+            "width": 540,
+            "height": 960,
+            "fps": 60,
+            "frames": 144
+          }
+        },
+        "preview": "/Users/albert/banking-mobile/motion/intro/renders/intro.contact.png"
+      },
+      "gif": {
+        "jobId": "806af5ad",
+        "output": "/Users/albert/banking-mobile/motion/intro/renders/intro.gif",
+        "format": "gif",
+        "width": 270,
+        "height": 480,
+        "fps": 60,
+        "frames": 144,
+        "duration": 2.4,
+        "elapsedMs": 401,
+        "warnings": [],
+        "compatibility": {
+          "compatible": true,
+          "issues": []
+        },
+        "revision": 67,
+        "verification": {
+          "ok": true,
+          "problems": [],
+          "probe": {
+            "file": "/Users/albert/banking-mobile/motion/intro/renders/intro.gif",
+            "container": "gif",
+            "codec": "gif",
+            "width": 270,
+            "height": 480,
+            "fps": 100,
+            "frames": 144,
+            "duration": 2.4,
+            "pixelFormat": "bgra",
+            "hasAlpha": true,
+            "audioCodec": null,
+            "sizeBytes": 136960
+          },
+          "decodedFrames": 144,
+          "expected": {
+            "width": 270,
+            "height": 480,
+            "fps": 60,
+            "frames": 144
+          }
+        },
+        "preview": null
+      },
+      "spec": {
+        "kind": "timing-spec",
+        "files": [
+          "/Users/albert/banking-mobile/motion/intro/exports/timing-spec/main.timing.json"
+        ],
+        "details": {
+          "layers": 12
+        },
+        "outputDir": "/Users/albert/banking-mobile/motion/intro/exports/timing-spec"
+      },
+      "bundle": {
+        "kind": "bundle",
+        "files": [
+          "/Users/albert/banking-mobile/motion/intro/exports/bundle/project.mgm.json",
+          "/Users/albert/banking-mobile/motion/intro/exports/bundle/ATTRIBUTION.md"
+        ],
+        "details": {
+          "assets": 0
+        },
+        "outputDir": "/Users/albert/banking-mobile/motion/intro/exports/bundle"
+      },
+      "qa": {
+        "score": 94,
+        "summary": {
+          "errors": 0,
+          "warnings": 0,
+          "recommendations": 3
+        },
+        "markdown": "/Users/albert/banking-mobile/motion/intro/reports/qa-main-r67.md",
+        "json": "/Users/albert/banking-mobile/motion/intro/reports/qa-main-r67.json",
+        "contactSheet": "/Users/albert/banking-mobile/motion/intro/reports/qa-main-r67.png",
+        "topRecommendations": [
+          {
+            "principle": "timing",
+            "severity": "minor",
+            "layerId": "bank-icon",
+            "message": "A 33px move at 0.43s lasts only 33 ms and will read as a jump",
+            "suggestion": "Stretch the move to at least 150–250 ms."
+          },
+          {
+            "principle": "timing",
+            "severity": "minor",
+            "layerId": "bank-icon",
+            "message": "A 27px move at 0.73s lasts only 33 ms and will read as a jump",
+            "suggestion": "Stretch the move to at least 150–250 ms."
+          },
+          {
+            "principle": "staggering",
+            "severity": "minor",
+            "layerId": null,
+            "message": "5 layers start moving at 1.15s simultaneously (column-1, column-2, column-3, column-4, roof)",
+            "suggestion": "Offset their start times by 40–80 ms in order of importance (staging / visual hierarchy)."
+          }
+        ]
+      },
+      "lottie": [
+        {
+          "target": "mark",
+          "file": "assets/lottie/intro-mark.json",
+          "export": {
+            "file": "/Users/albert/banking-mobile/motion/intro/exports/lottie/intro-mark.json",
+            "bytes": 8105,
+            "composition": "mark",
+            "width": 480,
+            "height": 480,
+            "fps": 60,
+            "frames": 96,
+            "durationSeconds": 1.6,
+            "layers": {
+              "total": 9,
+              "exported": 9,
+              "omitted": 0,
+              "hidden": 0
+            },
+            "keyframes": 39,
+            "omitted": [],
+            "approximated": [],
+            "sampled": [],
+            "slots": [],
+            "text": "outlines",
+            "validation": {
+              "spec": "1.0",
+              "valid": true,
+              "errorCount": 0,
+              "warningCount": 0,
+              "errors": [],
+              "warnings": [],
+              "playerExtensions": {
+                "v": 1
+              }
+            },
+            "verification": {
+              "passed": false,
+              "player": "Skottie (canvaskit-wasm 0.42.0)",
+              "reference": "svg-raster render of the same composition, without the omitted features",
+              "thresholds": {
+                "differentRatio": 0.005,
+                "meanAbsoluteError": 1.5
+              },
+              "worst": {
+                "frame": 41,
+                "differentRatio": 0,
+                "meanAbsoluteError": 1.7022135416666666,
+                "psnr": 21.75526139285762
+              },
+              "frames": [
+                {
+                  "frame": 0,
+                  "differentRatio": 0,
+                  "meanAbsoluteError": 0,
+                  "psnr": null
+                },
+                {
+                  "frame": 4,
+                  "differentRatio": 0,
+                  "meanAbsoluteError": 0.014388020833333333,
+                  "psnr": 42.485391224443376
+                },
+                {
+                  "frame": 8,
+                  "differentRatio": 0,
+                  "meanAbsoluteError": 0.05091145833333333,
+                  "psnr": 36.997246430696
+                },
+                {
+                  "frame": 12,
+                  "differentRatio": 0,
+                  "meanAbsoluteError": 0.192578125,
+                  "psnr": 31.219332264685747
+                },
+                {
+                  "frame": 17,
+                  "differentRatio": 0,
+                  "meanAbsoluteError": 0.5257161458333334,
+                  "psnr": 26.85788865126308
+                },
+                {
+                  "frame": 21,
+                  "differentRatio": 0,
+                  "meanAbsoluteError": 0.33977864583333334,
+                  "psnr": 28.75344099273988
+                },
+                {
+                  "frame": 25,
+                  "differentRatio": 0,
+                  "meanAbsoluteError": 0.272265625,
+                  "psnr": 29.715473676477956
+                },
+                {
+                  "frame": 29,
+                  "differentRatio": 0,
+                  "meanAbsoluteError": 0.258984375,
+                  "psnr": 29.93266617341032
+                },
+                {
+                  "frame": 33,
+                  "differentRatio": 0,
+                  "meanAbsoluteError": 0.3873697916666667,
+                  "psnr": 28.18414430400899
+                },
+                {
+                  "frame": 37,
+                  "differentRatio": 0,
+                  "meanAbsoluteError": 0.5788411458333333,
+                  "psnr": 26.439807858839004
+                },
+                {
+                  "frame": 41,
+                  "differentRatio": 0,
+                  "meanAbsoluteError": 1.7022135416666666,
+                  "psnr": 21.75526139285762
+                },
+                {
+                  "frame": 45,
+                  "differentRatio": 0,
+                  "meanAbsoluteError": 0.047591145833333334,
+                  "psnr": 37.29014019171588
+                },
+                {
+                  "frame": 50,
+                  "differentRatio": 0,
+                  "meanAbsoluteError": 0.047591145833333334,
+                  "psnr": 37.29014019171588
+                },
+                {
+                  "frame": 54,
+                  "differentRatio": 0,
+                  "meanAbsoluteError": 0.047591145833333334,
+                  "psnr": 37.29014019171588
+                },
+                {
+                  "frame": 58,
+                  "differentRatio": 0,
+                  "meanAbsoluteError": 0.047591145833333334,
+                  "psnr": 37.29014019171588
+                },
+                {
+                  "frame": 62,
+                  "differentRatio": 0,
+                  "meanAbsoluteError": 0.047591145833333334,
+                  "psnr": 37.29014019171588
+                },
+                {
+                  "frame": 66,
+                  "differentRatio": 0,
+                  "meanAbsoluteError": 0.047591145833333334,
+                  "psnr": 37.29014019171588
+                },
+                {
+                  "frame": 70,
+                  "differentRatio": 0,
+                  "meanAbsoluteError": 0.086328125,
+                  "psnr": 34.70387872060694
+                },
+                {
+                  "frame": 74,
+                  "differentRatio": 0,
+                  "meanAbsoluteError": 0.04095052083333333,
+                  "psnr": 37.942807506841795
+                },
+                {
+                  "frame": 78,
+                  "differentRatio": 0,
+                  "meanAbsoluteError": 0.09075520833333334,
+                  "psnr": 34.486686223674575
+                },
+                {
+                  "frame": 83,
+                  "differentRatio": 0,
+                  "meanAbsoluteError": 0.0630859375,
+                  "psnr": 36.06607619078683
+                },
+                {
+                  "frame": 87,
+                  "differentRatio": 0,
+                  "meanAbsoluteError": 0.021028645833333335,
+                  "psnr": 40.83728873798346
+                },
+                {
+                  "frame": 91,
+                  "differentRatio": 0,
+                  "meanAbsoluteError": 0.047591145833333334,
+                  "psnr": 37.29014019171588
+                },
+                {
+                  "frame": 95,
+                  "differentRatio": 0,
+                  "meanAbsoluteError": 0.047591145833333334,
+                  "psnr": 37.29014019171588
+                }
+              ],
+              "playerWarnings": []
+            },
+            "lottieIosNormalization": {
+              "fieldsAdded": 53,
+              "validAfter": true,
+              "skottieLoadsAfter": true,
+              "bytesAfter": 8495
+            }
+          },
+          "preview": {
+            "file": "/Users/albert/banking-mobile/motion/intro/exports/lottie/intro-mark.json",
+            "width": 480,
+            "height": 480,
+            "fps": 60,
+            "duration": 1.600000023841858,
+            "frames": [
+              0,
+              24,
+              36,
+              54,
+              69,
+              76,
+              90,
+              95
+            ],
+            "sheet": {
+              "width": 984,
+              "height": 488
+            },
+            "playerWarnings": []
+          }
+        },
+        {
+          "target": "mark-reduced",
+          "file": "assets/lottie/intro-mark-reduced.json",
+          "export": {
+            "file": "/Users/albert/banking-mobile/motion/intro/exports/lottie/intro-mark-reduced.json",
+            "bytes": 5011,
+            "composition": "mark-reduced",
+            "width": 480,
+            "height": 480,
+            "fps": 60,
+            "frames": 36,
+            "durationSeconds": 0.6,
+            "layers": {
+              "total": 8,
+              "exported": 8,
+              "omitted": 0,
+              "hidden": 0
+            },
+            "keyframes": 6,
+            "omitted": [],
+            "approximated": [],
+            "sampled": [],
+            "slots": [],
+            "text": "outlines",
+            "validation": {
+              "spec": "1.0",
+              "valid": true,
+              "errorCount": 0,
+              "warningCount": 0,
+              "errors": [],
+              "warnings": [],
+              "playerExtensions": {
+                "v": 1
+              }
+            },
+            "verification": {
+              "passed": true,
+              "player": "Skottie (canvaskit-wasm 0.42.0)",
+              "reference": "svg-raster render of the same composition, without the omitted features",
+              "thresholds": {
+                "differentRatio": 0.005,
+                "meanAbsoluteError": 1.5
+              },
+              "worst": {
+                "frame": 2,
+                "differentRatio": 0,
+                "meanAbsoluteError": 0.047591145833333334,
+                "psnr": 37.29014019171588
+              },
+              "frames": [
+                {
+                  "frame": 0,
+                  "differentRatio": 0,
+                  "meanAbsoluteError": 0,
+                  "psnr": null
+                },
+                {
+                  "frame": 2,
+                  "differentRatio": 0,
+                  "meanAbsoluteError": 0.047591145833333334,
+                  "psnr": 37.29014019171588
+                },
+                {
+                  "frame": 3,
+                  "differentRatio": 0,
+                  "meanAbsoluteError": 0.047591145833333334,
+                  "psnr": 37.29014019171588
+                },
+                {
+                  "frame": 5,
+                  "differentRatio": 0,
+                  "meanAbsoluteError": 0.047591145833333334,
+                  "psnr": 37.29014019171588
+                },
+                {
+                  "frame": 6,
+                  "differentRatio": 0,
+                  "meanAbsoluteError": 0.047591145833333334,
+                  "psnr": 37.29014019171588
+                },
+                {
+                  "frame": 8,
+                  "differentRatio": 0,
+                  "meanAbsoluteError": 0.047591145833333334,
+                  "psnr": 37.29014019171588
+                },
+                {
+                  "frame": 9,
+                  "differentRatio": 0,
+                  "meanAbsoluteError": 0.047591145833333334,
+                  "psnr": 37.29014019171588
+                },
+                {
+                  "frame": 11,
+                  "differentRatio": 0,
+                  "meanAbsoluteError": 0.047591145833333334,
+                  "psnr": 37.29014019171588
+                },
+                {
+                  "frame": 12,
+                  "differentRatio": 0,
+                  "meanAbsoluteError": 0.047591145833333334,
+                  "psnr": 37.29014019171588
+                },
+                {
+                  "frame": 14,
+                  "differentRatio": 0,
+                  "meanAbsoluteError": 0.047591145833333334,
+                  "psnr": 37.29014019171588
+                },
+                {
+                  "frame": 15,
+                  "differentRatio": 0,
+                  "meanAbsoluteError": 0.047591145833333334,
+                  "psnr": 37.29014019171588
+                },
+                {
+                  "frame": 17,
+                  "differentRatio": 0,
+                  "meanAbsoluteError": 0.047591145833333334,
+                  "psnr": 37.29014019171588
+                },
+                {
+                  "frame": 18,
+                  "differentRatio": 0,
+                  "meanAbsoluteError": 0.047591145833333334,
+                  "psnr": 37.29014019171588
+                },
+                {
+                  "frame": 20,
+                  "differentRatio": 0,
+                  "meanAbsoluteError": 0.047591145833333334,
+                  "psnr": 37.29014019171588
+                },
+                {
+                  "frame": 21,
+                  "differentRatio": 0,
+                  "meanAbsoluteError": 0.047591145833333334,
+                  "psnr": 37.29014019171588
+                },
+                {
+                  "frame": 23,
+                  "differentRatio": 0,
+                  "meanAbsoluteError": 0.047591145833333334,
+                  "psnr": 37.29014019171588
+                },
+                {
+                  "frame": 24,
+                  "differentRatio": 0,
+                  "meanAbsoluteError": 0.047591145833333334,
+                  "psnr": 37.29014019171588
+                },
+                {
+                  "frame": 26,
+                  "differentRatio": 0,
+                  "meanAbsoluteError": 0.047591145833333334,
+                  "psnr": 37.29014019171588
+                },
+                {
+                  "frame": 27,
+                  "differentRatio": 0,
+                  "meanAbsoluteError": 0.047591145833333334,
+                  "psnr": 37.29014019171588
+                },
+                {
+                  "frame": 29,
+                  "differentRatio": 0,
+                  "meanAbsoluteError": 0.047591145833333334,
+                  "psnr": 37.29014019171588
+                },
+                {
+                  "frame": 30,
+                  "differentRatio": 0,
+                  "meanAbsoluteError": 0.047591145833333334,
+                  "psnr": 37.29014019171588
+                },
+                {
+                  "frame": 32,
+                  "differentRatio": 0,
+                  "meanAbsoluteError": 0.047591145833333334,
+                  "psnr": 37.29014019171588
+                },
+                {
+                  "frame": 33,
+                  "differentRatio": 0,
+                  "meanAbsoluteError": 0.047591145833333334,
+                  "psnr": 37.29014019171588
+                },
+                {
+                  "frame": 35,
+                  "differentRatio": 0,
+                  "meanAbsoluteError": 0.047591145833333334,
+                  "psnr": 37.29014019171588
+                }
+              ],
+              "playerWarnings": []
+            },
+            "lottieIosNormalization": {
+              "fieldsAdded": 48,
+              "validAfter": true,
+              "skottieLoadsAfter": true,
+              "bytesAfter": 5365
+            }
+          },
+          "preview": {
+            "file": "/Users/albert/banking-mobile/motion/intro/exports/lottie/intro-mark-reduced.json",
+            "width": 480,
+            "height": 480,
+            "fps": 60,
+            "duration": 0.6000000238418579,
+            "frames": [
+              0,
+              9,
+              18,
+              35
+            ],
+            "sheet": {
+              "width": 984,
+              "height": 240
+            },
+            "playerWarnings": []
+          }
+        }
+      ]
+    },
+    "elements": {
+      "validation": {
+        "ok": true,
+        "issues": []
+      },
+      "critique": {
+        "recommendations": [
+          {
+            "principle": "ui-accessibility",
+            "severity": "major",
+            "layerId": "amount-native-in-app-counts-up",
+            "message": "Text contrast against the background is 1.05:1 (WCAG AA needs 4.5:1)",
+            "suggestion": "Lighten/darken the text fill or add a backing shape.",
+            "toolCall": {
+              "tool": "update_layer",
+              "arguments": {
+                "compositionId": "main",
+                "layerId": "amount-native-in-app-counts-up",
+                "patch": {
+                  "fill": "#ffffff"
+                }
+              }
+            }
+          },
+          {
+            "principle": "cinematic-composition",
+            "severity": "minor",
+            "layerId": "label-reveal-16-dp-rise-420-ms-60-ms-sta",
+            "message": "Text layer \"label-reveal-16-dp-rise-420-ms-60-ms-sta\" enters the 5% title-safe margin",
+            "suggestion": "Move or scale the text inside the title-safe area."
+          },
+          {
+            "principle": "squash-stretch",
+            "severity": "suggestion",
+            "layerId": "toggle-thumb",
+            "message": "Fast movement (0.75 diagonals/s) with no squash/stretch",
+            "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+          },
+          {
+            "principle": "natural-timing",
+            "severity": "suggestion",
+            "layerId": null,
+            "message": "Nothing moves between 3.30s and 5.10s",
+            "suggestion": "Add subtle secondary motion (slow drift, camera push-in) or tighten the timeline."
+          }
+        ],
+        "measured": {
+          "layers": 23,
+          "simultaneousStarts": [],
+          "timeToFirstMotion": 0.31666666666666665
+        }
+      },
+      "compat": {
+        "target": "main",
+        "featuresUsed": [
+          {
+            "feature": "text",
+            "locations": [
+              "main/amount-native-in-app-counts-up",
+              "main/label-copied-check-pops-250-ms-holds-1-2",
+              "main/label-press-0-97-in-90-ms-spring-back-30",
+              "main/label-reveal-16-dp-rise-420-ms-60-ms-sta",
+              "main/label-toggle-300-ms-spring-4-dp-stretch",
+              "main/label-value-dots-out-150-ms-rise-6-dp-70"
+            ]
+          },
+          {
+            "feature": "shapes",
+            "locations": [
+              "main/balance-card",
+              "main/button",
+              "main/checkmark",
+              "main/copy-back",
+              "main/copy-front",
+              "main/mask-dot-1",
+              "main/mask-dot-2",
+              "main/mask-dot-3",
+              "main/mask-dot-4",
+              "main/mask-dot-5",
+              "main/mask-dot-6",
+              "main/reveal-1",
+              "main/reveal-2",
+              "main/reveal-3",
+              "main/toggle-thumb",
+              "main/toggle-track"
+            ]
+          },
+          {
+            "feature": "strokes",
+            "locations": [
+              "main/checkmark",
+              "main/copy-back",
+              "main/copy-front",
+              "main/reveal-1",
+              "main/reveal-2",
+              "main/reveal-3"
+            ]
+          },
+          {
+            "feature": "gradients",
+            "locations": [
+              "main/balance-card"
+            ]
+          },
+          {
+            "feature": "trim-paths",
+            "locations": [
+              "main/checkmark"
+            ]
+          }
+        ],
+        "video": [
+          {
+            "format": "mp4",
+            "compatible": true,
+            "issues": [],
+            "alpha": false,
+            "audio": true
+          },
+          {
+            "format": "webm",
+            "compatible": true,
+            "issues": [],
+            "alpha": true,
+            "audio": true
+          },
+          {
+            "format": "mov",
+            "compatible": true,
+            "issues": [],
+            "alpha": true,
+            "audio": true
+          },
+          {
+            "format": "gif",
+            "compatible": true,
+            "issues": [],
+            "alpha": false,
+            "audio": false
+          },
+          {
+            "format": "png-sequence",
+            "compatible": true,
+            "issues": [],
+            "alpha": true,
+            "audio": false
+          }
+        ],
+        "platforms": [
+          {
+            "platform": "lottie",
+            "overall": "partial",
+            "exporterAvailable": true,
+            "exporterNote": "export_lottie: one composition to Lottie JSON, checked against the Lottie schema and compared frame by frame with Skottie. Images, video, particles, nested compositions, effects and motion blur are not exported yet (reported per layer).",
+            "features": [
+              {
+                "feature": "text",
+                "level": "partial",
+                "note": "export_lottie writes glyph outlines, so no fonts are needed on device; animated font size or letter spacing is not exported.",
+                "locations": [
+                  "main/amount-native-in-app-counts-up",
+                  "main/label-copied-check-pops-250-ms-holds-1-2",
+                  "main/label-press-0-97-in-90-ms-spring-back-30",
+                  "main/label-reveal-16-dp-rise-420-ms-60-ms-sta",
+                  "main/label-toggle-300-ms-spring-4-dp-stretch",
+                  "main/label-value-dots-out-150-ms-rise-6-dp-70"
+                ]
+              },
+              {
+                "feature": "shapes",
+                "level": "full",
+                "note": "Shape layers.",
+                "locations": [
+                  "main/balance-card",
+                  "main/button",
+                  "main/checkmark",
+                  "main/copy-back",
+                  "main/copy-front",
+                  "main/mask-dot-1",
+                  "main/mask-dot-2",
+                  "main/mask-dot-3",
+                  "main/mask-dot-4",
+                  "main/mask-dot-5",
+                  "main/mask-dot-6",
+                  "main/reveal-1",
+                  "main/reveal-2",
+                  "main/reveal-3",
+                  "main/toggle-thumb",
+                  "main/toggle-track"
+                ]
+              },
+              {
+                "feature": "strokes",
+                "level": "full",
+                "note": "",
+                "locations": [
+                  "main/checkmark",
+                  "main/copy-back",
+                  "main/copy-front",
+                  "main/reveal-1",
+                  "main/reveal-2",
+                  "main/reveal-3"
+                ]
+              },
+              {
+                "feature": "gradients",
+                "level": "full",
+                "note": "Gradient fills/strokes.",
+                "locations": [
+                  "main/balance-card"
+                ]
+              },
+              {
+                "feature": "trim-paths",
+                "level": "full",
+                "note": "Trim paths.",
+                "locations": [
+                  "main/checkmark"
+                ]
+              }
+            ],
+            "blockers": []
+          },
+          {
+            "platform": "react-native-reanimated",
+            "overall": "partial",
+            "exporterAvailable": false,
+            "exporterNote": "Code generation is planned for phase 4. The timing-spec export already provides Reanimated withTiming/withSpring calls per segment.",
+            "features": [
+              {
+                "feature": "text",
+                "level": "full",
+                "note": "Text components (uses device fonts).",
+                "locations": [
+                  "main/amount-native-in-app-counts-up",
+                  "main/label-copied-check-pops-250-ms-holds-1-2",
+                  "main/label-press-0-97-in-90-ms-spring-back-30",
+                  "main/label-reveal-16-dp-rise-420-ms-60-ms-sta",
+                  "main/label-toggle-300-ms-spring-4-dp-stretch",
+                  "main/label-value-dots-out-150-ms-rise-6-dp-70"
+                ]
+              },
+              {
+                "feature": "shapes",
+                "level": "partial",
+                "note": "Views with borderRadius for rect/ellipse; arbitrary paths need react-native-svg or Skia.",
+                "locations": [
+                  "main/balance-card",
+                  "main/button",
+                  "main/checkmark",
+                  "main/copy-back",
+                  "main/copy-front",
+                  "main/mask-dot-1",
+                  "main/mask-dot-2",
+                  "main/mask-dot-3",
+                  "main/mask-dot-4",
+                  "main/mask-dot-5",
+                  "main/mask-dot-6",
+                  "main/reveal-1",
+                  "main/reveal-2",
+                  "main/reveal-3",
+                  "main/toggle-thumb",
+                  "main/toggle-track"
+                ]
+              },
+              {
+                "feature": "strokes",
+                "level": "partial",
+                "note": "Borders only; path strokes need SVG/Skia.",
+                "locations": [
+                  "main/checkmark",
+                  "main/copy-back",
+                  "main/copy-front",
+                  "main/reveal-1",
+                  "main/reveal-2",
+                  "main/reveal-3"
+                ]
+              },
+              {
+                "feature": "gradients",
+                "level": "partial",
+                "note": "expo-linear-gradient / react-native-linear-gradient.",
+                "locations": [
+                  "main/balance-card"
+                ]
+              },
+              {
+                "feature": "trim-paths",
+                "level": "partial",
+                "note": "react-native-svg strokeDashoffset via useAnimatedProps.",
+                "locations": [
+                  "main/checkmark"
+                ]
+              }
+            ],
+            "blockers": []
+          },
+          {
+            "platform": "react-native-skia",
+            "overall": "full",
+            "exporterAvailable": false,
+            "exporterNote": "Code generation is planned for phase 4. Use timing-spec + exported SVG path data.",
+            "features": [
+              {
+                "feature": "text",
+                "level": "full",
+                "note": "Text/Glyphs with bundled fonts (useFont).",
+                "locations": [
+                  "main/amount-native-in-app-counts-up",
+                  "main/label-copied-check-pops-250-ms-holds-1-2",
+                  "main/label-press-0-97-in-90-ms-spring-back-30",
+                  "main/label-reveal-16-dp-rise-420-ms-60-ms-sta",
+                  "main/label-toggle-300-ms-spring-4-dp-stretch",
+                  "main/label-value-dots-out-150-ms-rise-6-dp-70"
+                ]
+              },
+              {
+                "feature": "shapes",
+                "level": "full",
+                "note": "Path/Rect/RoundedRect/Circle.",
+                "locations": [
+                  "main/balance-card",
+                  "main/button",
+                  "main/checkmark",
+                  "main/copy-back",
+                  "main/copy-front",
+                  "main/mask-dot-1",
+                  "main/mask-dot-2",
+                  "main/mask-dot-3",
+                  "main/mask-dot-4",
+                  "main/mask-dot-5",
+                  "main/mask-dot-6",
+                  "main/reveal-1",
+                  "main/reveal-2",
+                  "main/reveal-3",
+                  "main/toggle-thumb",
+                  "main/toggle-track"
+                ]
+              },
+              {
+                "feature": "strokes",
+                "level": "full",
+                "note": "style=\"stroke\".",
+                "locations": [
+                  "main/checkmark",
+                  "main/copy-back",
+                  "main/copy-front",
+                  "main/reveal-1",
+                  "main/reveal-2",
+                  "main/reveal-3"
+                ]
+              },
+              {
+                "feature": "gradients",
+                "level": "full",
+                "note": "LinearGradient/RadialGradient shaders.",
+                "locations": [
+                  "main/balance-card"
+                ]
+              },
+              {
+                "feature": "trim-paths",
+                "level": "full",
+                "note": "Path start/end props.",
+                "locations": [
+                  "main/checkmark"
+                ]
+              }
+            ],
+            "blockers": []
+          },
+          {
+            "platform": "css",
+            "overall": "partial",
+            "exporterAvailable": false,
+            "exporterNote": "CSS keyframe generation is planned for phase 4. timing-spec includes CSS timing functions.",
+            "features": [
+              {
+                "feature": "text",
+                "level": "full",
+                "note": "",
+                "locations": [
+                  "main/amount-native-in-app-counts-up",
+                  "main/label-copied-check-pops-250-ms-holds-1-2",
+                  "main/label-press-0-97-in-90-ms-spring-back-30",
+                  "main/label-reveal-16-dp-rise-420-ms-60-ms-sta",
+                  "main/label-toggle-300-ms-spring-4-dp-stretch",
+                  "main/label-value-dots-out-150-ms-rise-6-dp-70"
+                ]
+              },
+              {
+                "feature": "shapes",
+                "level": "partial",
+                "note": "SVG or border-radius boxes.",
+                "locations": [
+                  "main/balance-card",
+                  "main/button",
+                  "main/checkmark",
+                  "main/copy-back",
+                  "main/copy-front",
+                  "main/mask-dot-1",
+                  "main/mask-dot-2",
+                  "main/mask-dot-3",
+                  "main/mask-dot-4",
+                  "main/mask-dot-5",
+                  "main/mask-dot-6",
+                  "main/reveal-1",
+                  "main/reveal-2",
+                  "main/reveal-3",
+                  "main/toggle-thumb",
+                  "main/toggle-track"
+                ]
+              },
+              {
+                "feature": "strokes",
+                "level": "full",
+                "note": "SVG.",
+                "locations": [
+                  "main/checkmark",
+                  "main/copy-back",
+                  "main/copy-front",
+                  "main/reveal-1",
+                  "main/reveal-2",
+                  "main/reveal-3"
+                ]
+              },
+              {
+                "feature": "gradients",
+                "level": "full",
+                "note": "",
+                "locations": [
+                  "main/balance-card"
+                ]
+              },
+              {
+                "feature": "trim-paths",
+                "level": "full",
+                "note": "stroke-dashoffset.",
+                "locations": [
+                  "main/checkmark"
+                ]
+              }
+            ],
+            "blockers": []
+          }
+        ],
+        "recommendations": [
+          "This scene uses only vector features available in Lottie and Skia; it is a good candidate for an interactive implementation.",
+          "Cinematic sequences (multiple scenes, camera moves, heavy effects) are usually better shipped as video; reserve interactive code for UI micro-interactions driven by gestures/state."
+        ],
+        "easings": [
+          {
+            "source": "easeOutCubic",
+            "css": "cubic-bezier(0.33, 1, 0.68, 1)",
+            "reanimated": "withTiming(target, { duration: 420, easing: Easing.bezier(0.33, 1, 0.68, 1) })",
+            "maxError": 0.0028,
+            "exact": false
+          },
+          {
+            "source": "easeOutQuad",
+            "css": "cubic-bezier(0.5, 1, 0.89, 1)",
+            "reanimated": "withTiming(target, { duration: 90, easing: Easing.bezier(0.5, 1, 0.89, 1) })",
+            "maxError": 0.0019,
+            "exact": false
+          },
+          {
+            "source": "hold",
+            "css": "steps(1, end)",
+            "reanimated": "withDelay(duration, withTiming(target, { duration: 0 }))",
+            "maxError": 0,
+            "exact": true,
+            "note": "Value jumps at the next keyframe."
+          },
+          {
+            "source": "easeOutBack",
+            "css": "cubic-bezier(0.34, 1.56, 0.64, 1)",
+            "reanimated": "withTiming(target, { duration: 300, easing: Easing.bezier(0.34, 1.56, 0.64, 1) })",
+            "maxError": 0.0049,
+            "exact": false
+          },
+          {
+            "source": "easeOutSine",
+            "css": "cubic-bezier(0.61, 1, 0.88, 1)",
+            "reanimated": "withTiming(target, { duration: 135, easing: Easing.bezier(0.61, 1, 0.88, 1) })",
+            "maxError": 0.0076,
+            "exact": false
+          },
+          {
+            "source": "easeInOutSine",
+            "css": "cubic-bezier(0.37, 0, 0.63, 1)",
+            "reanimated": "withTiming(target, { duration: 165, easing: Easing.bezier(0.37, 0, 0.63, 1) })",
+            "maxError": 0.002,
+            "exact": false
+          },
+          {
+            "source": "easeInCubic",
+            "css": "cubic-bezier(0.32, 0, 0.67, 0)",
+            "reanimated": "withTiming(target, { duration: 150, easing: Easing.bezier(0.32, 0, 0.67, 0) })",
+            "maxError": 0.0028,
+            "exact": false
+          }
+        ]
+      },
+      "mp4": {
+        "jobId": "997bce12",
+        "output": "/Users/albert/banking-mobile/motion/elements/renders/elements.mp4",
+        "format": "mp4",
+        "width": 390,
+        "height": 844,
+        "fps": 60,
+        "frames": 306,
+        "duration": 5.1,
+        "elapsedMs": 1532,
+        "warnings": [],
+        "compatibility": {
+          "compatible": true,
+          "issues": []
+        },
+        "revision": 59,
+        "verification": {
+          "ok": true,
+          "problems": [],
+          "probe": {
+            "file": "/Users/albert/banking-mobile/motion/elements/renders/elements.mp4",
+            "container": "mov,mp4,m4a,3gp,3g2,mj2",
+            "codec": "h264",
+            "width": 390,
+            "height": 844,
+            "fps": 60,
+            "frames": 306,
+            "duration": 5.1,
+            "pixelFormat": "yuv420p",
+            "hasAlpha": false,
+            "audioCodec": null,
+            "sizeBytes": 85231
+          },
+          "decodedFrames": 306,
+          "expected": {
+            "width": 390,
+            "height": 844,
+            "fps": 60,
+            "frames": 306
+          }
+        },
+        "preview": "/Users/albert/banking-mobile/motion/elements/renders/elements.contact.png"
+      },
+      "gif": {
+        "jobId": "e142090a",
+        "output": "/Users/albert/banking-mobile/motion/elements/renders/elements.gif",
+        "format": "gif",
+        "width": 195,
+        "height": 422,
+        "fps": 60,
+        "frames": 306,
+        "duration": 5.1,
+        "elapsedMs": 1695,
+        "warnings": [],
+        "compatibility": {
+          "compatible": true,
+          "issues": []
+        },
+        "revision": 59,
+        "verification": {
+          "ok": true,
+          "problems": [],
+          "probe": {
+            "file": "/Users/albert/banking-mobile/motion/elements/renders/elements.gif",
+            "container": "gif",
+            "codec": "gif",
+            "width": 195,
+            "height": 422,
+            "fps": 100,
+            "frames": 306,
+            "duration": 5.1,
+            "pixelFormat": "bgra",
+            "hasAlpha": true,
+            "audioCodec": null,
+            "sizeBytes": 64969
+          },
+          "decodedFrames": 306,
+          "expected": {
+            "width": 195,
+            "height": 422,
+            "fps": 60,
+            "frames": 306
+          }
+        },
+        "preview": null
+      },
+      "spec": {
+        "kind": "timing-spec",
+        "files": [
+          "/Users/albert/banking-mobile/motion/elements/exports/timing-spec/main.timing.json"
+        ],
+        "details": {
+          "layers": 23
+        },
+        "outputDir": "/Users/albert/banking-mobile/motion/elements/exports/timing-spec"
+      },
+      "bundle": {
+        "kind": "bundle",
+        "files": [
+          "/Users/albert/banking-mobile/motion/elements/exports/bundle/project.mgm.json",
+          "/Users/albert/banking-mobile/motion/elements/exports/bundle/ATTRIBUTION.md"
+        ],
+        "details": {
+          "assets": 0
+        },
+        "outputDir": "/Users/albert/banking-mobile/motion/elements/exports/bundle"
+      },
+      "qa": {
+        "score": 91,
+        "summary": {
+          "errors": 0,
+          "warnings": 0,
+          "recommendations": 4
+        },
+        "markdown": "/Users/albert/banking-mobile/motion/elements/reports/qa-main-r59.md",
+        "json": "/Users/albert/banking-mobile/motion/elements/reports/qa-main-r59.json",
+        "contactSheet": "/Users/albert/banking-mobile/motion/elements/reports/qa-main-r59.png",
+        "topRecommendations": [
+          {
+            "principle": "ui-accessibility",
+            "severity": "major",
+            "layerId": "amount-native-in-app-counts-up",
+            "message": "Text contrast against the background is 1.05:1 (WCAG AA needs 4.5:1)",
+            "suggestion": "Lighten/darken the text fill or add a backing shape.",
+            "toolCall": {
+              "tool": "update_layer",
+              "arguments": {
+                "compositionId": "main",
+                "layerId": "amount-native-in-app-counts-up",
+                "patch": {
+                  "fill": "#ffffff"
+                }
+              }
+            }
+          },
+          {
+            "principle": "cinematic-composition",
+            "severity": "minor",
+            "layerId": "label-reveal-16-dp-rise-420-ms-60-ms-sta",
+            "message": "Text layer \"label-reveal-16-dp-rise-420-ms-60-ms-sta\" enters the 5% title-safe margin",
+            "suggestion": "Move or scale the text inside the title-safe area."
+          },
+          {
+            "principle": "squash-stretch",
+            "severity": "suggestion",
+            "layerId": "toggle-thumb",
+            "message": "Fast movement (0.75 diagonals/s) with no squash/stretch",
+            "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+          },
+          {
+            "principle": "natural-timing",
+            "severity": "suggestion",
+            "layerId": null,
+            "message": "Nothing moves between 3.30s and 5.10s",
+            "suggestion": "Add subtle secondary motion (slow drift, camera push-in) or tighten the timeline."
+          }
+        ]
+      },
+      "lottie": []
+    }
+  }
+}

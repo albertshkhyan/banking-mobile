@@ -1,0 +1,201 @@
+{
+  "file": "/Users/albert/banking-mobile/motion/intro/exports/lottie/intro-mark.json",
+  "bytes": 8105,
+  "composition": "mark",
+  "width": 480,
+  "height": 480,
+  "fps": 60,
+  "frames": 96,
+  "durationSeconds": 1.6,
+  "layers": {
+    "total": 9,
+    "exported": 9,
+    "omitted": 0,
+    "hidden": 0
+  },
+  "keyframes": 39,
+  "omitted": [],
+  "approximated": [],
+  "sampled": [],
+  "slots": [],
+  "text": "outlines",
+  "validation": {
+    "spec": "1.0",
+    "valid": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "errors": [],
+    "warnings": [],
+    "playerExtensions": {
+      "v": 1
+    }
+  },
+  "verification": {
+    "passed": false,
+    "player": "Skottie (canvaskit-wasm 0.42.0)",
+    "reference": "svg-raster render of the same composition, without the omitted features",
+    "thresholds": {
+      "differentRatio": 0.005,
+      "meanAbsoluteError": 1.5
+    },
+    "worst": {
+      "frame": 41,
+      "differentRatio": 0,
+      "meanAbsoluteError": 1.7022135416666666,
+      "psnr": 21.75526139285762
+    },
+    "frames": [
+      {
+        "frame": 0,
+        "differentRatio": 0,
+        "meanAbsoluteError": 0,
+        "psnr": null
+      },
+      {
+        "frame": 4,
+        "differentRatio": 0,
+        "meanAbsoluteError": 0.014388020833333333,
+        "psnr": 42.485391224443376
+      },
+      {
+        "frame": 8,
+        "differentRatio": 0,
+        "meanAbsoluteError": 0.05091145833333333,
+        "psnr": 36.997246430696
+      },
+      {
+        "frame": 12,
+        "differentRatio": 0,
+        "meanAbsoluteError": 0.192578125,
+        "psnr": 31.219332264685747
+      },
+      {
+        "frame": 17,
+        "differentRatio": 0,
+        "meanAbsoluteError": 0.5257161458333334,
+        "psnr": 26.85788865126308
+      },
+      {
+        "frame": 21,
+        "differentRatio": 0,
+        "meanAbsoluteError": 0.33977864583333334,
+        "psnr": 28.75344099273988
+      },
+      {
+        "frame": 25,
+        "differentRatio": 0,
+        "meanAbsoluteError": 0.272265625,
+        "psnr": 29.715473676477956
+      },
+      {
+        "frame": 29,
+        "differentRatio": 0,
+        "meanAbsoluteError": 0.258984375,
+        "psnr": 29.93266617341032
+      },
+      {
+        "frame": 33,
+        "differentRatio": 0,
+        "meanAbsoluteError": 0.3873697916666667,
+        "psnr": 28.18414430400899
+      },
+      {
+        "frame": 37,
+        "differentRatio": 0,
+        "meanAbsoluteError": 0.5788411458333333,
+        "psnr": 26.439807858839004
+      },
+      {
+        "frame": 41,
+        "differentRatio": 0,
+        "meanAbsoluteError": 1.7022135416666666,
+        "psnr": 21.75526139285762
+      },
+      {
+        "frame": 45,
+        "differentRatio": 0,
+        "meanAbsoluteError": 0.047591145833333334,
+        "psnr": 37.29014019171588
+      },
+      {
+        "frame": 50,
+        "differentRatio": 0,
+        "meanAbsoluteError": 0.047591145833333334,
+        "psnr": 37.29014019171588
+      },
+      {
+        "frame": 54,
+        "differentRatio": 0,
+        "meanAbsoluteError": 0.047591145833333334,
+        "psnr": 37.29014019171588
+      },
+      {
+        "frame": 58,
+        "differentRatio": 0,
+        "meanAbsoluteError": 0.047591145833333334,
+        "psnr": 37.29014019171588
+      },
+      {
+        "frame": 62,
+        "differentRatio": 0,
+        "meanAbsoluteError": 0.047591145833333334,
+        "psnr": 37.29014019171588
+      },
+      {
+        "frame": 66,
+        "differentRatio": 0,
+        "meanAbsoluteError": 0.047591145833333334,
+        "psnr": 37.29014019171588
+      },
+      {
+        "frame": 70,
+        "differentRatio": 0,
+        "meanAbsoluteError": 0.086328125,
+        "psnr": 34.70387872060694
+      },
+      {
+        "frame": 74,
+        "differentRatio": 0,
+        "meanAbsoluteError": 0.04095052083333333,
+        "psnr": 37.942807506841795
+      },
+      {
+        "frame": 78,
+        "differentRatio": 0,
+        "meanAbsoluteError": 0.09075520833333334,
+        "psnr": 34.486686223674575
+      },
+      {
+        "frame": 83,
+        "differentRatio": 0,
+        "meanAbsoluteError": 0.0630859375,
+        "psnr": 36.06607619078683
+      },
+      {
+        "frame": 87,
+        "differentRatio": 0,
+        "meanAbsoluteError": 0.021028645833333335,
+        "psnr": 40.83728873798346
+      },
+      {
+        "frame": 91,
+        "differentRatio": 0,
+        "meanAbsoluteError": 0.047591145833333334,
+        "psnr": 37.29014019171588
+      },
+      {
+        "frame": 95,
+        "differentRatio": 0,
+        "meanAbsoluteError": 0.047591145833333334,
+        "psnr": 37.29014019171588
+      }
+    ],
+    "playerWarnings": []
+  },
+  "lottieIosNormalization": {
+    "fieldsAdded": 53,
+    "validAfter": true,
+    "skottieLoadsAfter": true,
+    "bytesAfter": 8495
+  }
+}

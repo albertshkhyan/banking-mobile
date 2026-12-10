@@ -1,13 +1,18 @@
-import { useCallback } from 'react';
-import { View, StyleSheet, Pressable } from 'react-native';
+import { useCallback, useEffect, useState } from 'react';
+import { View, StyleSheet } from 'react-native';
 import * as Clipboard from 'expo-clipboard';
 import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
+import Animated, { FadeIn, FadeOut, LayoutAnimationConfig, ZoomIn } from 'react-native-reanimated';
 import { Toast } from 'toastify-react-native';
 
 import { ThemedText } from '../../../shared/ui';
 import { BorderRadius, Spacing } from '../../../shared/config/theme';
 import { useThemeColor } from '../../../shared/hooks/use-theme-color';
+import { EASE_OUT_BACK, EASE_OUT_CUBIC, MOTION, PressableScale } from '../../../shared/motion';
+
+const C = MOTION.confirm;
+const CHECK_COLOR = '#059669';
 
 export interface CopyNumberCardProps {
   /** Card number to copy (e.g. formatted "4242 4242 4242 4242" or digits only) */
@@ -27,6 +32,14 @@ export function CopyNumberCard({ cardNumber }: CopyNumberCardProps) {
   const surface = useThemeColor({}, 'surface');
   const primary = useThemeColor({}, 'primary');
   const textSecondary = useThemeColor({}, 'textSecondary');
+  const [copied, setCopied] = useState(false);
+
+  // "Confirm" element motion: the copy icon gives way to a check that pops in, holds, and returns.
+  useEffect(() => {
+    if (!copied) return;
+    const id = setTimeout(() => setCopied(false), C.popMs + C.holdMs);
+    return () => clearTimeout(id);
+  }, [copied]);
 
   const handleCopy = useCallback(async () => {
     const text = formatForClipboard(cardNumber);
@@ -34,6 +47,7 @@ export function CopyNumberCard({ cardNumber }: CopyNumberCardProps) {
     try {
       await Clipboard.setStringAsync(text);
       Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+      setCopied(true);
       Toast.success('Copied to clipboard');
     } catch {
       // Clipboard not available (e.g. web in some contexts)
@@ -46,14 +60,29 @@ export function CopyNumberCard({ cardNumber }: CopyNumberCardProps) {
         <ThemedText type="label" style={styles.title}>
           Copy Number
         </ThemedText>
-        <Pressable
+        <PressableScale
           onPress={handleCopy}
-          style={({ pressed }) => [styles.copyButton, pressed && styles.copyButtonPressed]}
+          pressedScale={0.9}
+          style={styles.copyButton}
           accessibilityLabel="Copy card number"
           accessibilityRole="button"
         >
-          <Ionicons name="copy-outline" size={22} color={primary} />
-        </Pressable>
+          <LayoutAnimationConfig skipEntering>
+            {copied ? (
+              <Animated.View
+                key="check"
+                entering={ZoomIn.duration(C.popMs).easing(EASE_OUT_BACK)}
+                exiting={FadeOut.duration(C.backMs)}
+              >
+                <Ionicons name="checkmark" size={22} color={CHECK_COLOR} />
+              </Animated.View>
+            ) : (
+              <Animated.View key="copy" entering={FadeIn.duration(C.backMs).easing(EASE_OUT_CUBIC)}>
+                <Ionicons name="copy-outline" size={22} color={primary} />
+              </Animated.View>
+            )}
+          </LayoutAnimationConfig>
+        </PressableScale>
       </View>
       <ThemedText type="caption" style={[styles.subtitle, { color: textSecondary }]}>
         Copy to clipboard
@@ -84,9 +113,6 @@ const styles = StyleSheet.create({
   },
   copyButton: {
     padding: Spacing.xs,
-  },
-  copyButtonPressed: {
-    opacity: 0.7,
   },
   subtitle: {
     fontSize: 13,

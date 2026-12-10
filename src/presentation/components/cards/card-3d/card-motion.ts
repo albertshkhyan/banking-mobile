@@ -22,6 +22,9 @@ export class CardMotion {
   private moving = false;
 
   dragging = false;
+  /** Small extra rotation (radians) from the phone's own movement: see DeviceTilt. */
+  deviceTiltX = 0;
+  deviceTiltY = 0;
 
   get targetAngle(): number {
     return this.restAngle + this.dragAngle;
@@ -59,6 +62,14 @@ export class CardMotion {
     if (moving === this.moving) return;
     this.moving = moving;
     this.movingListener(moving);
+  }
+
+  /** Called as the phone turns; the scene applies it directly (it is already smoothed). */
+  setDeviceTilt(x: number, y: number): void {
+    if (x === this.deviceTiltX && y === this.deviceTiltY) return;
+    this.deviceTiltX = x;
+    this.deviceTiltY = y;
+    this.requestFrame();
   }
 
   flip(): void {

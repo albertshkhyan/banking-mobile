@@ -1,8 +1,9 @@
-import { View, StyleSheet, Pressable } from 'react-native';
+import { View, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 
 import { ThemedText } from '../../../shared/ui';
 import { Spacing } from '../../../shared/config/theme';
+import { PressableScale } from '../../../shared/motion';
 
 export interface HomeHeaderProps {
   firstName: string;
@@ -25,8 +26,9 @@ export function HomeHeader({
           {firstName || 'User'}
         </ThemedText>
       </View>
-      <Pressable
+      <PressableScale
         onPress={onNotificationsPress}
+        pressedScale={0.9}
         style={[styles.bellWrap, styles.bellOnGradient]}
         accessibilityLabel="Notifications"
         accessibilityRole="button"
@@ -39,7 +41,7 @@ export function HomeHeader({
             </ThemedText>
           </View>
         )}
-      </Pressable>
+      </PressableScale>
     </View>
   );
 }

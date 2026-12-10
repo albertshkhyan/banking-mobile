@@ -1,0 +1,47 @@
+{
+  "recommendations": [
+    {
+      "principle": "ui-accessibility",
+      "severity": "major",
+      "layerId": "amount-native-in-app-counts-up",
+      "message": "Text contrast against the background is 1.05:1 (WCAG AA needs 4.5:1)",
+      "suggestion": "Lighten/darken the text fill or add a backing shape.",
+      "toolCall": {
+        "tool": "update_layer",
+        "arguments": {
+          "compositionId": "main",
+          "layerId": "amount-native-in-app-counts-up",
+          "patch": {
+            "fill": "#ffffff"
+          }
+        }
+      }
+    },
+    {
+      "principle": "cinematic-composition",
+      "severity": "minor",
+      "layerId": "label-reveal-16-dp-rise-420-ms-60-ms-sta",
+      "message": "Text layer \"label-reveal-16-dp-rise-420-ms-60-ms-sta\" enters the 5% title-safe margin",
+      "suggestion": "Move or scale the text inside the title-safe area."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "toggle-thumb",
+      "message": "Fast movement (0.75 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "natural-timing",
+      "severity": "suggestion",
+      "layerId": null,
+      "message": "Nothing moves between 3.30s and 5.10s",
+      "suggestion": "Add subtle secondary motion (slow drift, camera push-in) or tighten the timeline."
+    }
+  ],
+  "measured": {
+    "layers": 23,
+    "simultaneousStarts": [],
+    "timeToFirstMotion": 0.31666666666666665
+  }
+}

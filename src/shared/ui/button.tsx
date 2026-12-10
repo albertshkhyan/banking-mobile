@@ -1,9 +1,7 @@
 import {
-  Pressable,
   StyleSheet,
   View,
   type GestureResponderEvent,
-  type PressableProps,
   type StyleProp,
   type TextStyle,
   type ViewStyle,
@@ -11,6 +9,7 @@ import {
 
 import { BorderRadius, Spacing } from '../config/theme';
 import { useThemeColor } from '../hooks/use-theme-color';
+import { PressableScale, type PressableScaleProps } from '../motion';
 
 import { ThemedText } from './themed-text';
 
@@ -21,7 +20,7 @@ export type ButtonVariant =
   | 'secondaryFilled'
   | 'link';
 
-export type ButtonProps = Omit<PressableProps, 'children'> & {
+export type ButtonProps = Omit<PressableScaleProps, 'children'> & {
   variant?: ButtonVariant;
   title: string;
   onPress?: (event: GestureResponderEvent) => void;
@@ -47,8 +46,8 @@ export function Button({
   const surface = useThemeColor({}, 'surface');
   const gradientEnd = useThemeColor({}, 'gradientEnd');
   return (
-    <Pressable
-      style={({ pressed }) =>
+    <PressableScale
+      style={
         [
           styles.base,
           variant === 'primary' && { backgroundColor: primaryBg },
@@ -61,7 +60,6 @@ export function Button({
           variant === 'secondaryFilled' && { backgroundColor: gradientEnd },
           isLink && styles.link,
           leftIcon && styles.baseWithIcon,
-          pressed && !disabled && !isLink && styles.pressed,
           disabled && styles.disabled,
         ].filter(Boolean) as StyleProp<ViewStyle>
       }
@@ -101,7 +99,7 @@ export function Button({
           {title}
         </ThemedText>
       )}
-    </Pressable>
+    </PressableScale>
   );
 }
 
@@ -128,9 +126,6 @@ const styles = StyleSheet.create({
     backgroundColor: 'transparent',
     minHeight: undefined,
     paddingVertical: Spacing.sm,
-  },
-  pressed: {
-    opacity: 0.85,
   },
   disabled: {
     opacity: 0.5,

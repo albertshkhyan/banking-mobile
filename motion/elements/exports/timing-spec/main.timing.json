@@ -1,0 +1,1455 @@
+{
+  "specVersion": "1.0",
+  "project": "Element motions",
+  "target": "main",
+  "fps": 60,
+  "durationMs": 5100,
+  "compositions": [
+    {
+      "id": "main",
+      "width": 780,
+      "height": 1688,
+      "durationMs": 5100,
+      "startMs": 0,
+      "markers": [
+        {
+          "id": "reveal",
+          "timeMs": 300,
+          "label": "reveal",
+          "kind": "cue"
+        },
+        {
+          "id": "press-in",
+          "timeMs": 1000,
+          "label": "press-in",
+          "kind": "cue"
+        },
+        {
+          "id": "press-out",
+          "timeMs": 1250,
+          "label": "press-out",
+          "kind": "cue"
+        },
+        {
+          "id": "toggle",
+          "timeMs": 1700,
+          "label": "toggle",
+          "kind": "cue"
+        },
+        {
+          "id": "value-reveal",
+          "timeMs": 2200,
+          "label": "value-reveal",
+          "kind": "cue"
+        },
+        {
+          "id": "confirm",
+          "timeMs": 3200,
+          "label": "confirm",
+          "kind": "cue"
+        },
+        {
+          "id": "confirm-back",
+          "timeMs": 4650,
+          "label": "confirm-back",
+          "kind": "cue"
+        }
+      ],
+      "layers": [
+        {
+          "id": "label-reveal-16-dp-rise-420-ms-60-ms-sta",
+          "name": "Label: REVEAL · 16 dp rise · 420 ms · 60 ms stagger",
+          "type": "text",
+          "parentId": null,
+          "inMs": 0,
+          "outMs": null,
+          "tracks": []
+        },
+        {
+          "id": "reveal-1",
+          "name": "Reveal 1",
+          "type": "shape",
+          "parentId": null,
+          "inMs": 0,
+          "outMs": null,
+          "tracks": [
+            {
+              "property": "opacity",
+              "loop": "none",
+              "modifiers": [],
+              "keyframes": [
+                {
+                  "timeMs": 300,
+                  "value": 0
+                },
+                {
+                  "timeMs": 720,
+                  "value": 1
+                }
+              ],
+              "segments": [
+                {
+                  "fromMs": 300,
+                  "toMs": 720,
+                  "durationMs": 420,
+                  "from": 0,
+                  "to": 1,
+                  "easing": {
+                    "source": "easeOutCubic",
+                    "css": "cubic-bezier(0.33, 1, 0.68, 1)",
+                    "reanimated": "withTiming(target, { duration: 420, easing: Easing.bezier(0.33, 1, 0.68, 1) })",
+                    "maxError": 0.0028,
+                    "exact": false
+                  }
+                }
+              ]
+            },
+            {
+              "property": "transform.position",
+              "loop": "none",
+              "modifiers": [],
+              "keyframes": [
+                {
+                  "timeMs": 300,
+                  "value": [
+                    390,
+                    216
+                  ]
+                },
+                {
+                  "timeMs": 720,
+                  "value": [
+                    390,
+                    184
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "fromMs": 300,
+                  "toMs": 720,
+                  "durationMs": 420,
+                  "from": [
+                    390,
+                    216
+                  ],
+                  "to": [
+                    390,
+                    184
+                  ],
+                  "easing": {
+                    "source": "easeOutCubic",
+                    "css": "cubic-bezier(0.33, 1, 0.68, 1)",
+                    "reanimated": "withTiming(target, { duration: 420, easing: Easing.bezier(0.33, 1, 0.68, 1) })",
+                    "maxError": 0.0028,
+                    "exact": false
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "reveal-2",
+          "name": "Reveal 2",
+          "type": "shape",
+          "parentId": null,
+          "inMs": 0,
+          "outMs": null,
+          "tracks": [
+            {
+              "property": "opacity",
+              "loop": "none",
+              "modifiers": [],
+              "keyframes": [
+                {
+                  "timeMs": 360,
+                  "value": 0
+                },
+                {
+                  "timeMs": 780,
+                  "value": 1
+                }
+              ],
+              "segments": [
+                {
+                  "fromMs": 360,
+                  "toMs": 780,
+                  "durationMs": 420,
+                  "from": 0,
+                  "to": 1,
+                  "easing": {
+                    "source": "easeOutCubic",
+                    "css": "cubic-bezier(0.33, 1, 0.68, 1)",
+                    "reanimated": "withTiming(target, { duration: 420, easing: Easing.bezier(0.33, 1, 0.68, 1) })",
+                    "maxError": 0.0028,
+                    "exact": false
+                  }
+                }
+              ]
+            },
+            {
+              "property": "transform.position",
+              "loop": "none",
+              "modifiers": [],
+              "keyframes": [
+                {
+                  "timeMs": 360,
+                  "value": [
+                    390,
+                    368
+                  ]
+                },
+                {
+                  "timeMs": 780,
+                  "value": [
+                    390,
+                    336
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "fromMs": 360,
+                  "toMs": 780,
+                  "durationMs": 420,
+                  "from": [
+                    390,
+                    368
+                  ],
+                  "to": [
+                    390,
+                    336
+                  ],
+                  "easing": {
+                    "source": "easeOutCubic",
+                    "css": "cubic-bezier(0.33, 1, 0.68, 1)",
+                    "reanimated": "withTiming(target, { duration: 420, easing: Easing.bezier(0.33, 1, 0.68, 1) })",
+                    "maxError": 0.0028,
+                    "exact": false
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "reveal-3",
+          "name": "Reveal 3",
+          "type": "shape",
+          "parentId": null,
+          "inMs": 0,
+          "outMs": null,
+          "tracks": [
+            {
+              "property": "opacity",
+              "loop": "none",
+              "modifiers": [],
+              "keyframes": [
+                {
+                  "timeMs": 420,
+                  "value": 0
+                },
+                {
+                  "timeMs": 840,
+                  "value": 1
+                }
+              ],
+              "segments": [
+                {
+                  "fromMs": 420,
+                  "toMs": 840,
+                  "durationMs": 420,
+                  "from": 0,
+                  "to": 1,
+                  "easing": {
+                    "source": "easeOutCubic",
+                    "css": "cubic-bezier(0.33, 1, 0.68, 1)",
+                    "reanimated": "withTiming(target, { duration: 420, easing: Easing.bezier(0.33, 1, 0.68, 1) })",
+                    "maxError": 0.0028,
+                    "exact": false
+                  }
+                }
+              ]
+            },
+            {
+              "property": "transform.position",
+              "loop": "none",
+              "modifiers": [],
+              "keyframes": [
+                {
+                  "timeMs": 420,
+                  "value": [
+                    390,
+                    520
+                  ]
+                },
+                {
+                  "timeMs": 840,
+                  "value": [
+                    390,
+                    488
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "fromMs": 420,
+                  "toMs": 840,
+                  "durationMs": 420,
+                  "from": [
+                    390,
+                    520
+                  ],
+                  "to": [
+                    390,
+                    488
+                  ],
+                  "easing": {
+                    "source": "easeOutCubic",
+                    "css": "cubic-bezier(0.33, 1, 0.68, 1)",
+                    "reanimated": "withTiming(target, { duration: 420, easing: Easing.bezier(0.33, 1, 0.68, 1) })",
+                    "maxError": 0.0028,
+                    "exact": false
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "label-press-0-97-in-90-ms-spring-back-30",
+          "name": "Label: PRESS · 0.97 in 90 ms · spring back 300 ms",
+          "type": "text",
+          "parentId": null,
+          "inMs": 0,
+          "outMs": null,
+          "tracks": []
+        },
+        {
+          "id": "button",
+          "name": "Button",
+          "type": "shape",
+          "parentId": null,
+          "inMs": 0,
+          "outMs": null,
+          "tracks": [
+            {
+              "property": "transform.scale",
+              "loop": "none",
+              "modifiers": [],
+              "keyframes": [
+                {
+                  "timeMs": 1000,
+                  "value": [
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "timeMs": 1090,
+                  "value": [
+                    0.97,
+                    0.97
+                  ]
+                },
+                {
+                  "timeMs": 1250,
+                  "value": [
+                    0.97,
+                    0.97
+                  ]
+                },
+                {
+                  "timeMs": 1550,
+                  "value": [
+                    1,
+                    1
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "fromMs": 1000,
+                  "toMs": 1090,
+                  "durationMs": 90,
+                  "from": [
+                    1,
+                    1
+                  ],
+                  "to": [
+                    0.97,
+                    0.97
+                  ],
+                  "easing": {
+                    "source": "easeOutQuad",
+                    "css": "cubic-bezier(0.5, 1, 0.89, 1)",
+                    "reanimated": "withTiming(target, { duration: 90, easing: Easing.bezier(0.5, 1, 0.89, 1) })",
+                    "maxError": 0.0019,
+                    "exact": false
+                  }
+                },
+                {
+                  "fromMs": 1090,
+                  "toMs": 1250,
+                  "durationMs": 160,
+                  "from": [
+                    0.97,
+                    0.97
+                  ],
+                  "to": [
+                    0.97,
+                    0.97
+                  ],
+                  "easing": {
+                    "source": "hold",
+                    "css": "steps(1, end)",
+                    "reanimated": "withDelay(duration, withTiming(target, { duration: 0 }))",
+                    "maxError": 0,
+                    "exact": true,
+                    "note": "Value jumps at the next keyframe."
+                  }
+                },
+                {
+                  "fromMs": 1250,
+                  "toMs": 1550,
+                  "durationMs": 300,
+                  "from": [
+                    0.97,
+                    0.97
+                  ],
+                  "to": [
+                    1,
+                    1
+                  ],
+                  "easing": {
+                    "source": "easeOutBack",
+                    "css": "cubic-bezier(0.34, 1.56, 0.64, 1)",
+                    "reanimated": "withTiming(target, { duration: 300, easing: Easing.bezier(0.34, 1.56, 0.64, 1) })",
+                    "maxError": 0.0049,
+                    "exact": false
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "label-toggle-300-ms-spring-4-dp-stretch",
+          "name": "Label: TOGGLE · 300 ms spring · 4 dp stretch",
+          "type": "text",
+          "parentId": null,
+          "inMs": 0,
+          "outMs": null,
+          "tracks": []
+        },
+        {
+          "id": "toggle-track",
+          "name": "Toggle track",
+          "type": "shape",
+          "parentId": null,
+          "inMs": 0,
+          "outMs": null,
+          "tracks": [
+            {
+              "property": "fill",
+              "loop": "none",
+              "modifiers": [],
+              "keyframes": [
+                {
+                  "timeMs": 1700,
+                  "value": "#E0E0E0"
+                },
+                {
+                  "timeMs": 2000,
+                  "value": "#1E3A5F"
+                }
+              ],
+              "segments": [
+                {
+                  "fromMs": 1700,
+                  "toMs": 2000,
+                  "durationMs": 300,
+                  "from": "#E0E0E0",
+                  "to": "#1E3A5F",
+                  "easing": {
+                    "source": "easeOutCubic",
+                    "css": "cubic-bezier(0.33, 1, 0.68, 1)",
+                    "reanimated": "withTiming(target, { duration: 300, easing: Easing.bezier(0.33, 1, 0.68, 1) })",
+                    "maxError": 0.0028,
+                    "exact": false
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "toggle-thumb",
+          "name": "Toggle thumb",
+          "type": "shape",
+          "parentId": null,
+          "inMs": 0,
+          "outMs": null,
+          "tracks": [
+            {
+              "property": "transform.position",
+              "loop": "none",
+              "modifiers": [],
+              "keyframes": [
+                {
+                  "timeMs": 1700,
+                  "value": [
+                    342,
+                    1020
+                  ]
+                },
+                {
+                  "timeMs": 2000,
+                  "value": [
+                    438,
+                    1020
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "fromMs": 1700,
+                  "toMs": 2000,
+                  "durationMs": 300,
+                  "from": [
+                    342,
+                    1020
+                  ],
+                  "to": [
+                    438,
+                    1020
+                  ],
+                  "easing": {
+                    "source": "easeOutBack",
+                    "css": "cubic-bezier(0.34, 1.56, 0.64, 1)",
+                    "reanimated": "withTiming(target, { duration: 300, easing: Easing.bezier(0.34, 1.56, 0.64, 1) })",
+                    "maxError": 0.0049,
+                    "exact": false
+                  }
+                }
+              ]
+            },
+            {
+              "property": "shape.width",
+              "loop": "none",
+              "modifiers": [],
+              "keyframes": [
+                {
+                  "timeMs": 1700,
+                  "value": 96
+                },
+                {
+                  "timeMs": 1835,
+                  "value": 120
+                },
+                {
+                  "timeMs": 2000,
+                  "value": 96
+                }
+              ],
+              "segments": [
+                {
+                  "fromMs": 1700,
+                  "toMs": 1835,
+                  "durationMs": 135,
+                  "from": 96,
+                  "to": 120,
+                  "easing": {
+                    "source": "easeOutSine",
+                    "css": "cubic-bezier(0.61, 1, 0.88, 1)",
+                    "reanimated": "withTiming(target, { duration: 135, easing: Easing.bezier(0.61, 1, 0.88, 1) })",
+                    "maxError": 0.0076,
+                    "exact": false
+                  }
+                },
+                {
+                  "fromMs": 1835,
+                  "toMs": 2000,
+                  "durationMs": 165,
+                  "from": 120,
+                  "to": 96,
+                  "easing": {
+                    "source": "easeInOutSine",
+                    "css": "cubic-bezier(0.37, 0, 0.63, 1)",
+                    "reanimated": "withTiming(target, { duration: 165, easing: Easing.bezier(0.37, 0, 0.63, 1) })",
+                    "maxError": 0.002,
+                    "exact": false
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "label-value-dots-out-150-ms-rise-6-dp-70",
+          "name": "Label: VALUE · dots out 150 ms · rise 6 dp, 700 ms",
+          "type": "text",
+          "parentId": null,
+          "inMs": 0,
+          "outMs": null,
+          "tracks": []
+        },
+        {
+          "id": "balance-card",
+          "name": "Balance card",
+          "type": "shape",
+          "parentId": null,
+          "inMs": 0,
+          "outMs": null,
+          "tracks": []
+        },
+        {
+          "id": "mask-dot-1",
+          "name": "Mask dot 1",
+          "type": "shape",
+          "parentId": null,
+          "inMs": 0,
+          "outMs": null,
+          "tracks": [
+            {
+              "property": "transform.scale",
+              "loop": "none",
+              "modifiers": [],
+              "keyframes": [
+                {
+                  "timeMs": 2200,
+                  "value": [
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "timeMs": 2350,
+                  "value": [
+                    0.2,
+                    0.2
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "fromMs": 2200,
+                  "toMs": 2350,
+                  "durationMs": 150,
+                  "from": [
+                    1,
+                    1
+                  ],
+                  "to": [
+                    0.2,
+                    0.2
+                  ],
+                  "easing": {
+                    "source": "easeInCubic",
+                    "css": "cubic-bezier(0.32, 0, 0.67, 0)",
+                    "reanimated": "withTiming(target, { duration: 150, easing: Easing.bezier(0.32, 0, 0.67, 0) })",
+                    "maxError": 0.0028,
+                    "exact": false
+                  }
+                }
+              ]
+            },
+            {
+              "property": "opacity",
+              "loop": "none",
+              "modifiers": [],
+              "keyframes": [
+                {
+                  "timeMs": 2200,
+                  "value": 1
+                },
+                {
+                  "timeMs": 2350,
+                  "value": 0
+                }
+              ],
+              "segments": [
+                {
+                  "fromMs": 2200,
+                  "toMs": 2350,
+                  "durationMs": 150,
+                  "from": 1,
+                  "to": 0,
+                  "easing": {
+                    "source": "easeInCubic",
+                    "css": "cubic-bezier(0.32, 0, 0.67, 0)",
+                    "reanimated": "withTiming(target, { duration: 150, easing: Easing.bezier(0.32, 0, 0.67, 0) })",
+                    "maxError": 0.0028,
+                    "exact": false
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mask-dot-2",
+          "name": "Mask dot 2",
+          "type": "shape",
+          "parentId": null,
+          "inMs": 0,
+          "outMs": null,
+          "tracks": [
+            {
+              "property": "transform.scale",
+              "loop": "none",
+              "modifiers": [],
+              "keyframes": [
+                {
+                  "timeMs": 2200,
+                  "value": [
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "timeMs": 2350,
+                  "value": [
+                    0.2,
+                    0.2
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "fromMs": 2200,
+                  "toMs": 2350,
+                  "durationMs": 150,
+                  "from": [
+                    1,
+                    1
+                  ],
+                  "to": [
+                    0.2,
+                    0.2
+                  ],
+                  "easing": {
+                    "source": "easeInCubic",
+                    "css": "cubic-bezier(0.32, 0, 0.67, 0)",
+                    "reanimated": "withTiming(target, { duration: 150, easing: Easing.bezier(0.32, 0, 0.67, 0) })",
+                    "maxError": 0.0028,
+                    "exact": false
+                  }
+                }
+              ]
+            },
+            {
+              "property": "opacity",
+              "loop": "none",
+              "modifiers": [],
+              "keyframes": [
+                {
+                  "timeMs": 2200,
+                  "value": 1
+                },
+                {
+                  "timeMs": 2350,
+                  "value": 0
+                }
+              ],
+              "segments": [
+                {
+                  "fromMs": 2200,
+                  "toMs": 2350,
+                  "durationMs": 150,
+                  "from": 1,
+                  "to": 0,
+                  "easing": {
+                    "source": "easeInCubic",
+                    "css": "cubic-bezier(0.32, 0, 0.67, 0)",
+                    "reanimated": "withTiming(target, { duration: 150, easing: Easing.bezier(0.32, 0, 0.67, 0) })",
+                    "maxError": 0.0028,
+                    "exact": false
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mask-dot-3",
+          "name": "Mask dot 3",
+          "type": "shape",
+          "parentId": null,
+          "inMs": 0,
+          "outMs": null,
+          "tracks": [
+            {
+              "property": "transform.scale",
+              "loop": "none",
+              "modifiers": [],
+              "keyframes": [
+                {
+                  "timeMs": 2200,
+                  "value": [
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "timeMs": 2350,
+                  "value": [
+                    0.2,
+                    0.2
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "fromMs": 2200,
+                  "toMs": 2350,
+                  "durationMs": 150,
+                  "from": [
+                    1,
+                    1
+                  ],
+                  "to": [
+                    0.2,
+                    0.2
+                  ],
+                  "easing": {
+                    "source": "easeInCubic",
+                    "css": "cubic-bezier(0.32, 0, 0.67, 0)",
+                    "reanimated": "withTiming(target, { duration: 150, easing: Easing.bezier(0.32, 0, 0.67, 0) })",
+                    "maxError": 0.0028,
+                    "exact": false
+                  }
+                }
+              ]
+            },
+            {
+              "property": "opacity",
+              "loop": "none",
+              "modifiers": [],
+              "keyframes": [
+                {
+                  "timeMs": 2200,
+                  "value": 1
+                },
+                {
+                  "timeMs": 2350,
+                  "value": 0
+                }
+              ],
+              "segments": [
+                {
+                  "fromMs": 2200,
+                  "toMs": 2350,
+                  "durationMs": 150,
+                  "from": 1,
+                  "to": 0,
+                  "easing": {
+                    "source": "easeInCubic",
+                    "css": "cubic-bezier(0.32, 0, 0.67, 0)",
+                    "reanimated": "withTiming(target, { duration: 150, easing: Easing.bezier(0.32, 0, 0.67, 0) })",
+                    "maxError": 0.0028,
+                    "exact": false
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mask-dot-4",
+          "name": "Mask dot 4",
+          "type": "shape",
+          "parentId": null,
+          "inMs": 0,
+          "outMs": null,
+          "tracks": [
+            {
+              "property": "transform.scale",
+              "loop": "none",
+              "modifiers": [],
+              "keyframes": [
+                {
+                  "timeMs": 2200,
+                  "value": [
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "timeMs": 2350,
+                  "value": [
+                    0.2,
+                    0.2
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "fromMs": 2200,
+                  "toMs": 2350,
+                  "durationMs": 150,
+                  "from": [
+                    1,
+                    1
+                  ],
+                  "to": [
+                    0.2,
+                    0.2
+                  ],
+                  "easing": {
+                    "source": "easeInCubic",
+                    "css": "cubic-bezier(0.32, 0, 0.67, 0)",
+                    "reanimated": "withTiming(target, { duration: 150, easing: Easing.bezier(0.32, 0, 0.67, 0) })",
+                    "maxError": 0.0028,
+                    "exact": false
+                  }
+                }
+              ]
+            },
+            {
+              "property": "opacity",
+              "loop": "none",
+              "modifiers": [],
+              "keyframes": [
+                {
+                  "timeMs": 2200,
+                  "value": 1
+                },
+                {
+                  "timeMs": 2350,
+                  "value": 0
+                }
+              ],
+              "segments": [
+                {
+                  "fromMs": 2200,
+                  "toMs": 2350,
+                  "durationMs": 150,
+                  "from": 1,
+                  "to": 0,
+                  "easing": {
+                    "source": "easeInCubic",
+                    "css": "cubic-bezier(0.32, 0, 0.67, 0)",
+                    "reanimated": "withTiming(target, { duration: 150, easing: Easing.bezier(0.32, 0, 0.67, 0) })",
+                    "maxError": 0.0028,
+                    "exact": false
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mask-dot-5",
+          "name": "Mask dot 5",
+          "type": "shape",
+          "parentId": null,
+          "inMs": 0,
+          "outMs": null,
+          "tracks": [
+            {
+              "property": "transform.scale",
+              "loop": "none",
+              "modifiers": [],
+              "keyframes": [
+                {
+                  "timeMs": 2200,
+                  "value": [
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "timeMs": 2350,
+                  "value": [
+                    0.2,
+                    0.2
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "fromMs": 2200,
+                  "toMs": 2350,
+                  "durationMs": 150,
+                  "from": [
+                    1,
+                    1
+                  ],
+                  "to": [
+                    0.2,
+                    0.2
+                  ],
+                  "easing": {
+                    "source": "easeInCubic",
+                    "css": "cubic-bezier(0.32, 0, 0.67, 0)",
+                    "reanimated": "withTiming(target, { duration: 150, easing: Easing.bezier(0.32, 0, 0.67, 0) })",
+                    "maxError": 0.0028,
+                    "exact": false
+                  }
+                }
+              ]
+            },
+            {
+              "property": "opacity",
+              "loop": "none",
+              "modifiers": [],
+              "keyframes": [
+                {
+                  "timeMs": 2200,
+                  "value": 1
+                },
+                {
+                  "timeMs": 2350,
+                  "value": 0
+                }
+              ],
+              "segments": [
+                {
+                  "fromMs": 2200,
+                  "toMs": 2350,
+                  "durationMs": 150,
+                  "from": 1,
+                  "to": 0,
+                  "easing": {
+                    "source": "easeInCubic",
+                    "css": "cubic-bezier(0.32, 0, 0.67, 0)",
+                    "reanimated": "withTiming(target, { duration: 150, easing: Easing.bezier(0.32, 0, 0.67, 0) })",
+                    "maxError": 0.0028,
+                    "exact": false
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mask-dot-6",
+          "name": "Mask dot 6",
+          "type": "shape",
+          "parentId": null,
+          "inMs": 0,
+          "outMs": null,
+          "tracks": [
+            {
+              "property": "transform.scale",
+              "loop": "none",
+              "modifiers": [],
+              "keyframes": [
+                {
+                  "timeMs": 2200,
+                  "value": [
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "timeMs": 2350,
+                  "value": [
+                    0.2,
+                    0.2
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "fromMs": 2200,
+                  "toMs": 2350,
+                  "durationMs": 150,
+                  "from": [
+                    1,
+                    1
+                  ],
+                  "to": [
+                    0.2,
+                    0.2
+                  ],
+                  "easing": {
+                    "source": "easeInCubic",
+                    "css": "cubic-bezier(0.32, 0, 0.67, 0)",
+                    "reanimated": "withTiming(target, { duration: 150, easing: Easing.bezier(0.32, 0, 0.67, 0) })",
+                    "maxError": 0.0028,
+                    "exact": false
+                  }
+                }
+              ]
+            },
+            {
+              "property": "opacity",
+              "loop": "none",
+              "modifiers": [],
+              "keyframes": [
+                {
+                  "timeMs": 2200,
+                  "value": 1
+                },
+                {
+                  "timeMs": 2350,
+                  "value": 0
+                }
+              ],
+              "segments": [
+                {
+                  "fromMs": 2200,
+                  "toMs": 2350,
+                  "durationMs": 150,
+                  "from": 1,
+                  "to": 0,
+                  "easing": {
+                    "source": "easeInCubic",
+                    "css": "cubic-bezier(0.32, 0, 0.67, 0)",
+                    "reanimated": "withTiming(target, { duration: 150, easing: Easing.bezier(0.32, 0, 0.67, 0) })",
+                    "maxError": 0.0028,
+                    "exact": false
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "amount-native-in-app-counts-up",
+          "name": "Amount (native in app, counts up)",
+          "type": "text",
+          "parentId": null,
+          "inMs": 0,
+          "outMs": null,
+          "tracks": [
+            {
+              "property": "opacity",
+              "loop": "none",
+              "modifiers": [],
+              "keyframes": [
+                {
+                  "timeMs": 2350,
+                  "value": 0
+                },
+                {
+                  "timeMs": 2600,
+                  "value": 1
+                }
+              ],
+              "segments": [
+                {
+                  "fromMs": 2350,
+                  "toMs": 2600,
+                  "durationMs": 250,
+                  "from": 0,
+                  "to": 1,
+                  "easing": {
+                    "source": "easeOutCubic",
+                    "css": "cubic-bezier(0.33, 1, 0.68, 1)",
+                    "reanimated": "withTiming(target, { duration: 250, easing: Easing.bezier(0.33, 1, 0.68, 1) })",
+                    "maxError": 0.0028,
+                    "exact": false
+                  }
+                }
+              ]
+            },
+            {
+              "property": "transform.position",
+              "loop": "none",
+              "modifiers": [],
+              "keyframes": [
+                {
+                  "timeMs": 2350,
+                  "value": [
+                    390,
+                    1352
+                  ]
+                },
+                {
+                  "timeMs": 3050,
+                  "value": [
+                    390,
+                    1340
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "fromMs": 2350,
+                  "toMs": 3050,
+                  "durationMs": 700,
+                  "from": [
+                    390,
+                    1352
+                  ],
+                  "to": [
+                    390,
+                    1340
+                  ],
+                  "easing": {
+                    "source": "easeOutCubic",
+                    "css": "cubic-bezier(0.33, 1, 0.68, 1)",
+                    "reanimated": "withTiming(target, { duration: 700, easing: Easing.bezier(0.33, 1, 0.68, 1) })",
+                    "maxError": 0.0028,
+                    "exact": false
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "label-copied-check-pops-250-ms-holds-1-2",
+          "name": "Label: COPIED · check pops 250 ms · holds 1.2 s",
+          "type": "text",
+          "parentId": null,
+          "inMs": 0,
+          "outMs": null,
+          "tracks": []
+        },
+        {
+          "id": "copy-icon",
+          "name": "Copy icon",
+          "type": "group",
+          "parentId": null,
+          "inMs": 0,
+          "outMs": null,
+          "tracks": [
+            {
+              "property": "opacity",
+              "loop": "none",
+              "modifiers": [],
+              "keyframes": [
+                {
+                  "timeMs": 3200,
+                  "value": 1
+                },
+                {
+                  "timeMs": 3300,
+                  "value": 0
+                },
+                {
+                  "timeMs": 4650,
+                  "value": 0
+                },
+                {
+                  "timeMs": 4850,
+                  "value": 1
+                }
+              ],
+              "segments": [
+                {
+                  "fromMs": 3200,
+                  "toMs": 3300,
+                  "durationMs": 100,
+                  "from": 1,
+                  "to": 0,
+                  "easing": {
+                    "source": "easeInCubic",
+                    "css": "cubic-bezier(0.32, 0, 0.67, 0)",
+                    "reanimated": "withTiming(target, { duration: 100, easing: Easing.bezier(0.32, 0, 0.67, 0) })",
+                    "maxError": 0.0028,
+                    "exact": false
+                  }
+                },
+                {
+                  "fromMs": 3300,
+                  "toMs": 4650,
+                  "durationMs": 1350,
+                  "from": 0,
+                  "to": 0,
+                  "easing": {
+                    "source": "hold",
+                    "css": "steps(1, end)",
+                    "reanimated": "withDelay(duration, withTiming(target, { duration: 0 }))",
+                    "maxError": 0,
+                    "exact": true,
+                    "note": "Value jumps at the next keyframe."
+                  }
+                },
+                {
+                  "fromMs": 4650,
+                  "toMs": 4850,
+                  "durationMs": 200,
+                  "from": 0,
+                  "to": 1,
+                  "easing": {
+                    "source": "easeOutCubic",
+                    "css": "cubic-bezier(0.33, 1, 0.68, 1)",
+                    "reanimated": "withTiming(target, { duration: 200, easing: Easing.bezier(0.33, 1, 0.68, 1) })",
+                    "maxError": 0.0028,
+                    "exact": false
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "copy-back",
+          "name": "Copy back",
+          "type": "shape",
+          "parentId": null,
+          "inMs": 0,
+          "outMs": null,
+          "tracks": []
+        },
+        {
+          "id": "copy-front",
+          "name": "Copy front",
+          "type": "shape",
+          "parentId": null,
+          "inMs": 0,
+          "outMs": null,
+          "tracks": []
+        },
+        {
+          "id": "checkmark",
+          "name": "Checkmark",
+          "type": "shape",
+          "parentId": null,
+          "inMs": 0,
+          "outMs": null,
+          "tracks": [
+            {
+              "property": "opacity",
+              "loop": "none",
+              "modifiers": [],
+              "keyframes": [
+                {
+                  "timeMs": 3200,
+                  "value": 0
+                },
+                {
+                  "timeMs": 3300,
+                  "value": 1
+                },
+                {
+                  "timeMs": 4650,
+                  "value": 1
+                },
+                {
+                  "timeMs": 4850,
+                  "value": 0
+                }
+              ],
+              "segments": [
+                {
+                  "fromMs": 3200,
+                  "toMs": 3300,
+                  "durationMs": 100,
+                  "from": 0,
+                  "to": 1,
+                  "easing": {
+                    "source": "easeOutCubic",
+                    "css": "cubic-bezier(0.33, 1, 0.68, 1)",
+                    "reanimated": "withTiming(target, { duration: 100, easing: Easing.bezier(0.33, 1, 0.68, 1) })",
+                    "maxError": 0.0028,
+                    "exact": false
+                  }
+                },
+                {
+                  "fromMs": 3300,
+                  "toMs": 4650,
+                  "durationMs": 1350,
+                  "from": 1,
+                  "to": 1,
+                  "easing": {
+                    "source": "hold",
+                    "css": "steps(1, end)",
+                    "reanimated": "withDelay(duration, withTiming(target, { duration: 0 }))",
+                    "maxError": 0,
+                    "exact": true,
+                    "note": "Value jumps at the next keyframe."
+                  }
+                },
+                {
+                  "fromMs": 4650,
+                  "toMs": 4850,
+                  "durationMs": 200,
+                  "from": 1,
+                  "to": 0,
+                  "easing": {
+                    "source": "easeInCubic",
+                    "css": "cubic-bezier(0.32, 0, 0.67, 0)",
+                    "reanimated": "withTiming(target, { duration: 200, easing: Easing.bezier(0.32, 0, 0.67, 0) })",
+                    "maxError": 0.0028,
+                    "exact": false
+                  }
+                }
+              ]
+            },
+            {
+              "property": "transform.scale",
+              "loop": "none",
+              "modifiers": [],
+              "keyframes": [
+                {
+                  "timeMs": 3200,
+                  "value": [
+                    3,
+                    3
+                  ]
+                },
+                {
+                  "timeMs": 3450,
+                  "value": [
+                    5,
+                    5
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "fromMs": 3200,
+                  "toMs": 3450,
+                  "durationMs": 250,
+                  "from": [
+                    3,
+                    3
+                  ],
+                  "to": [
+                    5,
+                    5
+                  ],
+                  "easing": {
+                    "source": "easeOutBack",
+                    "css": "cubic-bezier(0.34, 1.56, 0.64, 1)",
+                    "reanimated": "withTiming(target, { duration: 250, easing: Easing.bezier(0.34, 1.56, 0.64, 1) })",
+                    "maxError": 0.0049,
+                    "exact": false
+                  }
+                }
+              ]
+            },
+            {
+              "property": "stroke.trimEnd",
+              "loop": "none",
+              "modifiers": [],
+              "keyframes": [
+                {
+                  "timeMs": 3200,
+                  "value": 0
+                },
+                {
+                  "timeMs": 3450,
+                  "value": 1
+                }
+              ],
+              "segments": [
+                {
+                  "fromMs": 3200,
+                  "toMs": 3450,
+                  "durationMs": 250,
+                  "from": 0,
+                  "to": 1,
+                  "easing": {
+                    "source": "easeOutCubic",
+                    "css": "cubic-bezier(0.33, 1, 0.68, 1)",
+                    "reanimated": "withTiming(target, { duration: 250, easing: Easing.bezier(0.33, 1, 0.68, 1) })",
+                    "maxError": 0.0028,
+                    "exact": false
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

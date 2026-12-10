@@ -41,7 +41,9 @@ built on Clean Architecture with a mock-first API.
 ### A 3D card, not a picture of one
 
 - **A real 3D model.** The card is a GLB model rendered with three.js through React Three Fiber
-  and expo-gl, lit so the chip catches the light as it turns.
+  and expo-gl. It reflects a studio baked in Blender, so the chip catches the light as it turns.
+- **Moves with the phone.** Tilting the phone turns the card a few degrees, sliding the
+  reflections across it (off when Reduce Motion is on).
 - **The card's own details.** The number, name, expiry and security code were painted out of the
   model's texture. The app draws them as 3D text, with an embossed number like a physical card.
 - **Private by default.** The number and security code stay masked until you tap the eye.
@@ -85,7 +87,7 @@ built on Clean Architecture with a mock-first API.
 | App | Expo SDK 54, React Native 0.81, React 19.1, TypeScript 5.9 |
 | Navigation | Expo Router 6 (typed routes) |
 | 3D | three.js 0.187, React Three Fiber 9, expo-gl |
-| Motion & gestures | Reanimated 4, Gesture Handler 2, expo-haptics |
+| Motion & gestures | Reanimated 4, Gesture Handler 2, expo-haptics, lottie-react-native (intro) |
 | Data | TanStack Query 5, a local mock API (`scripts/mock-server.js`), MSW 2 handlers |
 | Security | expo-secure-store, expo-local-authentication |
 
@@ -156,9 +158,10 @@ To disable mocks: `EXPO_PUBLIC_USE_MOCKS=false`. The app then uses `EXPO_PUBLIC_
 |--------|------|
 | **`app/`** | Expo Router routes: `_layout.tsx`, index auth gate, welcome, login, create account, `(tabs)`. |
 | **`assets/`** | Static assets. `assets/icons/`: SVG icons (via `react-native-svg-transformer`), see [assets/icons/README.md](assets/icons/README.md). |
-| **`assets/models/card/`** | The 3D card: geometry, base colour and metal/roughness textures. See [assets/models/card/README.md](assets/models/card/README.md). |
+| **`assets/models/card/`** | The 3D card: geometry, base colour and metal/roughness textures, and the studio reflection map. See [assets/models/card/README.md](assets/models/card/README.md). |
 | **`assets/fonts/`** | Inter Bold as a three.js typeface, for the text drawn on the card. |
 | **`src/`** | Application code (Clean Architecture). See [src/README.md](src/README.md) for folder tree and layer roles. The 3D card lives in `src/presentation/components/cards/card-3d/`. |
+| **`motion/`** | Motion design sources, renders, timing specs and QA evidence, built with motion-graphics-mcp. See [motion/README.md](motion/README.md). |
 
 **Flow:** **domain** (entities, use cases, repository interfaces) → **data** (API client, repository implementations) → **presentation** (screens, components, hooks). **shared**: config, theme, logger, UI primitives. **src/core**: DI (`getRepos`, `getUseCases`, `getAuthStatus`), providers, navigation. **src/mocks**: MSW handlers for Node tests; the app uses the local mock server in `scripts/mock-server.js`.
 
@@ -181,6 +184,11 @@ EXPO_PUBLIC_MOCK_AUTH=logged_in npm run dev
 |-----|-------------|
 | [src/README.md](src/README.md) | Clean Architecture folder tree and layer roles |
 | [assets/models/card/README.md](assets/models/card/README.md) | The 3D card model's files, and what to re-measure if you replace it |
+| [motion/README.md](motion/README.md) | Motion design pipeline: MCP setup, build script, how a design's timing spec becomes Reanimated code |
+| [motion/qa/README.md](motion/qa/README.md) | Bottom tab bar QA evidence: Maestro flows, recordings, measurements, performance notes |
+| [motion/qa/intro.md](motion/qa/intro.md) | Cold-start intro QA evidence: iOS, Android, web, reduced motion, tap to skip |
+| [motion/qa/elements.md](motion/qa/elements.md) | Element motions QA evidence: entrances, press, toggle, balance reveal, copy confirmation |
+| [motion/qa/card.md](motion/qa/card.md) | 3D card studio QA evidence: reflections, colour calibration, device tilt |
 | [docs/msw-setup.md](docs/msw-setup.md) | MSW and mock-first setup (app uses local mock server) |
 | [docs/migration-clean-architecture.md](docs/migration-clean-architecture.md) | Migration plan: Clean Architecture + mocks |
 | [docs/refinement-clean-arch.md](docs/refinement-clean-arch.md) | Refinements and boundaries |

@@ -7,6 +7,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 
 import { Colors, Spacing } from '../../shared/config/theme';
 import { useThemeColor } from '../../shared/hooks/use-theme-color';
+import { Reveal } from '../../shared/motion';
 import { useMeQuery } from '../hooks/use-me-query';
 import { useAccountsSummaryQuery } from '../hooks/use-accounts-summary-query';
 import { useUnreadCountQuery } from '../hooks/use-unread-count-query';
@@ -90,22 +91,27 @@ export function HomeScreen() {
             colors={[String(gradientStart), String(gradientEnd)]}
             style={[styles.gradientBlock, { paddingTop: insets.top }]}
           >
-            <HomeHeader
-              firstName={firstName}
-              unreadCount={unreadCount}
-              onNotificationsPress={() => router.push('/(tabs)/settings')}
-            />
-            {summary && (
-              <BalanceCard
-                summary={summary}
-                balanceVisible={balanceVisible}
-                onToggleVisibility={() => setBalanceVisible((v) => !v)}
+            <Reveal index={0}>
+              <HomeHeader
+                firstName={firstName}
+                unreadCount={unreadCount}
+                onNotificationsPress={() => router.push('/(tabs)/settings')}
               />
+            </Reveal>
+            {summary && (
+              <Reveal index={1}>
+                <BalanceCard
+                  summary={summary}
+                  balanceVisible={balanceVisible}
+                  onToggleVisibility={() => setBalanceVisible((v) => !v)}
+                />
+              </Reveal>
             )}
           </LinearGradient>
           <RecentTransactionsSection
             transactions={transactions}
             onViewAll={() => router.push('/(tabs)/accounts')}
+            revealIndex={2}
           />
         </ScrollView>
       </SafeAreaView>
