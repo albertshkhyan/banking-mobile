@@ -18,29 +18,32 @@ On 2026-12-10 the tab bar moved to the sink-and-rise motion (see
 | Interrupted: Settings → Accounts, then Cards about 0.1 s later | not run (Maestro too slow) | pass: the sink carries on, the circle rises at Cards |
 | Reduce Motion | not re-run | not verified (the code path assigns the end values directly) |
 
-## Brush reveal on the active icon
+## Brush-drawn selection
 
 Checked on 2026-12-11 on both platforms, recorded at 60 fps (`simctl io recordVideo`, `adb shell
-screenrecord`). Every transition was then read frame by frame.
+screenrecord`). Every transition was then read frame by frame. Times below are from the Android
+recording of Home → Accounts.
 
 | Check | iOS simulator | Android emulator |
 | --- | --- | --- |
-| The finished icon matches the font icon it replaces (area and centre, before and after) | pass: 0.02 / 0.16 px offset, area +0.1 % | pass: 0.03 / 0.02 px offset, area −1.4 % |
-| The tip follows the glyph's contour, in the authored order | pass | pass |
-| The reveal starts as the circle rises (first stroke in the first frame where the circle shows) | pass | pass |
-| The icon is whole once the reveal ends (about 250 ms after the rise starts) | pass | pass |
+| Adjacent tap: the wallet traces its outline in one gesture, then the clasp; tip visible throughout | pass | pass |
+| The drawing starts when the circle is halfway up | pass | pass: circle halfway at about 1595 ms, first stroke on the next frame (1601 ms) |
+| The final stroke lands as the circle settles | pass (≈ 217 ms of drawing) | pass: circle back at rest 1801 ms, fill whole 1818 ms |
+| First to last and back (Home ↔ Settings): only the destination draws, intermediate bar icons static | pass | pass |
+| Cutout stretch on long jumps | visual | pass: leading shoulder 14 px longer than the trailing one at the bar's top edge during travel, symmetric again by the rise |
+| Rapid reversal (Home → Settings, then Home 0.3 s later) | not caught (Maestro taps ≥ 1.4 s apart) | pass: the cutout turns round, Home draws from the start |
+| A press mid-drawing (Accounts, then Cards one frame into the drawing) | not caught (as above) | pass: the wallet shows whole on the next frame and sinks, Cards draws from the start |
 | All 12 tab pairs (`maestro/tab-transitions.yaml`) | pass | not re-run (adb taps instead) |
-| Bar icons stay static, including the tabs the cutout sweeps across | pass | pass |
-| A press during a reveal: the icon shows whole at once and sinks; the new tab draws from the start | not caught (Maestro ≈ 1 s cadence) | pass: Home → Cards and Accounts → Settings, each cut off mid-reveal |
-| Presses before the rise (the circle never comes up): only the last tab draws | pass | pass |
+| The finished icon matches the font icon it replaces | unchanged since the previous pass (0.02 / 0.16 px) | unchanged since the previous pass (0.03 / 0.02 px) |
 | Reduce Motion | not run | not run (the code path sets the finished value directly) |
 
 | File | Shows |
 | --- | --- |
-| `evidence/ios-brush-reveal-60fps.png` | Accounts → Home: roof from the peak, then walls, then the fill |
-| `evidence/android-brush-reveal-60fps.png` | Home → Accounts: the wallet's body, flap and clasp, then the fill |
-| `evidence/android-brush-interrupted-60fps.png` | Home cut off mid-reveal: whole on the next frame, sinks, Cards draws from the start |
-| `brush/stroke-order.png`, `brush/reveal-frames.png` | The generator's own preview: stroke order and speed, the reveal every 25 ms |
+| `evidence/ios-brush-reveal-60fps.png` | Home → Accounts: the circle rises, the wallet draws from halfway up |
+| `evidence/android-brush-reveal-60fps.png` | Home → Accounts on Android, zoomed on the circle |
+| `evidence/android-brush-jump-60fps.png` | Home → Settings: the stretched cutout travels, only the gear draws |
+| `evidence/android-brush-interrupted-60fps.png` | Accounts cut off one frame into its drawing: whole at once, sinks, Cards draws from the start |
+| `brush/stroke-order.png`, `brush/reveal-frames.png`, `brush/wallet-frames.png` | The generator's preview: brush shapes and speed, the drawing frame by frame |
 
 The sections below are from the first pass, when the bubble travelled on an arc through the notch;
 their recordings show that earlier motion.

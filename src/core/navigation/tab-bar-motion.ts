@@ -13,7 +13,8 @@
  * | circle rises          | from 0.08 s before the cutout arrives, 0.3 s easeOutBack | `riseLeadMs`, `RISE_SPRING`  |
  * | bar icon, old tab     | fades in 0.12 → 0.36 s (as the circle goes)     | `barIconIn*`                        |
  * | bar icon, new tab     | fades out 0.26 → 0.08 s before arrival          | `barIconOut*`                       |
- * | active icon drawn     | (app only) brush strokes from the rise, 250 ms  | `brushDelayMs`, tab-icon-drawings.ts |
+ * | cutout stretch        | (app only) leading shoulder +12 dp on long jumps | `stretch*`, `stretchDp(distance)`   |
+ * | active icon drawn     | (app only) brush strokes from halfway up, 230 ms | `brushStartSink`, tab-icon-drawings.ts |
  *
  * The circle's tab changes only while it is out of sight under the bar, so its icon simply
  * follows the tab it sits at. Every track is its own animation from its current value, so a
@@ -63,15 +64,23 @@ export const MOTION = {
   /** The new tab's bar icon clears before the circle rises: lead before arrival and fade (ms). */
   barIconOutLeadMs: 260,
   barIconOutMs: 180,
-  /** Label: fades in once the circle is up, out at once when the tab is left (ms). */
-  labelInDelayMs: 140,
-  labelInMs: 200,
-  labelOutMs: 120,
-  /** The active icon's brush reveal starts this long (ms) after the circle starts to rise. Its
-   *  strokes and length are generated (BRUSH in tab-icon-drawings.ts). App only: the design
-   *  loop shows the icons whole. */
-  brushDelayMs: 0,
+  /** The active icon starts drawing itself on the first frame the rising circle is this far up
+   *  (sink amount: 1 sunk, 0 up), so halfway. Its strokes and the drawing window are generated
+   *  (BRUSH in tab-icon-drawings.ts). App only: the design loop shows its icons whole. */
+  brushStartSink: 0.5,
+  /** On a jump of more than one slot the cutout's leading shoulder reaches further in the
+   *  direction of travel: up to `stretchMaxDp` from three slots, eased in over this share of the
+   *  travel, and back to the resting curve over `stretchOutMs` as the circle rises. */
+  stretchMaxDp: 12,
+  stretchInShare: 0.45,
+  stretchOutMs: 220,
 } as const;
+
+/** How far (dp) the cutout's leading shoulder stretches for a jump of `distance` slots: none for
+ *  a neighbour, half at two slots, all of `stretchMaxDp` from three. */
+export function stretchDp(distance: number): number {
+  return MOTION.stretchMaxDp * Math.min(Math.max((distance - 1) / 2, 0), 1);
+}
 
 /** Cutout travel time for a move of `distance` slots (may be fractional when interrupted). */
 export function travelMs(distance: number): number {
@@ -116,21 +125,23 @@ export function slotCenter(index: number, count: number, width: number): number 
 }
 
 /**
- * SVG path of the pill with a notch centred at `cx`. Runs on the UI thread inside useAnimatedProps.
+ * SVG path of the pill with a notch centred at `cx` (its leading shoulder `stretch` dp longer). Runs on the UI thread inside useAnimatedProps.
  * The notch is two cubic Béziers with horizontal tangents at the shoulders and at the bottom, which
  * reads as a smooth U and stays continuous while `cx` moves.
  */
-export function notchedBarPath(cx: number, width: number): string {
+export function notchedBarPath(cx: number, width: number, stretch = 0): string {
   'worklet';
   const { height: h, radius: r, notchRadius, notchLead, notchDepth: d } = TAB_BAR;
   const hw = notchRadius + notchLead;
-  const l = cx - hw;
-  const rt = cx + hw;
-  const k = hw * 0.55;
+  // `stretch` (dp, + to the right) lengthens the leading shoulder only; never into the corners.
+  const l = Math.max(cx - hw - Math.max(-stretch, 0), r);
+  const rt = Math.min(cx + hw + Math.max(stretch, 0), width - r);
+  const kl = (cx - l) * 0.55;
+  const kr = (rt - cx) * 0.55;
   return (
     `M${r} 0 H${l.toFixed(2)} ` +
-    `C${(l + k).toFixed(2)} 0 ${(cx - k).toFixed(2)} ${d} ${cx.toFixed(2)} ${d} ` +
-    `C${(cx + k).toFixed(2)} ${d} ${(rt - k).toFixed(2)} 0 ${rt.toFixed(2)} 0 ` +
+    `C${(l + kl).toFixed(2)} 0 ${(cx - kl).toFixed(2)} ${d} ${cx.toFixed(2)} ${d} ` +
+    `C${(cx + kr).toFixed(2)} ${d} ${(rt - kr).toFixed(2)} 0 ${rt.toFixed(2)} 0 ` +
     `H${width - r} A${r} ${r} 0 0 1 ${width} ${r} V${h - r} A${r} ${r} 0 0 1 ${width - r} ${h} ` +
     `H${r} A${r} ${r} 0 0 1 0 ${h - r} V${r} A${r} ${r} 0 0 1 ${r} 0 Z`
   );
