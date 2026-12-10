@@ -32,22 +32,24 @@ export function CopyNumberCard({ cardNumber }: CopyNumberCardProps) {
   const surface = useThemeColor({}, 'surface');
   const primary = useThemeColor({}, 'primary');
   const textSecondary = useThemeColor({}, 'textSecondary');
-  const [copied, setCopied] = useState(false);
+  // Counts copies, so a second copy during the confirmation restarts its hold; 0 = not showing.
+  const [copies, setCopies] = useState(0);
+  const copied = copies > 0;
 
   // "Confirm" element motion: the copy icon gives way to a check that pops in, holds, and returns.
   useEffect(() => {
-    if (!copied) return;
-    const id = setTimeout(() => setCopied(false), C.popMs + C.holdMs);
+    if (copies === 0) return;
+    const id = setTimeout(() => setCopies(0), C.popMs + C.holdMs);
     return () => clearTimeout(id);
-  }, [copied]);
+  }, [copies]);
 
   const handleCopy = useCallback(async () => {
     const text = formatForClipboard(cardNumber);
     if (!text) return;
     try {
       await Clipboard.setStringAsync(text);
-      Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-      setCopied(true);
+      Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => undefined);
+      setCopies((n) => n + 1);
       Toast.success('Copied to clipboard');
     } catch {
       // Clipboard not available (e.g. web in some contexts)

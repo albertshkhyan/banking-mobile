@@ -30,6 +30,7 @@ API 36, Expo Go 54.0.8. Chrome with react-native-web.
 | `evidence/ios-home-to-cards-24fps.png` | Non-adjacent transition: the bubble dips through the notch and stretches |
 | `evidence/ios-tab-bar.gif` | 5 s of the recording (Home → Accounts → Home → Cards) |
 | `evidence/android-light.png`, `evidence/android-dark.png` | Rest state, both themes |
+| `evidence/android-tab-bar-interrupted-30fps.png` | Accounts → Settings reversed back to Accounts just before arriving: the gear rides back in the bubble and cross-fades to the wallet, no blank bubble (2026-12-10 fix) |
 | `evidence/android-home-to-cards-24fps.png`, `evidence/android-cards-to-home-24fps.png` | Non-adjacent transitions both ways |
 | `evidence/android-tab-bar.gif` | 5 s of the recording |
 

@@ -15,7 +15,16 @@ import Svg, { Path } from 'react-native-svg';
 
 import { Colors } from '../../shared/config/theme';
 import { useColorScheme } from '../../shared/hooks/use-color-scheme';
-import { MOTION, TAB_BAR, TRAVEL_SPRING, notchedBarPath, slotCenter } from './tab-bar-motion';
+import {
+  MOTION,
+  TAB_BAR,
+  TRAVEL_SPRING,
+  iconOpacity,
+  notchedBarPath,
+  restingIcons,
+  slotCenter,
+  type IconFadeStart,
+} from './tab-bar-motion';
 
 const AnimatedPath = Animated.createAnimatedComponent(Path);
 
@@ -44,6 +53,8 @@ export function BankingTabBar({ state, descriptors, navigation }: BottomTabBarPr
   const toIndex = useSharedValue(activeIndex);
   /** 0 → 1 over one transition; may briefly exceed 1 while the spring overshoots. */
   const progress = useSharedValue(1);
+  /** Icon opacities the current transition's cross-fades start from. */
+  const fade = useSharedValue<IconFadeStart>(restingIcons(activeIndex, count));
   const previousIndex = useRef(activeIndex);
 
   // Follow navigation state (tab presses, deep links, programmatic navigation alike). Starting from
@@ -53,11 +64,20 @@ export function BankingTabBar({ state, descriptors, navigation }: BottomTabBarPr
     previousIndex.current = activeIndex;
     const p = Math.min(Math.max(progress.value, 0), 1);
     const current = fromIndex.value + (toIndex.value - fromIndex.value) * p;
+    // The icons fade on from where they are now, which is mid-fade if a press interrupted.
+    const active: number[] = [];
+    const inactive: number[] = [];
+    for (let i = 0; i < count; i++) {
+      const o = iconOpacity(i, toIndex.value, fade.value, p);
+      active.push(o.active);
+      inactive.push(o.inactive);
+    }
+    fade.value = { active, inactive };
     fromIndex.value = current;
     toIndex.value = activeIndex;
     progress.value = 0;
     progress.value = withSpring(1, TRAVEL_SPRING);
-  }, [activeIndex, fromIndex, progress, toIndex]);
+  }, [activeIndex, count, fade, fromIndex, progress, toIndex]);
 
   const onLayout = useCallback(
     (e: { nativeEvent: { layout: { width: number } } }) => {
@@ -125,8 +145,8 @@ export function BankingTabBar({ state, descriptors, navigation }: BottomTabBarPr
             count={count}
             barWidth={barWidth}
             width={width}
-            fromIndex={fromIndex}
             toIndex={toIndex}
+            fade={fade}
             progress={progress}
             focused={activeIndex === index}
             colors={colors}
@@ -165,8 +185,8 @@ export function BankingTabBar({ state, descriptors, navigation }: BottomTabBarPr
             <ActiveIcon
               key={route.key}
               index={index}
-              fromIndex={fromIndex}
               toIndex={toIndex}
+              fade={fade}
               progress={progress}
               icon={descriptors[route.key].options.tabBarIcon?.({
                 focused: true,
@@ -182,14 +202,15 @@ export function BankingTabBar({ state, descriptors, navigation }: BottomTabBarPr
 }
 
 type SharedNumber = ReturnType<typeof useSharedValue<number>>;
+type SharedFade = ReturnType<typeof useSharedValue<IconFadeStart>>;
 
 type TabSlotProps = {
   index: number;
   count: number;
   barWidth: number;
   width: SharedNumber;
-  fromIndex: SharedNumber;
   toIndex: SharedNumber;
+  fade: SharedFade;
   progress: SharedNumber;
   focused: boolean;
   colors: (typeof Colors)['light'];
@@ -205,8 +226,8 @@ function TabSlot({
   count,
   barWidth,
   width,
-  fromIndex,
   toIndex,
+  fade,
   progress,
   focused,
   colors,
@@ -224,16 +245,9 @@ function TabSlot({
   const right =
     index === count - 1 ? barWidth : (center + slotCenter(index + 1, count, barWidth)) / 2;
 
-  const inactiveStyle = useAnimatedStyle(() => {
-    const p = progress.value;
-    let opacity = 1;
-    if (toIndex.value === index) {
-      opacity = interpolate(p, MOTION.inactiveOut, [1, 0], Extrapolation.CLAMP);
-    } else if (fromIndex.value === index) {
-      opacity = interpolate(p, MOTION.inactiveIn, [0, 1], Extrapolation.CLAMP);
-    }
-    return { opacity };
-  });
+  const inactiveStyle = useAnimatedStyle(() => ({
+    opacity: iconOpacity(index, toIndex.value, fade.value, progress.value).inactive,
+  }));
 
   const labelStyle = useAnimatedStyle(() => {
     const p = progress.value;
@@ -274,24 +288,17 @@ function TabSlot({
 
 type ActiveIconProps = {
   index: number;
-  fromIndex: SharedNumber;
   toIndex: SharedNumber;
+  fade: SharedFade;
   progress: SharedNumber;
   icon: React.ReactNode;
 };
 
 /** The active-state icon inside the bubble; cross-fades while the bubble travels. */
-function ActiveIcon({ index, fromIndex, toIndex, progress, icon }: ActiveIconProps) {
-  const style = useAnimatedStyle(() => {
-    const p = progress.value;
-    let opacity = 0;
-    if (toIndex.value === index) {
-      opacity = interpolate(p, MOTION.activeIn, [0, 1], Extrapolation.CLAMP);
-    } else if (fromIndex.value === index) {
-      opacity = interpolate(p, MOTION.activeOut, [1, 0], Extrapolation.CLAMP);
-    }
-    return { opacity };
-  });
+function ActiveIcon({ index, toIndex, fade, progress, icon }: ActiveIconProps) {
+  const style = useAnimatedStyle(() => ({
+    opacity: iconOpacity(index, toIndex.value, fade.value, progress.value).active,
+  }));
   return <Animated.View style={[styles.activeIcon, style]}>{icon}</Animated.View>;
 }
 

@@ -75,7 +75,7 @@ export function CardStatusToggle({
   });
 
   const toggle = () => {
-    if (Platform.OS !== 'web') Haptics.selectionAsync();
+    if (Platform.OS !== 'web') Haptics.selectionAsync().catch(() => undefined);
     onValueChange(!value);
   };
 

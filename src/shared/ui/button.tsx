@@ -63,6 +63,8 @@ export function Button({
           disabled && styles.disabled,
         ].filter(Boolean) as StyleProp<ViewStyle>
       }
+      // Text links had no press feedback before PressableScale; keep them still.
+      pressedScale={isLink ? 1 : undefined}
       disabled={disabled}
       accessibilityRole="button"
       {...rest}

@@ -29,8 +29,12 @@ export type PressableScaleProps = Omit<PressableProps, 'style'> & {
 
 function playHaptic(kind: PressHaptic) {
   if (Platform.OS === 'web') return;
-  if (kind === 'selection') Haptics.selectionAsync();
-  else Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+  // Devices without haptics reject; a missed tap is fine.
+  const done =
+    kind === 'selection'
+      ? Haptics.selectionAsync()
+      : Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+  done.catch(() => undefined);
 }
 
 /**

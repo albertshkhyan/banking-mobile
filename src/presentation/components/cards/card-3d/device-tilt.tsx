@@ -1,4 +1,4 @@
-import { useCallback, useEffect } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 import {
   runOnJS,
   SensorType,
@@ -38,7 +38,15 @@ export function DeviceTilt({ motion }: { motion: CardMotion }) {
   const sentY = useSharedValue(0);
   const lastAt = useSharedValue(0);
 
-  const apply = useCallback((x: number, y: number) => motion.setDeviceTilt(x, y), [motion]);
+  // runOnJS calls arrive after the UI thread queued them; one can land after unmount, when it would
+  // leave the card tilted with nothing left to settle it. Drop those.
+  const mounted = useRef(true);
+  const apply = useCallback(
+    (x: number, y: number) => {
+      if (mounted.current) motion.setDeviceTilt(x, y);
+    },
+    [motion],
+  );
 
   useAnimatedReaction(
     () => gyro.sensor.value,
@@ -65,6 +73,12 @@ export function DeviceTilt({ motion }: { motion: CardMotion }) {
     },
   );
 
-  useEffect(() => () => motion.setDeviceTilt(0, 0), [motion]);
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+      motion.setDeviceTilt(0, 0);
+    };
+  }, [motion]);
   return null;
 }

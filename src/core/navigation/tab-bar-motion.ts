@@ -19,7 +19,12 @@
  * drift apart, and an interrupted transition simply restarts from the current fractional position.
  * The spring replaces the bezier so that overshoot stays physical when a tab press lands mid-flight.
  */
-import { ReduceMotion, type WithSpringConfig } from 'react-native-reanimated';
+import {
+  Extrapolation,
+  interpolate,
+  ReduceMotion,
+  type WithSpringConfig,
+} from 'react-native-reanimated';
 
 export const TAB_BAR = {
   /** Height of the pill (dp). */
@@ -72,6 +77,51 @@ export const TRAVEL_SPRING: WithSpringConfig = {
   dampingRatio: MOTION.dampingRatio,
   reduceMotion: ReduceMotion.System,
 };
+
+/**
+ * Each tab's icon opacities at the start of the current transition. From rest that is the active
+ * tab's bubble icon shown and every other tab's bar icon shown; when a press interrupts a
+ * transition it is wherever the icons were, so the cross-fades carry on without a jump.
+ */
+export type IconFadeStart = {
+  /** Opacity of each tab's icon in the bubble. */
+  active: readonly number[];
+  /** Opacity of each tab's icon in the bar. */
+  inactive: readonly number[];
+};
+
+export function restingIcons(activeIndex: number, count: number): IconFadeStart {
+  return {
+    active: Array.from({ length: count }, (_, i) => (i === activeIndex ? 1 : 0)),
+    inactive: Array.from({ length: count }, (_, i) => (i === activeIndex ? 0 : 1)),
+  };
+}
+
+/**
+ * Opacities of tab `index`'s two icons at progress `p` of a transition to `to`. The target fades
+ * its bubble icon in and its bar icon out; every other tab heads back to its bar icon. Each fade
+ * starts from the value in `start`, which from rest reproduces the designed cross-fade exactly.
+ */
+export function iconOpacity(
+  index: number,
+  to: number,
+  start: IconFadeStart,
+  p: number,
+): { active: number; inactive: number } {
+  'worklet';
+  const active = start.active[index] ?? 0;
+  const inactive = start.inactive[index] ?? 1;
+  if (index === to) {
+    return {
+      active: interpolate(p, MOTION.activeIn, [active, 1], Extrapolation.CLAMP),
+      inactive: interpolate(p, MOTION.inactiveOut, [inactive, 0], Extrapolation.CLAMP),
+    };
+  }
+  return {
+    active: interpolate(p, MOTION.activeOut, [active, 0], Extrapolation.CLAMP),
+    inactive: interpolate(p, MOTION.inactiveIn, [inactive, 1], Extrapolation.CLAMP),
+  };
+}
 
 /** Slot centres are spread between these limits so the notch never cuts into the pill's corners. */
 export function slotEdge(): number {

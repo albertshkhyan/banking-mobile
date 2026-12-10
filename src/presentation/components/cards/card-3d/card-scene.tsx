@@ -210,15 +210,13 @@ export function CardScene({
       {Platform.OS === 'ios' && <PresentLastFrame />}
       <color attach="background" args={[background]} />
       <CameraRig cardWidthPx={cardWidthPx} />
-      {lit && (
-        <Suspense fallback={null}>
-          <CardEnvironment />
-        </Suspense>
-      )}
       <ambientLight intensity={lit ? AMBIENT_WITH_ENVIRONMENT : AMBIENT} />
       <directionalLight position={[-2, 3, 5]} intensity={1.75} />
       <directionalLight position={[3, -1, 2]} intensity={0.35} />
+      {/* The studio map loads in the model's boundary: the card first shows (and reports ready)
+          with its reflections in place, never with the lowered ambient light and nothing to mirror. */}
       <Suspense fallback={null}>
+        {lit && <CardEnvironment />}
         <MotionRig motion={motion} reduceMotion={reduceMotion}>
           <CardModel {...model} environment={lit} />
         </MotionRig>
