@@ -1,0 +1,19 @@
+{
+  "$comment": "Demo sign-ins for the mock API (scripts/mock-server.js and the MSW handlers). Fake accounts for local development only; every user sees the same mock accounts and transactions.",
+  "users": [
+    {
+      "id": "1",
+      "email": "demo@securebank.test",
+      "password": "Demo1234!",
+      "firstName": "Alex",
+      "lastName": "Morgan"
+    },
+    {
+      "id": "2",
+      "email": "jordan@securebank.test",
+      "password": "Demo1234!",
+      "firstName": "Jordan",
+      "lastName": "Lee"
+    }
+  ]
+}

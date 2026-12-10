@@ -7,5 +7,5 @@ import { env } from '../shared/config/env';
  */
 export async function bootstrap(): Promise<void> {
   if (!env.useMocks) return;
-  // Mock server runs at env.apiUrl (localhost:3099). No in-app MSW worker (RN has no Service Worker).
+  // Mock server runs at env.apiUrl (port 3099 on the machine running Expo). No in-app MSW worker (RN has no Service Worker).
 }

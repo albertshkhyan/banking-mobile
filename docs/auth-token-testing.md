@@ -1,11 +1,11 @@
 # Auth token system – how to test
 
-- **Call login:** Run app, go to Welcome → Login, enter email/password (e.g. `user@example.com` / any password). Submit; you should land on tabs. Tokens are stored in SecureStore.
+- **Call login:** Run app, go to Welcome → Login, enter a demo account from `src/mocks/users.json` (or tap **Use demo account**). Submit; you should land on tabs. Tokens are stored in SecureStore.
 - **Hit accounts:** From (tabs), open Accounts (or Home). The app calls `GET /accounts` with `Authorization: Bearer <accessToken>`. Mock returns 200 and account list.
 - **Force token expiry:** Mock access tokens expire after 2s (`ACCESS_TOKEN_TTL_MS` in handlers.ts and mock-server.js). Wait 2+ seconds, then pull-to-refresh or navigate to trigger `GET /accounts` or `GET /transactions`. First call returns 401 → client calls `POST /auth/refresh` → stores new tokens → retries the request → success.
 - **Verify refresh + retry:** In dev, add a short `ACCESS_TOKEN_TTL_MS` (e.g. 500) or a breakpoint in the api-client after 401 to confirm: one refresh request, then the original request is retried once with the new token.
 
-**Run mocks:** `npm run dev` (mock server + Expo) or `npm run mock:server` in one terminal and `npm run start` in another. Use `EXPO_PUBLIC_USE_MOCKS=true` (default in __DEV__) so the app uses `localhost:3099`.
+**Run mocks:** `npm run dev` (mock server + Expo) or `npm run mock:server` in one terminal and `npm run start` in another. Use `EXPO_PUBLIC_USE_MOCKS=true` (default in __DEV__) so the app uses the mock API on port 3099. Sign in with a demo account from `src/mocks/users.json`.
 
 ---
 

@@ -6,6 +6,8 @@ export type ApiResponse<T> = Result<T, AppError>;
 
 const AUTH_ERROR_CODE = 'AUTH_ERROR';
 const AUTH_REFRESH_PATH = '/auth/refresh';
+/** A 401 from these means wrong credentials, not an expired session: never refresh and retry. */
+const CREDENTIAL_PATHS = new Set(['/auth/login', '/auth/register']);
 
 /** Redact password in auth request bodies for safe logging */
 function redactAuthBody(path: string, body: unknown): unknown {
@@ -101,7 +103,7 @@ export function createApiClient(deps: CreateApiClientDeps): ApiClient {
 
     const data = (await res.json().catch(() => ({}))) as T;
 
-    if (res.status === 401 && !retried) {
+    if (res.status === 401 && !retried && !CREDENTIAL_PATHS.has(path)) {
       if (isRefreshRequest) {
         await tokenStorage.clearTokens();
         return err({

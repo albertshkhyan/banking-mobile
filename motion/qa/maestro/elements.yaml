@@ -1,11 +1,11 @@
-# Element motions: logs in against the mock API (it accepts any credentials; these are throwaway
-# QA values), then exercises the home entrance, the balance reveal, the cards screen entrance, the
+# Element motions: logs in against the mock API with the demo account (src/mocks/users.json),
+# then exercises the home entrance, the balance reveal, the cards screen entrance, the
 # status toggle and the copy confirmation. Record the screen while it runs to review the motion.
 # Run: maestro test -e APP_ID=host.exp.Exponent -e URL=exp://localhost:8081 motion/qa/maestro/elements.yaml
 appId: ${APP_ID}
 env:
-  QA_EMAIL: motion-qa@example.test
-  QA_PASSWORD: motion-qa-pass-1
+  QA_EMAIL: demo@securebank.test
+  QA_PASSWORD: Demo1234!
 ---
 - stopApp
 - openLink: ${URL}

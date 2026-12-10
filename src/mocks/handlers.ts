@@ -6,6 +6,7 @@ import type { AuthResponseDto, LoginResponseDto } from '../data/dto/auth-dto';
 import type { MeDto } from '../data/dto/me-dto';
 import type { AccountsSummaryDto } from '../data/dto/accounts-summary-dto';
 import type { UnreadCountDto } from '../data/dto/unread-count-dto';
+import seed from './users.json';
 
 // ─── Error simulation: set to true to force one endpoint to fail (for testing error state)
 const SIMULATE_ERROR = false;
@@ -98,13 +99,22 @@ const notifications: NotificationDto[] = [
   },
 ];
 
-const authUser: AuthResponseDto['user'] = { id: '1', name: 'Mock User', email: 'user@example.com' };
+/** Demo sign-ins shared with scripts/mock-server.js; Create Account adds to this list in memory. */
+type MockUser = { id: string; email: string; password: string; firstName: string; lastName: string };
+const users: MockUser[] = seed.users.map((u) => ({ ...u }));
 
-const meUser: MeDto = {
-  id: '1',
-  firstName: 'Mock',
-  lastName: 'User',
-};
+function findUser(email: string | undefined): MockUser | undefined {
+  const wanted = (email ?? '').trim().toLowerCase();
+  return users.find((u) => u.email.toLowerCase() === wanted);
+}
+
+function authUserOf(user: MockUser): AuthResponseDto['user'] {
+  return { id: user.id, name: `${user.firstName} ${user.lastName}`.trim(), email: user.email };
+}
+
+function meOf(user: MockUser): MeDto {
+  return { id: user.id, firstName: user.firstName, lastName: user.lastName };
+}
 
 const accountsSummary: AccountsSummaryDto = {
   totalBalance: 62500.5,
@@ -115,17 +125,34 @@ const accountsSummary: AccountsSummaryDto = {
 /** In-memory token store for MSW: access tokens expire after this ms to simulate expiry and trigger refresh. */
 const ACCESS_TOKEN_TTL_MS = 2000;
 
-const accessTokens = new Map<string, number>();
-const refreshTokens = new Set<string>();
+/** token -> when it was issued and for whom */
+const accessTokens = new Map<string, { issuedAt: number; userId: string }>();
+/** token -> userId */
+const refreshTokens = new Map<string, string>();
 
 function generateToken(prefix: string): string {
   return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 11)}`;
 }
 
 function isAccessTokenValid(token: string): boolean {
-  const issuedAt = accessTokens.get(token);
-  if (issuedAt == null) return false;
-  return Date.now() - issuedAt < ACCESS_TOKEN_TTL_MS;
+  const entry = accessTokens.get(token);
+  if (entry == null) return false;
+  return Date.now() - entry.issuedAt < ACCESS_TOKEN_TTL_MS;
+}
+
+/** The signed-in user behind a request's Bearer token (call after requireAuth). */
+function currentUser(request: Request): MockUser {
+  const token = request.headers.get('Authorization')?.slice(7) ?? '';
+  const userId = accessTokens.get(token)?.userId;
+  return users.find((u) => u.id === userId) ?? users[0];
+}
+
+function issueTokens(userId: string): { accessToken: string; refreshToken: string } {
+  const accessToken = generateToken('at');
+  const refreshToken = generateToken('rt');
+  accessTokens.set(accessToken, { issuedAt: Date.now(), userId });
+  refreshTokens.set(refreshToken, userId);
+  return { accessToken, refreshToken };
 }
 
 function requireAuth(request: Request): HttpResponse<{ message: string }> | null {
@@ -150,7 +177,7 @@ function handleAuthMe(request: Request) {
   if (!isAccessTokenValid(token)) {
     return new HttpResponse(null, { status: 401 });
   }
-  return HttpResponse.json({ user: authUser });
+  return HttpResponse.json({ user: authUserOf(currentUser(request)) });
 }
 
 export const handlers = [
@@ -165,7 +192,7 @@ export const handlers = [
     if (SIMULATE_ERROR) {
       return HttpResponse.json({ message: 'Server error' }, { status: 500 });
     }
-    return HttpResponse.json(meUser);
+    return HttpResponse.json(meOf(currentUser(request)));
   }),
   http.get('*/accounts/summary', async ({ request }) => {
     await delay();
@@ -187,18 +214,11 @@ export const handlers = [
   http.post('*/auth/login', async ({ request }) => {
     await delay();
     const body = (await request.json()) as { email?: string; password?: string };
-    if (!body?.email || !body?.password) {
-      return HttpResponse.json({ message: 'Invalid credentials' }, { status: 401 });
+    const user = findUser(body?.email);
+    if (!user || body?.password !== user.password) {
+      return HttpResponse.json({ message: 'Invalid email or password' }, { status: 401 });
     }
-    const accessToken = generateToken('at');
-    const refreshToken = generateToken('rt');
-    accessTokens.set(accessToken, Date.now());
-    refreshTokens.add(refreshToken);
-    const payload: LoginResponseDto = {
-      user: { ...authUser, email: body.email },
-      accessToken,
-      refreshToken,
-    };
+    const payload: LoginResponseDto = { user: authUserOf(user), ...issueTokens(user.id) };
     return HttpResponse.json(payload);
   }),
   http.post('*/auth/refresh', async ({ request }) => {
@@ -208,26 +228,29 @@ export const handlers = [
     if (!refreshToken || !refreshTokens.has(refreshToken)) {
       return HttpResponse.json({ message: 'Invalid or expired refresh token' }, { status: 401 });
     }
+    const userId = refreshTokens.get(refreshToken) ?? users[0].id;
     refreshTokens.delete(refreshToken);
-    const newAccessToken = generateToken('at');
-    const newRefreshToken = generateToken('rt');
-    accessTokens.set(newAccessToken, Date.now());
-    refreshTokens.add(newRefreshToken);
-    return HttpResponse.json({
-      accessToken: newAccessToken,
-      refreshToken: newRefreshToken,
-    });
+    return HttpResponse.json(issueTokens(userId));
   }),
   http.post('*/auth/register', async ({ request }) => {
     await delay();
     const body = (await request.json()) as { name?: string; email?: string; password?: string };
-    if (body?.name && body?.email && body?.password) {
-      return HttpResponse.json(
-        { user: { id: '2', name: body.name, email: body.email } },
-        { status: 201 }
-      );
+    if (!body?.name || !body?.email || !body?.password) {
+      return HttpResponse.json({ message: 'Missing required fields' }, { status: 400 });
     }
-    return HttpResponse.json({ message: 'Missing required fields' }, { status: 400 });
+    if (findUser(body.email)) {
+      return HttpResponse.json({ message: 'An account with this email already exists' }, { status: 409 });
+    }
+    const [firstName, ...rest] = body.name.trim().split(/\s+/);
+    const user: MockUser = {
+      id: String(users.length + 1),
+      email: body.email.trim(),
+      password: body.password,
+      firstName,
+      lastName: rest.join(' '),
+    };
+    users.push(user);
+    return HttpResponse.json({ user: authUserOf(user) }, { status: 201 });
   }),
   http.get('*/accounts', async ({ request }) => {
     await delay();

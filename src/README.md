@@ -47,4 +47,4 @@ src/
 
 ## Mock-first
 
-All API calls go through `createApiClient`. In `__DEV__`, mocks default on and the app uses `http://localhost:3099` (run `npm run dev` to start the mock server + Expo). See [docs/msw-setup.md](../docs/msw-setup.md) and [docs/migration-clean-architecture.md](../docs/migration-clean-architecture.md).
+All API calls go through `createApiClient`. In `__DEV__`, mocks default on and the app uses the mock API on port 3099 of the machine running Expo (run `npm run dev` to start the mock server + Expo). See [docs/msw-setup.md](../docs/msw-setup.md) and [docs/migration-clean-architecture.md](../docs/migration-clean-architecture.md).
