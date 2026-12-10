@@ -1,19 +1,26 @@
 #!/usr/bin/env node
-// Generates src/core/navigation/tab-icon-drawings.ts: the brush-stroke reveal for the active tab
-// icons. Each icon is the exact Ionicons glyph (its fill path) plus open stroke paths that trace
-// the glyph's own contours in a hand-drawn order, with a per-stroke speed profile.
+// Generates src/core/navigation/tab-icon-drawings.ts: the brush-drawn reveal of the active tab
+// icons. Each icon is the exact Ionicons glyph (its fill path) plus brush strokes that trace the
+// glyph's own contours in a hand-drawn order.
 //
 //   node motion/scripts/tab-icon-strokes.mjs            # write the TS data file
 //   node motion/scripts/tab-icon-strokes.mjs --preview  # also write frame sheets to motion/qa/brush
 //
-// How a stroke is specified (STROKES below): a contour of the glyph, the point it starts from
-// (nearest outline point to `from`, in the glyph's 512-unit SVG box), the direction it runs
-// (+1 follows the font's point order, -1 the reverse) and where it stops (`to`; omitted, it runs
-// the whole loop). `after` is the delay (ms) from the previous stroke's start.
+// A stroke (STROKES below) is a contour of the glyph, the point it starts from (nearest outline
+// point to `from`, in the glyph's 512-unit SVG box), the direction it runs (+1 follows the font's
+// point order, -1 the reverse) and where it stops (`to`; omitted, it runs the whole loop). Each
+// stroke takes `ms`, after a `gap` (ms) with the brush lifted since the previous one ended.
 //
-// Speed: the brush accelerates out of its start, runs fastest along straight stretches and slows
-// where the outline bends (turn angle per unit length, smoothed), then eases into the end. Each
-// stroke stores its arc-length fraction at evenly spaced times, which the app interpolates.
+// Each stroke is drawn as a tapered filled shape (thin where the brush touches down, a little
+// wider through the middle, thin again as it lifts) laid along its centreline. The app reveals
+// the shape through a mask: the centreline stroked wide, its strokeDashoffset running from the
+// length to 0. A round dot at the head, as wide as the brush there and not clipped, is the
+// visible brush tip.
+//
+// Speed: close to even along each stroke so the drawing is easy to follow; the brush picks up a
+// little out of its start, runs slightly faster along straight stretches, slows slightly where the
+// outline bends (turn angle per unit length, smoothed) and eases into the end. Each stroke stores
+// its arc-length fraction at evenly spaced times, which the app interpolates.
 //
 // opentype.js and @resvg/resvg-js come from the motion-graphics-mcp checkout named in .mcp.json,
 // as build.mjs does, so the app gains no dependency.
@@ -33,66 +40,73 @@ const OUT = path.join(repo, 'src/core/navigation/tab-icon-drawings.ts');
 
 /** Font units to the glyph's SVG box: Ionicons draws in a 512 box with the baseline at 448. */
 const BASELINE = 448;
-/** Brush width in glyph units, centred on the outline and clipped to the glyph (so about half
- *  shows): 56 units is 2.6 dp at 24 dp, 1.3 dp of it inside the silhouette. */
-const BRUSH_WIDTH = 56;
-/** Whole reveal (ms): strokes, then the fill floods in over the last FILL_MS. */
-const TOTAL_MS = 250;
-const FILL_MS = 70;
-/** Default gap (ms) between stroke starts. */
-const STAGGER_MS = 40;
+/** Brush width at its widest (glyph units), centred on the outline and clipped to the glyph, so
+ *  about half shows: 60 units is 2.8 dp at 24 dp, 1.4 dp of it inside the silhouette. */
+const BRUSH_WIDTH = 60;
+/** Width where the brush touches down and where it lifts, as a share of the full width, and over
+ *  how many units it swells to full width and thins out again. */
+const TIP_SCALE = 0.3;
+const LIFT_SCALE = 0.25;
+const TAPER_IN = 60;
+const TAPER_OUT = 80;
+/** The mask's stroke: a little wider than the brush so it uncovers the whole shape. */
+const MASK_WIDTH = BRUSH_WIDTH + 4;
+/** Spacing (units) of the brush-tip samples the app reads its head position and width from. */
+const TIP_STEP = 8;
+/** Once the strokes are drawn, the finished glyph fades in over FILL_MS; until then only the
+ *  brush strokes show. */
+const FILL_MS = 90;
 /** Time samples stored per stroke. */
-const KNOTS = 13;
+const KNOTS = 17;
 
 /**
- * Drawing order per glyph. Coordinates are in the 512 box (y down), read off the glyph sheets
- * this script's --preview writes.
+ * Drawing order and timing per glyph: each outline is one continuous gesture, the longest stroke
+ * gets the largest share of the time, and the brush lifts briefly (`gap`) between strokes. Every
+ * icon draws in 550 ms. Coordinates are in the 512 box (y down), read off the glyph sheets in
+ * motion/qa/brush.
  */
 const STROKES = {
-  home: {
-    codepoint: 0xf382,
-    strokes: [
-      // Roof: from the peak down the left slope, then (a beat later) down the right through the
-      // chimney; both meet under the peak.
-      { contour: 0, from: [256, 31], to: [256, 66], dir: -1 },
-      { contour: 0, from: [256, 31], to: [256, 66], dir: 1, after: 30 },
-      // Walls: from the gable down each side, along the floor, into the doorway.
-      { contour: 1, from: [256, 103], to: [256, 320], dir: -1 },
-      { contour: 1, from: [256, 103], to: [256, 320], dir: 1, after: 30 },
-    ],
-  },
   wallet: {
     codepoint: 0xf625,
     strokes: [
-      // Body: from the top-left corner down, along the bottom, up the right, into the slot.
-      { contour: 0, from: [33, 142], to: [146, 116], dir: -1 },
-      // Flap: from the same corner over the top and back along the slot.
-      { contour: 0, from: [33, 142], to: [146, 116], dir: 1 },
-      // Clasp.
-      { contour: 1, from: [361, 257], dir: -1 },
+      // The outer shape in one gesture: from the top-left corner down, along the bottom, up the
+      // right side, into and out of the slot, over the flap and back to the corner.
+      { contour: 0, from: [33, 142], dir: -1, ms: 400 },
+      // Lift the brush, then a short stroke for the clasp.
+      { contour: 1, from: [361, 257], dir: -1, gap: 40, ms: 110 },
+    ],
+  },
+  home: {
+    codepoint: 0xf382,
+    strokes: [
+      // Roof: from the left eave up to the peak, over the chimney, down to the right eave and back
+      // along the underside.
+      { contour: 0, from: [20, 268], dir: 1, ms: 220 },
+      // Walls (the longest outline): from the gable down the left wall, along the floor and
+      // through the doorway, up the right wall and back to the gable.
+      { contour: 1, from: [256, 103], dir: -1, gap: 40, ms: 290 },
     ],
   },
   card: {
     codepoint: 0xf1e7,
     strokes: [
       // Top band: up from its bottom-left corner, across, and back.
-      { contour: 0, from: [32, 162], dir: 1 },
-      // Body: from the top-left corner, both ways round to the bottom-right corner.
-      { contour: 1, from: [32, 222], to: [448, 426], dir: -1 },
-      { contour: 1, from: [32, 222], to: [448, 426], dir: 1, after: 30 },
+      { contour: 0, from: [32, 162], dir: 1, ms: 150 },
+      // Body (the longest outline): from its top-left corner down, along the bottom, up the right
+      // and back across.
+      { contour: 1, from: [32, 222], dir: -1, gap: 30, ms: 260 },
       // Chip.
-      { contour: 2, from: [119, 270], dir: 1 },
+      { contour: 2, from: [119, 270], dir: 1, gap: 30, ms: 80 },
     ],
   },
   settings: {
     codepoint: 0xf56b,
     strokes: [
-      // Gear: from the top tooth both ways round to the bottom tooth.
-      { contour: 0, from: [256, 26], to: [257, 485], dir: -1 },
-      { contour: 0, from: [256, 26], to: [257, 485], dir: 1, after: 30 },
+      // Gear: from the top tooth clockwise, every tooth in one gesture.
+      { contour: 0, from: [256, 26], dir: 1, ms: 340 },
       // Ring, then hub.
-      { contour: 1, from: [256, 177], dir: -1, after: 50 },
-      { contour: 2, from: [256, 208], dir: -1 },
+      { contour: 1, from: [256, 177], dir: -1, gap: 40, ms: 80 },
+      { contour: 2, from: [256, 208], dir: -1, gap: 30, ms: 60 },
     ],
   },
 };
@@ -244,8 +258,9 @@ function resample(pts, step) {
 }
 
 /**
- * Time cost of each step along the stroke: 1 on a straight, up to ~2.6 in a tight corner, with a
- * slower start (the brush picking up speed) and a gentle stop.
+ * Time cost of each step along the stroke: 1 on a straight, up to about 1.5 in a tight corner,
+ * with a slightly slower start (the brush picking up speed) and a gentle stop. Kept close to even
+ * so the line advances at a pace the eye can follow.
  */
 function speedProfile(pts, step) {
   const n = pts.length;
@@ -275,12 +290,95 @@ function speedProfile(pts, step) {
     const bend = b / wsum / step;
     const s = i * step;
     const ease = (x) => x * x * (3 - 2 * x);
-    const startFactor = 0.45 + 0.55 * ease(Math.min(s / ramp, 1));
-    const endFactor = 0.7 + 0.3 * ease(Math.min((total - s) / ramp, 1));
-    const v = (1 / (1 + 40 * bend)) * startFactor * endFactor;
+    const startFactor = 0.75 + 0.25 * ease(Math.min(s / ramp, 1));
+    const endFactor = 0.85 + 0.15 * ease(Math.min((total - s) / ramp, 1));
+    const v = (1 / (1 + 12 * bend)) * startFactor * endFactor;
     cost[i] = 1 / v;
   }
   return cost;
+}
+
+const smooth = (x) => x * x * (3 - 2 * x);
+
+/** Brush width (units) `s` units into a stroke `length` long. */
+function brushWidth(s, length) {
+  const tin = Math.min(TAPER_IN, length * 0.3);
+  const tout = Math.min(TAPER_OUT, length * 0.3);
+  const down = TIP_SCALE + (1 - TIP_SCALE) * smooth(Math.min(Math.max(s / tin, 0), 1));
+  const lift = LIFT_SCALE + (1 - LIFT_SCALE) * smooth(Math.min(Math.max((length - s) / tout, 0), 1));
+  const belly = 0.88 + 0.12 * Math.sin((Math.PI * Math.min(Math.max(s, 0), length)) / length);
+  return BRUSH_WIDTH * belly * down * lift;
+}
+
+/** The point `s` units along a polyline. */
+function pointAt(pts, s) {
+  let acc = 0;
+  for (let i = 1; i < pts.length; i++) {
+    const seg = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+    if (acc + seg >= s) {
+      const t = seg ? (s - acc) / seg : 0;
+      return [pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * t, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * t];
+    }
+    acc += seg;
+  }
+  return pts[pts.length - 1];
+}
+
+const unit = ([x, y]) => {
+  const l = Math.hypot(x, y) || 1;
+  return [x / l, y / l];
+};
+
+/** The tapered brush shape along a centreline: both offset edges plus a round cap at each end. */
+function brushShape(drawn, length) {
+  const step = 3;
+  const P = resample(drawn, step);
+  if (Math.hypot(P[P.length - 1][0] - drawn[drawn.length - 1][0], P[P.length - 1][1] - drawn[drawn.length - 1][1]) > 1e-6) {
+    P.push(drawn[drawn.length - 1]);
+  }
+  const n = P.length;
+  const left = [];
+  const right = [];
+  const tangents = [];
+  for (let i = 0; i < n; i++) {
+    const a = P[Math.max(i - 1, 0)];
+    const b = P[Math.min(i + 1, n - 1)];
+    const t = unit([b[0] - a[0], b[1] - a[1]]);
+    tangents.push(t);
+    let scale = 1;
+    if (i > 0 && i < n - 1) {
+      // Keep the width through a corner: offset along the bisector by w / 2 / cos(half angle).
+      const d1 = unit([P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]]);
+      const d2 = unit([P[i + 1][0] - P[i][0], P[i + 1][1] - P[i][1]]);
+      const cosHalf = Math.sqrt(Math.max((1 + d1[0] * d2[0] + d1[1] * d2[1]) / 2, 0));
+      scale = 1 / Math.max(cosHalf, 0.6);
+    }
+    const w = (brushWidth(Math.min(i * step, length), length) / 2) * scale;
+    const nx = -t[1];
+    const ny = t[0];
+    left.push([P[i][0] + nx * w, P[i][1] + ny * w]);
+    right.push([P[i][0] - nx * w, P[i][1] - ny * w]);
+  }
+  const cap = (c, t, r, from) => {
+    // Half circle round `c`, from the `from` side (+1 left, -1 right) through the direction `t`.
+    const out = [];
+    const nx = -t[1] * from;
+    const ny = t[0] * from;
+    for (let k = 1; k < 8; k++) {
+      const a = (Math.PI * k) / 8;
+      out.push([c[0] + (nx * Math.cos(a) + t[0] * Math.sin(a)) * r, c[1] + (ny * Math.cos(a) + t[1] * Math.sin(a)) * r]);
+    }
+    return out;
+  };
+  const tEnd = tangents[n - 1];
+  const tStart = tangents[0];
+  const ring = [
+    ...simplify(left, 0.4),
+    ...cap(P[n - 1], tEnd, brushWidth(length, length) / 2, 1),
+    ...simplify(right, 0.4).reverse(),
+    ...cap(P[0], [-tStart[0], -tStart[1]], brushWidth(0, length) / 2, 1),
+  ];
+  return ring.map(([x, y], i) => `${i ? 'L' : 'M'}${r2(x)} ${r2(y)}`).join('') + 'Z';
 }
 
 function buildStroke(pts) {
@@ -303,50 +401,69 @@ function buildStroke(pts) {
   }
   ease[0] = 0;
   ease[KNOTS - 1] = 1;
-  const d = drawn.map(([x, y], i) => `${i ? 'L' : 'M'}${r2(x)} ${r2(y)}`).join('');
-  return { d, pts: drawn, length, cost: T * step, ease };
+  const centre = drawn.map(([x, y], i) => `${i ? 'L' : 'M'}${r2(x)} ${r2(y)}`).join('');
+  // Brush tip samples: position and width every TIP_STEP units, the last one at the very end.
+  const tip = [];
+  const count = Math.ceil(length / TIP_STEP);
+  for (let i = 0; i <= count; i++) {
+    const s = Math.min(i * TIP_STEP, length);
+    const [x, y] = pointAt(drawn, s);
+    tip.push(r2(x), r2(y), r2(brushWidth(s, length)));
+  }
+  return { centre, shape: brushShape(drawn, length), tip, pts: drawn, length, cost: T * step, ease };
 }
 
-/** Lay the strokes out in time: staggered starts, one brush speed, last stroke ends at TOTAL - FILL/2. */
-function schedule(strokes, specs) {
-  const starts = [];
-  specs.forEach((s, i) => starts.push(i === 0 ? 0 : starts[i - 1] + (s.after ?? STAGGER_MS)));
-  const strokeEnd = TOTAL_MS - FILL_MS / 2;
-  // ms per unit of cost so that the latest stroke ends at strokeEnd.
-  let lo = 0;
-  let hi = 10;
-  for (let it = 0; it < 60; it++) {
-    const mid = (lo + hi) / 2;
-    const end = Math.max(...strokes.map((s, i) => starts[i] + s.cost * mid));
-    if (end > strokeEnd) hi = mid;
-    else lo = mid;
-  }
-  return strokes.map((s, i) => ({ startMs: r2(starts[i]), durationMs: r2(s.cost * lo) }));
+/** Lay the strokes out in time from their `gap` and `ms`. */
+function schedule(specs) {
+  let t = 0;
+  return specs.map((spec) => {
+    t += spec.gap ?? 0;
+    const out = { startMs: t, durationMs: spec.ms };
+    t += spec.ms;
+    return out;
+  });
 }
 
 const drawings = {};
 for (const [name, spec] of Object.entries(STROKES)) {
   const g = glyph(spec.codepoint);
   const strokes = spec.strokes.map((s) => buildStroke(walk(g.contours[s.contour], s)));
-  const timing = schedule(strokes, spec.strokes);
+  const timing = schedule(spec.strokes);
   drawings[name] = {
     glyph: g.d,
-    strokes: strokes.map((s, i) => ({ d: s.d, length: r2(s.length), ...timing[i], ease: s.ease.map(r3) })),
+    strokes: strokes.map((s, i) => ({
+      mask: s.centre,
+      length: r2(s.length),
+      shape: s.shape,
+      tip: s.tip,
+      ...timing[i],
+      ease: s.ease.map(r3),
+    })),
     debug: strokes,
+    drawMs: timing[timing.length - 1].startMs + timing[timing.length - 1].durationMs,
   };
 }
+const DRAW_MS = Math.max(...Object.values(drawings).map((d) => d.drawMs));
+for (const [name, d] of Object.entries(drawings)) {
+  if (d.drawMs !== DRAW_MS) throw new Error(`${name} draws in ${d.drawMs} ms; every icon should take ${DRAW_MS}`);
+}
+const TOTAL_MS = DRAW_MS + FILL_MS;
 
 // --- TS data file ---
 const lines = [];
 lines.push('// Generated by motion/scripts/tab-icon-strokes.mjs from Ionicons.ttf. Edit the script, not this file.');
 lines.push('');
-lines.push('/** One brush stroke: an open path traced along the glyph outline, in drawing order. */');
+lines.push('/** One brush stroke along the glyph outline, in drawing order (all in the 512-unit glyph box). */');
 lines.push('export type BrushStroke = {');
-lines.push('  /** Open path in the 512-unit glyph box. */');
-lines.push('  d: string;');
-lines.push('  /** Its length in glyph units (the dash length to animate). */');
+lines.push('  /** Open centreline, stroked BRUSH.maskWidth wide in the mask that reveals `shape`. */');
+lines.push('  mask: string;');
+lines.push('  /** Its length (the dash length to animate). */');
 lines.push('  length: number;');
-lines.push('  /** When it starts and how long it takes, in ms of the reveal. */');
+lines.push('  /** The tapered brush shape laid along the centreline (filled). */');
+lines.push('  shape: string;');
+lines.push('  /** Brush tip every BRUSH.tipStep units along the centreline: x, y, width, repeated. */');
+lines.push('  tip: readonly number[];');
+lines.push('  /** When it starts and how long it takes, in ms from the start of the drawing. */');
 lines.push('  startMs: number;');
 lines.push('  durationMs: number;');
 lines.push('  /** Share of the length drawn at evenly spaced times through its duration (0 → 1). */');
@@ -360,16 +477,20 @@ lines.push('  strokes: readonly BrushStroke[];');
 lines.push('};');
 lines.push('');
 lines.push('export const BRUSH = {');
-lines.push('  /** Glyph box (units); the baseline sits at 448, as Ionicons draws it. */');
+lines.push('  /** Glyph box (units). */');
 lines.push('  box: 512,');
 lines.push('  /** Top of the viewBox (units): the Ionicons Text line starts at the hhea ascender, this much');
 lines.push('   *  above the box, so the finished drawing lands where the font glyph does. */');
 lines.push(`  viewBoxTop: ${-LINE_SHIFT},`);
-lines.push(`  /** Stroke width (units), centred on the outline and clipped to the glyph. */`);
-lines.push(`  width: ${BRUSH_WIDTH},`);
-lines.push('  /** Whole reveal (ms); the fill floods in over the last `fillMs`. */');
-lines.push(`  totalMs: ${TOTAL_MS},`);
+lines.push('  /** Width (units) of the mask stroke that uncovers each brush shape. */');
+lines.push(`  maskWidth: ${MASK_WIDTH},`);
+lines.push('  /** Spacing (units) of the `tip` samples. */');
+lines.push(`  tipStep: ${TIP_STEP},`);
+lines.push('  /** The strokes take `drawMs`; then the finished glyph fades in over `fillMs`, ending at');
+lines.push('   *  `totalMs`. */');
+lines.push(`  drawMs: ${DRAW_MS},`);
 lines.push(`  fillMs: ${FILL_MS},`);
+lines.push(`  totalMs: ${TOTAL_MS},`);
 lines.push('} as const;');
 lines.push('');
 lines.push('/** Keyed by Ionicons glyph name (the filled, focused icon). */');
@@ -380,8 +501,10 @@ for (const [name, dr] of Object.entries(drawings)) {
   lines.push('    strokes: [');
   for (const s of dr.strokes) {
     lines.push('      {');
-    lines.push(`        d: '${s.d}',`);
+    lines.push(`        mask: '${s.mask}',`);
     lines.push(`        length: ${s.length},`);
+    lines.push(`        shape: '${s.shape}',`);
+    lines.push(`        tip: [${s.tip.join(', ')}],`);
     lines.push(`        startMs: ${s.startMs},`);
     lines.push(`        durationMs: ${s.durationMs},`);
     lines.push(`        ease: [${s.ease.join(', ')}],`);
@@ -393,81 +516,88 @@ for (const [name, dr] of Object.entries(drawings)) {
 lines.push('};');
 lines.push('');
 fs.writeFileSync(OUT, lines.join('\n'));
-console.log(`wrote ${path.relative(repo, OUT)}`);
+console.log(`wrote ${path.relative(repo, OUT)} (${(fs.statSync(OUT).size / 1024).toFixed(1)} KB)`);
 for (const [name, dr] of Object.entries(drawings)) {
   console.log(
     name.padEnd(9),
-    dr.strokes.map((s) => `${s.startMs}+${s.durationMs}ms (${Math.round(s.length)}u, ${s.d.split('L').length} pts)`).join('  '),
+    dr.strokes.map((s) => `${s.startMs}+${s.durationMs}ms (${Math.round(s.length)}u)`).join('  '),
   );
 }
 
-// --- Frame sheets (--preview): the reveal at 24 dp ×8, every 25 ms, as the app should draw it ---
+// --- Frame sheets (--preview): the app's technique (mask + dash offset, tip dot, clip, fill) ---
 if (process.argv.includes('--preview')) {
   const { Resvg } = require('@resvg/resvg-js');
   const dir = path.join(repo, 'motion/qa/brush');
   fs.mkdirSync(dir, { recursive: true });
-  const at = (s, ms) => {
+  const share = (s, ms) => {
     const t = Math.min(Math.max((ms - s.startMs) / s.durationMs, 0), 1);
     const x = t * (KNOTS - 1);
     const k = Math.min(Math.floor(x), KNOTS - 2);
     return s.ease[k] + (s.ease[k + 1] - s.ease[k]) * (x - k);
   };
-  const frames = [];
-  for (let ms = 0; ms <= TOTAL_MS + 25; ms += 25) frames.push(ms);
-  const cell = 200;
-  const cols = frames.length;
-  let body = '';
-  Object.entries(drawings).forEach(([name, dr], row) => {
-    frames.forEach((ms, col) => {
-      const fill = Math.min(Math.max((ms - (TOTAL_MS - FILL_MS)) / FILL_MS, 0), 1);
-      const id = `c-${name}-${col}`;
-      let strokes = '';
-      for (const s of dr.strokes) {
-        const f = at(s, ms);
-        if (f <= 0) continue;
-        strokes += `<path d="${s.d}" fill="none" stroke="#fff" stroke-width="${BRUSH_WIDTH}" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="${s.length} ${s.length}" stroke-dashoffset="${s.length * (1 - f)}"/>`;
+  const tipAt = (s, at) => {
+    const x = at / TIP_STEP;
+    const k = Math.min(Math.floor(x), s.tip.length / 3 - 2);
+    const f = Math.min(x - k, 1);
+    const v = (o) => s.tip[k * 3 + o] + (s.tip[(k + 1) * 3 + o] - s.tip[k * 3 + o]) * f;
+    return [v(0), v(1), v(2)];
+  };
+  const frame = (name, dr, ms, id) => {
+    const fill = Math.min(Math.max((ms - (TOTAL_MS - FILL_MS)) / FILL_MS, 0), 1);
+    let defs = `<clipPath id="c${id}"><path d="${dr.glyph}"/></clipPath>`;
+    let body = '';
+    let tips = '';
+    dr.strokes.forEach((s, i) => {
+      const f = share(s, ms);
+      if (f <= 0 || ms >= TOTAL_MS) return;
+      defs += `<mask id="m${id}-${i}" maskUnits="userSpaceOnUse" x="-64" y="-64" width="640" height="640"><path d="${s.mask}" fill="none" stroke="#fff" stroke-width="${MASK_WIDTH}" stroke-linejoin="round" stroke-dasharray="${s.length} ${s.length}" stroke-dashoffset="${s.length * (1 - f)}"/></mask>`;
+      body += `<path d="${s.shape}" fill="#fff" mask="url(#m${id}-${i})"/>`;
+      if (f < 1) {
+        const [x, y, w] = tipAt(s, f * s.length);
+        tips += `<circle cx="${x}" cy="${y}" r="${w / 2}" fill="#fff"/>`;
       }
-      body += `<g transform="translate(${col * cell + 20} ${row * cell + 30}) scale(${160 / 512})">`;
-      body += '<rect x="-64" y="-64" width="640" height="640" rx="320" fill="#1E3A5F"/>';
-      body += `<clipPath id="${id}"><path d="${dr.glyph}"/></clipPath>`;
-      body += `<g clip-path="url(#${id})">${strokes}</g>`;
-      body += `<path d="${dr.glyph}" fill="#fff" opacity="${fill}"/>`;
-      body += '</g>';
-      if (row === 0) body += `<text x="${col * cell + 100}" y="18" font-size="16" text-anchor="middle" font-family="Helvetica" fill="#334155">${ms} ms</text>`;
     });
-  });
-  const W = cols * cell;
-  const H = Object.keys(drawings).length * cell + 20;
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><rect width="${W}" height="${H}" fill="#f1f5f9"/>${body}</svg>`;
-  fs.writeFileSync(path.join(dir, 'reveal-frames.png'), new Resvg(svg, { font: { loadSystemFonts: true } }).render().asPng());
-  // Speed along each stroke: thicker, warmer dots where the brush is slow.
+    return { defs, body: `<g clip-path="url(#c${id})">${body}</g>${tips}<path d="${dr.glyph}" fill="#fff" opacity="${fill}"/>` };
+  };
+  const sheet = (names, frames, cell, file) => {
+    let defs = '';
+    let body = '';
+    names.forEach((name, row) => {
+      const dr = drawings[name];
+      frames.forEach((ms, col) => {
+        const f = frame(name, dr, ms, `${row}-${col}`);
+        defs += f.defs;
+        const s = (cell * 0.8) / 512;
+        body += `<g transform="translate(${col * cell} ${row * cell + 20})"><circle cx="${cell / 2}" cy="${cell / 2}" r="${cell / 2}" fill="#1E3A5F"/>`;
+        body += `<g transform="translate(${cell * 0.1} ${cell * 0.1}) scale(${s}) translate(0 ${LINE_SHIFT})">${f.body}</g></g>`;
+        if (row === 0) body += `<text x="${col * cell + cell / 2}" y="15" font-size="14" text-anchor="middle" font-family="Helvetica" fill="#334155">${ms} ms</text>`;
+      });
+    });
+    const W = frames.length * cell;
+    const H = names.length * cell + 20;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs>${defs}</defs><rect width="${W}" height="${H}" fill="#f1f5f9"/>${body}</svg>`;
+    fs.writeFileSync(path.join(dir, file), new Resvg(svg, { font: { loadSystemFonts: true } }).render().asPng());
+  };
+  const every = (step) => Array.from({ length: Math.floor((TOTAL_MS + step) / step) + 1 }, (_, i) => i * step);
+  sheet(Object.keys(drawings), every(50), 160, 'reveal-frames.png');
+  sheet(['wallet'], every(25), 220, 'wallet-frames.png');
+  // Stroke order and speed: dots at equal time steps, closer together where the brush slows.
   let paths = '';
   Object.entries(drawings).forEach(([name, dr], col) => {
     paths += `<g transform="translate(${col * 560 + 24} 24)"><path d="${dr.glyph}" fill="#e2e8f0"/>`;
     dr.strokes.forEach((s, si) => {
       const hue = [350, 215, 140, 35, 270][si % 5];
-      paths += `<path d="${s.d}" fill="none" stroke="hsl(${hue} 70% 45%)" stroke-width="3"/>`;
+      paths += `<path d="${s.shape}" fill="hsl(${hue} 70% 45%)" fill-opacity="0.3"/><path d="${s.mask}" fill="none" stroke="hsl(${hue} 70% 40%)" stroke-width="2"/>`;
       for (let k = 1; k < KNOTS; k++) {
-        // A dot every 1/(KNOTS-1) of the stroke's time: close together where it is slow.
-        const target = s.ease[k] * s.length;
-        let acc = 0;
-        const p = dr.debug[si].pts;
-        for (let i = 1; i < p.length; i++) {
-          const seg = Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]);
-          if (acc + seg >= target) {
-            const t = (target - acc) / seg;
-            paths += `<circle cx="${p[i - 1][0] + (p[i][0] - p[i - 1][0]) * t}" cy="${p[i - 1][1] + (p[i][1] - p[i - 1][1]) * t}" r="6" fill="hsl(${hue} 70% 45%)"/>`;
-            break;
-          }
-          acc += seg;
-        }
+        const [x, y] = pointAt(dr.debug[si].pts, s.ease[k] * s.length);
+        paths += `<circle cx="${x}" cy="${y}" r="6" fill="hsl(${hue} 70% 40%)"/>`;
       }
       const [sx, sy] = dr.debug[si].pts[0];
-      paths += `<text x="${sx + 8}" y="${sy - 8}" font-size="28" font-family="Helvetica" fill="hsl(${hue} 70% 35%)">${si + 1}</text>`;
+      paths += `<text x="${sx + 8}" y="${sy - 8}" font-size="28" font-family="Helvetica" fill="hsl(${hue} 70% 30%)">${si + 1}</text>`;
     });
     paths += '</g>';
   });
   const svg2 = `<svg xmlns="http://www.w3.org/2000/svg" width="${4 * 560}" height="560" viewBox="0 0 ${4 * 560} 560"><rect width="100%" height="100%" fill="#fff"/>${paths}</svg>`;
   fs.writeFileSync(path.join(dir, 'stroke-order.png'), new Resvg(svg2, { font: { loadSystemFonts: true } }).render().asPng());
-  console.log(`wrote ${path.relative(repo, dir)}/reveal-frames.png, stroke-order.png`);
+  console.log(`wrote ${path.relative(repo, dir)}/reveal-frames.png, wallet-frames.png, stroke-order.png`);
 }

@@ -1,5 +1,6 @@
 import type { BottomTabBarProps } from '@react-navigation/bottom-tabs';
 import * as Haptics from 'expo-haptics';
+import { LinearGradient } from 'expo-linear-gradient';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Platform, Pressable, StyleSheet, View } from 'react-native';
 import Animated, {
@@ -16,7 +17,7 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import Svg, { ClipPath, Defs, G, Path } from 'react-native-svg';
+import Svg, { Circle, ClipPath, Defs, G, Mask, Path } from 'react-native-svg';
 
 import { Colors } from '../../shared/config/theme';
 import { useColorScheme } from '../../shared/hooks/use-color-scheme';
@@ -29,14 +30,19 @@ import {
   circleOpacity,
   notchedBarPath,
   slotCenter,
+  stretchDp,
   travelMs,
 } from './tab-bar-motion';
 import { BRUSH, TAB_ICON_DRAWINGS, type BrushStroke, type TabIconDrawing } from './tab-icon-drawings';
 
 const AnimatedPath = Animated.createAnimatedComponent(Path);
+const AnimatedCircle = Animated.createAnimatedComponent(Circle);
 
 /** Everything above the pill that the bubble can occupy (its lifted top plus its shadow). */
 const OVERFLOW_TOP = TAB_BAR.bubble / 2 + TAB_BAR.bubbleLift + 8;
+
+/** Height of the fade above the bar, where screen content runs out (dp). */
+const FADE_DP = 20;
 
 /** How far the sunk circle sits below its rest position (dp). */
 const SINK_DP = TAB_BAR.bubble * MOTION.sinkDepth;
@@ -74,10 +80,16 @@ export function BankingTabBar({ state, descriptors, navigation }: BottomTabBarPr
   const previousIndex = useRef(activeIndex);
   /** When the sink in progress ends (Date.now() ms); 0 when the circle is not sinking. */
   const sinkEndsAt = useRef(0);
-  /** Brush reveal: the tab whose active icon is being drawn (-1: none, every icon whole) and how
-   *  far into the reveal it is (ms, 0 → BRUSH.totalMs). */
+  /** Brush reveal: the tab whose active icon is being drawn (-1: none, every icon whole), how far
+   *  into it it is (ms, 0 → BRUSH.totalMs, its own animation, so it runs on after the cutout has
+   *  arrived), and what it waits for: 1 the circle rising at the new tab, 2 the circle settling,
+   *  0 nothing (running or done). */
   const brushAt = useSharedValue(-1);
   const brush = useSharedValue<number>(BRUSH.totalMs);
+  const brushArmed = useSharedValue(0);
+  /** The cutout's leading shoulder reaches this much further (dp) in the direction of travel;
+   *  signed, + to the right. */
+  const stretch = useSharedValue(0);
 
   // Follow navigation state (tab presses, deep links, programmatic navigation alike).
   useEffect(() => {
@@ -87,8 +99,10 @@ export function BankingTabBar({ state, descriptors, navigation }: BottomTabBarPr
     if (reduceMotion) {
       // Finished icon at once.
       cancelAnimation(brush);
+      brushArmed.value = 0;
       brushAt.value = -1;
       brush.value = BRUSH.totalMs;
+      stretch.value = 0;
       sinkEndsAt.current = 0;
       travel.value = 0;
       toIndex.value = activeIndex;
@@ -98,15 +112,18 @@ export function BankingTabBar({ state, descriptors, navigation }: BottomTabBarPr
       return;
     }
 
-    const ms = travelMs(Math.abs(activeIndex - notchX.value));
+    const distance = Math.abs(activeIndex - notchX.value);
+    const ms = travelMs(distance);
     notchX.value = withTiming(activeIndex, { duration: ms, easing: EASE_IN_OUT_CUBIC });
 
     if (activeIndex === circleAt.value && sink.value < 1) {
       // Back to the tab the circle has not left yet: it just comes back up, its icon whole (it
       // never went out of sight, so there is nothing to draw again).
       cancelAnimation(brush);
+      brushArmed.value = 0;
       brushAt.value = -1;
       brush.value = BRUSH.totalMs;
+      stretch.value = withTiming(0, { duration: MOTION.stretchOutMs, easing: EASE_OUT_CUBIC });
       sinkEndsAt.current = 0;
       leaveMs.value = 0;
       travel.value = ms;
@@ -132,17 +149,61 @@ export function BankingTabBar({ state, descriptors, navigation }: BottomTabBarPr
       withTiming(1, { duration: sinkMs, easing: continuing ? Easing.linear : EASE_IN_CUBIC }),
       withDelay(riseDelay, withSpring(0, RISE_SPRING)),
     );
-    // Draw the new tab's icon from the start as the circle rises. This cancels a reveal still
-    // running for an earlier tab, which shows whole again (brushAt no longer points at it).
-    brushAt.value = activeIndex;
-    brush.value = withSequence(
-      withTiming(0, { duration: 0 }),
+    // The cutout's leading shoulder stretches out on a longer jump, then settles back to its
+    // resting curve as the circle rises.
+    const lead = Math.sign(activeIndex - notchX.value) * stretchDp(distance);
+    const stretchInMs = ms * MOTION.stretchInShare;
+    stretch.value = withSequence(
+      withTiming(lead, { duration: stretchInMs, easing: EASE_IN_OUT_CUBIC }),
       withDelay(
-        sinkMs + riseDelay + MOTION.brushDelayMs,
-        withTiming(BRUSH.totalMs, { duration: BRUSH.totalMs, easing: Easing.linear }),
+        Math.max(sinkMs + riseDelay - stretchInMs, 0),
+        withTiming(0, { duration: MOTION.stretchOutMs, easing: EASE_OUT_CUBIC }),
       ),
     );
-  }, [activeIndex, brush, brushAt, circleAt, leaveMs, notchX, reduceMotion, sink, toIndex, travel]);
+    // Only the new tab's icon draws, from the start, once its circle has settled (see the reaction
+    // below). This cancels a pending or unfinished drawing for an earlier tab: that icon shows
+    // whole again, as brushAt no longer points at it.
+    cancelAnimation(brush);
+    brushAt.value = activeIndex;
+    brush.value = 0;
+    brushArmed.value = 1;
+  }, [
+    activeIndex,
+    brush,
+    brushArmed,
+    brushAt,
+    circleAt,
+    leaveMs,
+    notchX,
+    reduceMotion,
+    sink,
+    stretch,
+    toIndex,
+    travel,
+  ]);
+
+  // Start the drawing from the circle's actual motion: once it is rising at the new tab, wait for
+  // it to settle (back at rest and barely moving, which the spring reaches well before its own
+  // completion), then draw after a short beat. Reading the live value keeps this in step for any
+  // jump length and after interruptions.
+  useAnimatedReaction(
+    () => sink.value,
+    (s, previous) => {
+      if (brushArmed.value === 0 || previous === null) return;
+      if (circleAt.value !== brushAt.value) return;
+      if (brushArmed.value === 1) {
+        if (s < previous && s <= 0.5) brushArmed.value = 2;
+        return;
+      }
+      if (Math.abs(s) <= MOTION.brushSettledSink && Math.abs(s - previous) <= MOTION.brushSettledStep) {
+        brushArmed.value = 0;
+        brush.value = withDelay(
+          MOTION.brushDelayMs,
+          withTiming(BRUSH.totalMs, { duration: BRUSH.totalMs, easing: Easing.linear }),
+        );
+      }
+    },
+  );
 
   const onLayout = useCallback(
     (e: { nativeEvent: { layout: { width: number } } }) => {
@@ -155,7 +216,9 @@ export function BankingTabBar({ state, descriptors, navigation }: BottomTabBarPr
 
   const barProps = useAnimatedProps(() => {
     const w = width.value;
-    return { d: w > 0 ? notchedBarPath(slotCenter(notchX.value, count, w), w) : '' };
+    return {
+      d: w > 0 ? notchedBarPath(slotCenter(notchX.value, count, w), w, stretch.value) : '',
+    };
   });
 
   const bubbleStyle = useAnimatedStyle(() => {
@@ -182,6 +245,12 @@ export function BankingTabBar({ state, descriptors, navigation }: BottomTabBarPr
       ]}
       pointerEvents="box-none"
     >
+      {/* Content fades out above the bar instead of stopping at a hard edge. */}
+      <LinearGradient
+        pointerEvents="none"
+        colors={[`${colors.background}00`, colors.background]}
+        style={styles.fade}
+      />
       <View style={styles.bar} onLayout={onLayout}>
         {/* Under the pill, so it can sink out of sight. boxShadow rather than Android elevation,
             which would lift it above the pill whatever the order. */}
@@ -189,7 +258,7 @@ export function BankingTabBar({ state, descriptors, navigation }: BottomTabBarPr
           pointerEvents="none"
           style={[
             styles.bubble,
-            { backgroundColor: colors.primary, boxShadow: `0px 6px 12px ${colors.primary}59` },
+            { backgroundColor: colors.primary, boxShadow: `0px 3px 6px ${colors.primary}40` },
             bubbleStyle,
           ]}
         >
@@ -200,7 +269,7 @@ export function BankingTabBar({ state, descriptors, navigation }: BottomTabBarPr
               circleAt={circleAt}
               brushAt={brushAt}
               brush={brush}
-              clipId={`tab-brush-${index}`}
+              idPrefix={`tab-brush-${index}`}
               color={colors.primaryContrast}
               icon={descriptors[route.key].options.tabBarIcon?.({
                 focused: true,
@@ -282,7 +351,7 @@ type TabSlotProps = {
   onLongPress: () => void;
 };
 
-/** One tab's touch target, bar icon and label. Laid out around its slot centre. */
+/** One tab's touch target and bar icon. Laid out around its slot centre. */
 function TabSlot({
   index,
   count,
@@ -308,7 +377,6 @@ function TabSlot({
     index === count - 1 ? barWidth : (center + slotCenter(index + 1, count, barWidth)) / 2;
 
   const barIcon = useSharedValue(focused ? 0 : 1);
-  const labelIn = useSharedValue(focused ? 1 : 0);
 
   // Each transition restarts these from their current values, so interruptions stay continuous.
   useAnimatedReaction(
@@ -319,17 +387,12 @@ function TabSlot({
       const target = to === index;
       if (ms === 0) {
         barIcon.value = target ? 0 : 1;
-        labelIn.value = target ? 1 : 0;
         return;
       }
       if (target) {
         barIcon.value = withDelay(
           Math.max(ms - MOTION.barIconOutLeadMs, 0),
           withTiming(0, { duration: MOTION.barIconOutMs, easing: EASE_IN_CUBIC }),
-        );
-        labelIn.value = withDelay(
-          ms - MOTION.riseLeadMs + MOTION.labelInDelayMs,
-          withTiming(1, { duration: MOTION.labelInMs, easing: EASE_OUT_CUBIC }),
         );
       } else {
         // The tab the circle is leaving gets its icon back as the circle goes out of sight (it
@@ -339,16 +402,11 @@ function TabSlot({
           leaving ? Math.max(leaveMs.value - MOTION.barIconInLeadMs, 0) : 0,
           withTiming(1, { duration: MOTION.barIconInMs, easing: EASE_OUT_CUBIC }),
         );
-        labelIn.value = withTiming(0, { duration: MOTION.labelOutMs });
       }
     },
   );
 
   const inactiveStyle = useAnimatedStyle(() => ({ opacity: barIcon.value }));
-  const labelStyle = useAnimatedStyle(() => ({
-    opacity: labelIn.value,
-    transform: [{ translateY: (1 - labelIn.value) * 4 }],
-  }));
 
   return (
     <Pressable
@@ -368,14 +426,6 @@ function TabSlot({
           size: TAB_BAR.iconSize,
         })}
       </Animated.View>
-      <Animated.Text
-        style={[styles.label, { color: colors.primary }, labelStyle]}
-        numberOfLines={1}
-        accessibilityElementsHidden
-        importantForAccessibility="no"
-      >
-        {label}
-      </Animated.Text>
     </Pressable>
   );
 }
@@ -385,17 +435,17 @@ type ActiveIconProps = {
   circleAt: SharedNumber;
   brushAt: SharedNumber;
   brush: SharedNumber;
-  clipId: string;
+  idPrefix: string;
   color: string;
   icon: React.ReactNode;
 };
 
 /**
  * The active-state icon inside the circle: shown for the tab the circle sits at. An icon with a
- * brush drawing (tab-icon-drawings.ts, keyed by Ionicons name) is drawn stroke by stroke when its
- * tab is selected; any other icon is shown as given.
+ * brush drawing (tab-icon-drawings.ts, keyed by Ionicons name) draws itself when its tab is
+ * selected; any other icon is shown as given.
  */
-function ActiveIcon({ index, circleAt, brushAt, brush, clipId, color, icon }: ActiveIconProps) {
+function ActiveIcon({ index, circleAt, brushAt, brush, idPrefix, color, icon }: ActiveIconProps) {
   const style = useAnimatedStyle(() => ({ opacity: circleAt.value === index ? 1 : 0 }));
   const name = React.isValidElement<{ name?: unknown }>(icon) ? icon.props.name : undefined;
   const drawing = typeof name === 'string' ? TAB_ICON_DRAWINGS[name] : undefined;
@@ -407,7 +457,7 @@ function ActiveIcon({ index, circleAt, brushAt, brush, clipId, color, icon }: Ac
           index={index}
           brushAt={brushAt}
           brush={brush}
-          clipId={clipId}
+          idPrefix={idPrefix}
           color={color}
         />
       ) : (
@@ -422,28 +472,46 @@ type BrushIconProps = {
   index: number;
   brushAt: SharedNumber;
   brush: SharedNumber;
-  clipId: string;
+  idPrefix: string;
   color: string;
 };
 
-/** Where tab `index` is in its reveal (ms); finished unless it is the one being drawn. */
+/** Where tab `index` is in its drawing (ms); finished unless it is the one being drawn. */
 function revealMs(index: number, brushAt: SharedNumber, brush: SharedNumber): number {
   'worklet';
   return brushAt.value === index ? brush.value : BRUSH.totalMs;
 }
 
+/** Share of a stroke drawn `ms` into the drawing, along its own speed profile. */
+function strokeShare(
+  ms: number,
+  startMs: number,
+  durationMs: number,
+  ease: readonly number[],
+): number {
+  'worklet';
+  const t = Math.min(Math.max((ms - startMs) / durationMs, 0), 1);
+  const x = t * (ease.length - 1);
+  const k = Math.min(Math.floor(x), ease.length - 2);
+  return ease[k] + (ease[k + 1] - ease[k]) * (x - k);
+}
+
 /**
- * The glyph drawn by hand: open strokes trace its outline in order (dash offset from the stroke's
- * length to 0, round caps, clipped to the glyph so they stay inside its silhouette), then the
- * glyph's fill floods in. Once finished it is the plain glyph, at the same size and position as
- * the Ionicons one it replaces (same 512 box, shifted to the font's line ascender).
+ * The glyph drawn by hand. Each stroke is a tapered brush shape laid along the outline, revealed
+ * through a mask: its centreline stroked wide, with strokeDashoffset running from the length to
+ * 0. The strokes are clipped to the glyph, so the line never leaves its silhouette; a round dot at
+ * the head, as wide as the brush there and not clipped, is the tip the eye follows. The finished
+ * glyph stays hidden until the strokes are done, then fades in and the strokes go, so the icon at
+ * rest is exactly the glyph, crisp at 24 dp and where the Ionicons one was (same box, shifted to
+ * the font's line ascender).
  */
-function BrushIcon({ drawing, index, brushAt, brush, clipId, color }: BrushIconProps) {
+function BrushIcon({ drawing, index, brushAt, brush, idPrefix, color }: BrushIconProps) {
   const fillProps = useAnimatedProps(() => {
     const ms = revealMs(index, brushAt, brush);
     const t = (ms - (BRUSH.totalMs - BRUSH.fillMs)) / BRUSH.fillMs;
     return { fillOpacity: Math.min(Math.max(t, 0), 1) };
   });
+  const clipId = `${idPrefix}-clip`;
   return (
     <Svg
       width={TAB_BAR.iconSize}
@@ -454,12 +522,26 @@ function BrushIcon({ drawing, index, brushAt, brush, clipId, color }: BrushIconP
         <ClipPath id={clipId}>
           <Path d={drawing.glyph} clipRule="nonzero" />
         </ClipPath>
+        {drawing.strokes.map((stroke, i) => (
+          <Mask
+            key={i}
+            id={`${idPrefix}-mask-${i}`}
+            maskUnits="userSpaceOnUse"
+            x={-BRUSH.maskWidth}
+            y={-BRUSH.maskWidth}
+            width={BRUSH.box + 2 * BRUSH.maskWidth}
+            height={BRUSH.box + 2 * BRUSH.maskWidth}
+          >
+            <BrushMaskPath stroke={stroke} index={index} brushAt={brushAt} brush={brush} />
+          </Mask>
+        ))}
       </Defs>
       <G clipPath={`url(#${clipId})`} clipRule="nonzero">
         {drawing.strokes.map((stroke, i) => (
-          <BrushStrokePath
+          <BrushStrokeShape
             key={i}
             stroke={stroke}
+            maskId={`${idPrefix}-mask-${i}`}
             index={index}
             brushAt={brushAt}
             brush={brush}
@@ -467,47 +549,94 @@ function BrushIcon({ drawing, index, brushAt, brush, clipId, color }: BrushIconP
           />
         ))}
       </G>
+      {drawing.strokes.map((stroke, i) => (
+        <BrushTip
+          key={i}
+          stroke={stroke}
+          index={index}
+          brushAt={brushAt}
+          brush={brush}
+          color={color}
+        />
+      ))}
       <AnimatedPath d={drawing.glyph} fill={color} animatedProps={fillProps} />
     </Svg>
   );
 }
 
-type BrushStrokePathProps = {
+type BrushStrokeProps = {
   stroke: BrushStroke;
   index: number;
   brushAt: SharedNumber;
   brush: SharedNumber;
-  color: string;
 };
 
-function BrushStrokePath({ stroke, index, brushAt, brush, color }: BrushStrokePathProps) {
+/** The mask's white centreline: how much of the stroke's brush shape shows. */
+function BrushMaskPath({ stroke, index, brushAt, brush }: BrushStrokeProps) {
   const { length, startMs, durationMs, ease } = stroke;
   const props = useAnimatedProps(() => {
-    const ms = revealMs(index, brushAt, brush);
-    const t = Math.min(Math.max((ms - startMs) / durationMs, 0), 1);
-    // Share drawn: the stroke's own speed profile (quick on straights, slower round corners).
-    const x = t * (ease.length - 1);
-    const k = Math.min(Math.floor(x), ease.length - 2);
-    const drawn = ease[k] + (ease[k + 1] - ease[k]) * (x - k);
-    return {
-      strokeDashoffset: length * (1 - drawn),
-      // Nothing before the brush touches down (a round cap would leave a dot), and gone once the
-      // fill is whole so the finished icon is exactly the glyph.
-      strokeOpacity: drawn > 0 && ms < BRUSH.totalMs ? 1 : 0,
-    };
+    const drawn = strokeShare(revealMs(index, brushAt, brush), startMs, durationMs, ease);
+    return { strokeDashoffset: length * (1 - drawn) };
   });
   return (
     <AnimatedPath
-      d={stroke.d}
+      d={stroke.mask}
       fill="none"
-      stroke={color}
-      strokeWidth={BRUSH.width}
-      strokeLinecap="round"
+      stroke="white"
+      strokeWidth={BRUSH.maskWidth}
       strokeLinejoin="round"
       strokeDasharray={[length, length]}
       animatedProps={props}
     />
   );
+}
+
+/** The stroke's tapered brush shape, through its mask. */
+function BrushStrokeShape({
+  stroke,
+  maskId,
+  index,
+  brushAt,
+  brush,
+  color,
+}: BrushStrokeProps & { maskId: string; color: string }) {
+  const { startMs, durationMs, ease } = stroke;
+  const shapeProps = useAnimatedProps(() => {
+    const ms = revealMs(index, brushAt, brush);
+    const drawn = strokeShare(ms, startMs, durationMs, ease);
+    // Nothing before the brush touches down, and gone once the fill is whole.
+    return { opacity: drawn > 0 && ms < BRUSH.totalMs ? 1 : 0 };
+  });
+  return (
+    <AnimatedPath
+      d={stroke.shape}
+      fill={color}
+      mask={`url(#${maskId})`}
+      animatedProps={shapeProps}
+    />
+  );
+}
+
+/** The brush tip: a round dot at the stroke's head while it is being drawn. */
+function BrushTip({ stroke, index, brushAt, brush, color }: BrushStrokeProps & { color: string }) {
+  const { length, startMs, durationMs, ease, tip } = stroke;
+  const tipProps = useAnimatedProps(() => {
+    const ms = revealMs(index, brushAt, brush);
+    const drawn = strokeShare(ms, startMs, durationMs, ease);
+    // Head position and brush width there, from the samples every BRUSH.tipStep units.
+    const x = (drawn * length) / BRUSH.tipStep;
+    const last = tip.length / 3 - 1;
+    const k = Math.min(Math.floor(x), last - 1);
+    const f = Math.min(x - k, 1);
+    const at = (o: number) => tip[k * 3 + o] + (tip[(k + 1) * 3 + o] - tip[k * 3 + o]) * f;
+    return {
+      cx: at(0),
+      cy: at(1),
+      r: at(2) / 2,
+      opacity: drawn > 0 && drawn < 1 && ms < BRUSH.totalMs ? 1 : 0,
+    };
+  });
+  return <AnimatedCircle fill={color} animatedProps={tipProps} />;
 }
 
 const styles = StyleSheet.create({
@@ -525,19 +654,18 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  fade: {
+    position: 'absolute',
+    top: -FADE_DP,
+    left: 0,
+    right: 0,
+    height: FADE_DP,
+  },
   inactiveIcon: {
     width: TAB_BAR.iconSize,
     height: TAB_BAR.iconSize,
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  label: {
-    position: 'absolute',
-    bottom: 6,
-    fontSize: 11,
-    fontWeight: '600',
-    textAlign: 'center',
-    width: '100%',
   },
   bubble: {
     position: 'absolute',

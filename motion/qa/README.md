@@ -18,29 +18,36 @@ On 2026-12-10 the tab bar moved to the sink-and-rise motion (see
 | Interrupted: Settings → Accounts, then Cards about 0.1 s later | not run (Maestro too slow) | pass: the sink carries on, the circle rises at Cards |
 | Reduce Motion | not re-run | not verified (the code path assigns the end values directly) |
 
-## Brush reveal on the active icon
+## Brush-drawn selection
 
-Checked on 2026-12-11 on both platforms, recorded at 60 fps (`simctl io recordVideo`, `adb shell
-screenrecord`). Every transition was then read frame by frame.
+Checked on 2026-12-11 on both platforms, after slowing the drawing to 550 ms and starting it 60 ms
+after the circle settles. Recorded at 60 fps (`simctl io recordVideo`, `adb shell screenrecord`)
+and read frame by frame; the Accounts tab was also watched at normal playback speed. Android times
+are from Cards → Accounts, counted from the start of the recording; iOS times are from Home →
+Accounts, counted from the first frame of the evidence sheet (just before the circle appears).
 
 | Check | iOS simulator | Android emulator |
 | --- | --- | --- |
-| The finished icon matches the font icon it replaces (area and centre, before and after) | pass: 0.02 / 0.16 px offset, area +0.1 % | pass: 0.03 / 0.02 px offset, area −1.4 % |
-| The tip follows the glyph's contour, in the authored order | pass | pass |
-| The reveal starts as the circle rises (first stroke in the first frame where the circle shows) | pass | pass |
-| The icon is whole once the reveal ends (about 250 ms after the rise starts) | pass | pass |
-| All 12 tab pairs (`maestro/tab-transitions.yaml`) | pass | not re-run (adb taps instead) |
-| Bar icons stay static, including the tabs the cutout sweeps across | pass | pass |
-| A press during a reveal: the icon shows whole at once and sinks; the new tab draws from the start | not caught (Maestro ≈ 1 s cadence) | pass: Home → Cards and Accounts → Settings, each cut off mid-reveal |
-| Presses before the rise (the circle never comes up): only the last tab draws | pass | pass |
+| The drawing starts about 60 ms after the circle settles | pass: circle at rest about 270 ms, first stroke 333 ms | pass: circle at rest about 2015 ms into the recording, first stroke 2050–2065 ms |
+| Wallet: outline in one gesture (about 400 ms), a lift, then the clasp | pass: outline whole at about 717 ms, clasp 767–850 ms | pass: outline whole about 370 ms into the drawing, clasp after the lift |
+| Midway: a partly drawn wallet, a round tip and empty outline ahead | pass | pass |
+| Finished glyph hidden until the end; fill floods in over the last 90 ms | pass: fill whole at 967 ms (634 ms after the first stroke) | pass: fill whole at 2665 ms |
+| A press mid-drawing (Home, then Cards while the roof draws) | not caught (Maestro taps ≥ 1.4 s apart) | pass: the house shows whole at once and sinks, Cards rises, settles and draws from the start |
+| A press during the 60 ms wait (Settings risen, then Accounts) | not caught (as above) | pass: the gear shows whole and sinks, the wallet draws after its circle settles |
+| Only the destination draws; bar icons static | pass | pass |
+| Cutout stretch on long jumps | unchanged since the 230 ms pass | unchanged: leading shoulder 14 px longer during travel, symmetric again by the rise |
+| The finished icon matches the font icon it replaces | unchanged (0.02 / 0.16 px) | unchanged (0.03 / 0.02 px) |
 | Reduce Motion | not run | not run (the code path sets the finished value directly) |
+| Dark mode | not run | not run |
 
 | File | Shows |
 | --- | --- |
-| `evidence/ios-brush-reveal-60fps.png` | Accounts → Home: roof from the peak, then walls, then the fill |
-| `evidence/android-brush-reveal-60fps.png` | Home → Accounts: the wallet's body, flap and clasp, then the fill |
-| `evidence/android-brush-interrupted-60fps.png` | Home cut off mid-reveal: whole on the next frame, sinks, Cards draws from the start |
-| `brush/stroke-order.png`, `brush/reveal-frames.png` | The generator's own preview: stroke order and speed, the reveal every 25 ms |
+| `evidence/ios-brush-reveal-60fps.png` | Home → Accounts: the circle rises and settles, then the wallet draws, lifts, adds the clasp and fills |
+| `evidence/android-brush-reveal-60fps.png` | Cards → Accounts on Android from the first stroke, zoomed on the circle |
+| `evidence/android-accounts-brush-realtime.gif` | Cards → Accounts at normal speed, 30 fps |
+| `evidence/android-brush-interrupted-60fps.png` | Home cut off mid-drawing by Cards: whole at once, sinks, Cards draws after it settles |
+| `evidence/android-brush-jump-60fps.png` | Home → Settings: the stretched cutout travels, only the gear draws (from the earlier 230 ms pass) |
+| `brush/stroke-order.png`, `brush/reveal-frames.png`, `brush/wallet-frames.png` | The generator's preview: brush shapes and speed, the drawing frame by frame |
 
 The sections below are from the first pass, when the bubble travelled on an arc through the notch;
 their recordings show that earlier motion.

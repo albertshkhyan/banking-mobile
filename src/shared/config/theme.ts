@@ -25,7 +25,8 @@ export const Colors = {
     icon: '#4B5563',
     link: primary,
     tint: primary,
-    tabIconDefault: '#9CA3AF',
+    /** Inactive tab icon: 4.8:1 on the bar's surface. */
+    tabIconDefault: '#6B7280',
     tabIconSelected: primary,
     tabBarActivePill: '#F3F4F6',
     /** Action pills (Limits, PIN, Report) – Figma 2-834 */
