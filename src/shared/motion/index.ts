@@ -1,4 +1,4 @@
-export { EntranceGate, useEntrancesOpen } from './entrance-gate';
+export { EntranceGate, SkipEntrances, useEntrancesOpen, useEntrancesSkipped } from './entrance-gate';
 export {
   EASE_IN_CUBIC,
   EASE_OUT_BACK,

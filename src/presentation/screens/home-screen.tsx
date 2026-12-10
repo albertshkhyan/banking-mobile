@@ -4,10 +4,11 @@ import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context'
 import { StatusBar } from 'expo-status-bar';
 import { useRouter } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
+import Animated from 'react-native-reanimated';
 
 import { Colors, Spacing } from '../../shared/config/theme';
 import { useThemeColor } from '../../shared/hooks/use-theme-color';
-import { Reveal } from '../../shared/motion';
+import { Reveal, SkipEntrances } from '../../shared/motion';
 import { useMeQuery } from '../hooks/use-me-query';
 import { useAccountsSummaryQuery } from '../hooks/use-accounts-summary-query';
 import { useUnreadCountQuery } from '../hooks/use-unread-count-query';
@@ -18,6 +19,7 @@ import {
   HomeHeader,
   HomeLoadingState,
   RecentTransactionsSection,
+  useHandPullEntrance,
 } from '../components/home';
 
 const RECENT_TRANSACTIONS_LIMIT = 5;
@@ -26,6 +28,8 @@ const RECENT_TRANSACTIONS_LIMIT = 5;
  * Home dashboard: welcome header, balance card, notification badge, recent transactions.
  * Composes home components; data from GET /me, /accounts/summary, /notifications/unread-count, /transactions.
  * Pull to refresh refetches all four; a changed balance rolls to its new value on the card.
+ * The first visit of a session plays the hand-pull entrance (components/home/hand-pull): the
+ * content waits low, a hand grips the surface and pulls it up into place.
  */
 export function HomeScreen() {
   const router = useRouter();
@@ -68,6 +72,7 @@ export function HomeScreen() {
   const summary = summaryQuery.data;
   const unreadCount = unreadQuery.data ?? 0;
   const transactions = transactionsQuery.data ?? [];
+  const entrance = useHandPullEntrance(!isLoading && !error, String(gradientStart));
 
   if (isLoading) {
     return (
@@ -97,6 +102,7 @@ export function HomeScreen() {
   return (
     <View style={styles.wrapper}>
       <StatusBar style="light" />
+      {entrance.backdrop}
       <SafeAreaView style={styles.wrapper} edges={['left', 'right', 'bottom']}>
         <ScrollView
           style={styles.scroll}
@@ -111,34 +117,39 @@ export function HomeScreen() {
             />
           }
         >
-          <LinearGradient
-            colors={[String(gradientStart), String(gradientEnd)]}
-            style={[styles.gradientBlock, { paddingTop: insets.top }]}
-          >
-            <Reveal index={0}>
-              <HomeHeader
-                firstName={firstName}
-                unreadCount={unreadCount}
-                onNotificationsPress={() => router.push('/(tabs)/settings')}
+          <SkipEntrances skip={entrance.active}>
+            <Animated.View style={entrance.contentStyle} onLayout={entrance.onContentLayout}>
+              <LinearGradient
+                colors={[String(gradientStart), String(gradientEnd)]}
+                style={[styles.gradientBlock, { paddingTop: insets.top }]}
+              >
+                <Reveal index={0}>
+                  <HomeHeader
+                    firstName={firstName}
+                    unreadCount={unreadCount}
+                    onNotificationsPress={() => router.push('/(tabs)/settings')}
+                  />
+                </Reveal>
+                {summary && (
+                  <Reveal index={1}>
+                    <BalanceCard
+                      summary={summary}
+                      balanceVisible={balanceVisible}
+                      onToggleVisibility={() => setBalanceVisible((v) => !v)}
+                    />
+                  </Reveal>
+                )}
+              </LinearGradient>
+              <RecentTransactionsSection
+                transactions={transactions}
+                onViewAll={() => router.push('/(tabs)/accounts')}
+                revealIndex={2}
               />
-            </Reveal>
-            {summary && (
-              <Reveal index={1}>
-                <BalanceCard
-                  summary={summary}
-                  balanceVisible={balanceVisible}
-                  onToggleVisibility={() => setBalanceVisible((v) => !v)}
-                />
-              </Reveal>
-            )}
-          </LinearGradient>
-          <RecentTransactionsSection
-            transactions={transactions}
-            onViewAll={() => router.push('/(tabs)/accounts')}
-            revealIndex={2}
-          />
+            </Animated.View>
+          </SkipEntrances>
         </ScrollView>
       </SafeAreaView>
+      {entrance.overlay}
     </View>
   );
 }

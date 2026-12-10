@@ -1,0 +1,31 @@
+{
+  "fps": 30,
+  "frames": [
+    0,
+    38
+  ],
+  "markers": {
+    "reach": {
+      "ms": 0,
+      "frame": 0.0
+    },
+    "grip": {
+      "ms": 320,
+      "frame": 9.6
+    },
+    "pull": {
+      "ms": 500,
+      "frame": 15.0
+    },
+    "release": {
+      "ms": 950,
+      "frame": 28.5
+    },
+    "settle": {
+      "ms": 1250,
+      "frame": 37.5
+    }
+  },
+  "pullDp": 110,
+  "overpullDp": 6
+}
