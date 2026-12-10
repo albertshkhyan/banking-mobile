@@ -90,7 +90,7 @@ pill, so the pill's own surface hides it as it sinks; it shows wherever the cuto
 | Verified render (540×960, 60 fps, 252 frames) | `bottom-nav-sink/renders/bottom-nav-sink.mp4` |
 | Timing spec | `bottom-nav-sink/exports/timing-spec/main.timing.json` |
 | QA report (score 98/100, no errors) | `bottom-nav-sink/reports/qa-main-r41.md` |
-| Implementation | `src/core/navigation/banking-tab-bar.tsx`, `tab-bar-motion.ts` |
+| Implementation | `src/core/navigation/banking-tab-bar.tsx`, `tab-bar-motion.ts`, `tab-icon-drawings.ts` (generated) |
 | Device evidence | [`qa/README.md`](qa/README.md) |
 
 | Track | Design | Implementation |
@@ -101,6 +101,37 @@ pill, so the pill's own surface hides it as it sinks; it shows wherever the cuto
 | Circle rises | from 0.08 s before the cutout arrives, 0.3 s easeOutBack | `withSpring` 300 ms, damping ratio 0.6 |
 | Bar icon of the old tab | fades in 0.12 → 0.36 s | as the circle goes out of sight |
 | Bar icon of the new tab | fades out 0.26 → 0.08 s before arrival | same |
+
+**Brush reveal (app only).** When the circle rises at the new tab, its icon is drawn by hand: open
+strokes trace the glyph's own outline in a set order, with round caps and a visible leading tip, and
+then the fill floods in. The whole reveal takes 250 ms from the start of the rise, and the finished
+icon is the Ionicons glyph at the same size and position (measured within 0.2 px of the font icon
+on both platforms). The design loop shows its icons whole; the reveal lives only in the app.
+
+![Brush reveal on iOS, Accounts → Home, 60 fps](qa/evidence/ios-brush-reveal-60fps.png)
+
+- **Strokes.** [`scripts/tab-icon-strokes.mjs`](scripts/tab-icon-strokes.mjs) reads the glyphs from
+  `Ionicons.ttf` (opentype.js from the motion-graphics-mcp checkout, like `build.mjs`) and writes
+  [`src/core/navigation/tab-icon-drawings.ts`](../src/core/navigation/tab-icon-drawings.ts). Each
+  icon lists its strokes as *contour, start point, direction, end point*. For example, Home draws the
+  roof from the peak down the left slope, then down the right through the chimney 30 ms later,
+  then the walls from the gable round into the doorway. Strokes start 30–50 ms apart.
+- **Speed.** Each stroke speeds up out of its start, runs fastest on straight stretches and slows
+  where the outline bends, from the turn angle per unit length, smoothed over about 20 units. The
+  generator stores the drawn share at 13 evenly spaced times; the app interpolates it and animates
+  `strokeDashoffset` from the stroke's length to 0.
+- **Silhouette.** Strokes are 56 units wide, centred on the outline and clipped to the glyph, so
+  the drawing never spills outside the icon's shape. The glyph's fill fades in over the last 70 ms,
+  and then the strokes are hidden, so the icon at rest is exactly the glyph.
+- **Timing.** The reveal starts with the rise (`MOTION.brushDelayMs`, 0). It plays once per
+  selection. A new press restarts it from the beginning for the new tab, and an icon whose reveal
+  was cut short shows whole as its circle sinks. Bar icons are never drawn, including the tabs the
+  cutout sweeps across. With Reduce Motion on, the finished icon shows at once.
+- **Rebuild.** `node motion/scripts/tab-icon-strokes.mjs --preview` regenerates the data and writes
+  [`qa/brush/stroke-order.png`](qa/brush/stroke-order.png) (the order and direction of the strokes,
+  with dots at equal time steps, closer together where the brush slows) and
+  [`qa/brush/reveal-frames.png`](qa/brush/reveal-frames.png) (the reveal every 25 ms). A tab whose
+  icon has no drawing shows its plain icon.
 
 Every track is its own animation that starts from its current value, so a press that lands
 mid-transition carries on from wherever things are: the cutout turns around, a sink under way keeps

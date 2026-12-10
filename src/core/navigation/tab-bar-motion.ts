@@ -13,6 +13,7 @@
  * | circle rises          | from 0.08 s before the cutout arrives, 0.3 s easeOutBack | `riseLeadMs`, `RISE_SPRING`  |
  * | bar icon, old tab     | fades in 0.12 → 0.36 s (as the circle goes)     | `barIconIn*`                        |
  * | bar icon, new tab     | fades out 0.26 → 0.08 s before arrival          | `barIconOut*`                       |
+ * | active icon drawn     | (app only) brush strokes from the rise, 250 ms  | `brushDelayMs`, tab-icon-drawings.ts |
  *
  * The circle's tab changes only while it is out of sight under the bar, so its icon simply
  * follows the tab it sits at. Every track is its own animation from its current value, so a
@@ -66,6 +67,10 @@ export const MOTION = {
   labelInDelayMs: 140,
   labelInMs: 200,
   labelOutMs: 120,
+  /** The active icon's brush reveal starts this long (ms) after the circle starts to rise. Its
+   *  strokes and length are generated (BRUSH in tab-icon-drawings.ts). App only: the design
+   *  loop shows the icons whole. */
+  brushDelayMs: 0,
 } as const;
 
 /** Cutout travel time for a move of `distance` slots (may be fractional when interrupted). */
