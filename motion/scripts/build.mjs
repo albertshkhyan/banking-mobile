@@ -410,6 +410,135 @@ PROJECTS.elements = async function elements() {
   return { target: 'main', scale: 0.5 };
 };
 
+// ---------------------------------------------------------------------------
+// Sink-and-rise tab bar: a reference loop for the next tab bar motion. The active circle sinks
+// into the bar, the U-shaped cutout travels on its own, and the circle rises at the destination
+// with a small spring. A tilted phone on deep red, five tabs (Grid, List, Swap, Wallet, Profile),
+// 4.2 s, first frame = last frame.
+
+/**
+ * Transitions: [from, to, start (s)]. Tabs: 0 Grid … 4 Profile. src/core/navigation/tab-bar-motion.ts
+ * quotes these numbers (in ms); the app's spring for the rise stands in for easeOutBack.
+ */
+const SINK = {
+  transitions: [
+    [2, 1, 0.1],
+    [1, 0, 1.1],
+    [0, 4, 2.1],
+    [4, 2, 3.3],
+  ],
+  // Cutout travel: one slot, plus a little per extra slot, easeInOutCubic.
+  travel: (distance) => 0.44 + 0.07 * (distance - 1),
+  sink: 0.18, // circle drops into the bar
+  sunkScale: 0.8,
+  riseLead: 0.08, // the rise starts this long before the cutout arrives
+  rise: 0.3, // easeOutBack: the small spring as it lands
+  end: 4.2,
+};
+
+const SINK_ICONS = {
+  grid: 'M-9 -9 H-2 V-2 H-9 Z M2 -9 H9 V-2 H2 Z M-9 2 H-2 V9 H-9 Z M2 2 H9 V9 H2 Z',
+  list: 'M-3 -7 H10 M-3 0 H10 M-3 7 H10 M-9 -7 H-8.9 M-9 0 H-8.9 M-9 7 H-8.9',
+  swap: 'M-9 -4 H9 M5 -8 L9 -4 L5 0 M9 4 H-9 M-5 0 L-9 4 L-5 8',
+  wallet: BANK_ICONS.wallet,
+  profile: 'M0 -9 C2.8 -9 5 -6.8 5 -4 C5 -1.2 2.8 1 0 1 C-2.8 1 -5 -1.2 -5 -4 C-5 -6.8 -2.8 -9 0 -9 Z M-9 10 C-9 5.6 -5 3 0 3 C5 3 9 5.6 9 10',
+};
+
+PROJECTS['bottom-nav-sink'] = async function bottomNavSink() {
+  await fresh('bottom-nav-sink', {
+    name: 'Bottom nav: sink and rise',
+    description: 'Reference loop for the tab bar motion: the active circle sinks into the bar, the U cutout travels alone, the circle rises at the destination with a spring. Phone mock with five tabs; the app keeps its own four.',
+    width: 1080,
+    height: 1920,
+    fps: 60,
+    duration: SINK.end,
+    background: '#7A0E1B',
+  });
+  const add = (type, layer, extra = {}) => call('add_layer', { type, layer, ...extra });
+  const on = (layer, property, keyframes) => call('animate_property', { layerId: layer.id, property, keyframes });
+
+  // Phone (local coordinates centred on the phone), tilted a little and fixed; as large as the
+  // frame allows, shifted so the bar is centred. (A drop shadow on the phone body crashed the
+  // renderer while the phone overflowed the frame, so it has none.)
+  const phone = await add('group', { name: 'Phone', transform: { position: [480, 960], rotation: -6, scale: [1.15, 1.15] } });
+  const inPhone = (type, layer) => add(type, layer, { groupId: phone.id });
+  await inPhone('shape', { name: 'Phone body', shape: { kind: 'rect', width: 700, height: 1440, cornerRadius: 104 }, fill: '#15161A' });
+  await inPhone('shape', { name: 'Screen', shape: { kind: 'rect', width: 664, height: 1404, cornerRadius: 86 }, fill: '#E8EAEE' });
+  await inPhone('shape', { name: 'Island', shape: { kind: 'rect', width: 150, height: 40, cornerRadius: 20 }, fill: '#000000', transform: { position: [0, -650] } });
+  // Placeholder content, quiet so the bar stays the subject.
+  await inPhone('shape', { name: 'Title', shape: { kind: 'rect', width: 260, height: 34, cornerRadius: 17 }, fill: '#D9DCE1', transform: { position: [-152, -540] } });
+  await inPhone('shape', { name: 'Hero card', shape: { kind: 'rect', width: 584, height: 300, cornerRadius: 40 }, fill: '#FFFFFF', transform: { position: [0, -330] } });
+  for (let i = 0; i < 4; i++) {
+    await inPhone('shape', { name: `Row ${i + 1}`, shape: { kind: 'rect', width: 584, height: 104, cornerRadius: 28 }, fill: '#FFFFFF', transform: { position: [0, -90 + i * 128] } });
+  }
+
+  // Bar geometry.
+  const barW = 610;
+  const barH = 112;
+  const barY = 588;
+  const barTop = barY - barH / 2;
+  const slotX = (i) => -barW / 2 + (barW / 5) * (i + 0.5);
+  const R = 46;
+  const restY = barTop - 2; // circle centre: 8 px clear of the cutout's bottom
+  const sunkY = barTop + 70;
+  const names = Object.keys(SINK_ICONS);
+  const first = SINK.transitions[0][0];
+
+  // The circle sits under the bar: sinking hides it behind the bar's surface, and it shows
+  // through the cutout wherever the cutout is.
+  const circle = await inPhone('group', { name: 'Active circle', transform: { position: [slotX(first), restY] } });
+  await add('shape', { name: 'Circle', shape: { kind: 'ellipse', width: R * 2, height: R * 2 }, fill: '#FFFFFF', effects: [{ type: 'dropShadow', offset: [0, 10], blur: 22, color: 'rgba(15,23,42,0.22)' }] }, { groupId: circle.id });
+  const active = [];
+  for (const [i, name] of names.entries()) {
+    active.push(await add('shape', { name: `Active ${name}`, opacity: i === first ? 1 : 0, shape: { kind: 'path', d: SINK_ICONS[name] }, fill: null, stroke: { paint: '#0B0B0F', width: 2.4, lineCap: 'round', lineJoin: 'round' }, transform: { scale: [1.5, 1.5] } }, { groupId: circle.id }));
+  }
+
+  // A smooth U (horizontal tangents at the shoulders and at the bottom, like the app's notch),
+  // closed above the bar so it removes everything over the cutout.
+  const S = 92;
+  const D = 52;
+  const matte = await inPhone('shape', { name: 'Cutout matte', shape: { kind: 'path', d: `M${-S} -60 L${-S} 0 C${-S + 30} 0 -62 ${D} 0 ${D} C62 ${D} ${S - 30} 0 ${S} 0 L${S} -60 Z` }, fill: '#000000', transform: { position: [slotX(first), barTop] } });
+  await inPhone('shape', { name: 'Nav bar', shape: { kind: 'rect', width: barW, height: barH, cornerRadius: barH / 2 }, fill: '#FFFFFF', mask: { layerId: matte.id, mode: 'alpha', invert: true }, transform: { position: [0, barY] }, effects: [{ type: 'dropShadow', offset: [0, 6], blur: 26, color: 'rgba(15,23,42,0.14)' }] });
+  const inactive = [];
+  for (const [i, name] of names.entries()) {
+    inactive.push(await inPhone('shape', { name: `Icon ${name}`, opacity: i === first ? 0 : 1, shape: { kind: 'path', d: SINK_ICONS[name] }, fill: null, stroke: { paint: '#A9AEB8', width: 2.2, lineCap: 'round', lineJoin: 'round' }, transform: { position: [slotX(i), barY], scale: [1.5, 1.5] } }));
+  }
+
+  const matteKeys = [kf(0, [slotX(first), barTop], 'hold')];
+  const circlePos = [kf(0, [slotX(first), restY], 'hold')];
+  const circleScale = [kf(0, [1, 1], 'hold')];
+  const circleOpacity = [kf(0, 1, 'hold')];
+  const activeKeys = active.map((_, i) => [kf(0, i === first ? 1 : 0, 'hold')]);
+  const inactiveKeys = inactive.map((_, i) => [kf(0, i === first ? 0 : 1, 'hold')]);
+  for (const [from, to, t0] of SINK.transitions) {
+    const travel = SINK.travel(Math.abs(to - from));
+    const sunk = t0 + SINK.sink;
+    const arrive = t0 + travel;
+    const riseStart = arrive - SINK.riseLead;
+    const riseEnd = riseStart + SINK.rise;
+    matteKeys.push(kf(t0, [slotX(from), barTop], 'easeInOutCubic'), kf(arrive, [slotX(to), barTop], 'hold'));
+    // Sink at the start; out of sight it moves to the destination; rise with overshoot.
+    circlePos.push(kf(t0, [slotX(from), restY], 'easeInCubic'), kf(sunk, [slotX(from), sunkY], 'hold'), kf(riseStart, [slotX(to), sunkY], 'easeOutBack'), kf(riseEnd, [slotX(to), restY], 'hold'));
+    circleScale.push(kf(t0, [1, 1], 'easeInCubic'), kf(sunk, [SINK.sunkScale, SINK.sunkScale], 'hold'), kf(riseStart, [SINK.sunkScale, SINK.sunkScale], 'easeOutBack'), kf(riseEnd, [1, 1], 'hold'));
+    // Under the bar the circle is out of sight, but its shadow would leak below the bar: fade it
+    // out as it settles into the cutout, and in as it starts to rise.
+    circleOpacity.push(kf(t0 + 0.08, 1, 'easeInQuad'), kf(sunk, 0, 'hold'), kf(riseStart, 0, 'easeOutQuad'), kf(riseStart + 0.08, 1, 'hold'));
+    activeKeys[from].push(kf(t0, 1, 'easeInCubic'), kf(sunk, 0, 'hold'));
+    activeKeys[to].push(kf(riseStart, 0, 'easeOutCubic'), kf(riseStart + 0.15, 1, 'hold'));
+    // The bar icon returns where the circle left and clears before it rises; others stay put.
+    inactiveKeys[from].push(kf(t0 + 0.12, 0, 'easeOutCubic'), kf(t0 + 0.36, 1, 'hold'));
+    inactiveKeys[to].push(kf(arrive - 0.26, 1, 'easeInCubic'), kf(arrive - 0.08, 0, 'hold'));
+    await call('add_marker', { compositionId: 'main', time: t0, label: `${names[from]}→${names[to]}`, kind: 'event' });
+  }
+  await on(matte, 'transform.position', matteKeys);
+  await on(circle, 'transform.position', circlePos);
+  await on(circle, 'transform.scale', circleScale);
+  await on(circle, 'opacity', circleOpacity);
+  for (const [i, layer] of active.entries()) if (activeKeys[i].length > 1) await on(layer, 'opacity', activeKeys[i]);
+  for (const [i, layer] of inactive.entries()) if (inactiveKeys[i].length > 1) await on(layer, 'opacity', inactiveKeys[i]);
+  return { target: 'main', scale: 0.5 };
+};
+
 /**
  * lottie-ios (used by lottie-react-native on iOS) decodes a layer's start time `st` as required
  * and rejects the whole file, silently, when it is missing. motion-graphics-mcp omits the layer

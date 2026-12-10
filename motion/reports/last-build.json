@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-10T18:04:33.705Z",
+  "at": "2026-12-10T19:26:06.516Z",
   "results": {
     "intro": {
       "validation": {
@@ -1711,6 +1711,557 @@
             "layerId": null,
             "message": "Nothing moves between 3.30s and 5.10s",
             "suggestion": "Add subtle secondary motion (slow drift, camera push-in) or tighten the timeline."
+          }
+        ]
+      },
+      "lottie": []
+    },
+    "bottom-nav-sink": {
+      "validation": {
+        "ok": true,
+        "issues": []
+      },
+      "critique": {
+        "recommendations": [
+          {
+            "principle": "staggering",
+            "severity": "minor",
+            "layerId": null,
+            "message": "3 layers start moving at 0.12s simultaneously (circle, active-swap, active-circle)",
+            "suggestion": "Offset their start times by 40–80 ms in order of importance (staging / visual hierarchy)."
+          }
+        ],
+        "measured": {
+          "layers": 22,
+          "simultaneousStarts": [
+            {
+              "time": 0.11666666666666667,
+              "layerIds": [
+                "circle",
+                "active-swap",
+                "active-circle"
+              ]
+            }
+          ],
+          "timeToFirstMotion": 0.11666666666666667
+        }
+      },
+      "compat": {
+        "target": "main",
+        "featuresUsed": [
+          {
+            "feature": "shapes",
+            "locations": [
+              "main/active-grid",
+              "main/active-list",
+              "main/active-profile",
+              "main/active-swap",
+              "main/active-wallet",
+              "main/circle",
+              "main/cutout-matte",
+              "main/hero-card",
+              "main/icon-grid",
+              "main/icon-list",
+              "main/icon-profile",
+              "main/icon-swap",
+              "main/icon-wallet",
+              "main/island",
+              "main/nav-bar",
+              "main/phone-body",
+              "main/row-1",
+              "main/row-2",
+              "main/row-3",
+              "main/row-4",
+              "main/screen",
+              "main/title"
+            ]
+          },
+          {
+            "feature": "drop-shadow",
+            "locations": [
+              "main/circle",
+              "main/nav-bar"
+            ]
+          },
+          {
+            "feature": "strokes",
+            "locations": [
+              "main/active-grid",
+              "main/active-list",
+              "main/active-profile",
+              "main/active-swap",
+              "main/active-wallet",
+              "main/icon-grid",
+              "main/icon-list",
+              "main/icon-profile",
+              "main/icon-swap",
+              "main/icon-wallet"
+            ]
+          },
+          {
+            "feature": "masks",
+            "locations": [
+              "main/nav-bar (alpha)"
+            ]
+          }
+        ],
+        "video": [
+          {
+            "format": "mp4",
+            "compatible": true,
+            "issues": [],
+            "alpha": false,
+            "audio": true
+          },
+          {
+            "format": "webm",
+            "compatible": true,
+            "issues": [],
+            "alpha": true,
+            "audio": true
+          },
+          {
+            "format": "mov",
+            "compatible": true,
+            "issues": [],
+            "alpha": true,
+            "audio": true
+          },
+          {
+            "format": "gif",
+            "compatible": true,
+            "issues": [],
+            "alpha": false,
+            "audio": false
+          },
+          {
+            "format": "png-sequence",
+            "compatible": true,
+            "issues": [],
+            "alpha": true,
+            "audio": false
+          }
+        ],
+        "platforms": [
+          {
+            "platform": "lottie",
+            "overall": "partial",
+            "exporterAvailable": true,
+            "exporterNote": "export_lottie: one composition to Lottie JSON, checked against the Lottie schema and compared frame by frame with Skottie. Images, video, particles, nested compositions, effects and motion blur are not exported yet (reported per layer).",
+            "features": [
+              {
+                "feature": "shapes",
+                "level": "full",
+                "note": "Shape layers.",
+                "locations": [
+                  "main/active-grid",
+                  "main/active-list",
+                  "main/active-profile",
+                  "main/active-swap",
+                  "main/active-wallet",
+                  "main/circle",
+                  "main/cutout-matte",
+                  "main/hero-card",
+                  "main/icon-grid",
+                  "main/icon-list",
+                  "main/icon-profile",
+                  "main/icon-swap",
+                  "main/icon-wallet",
+                  "main/island",
+                  "main/nav-bar",
+                  "main/phone-body",
+                  "main/row-1",
+                  "main/row-2",
+                  "main/row-3",
+                  "main/row-4",
+                  "main/screen",
+                  "main/title"
+                ]
+              },
+              {
+                "feature": "drop-shadow",
+                "level": "partial",
+                "note": "Drop shadow effect support varies.",
+                "locations": [
+                  "main/circle",
+                  "main/nav-bar"
+                ]
+              },
+              {
+                "feature": "strokes",
+                "level": "full",
+                "note": "",
+                "locations": [
+                  "main/active-grid",
+                  "main/active-list",
+                  "main/active-profile",
+                  "main/active-swap",
+                  "main/active-wallet",
+                  "main/icon-grid",
+                  "main/icon-list",
+                  "main/icon-profile",
+                  "main/icon-swap",
+                  "main/icon-wallet"
+                ]
+              },
+              {
+                "feature": "masks",
+                "level": "full",
+                "note": "Masks and track mattes (performance cost on Android).",
+                "locations": [
+                  "main/nav-bar (alpha)"
+                ]
+              }
+            ],
+            "blockers": []
+          },
+          {
+            "platform": "react-native-reanimated",
+            "overall": "partial",
+            "exporterAvailable": false,
+            "exporterNote": "Code generation is planned for phase 4. The timing-spec export already provides Reanimated withTiming/withSpring calls per segment.",
+            "features": [
+              {
+                "feature": "shapes",
+                "level": "partial",
+                "note": "Views with borderRadius for rect/ellipse; arbitrary paths need react-native-svg or Skia.",
+                "locations": [
+                  "main/active-grid",
+                  "main/active-list",
+                  "main/active-profile",
+                  "main/active-swap",
+                  "main/active-wallet",
+                  "main/circle",
+                  "main/cutout-matte",
+                  "main/hero-card",
+                  "main/icon-grid",
+                  "main/icon-list",
+                  "main/icon-profile",
+                  "main/icon-swap",
+                  "main/icon-wallet",
+                  "main/island",
+                  "main/nav-bar",
+                  "main/phone-body",
+                  "main/row-1",
+                  "main/row-2",
+                  "main/row-3",
+                  "main/row-4",
+                  "main/screen",
+                  "main/title"
+                ]
+              },
+              {
+                "feature": "drop-shadow",
+                "level": "full",
+                "note": "shadow*/elevation styles.",
+                "locations": [
+                  "main/circle",
+                  "main/nav-bar"
+                ]
+              },
+              {
+                "feature": "strokes",
+                "level": "partial",
+                "note": "Borders only; path strokes need SVG/Skia.",
+                "locations": [
+                  "main/active-grid",
+                  "main/active-list",
+                  "main/active-profile",
+                  "main/active-swap",
+                  "main/active-wallet",
+                  "main/icon-grid",
+                  "main/icon-list",
+                  "main/icon-profile",
+                  "main/icon-swap",
+                  "main/icon-wallet"
+                ]
+              },
+              {
+                "feature": "masks",
+                "level": "partial",
+                "note": "@react-native-masked-view/masked-view.",
+                "locations": [
+                  "main/nav-bar (alpha)"
+                ]
+              }
+            ],
+            "blockers": []
+          },
+          {
+            "platform": "react-native-skia",
+            "overall": "full",
+            "exporterAvailable": false,
+            "exporterNote": "Code generation is planned for phase 4. Use timing-spec + exported SVG path data.",
+            "features": [
+              {
+                "feature": "shapes",
+                "level": "full",
+                "note": "Path/Rect/RoundedRect/Circle.",
+                "locations": [
+                  "main/active-grid",
+                  "main/active-list",
+                  "main/active-profile",
+                  "main/active-swap",
+                  "main/active-wallet",
+                  "main/circle",
+                  "main/cutout-matte",
+                  "main/hero-card",
+                  "main/icon-grid",
+                  "main/icon-list",
+                  "main/icon-profile",
+                  "main/icon-swap",
+                  "main/icon-wallet",
+                  "main/island",
+                  "main/nav-bar",
+                  "main/phone-body",
+                  "main/row-1",
+                  "main/row-2",
+                  "main/row-3",
+                  "main/row-4",
+                  "main/screen",
+                  "main/title"
+                ]
+              },
+              {
+                "feature": "drop-shadow",
+                "level": "full",
+                "note": "Shadow image filter.",
+                "locations": [
+                  "main/circle",
+                  "main/nav-bar"
+                ]
+              },
+              {
+                "feature": "strokes",
+                "level": "full",
+                "note": "style=\"stroke\".",
+                "locations": [
+                  "main/active-grid",
+                  "main/active-list",
+                  "main/active-profile",
+                  "main/active-swap",
+                  "main/active-wallet",
+                  "main/icon-grid",
+                  "main/icon-list",
+                  "main/icon-profile",
+                  "main/icon-swap",
+                  "main/icon-wallet"
+                ]
+              },
+              {
+                "feature": "masks",
+                "level": "full",
+                "note": "Mask component (alpha/luminance).",
+                "locations": [
+                  "main/nav-bar (alpha)"
+                ]
+              }
+            ],
+            "blockers": []
+          },
+          {
+            "platform": "css",
+            "overall": "partial",
+            "exporterAvailable": false,
+            "exporterNote": "CSS keyframe generation is planned for phase 4. timing-spec includes CSS timing functions.",
+            "features": [
+              {
+                "feature": "shapes",
+                "level": "partial",
+                "note": "SVG or border-radius boxes.",
+                "locations": [
+                  "main/active-grid",
+                  "main/active-list",
+                  "main/active-profile",
+                  "main/active-swap",
+                  "main/active-wallet",
+                  "main/circle",
+                  "main/cutout-matte",
+                  "main/hero-card",
+                  "main/icon-grid",
+                  "main/icon-list",
+                  "main/icon-profile",
+                  "main/icon-swap",
+                  "main/icon-wallet",
+                  "main/island",
+                  "main/nav-bar",
+                  "main/phone-body",
+                  "main/row-1",
+                  "main/row-2",
+                  "main/row-3",
+                  "main/row-4",
+                  "main/screen",
+                  "main/title"
+                ]
+              },
+              {
+                "feature": "drop-shadow",
+                "level": "full",
+                "note": "filter: drop-shadow().",
+                "locations": [
+                  "main/circle",
+                  "main/nav-bar"
+                ]
+              },
+              {
+                "feature": "strokes",
+                "level": "full",
+                "note": "SVG.",
+                "locations": [
+                  "main/active-grid",
+                  "main/active-list",
+                  "main/active-profile",
+                  "main/active-swap",
+                  "main/active-wallet",
+                  "main/icon-grid",
+                  "main/icon-list",
+                  "main/icon-profile",
+                  "main/icon-swap",
+                  "main/icon-wallet"
+                ]
+              },
+              {
+                "feature": "masks",
+                "level": "full",
+                "note": "mask-image / clip-path.",
+                "locations": [
+                  "main/nav-bar (alpha)"
+                ]
+              }
+            ],
+            "blockers": []
+          }
+        ],
+        "recommendations": [
+          "This scene uses only vector features available in Lottie and Skia; it is a good candidate for an interactive implementation.",
+          "Cinematic sequences (multiple scenes, camera moves, heavy effects) are usually better shipped as video; reserve interactive code for UI micro-interactions driven by gestures/state."
+        ],
+        "easings": []
+      },
+      "mp4": {
+        "jobId": "356ba340",
+        "output": "/Users/albert/banking-mobile/motion/bottom-nav-sink/renders/bottom-nav-sink.mp4",
+        "format": "mp4",
+        "width": 540,
+        "height": 960,
+        "fps": 60,
+        "frames": 252,
+        "duration": 4.2,
+        "elapsedMs": 1039,
+        "warnings": [],
+        "compatibility": {
+          "compatible": true,
+          "issues": []
+        },
+        "revision": 41,
+        "verification": {
+          "ok": true,
+          "problems": [],
+          "probe": {
+            "file": "/Users/albert/banking-mobile/motion/bottom-nav-sink/renders/bottom-nav-sink.mp4",
+            "container": "mov,mp4,m4a,3gp,3g2,mj2",
+            "codec": "h264",
+            "width": 540,
+            "height": 960,
+            "fps": 60,
+            "frames": 252,
+            "duration": 4.2,
+            "pixelFormat": "yuv420p",
+            "hasAlpha": false,
+            "audioCodec": null,
+            "sizeBytes": 76603
+          },
+          "decodedFrames": 252,
+          "expected": {
+            "width": 540,
+            "height": 960,
+            "fps": 60,
+            "frames": 252
+          }
+        },
+        "preview": "/Users/albert/banking-mobile/motion/bottom-nav-sink/renders/bottom-nav-sink.contact.png"
+      },
+      "gif": {
+        "jobId": "5b0642d2",
+        "output": "/Users/albert/banking-mobile/motion/bottom-nav-sink/renders/bottom-nav-sink.gif",
+        "format": "gif",
+        "width": 270,
+        "height": 480,
+        "fps": 60,
+        "frames": 252,
+        "duration": 4.2,
+        "elapsedMs": 783,
+        "warnings": [],
+        "compatibility": {
+          "compatible": true,
+          "issues": []
+        },
+        "revision": 41,
+        "verification": {
+          "ok": true,
+          "problems": [],
+          "probe": {
+            "file": "/Users/albert/banking-mobile/motion/bottom-nav-sink/renders/bottom-nav-sink.gif",
+            "container": "gif",
+            "codec": "gif",
+            "width": 270,
+            "height": 480,
+            "fps": 100,
+            "frames": 252,
+            "duration": 4.2,
+            "pixelFormat": "bgra",
+            "hasAlpha": true,
+            "audioCodec": null,
+            "sizeBytes": 96748
+          },
+          "decodedFrames": 252,
+          "expected": {
+            "width": 270,
+            "height": 480,
+            "fps": 60,
+            "frames": 252
+          }
+        },
+        "preview": null
+      },
+      "spec": {
+        "kind": "timing-spec",
+        "files": [
+          "/Users/albert/banking-mobile/motion/bottom-nav-sink/exports/timing-spec/main.timing.json"
+        ],
+        "details": {
+          "layers": 24
+        },
+        "outputDir": "/Users/albert/banking-mobile/motion/bottom-nav-sink/exports/timing-spec"
+      },
+      "bundle": {
+        "kind": "bundle",
+        "files": [
+          "/Users/albert/banking-mobile/motion/bottom-nav-sink/exports/bundle/project.mgm.json",
+          "/Users/albert/banking-mobile/motion/bottom-nav-sink/exports/bundle/ATTRIBUTION.md"
+        ],
+        "details": {
+          "assets": 0
+        },
+        "outputDir": "/Users/albert/banking-mobile/motion/bottom-nav-sink/exports/bundle"
+      },
+      "qa": {
+        "score": 98,
+        "summary": {
+          "errors": 0,
+          "warnings": 0,
+          "recommendations": 1
+        },
+        "markdown": "/Users/albert/banking-mobile/motion/bottom-nav-sink/reports/qa-main-r41.md",
+        "json": "/Users/albert/banking-mobile/motion/bottom-nav-sink/reports/qa-main-r41.json",
+        "contactSheet": "/Users/albert/banking-mobile/motion/bottom-nav-sink/reports/qa-main-r41.png",
+        "topRecommendations": [
+          {
+            "principle": "staggering",
+            "severity": "minor",
+            "layerId": null,
+            "message": "3 layers start moving at 0.12s simultaneously (circle, active-swap, active-circle)",
+            "suggestion": "Offset their start times by 40–80 ms in order of importance (staging / visual hierarchy)."
           }
         ]
       },

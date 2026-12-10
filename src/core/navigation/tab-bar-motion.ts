@@ -1,30 +1,24 @@
 /**
  * Motion constants and geometry for the floating bottom tab bar.
  *
- * Source of truth: motion/bottom-nav-notch (motion-graphics-mcp project). The numbers below come
- * from its timing spec, motion/bottom-nav-notch/exports/timing-spec/main.timing.json, scaled from
- * the 1080 px design canvas to dp (design unit u = 2 px ≈ 0.72 dp at 390 dp wide):
+ * Source of truth: motion/bottom-nav-sink (motion-graphics-mcp project, `SINK` in
+ * motion/scripts/build.mjs). Its timing spec is motion/bottom-nav-sink/exports/timing-spec/.
+ * The design is a five-tab reference loop; the app keeps its own four tabs and the same moves:
  *
- * | Track                      | Spec                                          | Here                     |
- * | -------------------------- | --------------------------------------------- | ------------------------ |
- * | notch + bubble x           | 450 ms, easeInOutBack (overshoot ~9%)         | spring, 450 ms, ζ = 0.68 |
- * | bubble y dip (arc)         | +26u at mid-travel, easeInOutSine → easeOutBack | DIP · sin(π·p)          |
- * | bubble squash & stretch    | [1.12, 0.86] at mid-travel                    | STRETCH_X / SQUASH_Y     |
- * | inactive icon fade out     | 0 → 50 % of travel, easeOutCubic              | progress 0 → 0.5         |
- * | inactive icon fade in      | 30 % → 100 %, easeOutCubic                    | progress 0.3 → 1         |
- * | active icon fade out       | 0 → 40 %, easeOutCubic                        | progress 0 → 0.4         |
- * | active icon fade in        | 45 % → 100 %, easeOutCubic                    | progress 0.45 → 1        |
+ * | Track                 | Design                                          | Here                                |
+ * | --------------------- | ----------------------------------------------- | ----------------------------------- |
+ * | cutout x              | 0.44 s + 0.07 s per extra slot, easeInOutCubic  | `travelMs(distance)`, same curve    |
+ * | circle sinks          | 0.18 s easeInCubic, to 0.78 × its diameter down, scale 0.8 | `sinkMs`, `sinkDepth`, `sunkScale` |
+ * | circle out of sight   | fades over the last 0.1 s of the sink           | opacity follows the sink amount     |
+ * | circle rises          | from 0.08 s before the cutout arrives, 0.3 s easeOutBack | `riseLeadMs`, `RISE_SPRING`  |
+ * | bar icon, old tab     | fades in 0.12 → 0.36 s (as the circle goes)     | `barIconIn*`                        |
+ * | bar icon, new tab     | fades out 0.26 → 0.08 s before arrival          | `barIconOut*`                       |
  *
- * One shared `progress` value drives every track, so the notch, the bubble and the icons can never
- * drift apart, and an interrupted transition simply restarts from the current fractional position.
- * The spring replaces the bezier so that overshoot stays physical when a tab press lands mid-flight.
+ * The circle's tab changes only while it is out of sight under the bar, so its icon simply
+ * follows the tab it sits at. Every track is its own animation from its current value, so a
+ * press that lands mid-transition carries on from wherever things are.
  */
-import {
-  Extrapolation,
-  interpolate,
-  ReduceMotion,
-  type WithSpringConfig,
-} from 'react-native-reanimated';
+import { Easing, ReduceMotion, type WithSpringConfig } from 'react-native-reanimated';
 
 export const TAB_BAR = {
   /** Height of the pill (dp). */
@@ -50,77 +44,56 @@ export const TAB_BAR = {
 } as const;
 
 export const MOTION = {
-  /** Travel duration from the timing spec (ms). */
-  travelMs: 450,
-  /** Damping ratio: ~6 % overshoot, close to the spec's easeInOutBack without its anticipation. */
-  dampingRatio: 0.68,
-  /** Bubble dip below its rest position at mid-travel (dp). 26u on the design canvas. */
-  dip: 18,
-  /** Stretch along the travel axis at peak speed. */
-  stretchX: 0.12,
-  /** Squash across the travel axis at peak speed. */
-  squashY: 0.14,
-  /** Progress windows for the icon cross-fades (fractions of travel). */
-  inactiveOut: [0, 0.5] as const,
-  inactiveIn: [0.3, 1] as const,
-  activeOut: [0, 0.4] as const,
-  activeIn: [0.45, 1] as const,
-  labelIn: [0.6, 1] as const,
+  /** Cutout travel for one slot (ms); farther tabs add `travelPerSlotMs` per extra slot. */
+  travelBaseMs: 440,
+  travelPerSlotMs: 70,
+  /** The circle drops out of sight in this long (ms), easing in. */
+  sinkMs: 180,
+  /** How far it drops, as a share of its diameter: deep enough to hide under the pill. */
+  sinkDepth: 0.78,
+  /** Its scale once sunk. */
+  sunkScale: 0.8,
+  /** The rise starts this long (ms) before the cutout arrives, so the two land together. */
+  riseLeadMs: 80,
+  /** The bar icon of the tab the circle leaves returns this long (ms) before the circle is out
+   *  of sight (120 ms into an uninterrupted sink), then fades in. */
+  barIconInLeadMs: 60,
+  barIconInMs: 240,
+  /** The new tab's bar icon clears before the circle rises: lead before arrival and fade (ms). */
+  barIconOutLeadMs: 260,
+  barIconOutMs: 180,
+  /** Label: fades in once the circle is up, out at once when the tab is left (ms). */
+  labelInDelayMs: 140,
+  labelInMs: 200,
+  labelOutMs: 120,
 } as const;
 
-/**
- * Spring that drives `progress` 0 → 1. `ReduceMotion.System` makes the spring finish instantly when
- * the OS "reduce motion" setting is on, which snaps every derived track in the same frame.
- */
-export const TRAVEL_SPRING: WithSpringConfig = {
-  duration: MOTION.travelMs,
-  dampingRatio: MOTION.dampingRatio,
-  reduceMotion: ReduceMotion.System,
-};
-
-/**
- * Each tab's icon opacities at the start of the current transition. From rest that is the active
- * tab's bubble icon shown and every other tab's bar icon shown; when a press interrupts a
- * transition it is wherever the icons were, so the cross-fades carry on without a jump.
- */
-export type IconFadeStart = {
-  /** Opacity of each tab's icon in the bubble. */
-  active: readonly number[];
-  /** Opacity of each tab's icon in the bar. */
-  inactive: readonly number[];
-};
-
-export function restingIcons(activeIndex: number, count: number): IconFadeStart {
-  return {
-    active: Array.from({ length: count }, (_, i) => (i === activeIndex ? 1 : 0)),
-    inactive: Array.from({ length: count }, (_, i) => (i === activeIndex ? 0 : 1)),
-  };
+/** Cutout travel time for a move of `distance` slots (may be fractional when interrupted). */
+export function travelMs(distance: number): number {
+  return MOTION.travelBaseMs + MOTION.travelPerSlotMs * Math.max(distance - 1, 0);
 }
 
+/** easeInOutCubic: the cutout's travel. */
+export const EASE_IN_OUT_CUBIC = Easing.bezier(0.65, 0, 0.35, 1);
+
 /**
- * Opacities of tab `index`'s two icons at progress `p` of a transition to `to`. The target fades
- * its bubble icon in and its bar icon out; every other tab heads back to its bar icon. Each fade
- * starts from the value in `start`, which from rest reproduces the designed cross-fade exactly.
+ * The circle's rise: about 10 % overshoot over 300 ms, the design's easeOutBack as a spring so a
+ * press that interrupts it carries the velocity on.
  */
-export function iconOpacity(
-  index: number,
-  to: number,
-  start: IconFadeStart,
-  p: number,
-): { active: number; inactive: number } {
+export const RISE_SPRING: WithSpringConfig = {
+  duration: 300,
+  dampingRatio: 0.6,
+  reduceMotion: ReduceMotion.Never,
+};
+
+/**
+ * Opacity of the circle for a sink amount `s` (0 up, 1 sunk; slightly below 0 while the rise
+ * overshoots). It fades over the second half of the sink, when it is already inside the cutout,
+ * so its shadow never shows under the pill.
+ */
+export function circleOpacity(s: number): number {
   'worklet';
-  const active = start.active[index] ?? 0;
-  const inactive = start.inactive[index] ?? 1;
-  if (index === to) {
-    return {
-      active: interpolate(p, MOTION.activeIn, [active, 1], Extrapolation.CLAMP),
-      inactive: interpolate(p, MOTION.inactiveOut, [inactive, 0], Extrapolation.CLAMP),
-    };
-  }
-  return {
-    active: interpolate(p, MOTION.activeOut, [active, 0], Extrapolation.CLAMP),
-    inactive: interpolate(p, MOTION.inactiveIn, [inactive, 1], Extrapolation.CLAMP),
-  };
+  return 1 - Math.min(Math.max((s - 0.1) / 0.9, 0), 1);
 }
 
 /** Slot centres are spread between these limits so the notch never cuts into the pill's corners. */

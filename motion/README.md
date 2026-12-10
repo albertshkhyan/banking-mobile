@@ -10,12 +10,13 @@ motion/
 ├── theme.json                 colours the previews use (mirrors src/shared/config/theme.ts)
 ├── scripts/build.mjs          rebuilds every project through MCP tool calls (reproducible)
 ├── reports/capabilities.json  what the server offered when last checked (tools, presets, binaries)
-├── bottom-nav-notch/          one folder per animation
+├── bottom-nav-sink/           one folder per animation (this one: the tab bar)
 │   ├── project.mgm.json       the editable source (layers, keyframes, easings, markers)
 │   ├── renders/               verified MP4 + GIF + contact sheet
 │   ├── exports/timing-spec/   every keyframe with CSS and Reanimated equivalents
 │   ├── exports/bundle/        portable copy of the project with attribution
 │   └── reports/               QA report, critique, export-compatibility report
+├── bottom-nav-notch/          the previous tab bar design (arc through the notch), kept for reference
 ├── intro/                     cold-start intro; also exports the Lottie in exports/lottie/
 ├── elements/                  shared element motions: reveal, press, toggle, value, confirm
 ├── blender/card_studio.py     bakes the 3D card's reflection map; renders its hero still and turntable
@@ -61,8 +62,8 @@ start. Nothing in the app uses Blender yet (it is reserved for 3D asset work on 
    platform can and cannot reproduce. For non-interactive motion, `export_lottie` produces a Lottie
    file (shadows, blur and glow are dropped and listed in its report).
 5. **Implement.** Interactive motion is written natively (Reanimated 4 + react-native-svg) using
-   the timing spec. Keep one shared value per interaction so every track derives from the same
-   progress and can be interrupted. Quote the spec in a constants module next to the component
+   the timing spec. Make every track interruptible: derive the tracks from one shared progress, or
+   animate each from its current value. Quote the spec in a constants module next to the component
    (see [`src/core/navigation/tab-bar-motion.ts`](../src/core/navigation/tab-bar-motion.ts)).
 6. **Verify.** Record the real thing with the Maestro flows in `qa/` and compare transition
    durations with the spec.
@@ -72,33 +73,46 @@ start. Nothing in the app uses Blender yet (it is reserved for 3D asset work on 
 
 ## Bottom navigation (shipped)
 
-Design: [`bottom-nav-notch/project.mgm.json`](bottom-nav-notch/project.mgm.json), built from the
-`ui-bottom-nav-notch` template with the app's four tabs and colours, and a sequence that visits
-adjacent and non-adjacent tabs (Home → Cards → Accounts → Settings → Home).
+Design: [`bottom-nav-sink/project.mgm.json`](bottom-nav-sink/project.mgm.json), built by
+`PROJECTS['bottom-nav-sink']` in `scripts/build.mjs`. A 4.2 s loop on a tilted phone with five
+reference tabs (Grid, List, Swap, Wallet, Profile): Swap → List → Grid → Profile → Swap, first
+frame equal to the last. The app keeps its own four tabs and the same moves.
 
-![Bottom navigation design render](bottom-nav-notch/renders/bottom-nav-notch.gif)
+![Bottom navigation design render](bottom-nav-sink/renders/bottom-nav-sink.gif)
+
+On a tab change the active circle **sinks** into the bar, the U-shaped **cutout travels** on its
+own, and the circle **rises** at the new tab with a small spring. The circle is drawn under the
+pill, so the pill's own surface hides it as it sinks; it shows wherever the cutout is.
 
 | Artefact | Where |
 | --- | --- |
-| Verified render (540×960, 60 fps, 276 frames) | `bottom-nav-notch/renders/bottom-nav-notch.mp4` |
-| Timing spec | `bottom-nav-notch/exports/timing-spec/main.timing.json` |
-| QA report (score 91/100, no errors) | `bottom-nav-notch/reports/qa-main-r10.md` |
+| Verified render (540×960, 60 fps, 252 frames) | `bottom-nav-sink/renders/bottom-nav-sink.mp4` |
+| Timing spec | `bottom-nav-sink/exports/timing-spec/main.timing.json` |
+| QA report (score 98/100, no errors) | `bottom-nav-sink/reports/qa-main-r41.md` |
 | Implementation | `src/core/navigation/banking-tab-bar.tsx`, `tab-bar-motion.ts` |
 | Device evidence | [`qa/README.md`](qa/README.md) |
 
-What the spec says and how the code follows it:
-
-| Track | Timing spec | Implementation |
+| Track | Design | Implementation |
 | --- | --- | --- |
-| Notch and bubble travel | 450 ms, easeInOutBack `cubic-bezier(0.68, -0.6, 0.32, 1.6)` | `withSpring` 450 ms, damping ratio 0.68: physical overshoot that survives interruption |
-| Bubble arc | dips 26 design units at mid-travel | `dip · sin(π · progress)` |
-| Squash and stretch | scale `[1.12, 0.86]` at mid-travel | `1 + 0.12·s`, `1 − 0.14·s` |
-| Inactive icon out / in | 0–50 % / 30–100 % of travel, easeOutCubic | interpolated from the same progress |
-| Active icon out / in | 0–40 % / 45–100 % of travel | same |
+| Cutout travel | 0.44 s + 0.07 s per extra slot, easeInOutCubic | `withTiming`, same duration and curve |
+| Circle sinks | 0.18 s easeInCubic, down 0.78 × its diameter, scale 0.8 | `withTiming` on a 0–1 sink amount |
+| Circle out of sight | fades over the last 0.1 s of the sink | opacity follows the sink amount |
+| Circle rises | from 0.08 s before the cutout arrives, 0.3 s easeOutBack | `withSpring` 300 ms, damping ratio 0.6 |
+| Bar icon of the old tab | fades in 0.12 → 0.36 s | as the circle goes out of sight |
+| Bar icon of the new tab | fades out 0.26 → 0.08 s before arrival | same |
 
-The critique asked for squash and stretch on the moving layer and a reduced-motion variant. Both are
-answered in the implementation: the bubble stretches along its travel axis, and the spring uses
-`ReduceMotion.System`, so with the OS setting on every track snaps in one frame.
+Every track is its own animation that starts from its current value, so a press that lands
+mid-transition carries on from wherever things are: the cutout turns around, a sink under way keeps
+its finish time, and tapping back to the tab the circle has not left yet just brings it back up.
+With Reduce Motion on, every track jumps to the new tab at once.
+
+Two platform details. The circle's shadow is a `boxShadow`, not Android `elevation`, which would
+lift it above the pill whatever the drawing order. In the design, a drop shadow on the phone body
+crashed the renderer while the phone overflowed the frame, so the phone has none.
+
+**Previous design.** Until 2026-12-10 the bubble travelled with the notch on an arc through it,
+with squash and stretch ([`bottom-nav-notch/`](bottom-nav-notch/), from the `ui-bottom-nav-notch`
+template). That project stays for reference; the app no longer follows it.
 
 ## Cold-start intro (shipped)
 

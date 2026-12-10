@@ -1,0 +1,392 @@
+{
+  "target": "main",
+  "featuresUsed": [
+    {
+      "feature": "shapes",
+      "locations": [
+        "main/active-grid",
+        "main/active-list",
+        "main/active-profile",
+        "main/active-swap",
+        "main/active-wallet",
+        "main/circle",
+        "main/cutout-matte",
+        "main/hero-card",
+        "main/icon-grid",
+        "main/icon-list",
+        "main/icon-profile",
+        "main/icon-swap",
+        "main/icon-wallet",
+        "main/island",
+        "main/nav-bar",
+        "main/phone-body",
+        "main/row-1",
+        "main/row-2",
+        "main/row-3",
+        "main/row-4",
+        "main/screen",
+        "main/title"
+      ]
+    },
+    {
+      "feature": "drop-shadow",
+      "locations": [
+        "main/circle",
+        "main/nav-bar"
+      ]
+    },
+    {
+      "feature": "strokes",
+      "locations": [
+        "main/active-grid",
+        "main/active-list",
+        "main/active-profile",
+        "main/active-swap",
+        "main/active-wallet",
+        "main/icon-grid",
+        "main/icon-list",
+        "main/icon-profile",
+        "main/icon-swap",
+        "main/icon-wallet"
+      ]
+    },
+    {
+      "feature": "masks",
+      "locations": [
+        "main/nav-bar (alpha)"
+      ]
+    }
+  ],
+  "video": [
+    {
+      "format": "mp4",
+      "compatible": true,
+      "issues": [],
+      "alpha": false,
+      "audio": true
+    },
+    {
+      "format": "webm",
+      "compatible": true,
+      "issues": [],
+      "alpha": true,
+      "audio": true
+    },
+    {
+      "format": "mov",
+      "compatible": true,
+      "issues": [],
+      "alpha": true,
+      "audio": true
+    },
+    {
+      "format": "gif",
+      "compatible": true,
+      "issues": [],
+      "alpha": false,
+      "audio": false
+    },
+    {
+      "format": "png-sequence",
+      "compatible": true,
+      "issues": [],
+      "alpha": true,
+      "audio": false
+    }
+  ],
+  "platforms": [
+    {
+      "platform": "lottie",
+      "overall": "partial",
+      "exporterAvailable": true,
+      "exporterNote": "export_lottie: one composition to Lottie JSON, checked against the Lottie schema and compared frame by frame with Skottie. Images, video, particles, nested compositions, effects and motion blur are not exported yet (reported per layer).",
+      "features": [
+        {
+          "feature": "shapes",
+          "level": "full",
+          "note": "Shape layers.",
+          "locations": [
+            "main/active-grid",
+            "main/active-list",
+            "main/active-profile",
+            "main/active-swap",
+            "main/active-wallet",
+            "main/circle",
+            "main/cutout-matte",
+            "main/hero-card",
+            "main/icon-grid",
+            "main/icon-list",
+            "main/icon-profile",
+            "main/icon-swap",
+            "main/icon-wallet",
+            "main/island",
+            "main/nav-bar",
+            "main/phone-body",
+            "main/row-1",
+            "main/row-2",
+            "main/row-3",
+            "main/row-4",
+            "main/screen",
+            "main/title"
+          ]
+        },
+        {
+          "feature": "drop-shadow",
+          "level": "partial",
+          "note": "Drop shadow effect support varies.",
+          "locations": [
+            "main/circle",
+            "main/nav-bar"
+          ]
+        },
+        {
+          "feature": "strokes",
+          "level": "full",
+          "note": "",
+          "locations": [
+            "main/active-grid",
+            "main/active-list",
+            "main/active-profile",
+            "main/active-swap",
+            "main/active-wallet",
+            "main/icon-grid",
+            "main/icon-list",
+            "main/icon-profile",
+            "main/icon-swap",
+            "main/icon-wallet"
+          ]
+        },
+        {
+          "feature": "masks",
+          "level": "full",
+          "note": "Masks and track mattes (performance cost on Android).",
+          "locations": [
+            "main/nav-bar (alpha)"
+          ]
+        }
+      ],
+      "blockers": []
+    },
+    {
+      "platform": "react-native-reanimated",
+      "overall": "partial",
+      "exporterAvailable": false,
+      "exporterNote": "Code generation is planned for phase 4. The timing-spec export already provides Reanimated withTiming/withSpring calls per segment.",
+      "features": [
+        {
+          "feature": "shapes",
+          "level": "partial",
+          "note": "Views with borderRadius for rect/ellipse; arbitrary paths need react-native-svg or Skia.",
+          "locations": [
+            "main/active-grid",
+            "main/active-list",
+            "main/active-profile",
+            "main/active-swap",
+            "main/active-wallet",
+            "main/circle",
+            "main/cutout-matte",
+            "main/hero-card",
+            "main/icon-grid",
+            "main/icon-list",
+            "main/icon-profile",
+            "main/icon-swap",
+            "main/icon-wallet",
+            "main/island",
+            "main/nav-bar",
+            "main/phone-body",
+            "main/row-1",
+            "main/row-2",
+            "main/row-3",
+            "main/row-4",
+            "main/screen",
+            "main/title"
+          ]
+        },
+        {
+          "feature": "drop-shadow",
+          "level": "full",
+          "note": "shadow*/elevation styles.",
+          "locations": [
+            "main/circle",
+            "main/nav-bar"
+          ]
+        },
+        {
+          "feature": "strokes",
+          "level": "partial",
+          "note": "Borders only; path strokes need SVG/Skia.",
+          "locations": [
+            "main/active-grid",
+            "main/active-list",
+            "main/active-profile",
+            "main/active-swap",
+            "main/active-wallet",
+            "main/icon-grid",
+            "main/icon-list",
+            "main/icon-profile",
+            "main/icon-swap",
+            "main/icon-wallet"
+          ]
+        },
+        {
+          "feature": "masks",
+          "level": "partial",
+          "note": "@react-native-masked-view/masked-view.",
+          "locations": [
+            "main/nav-bar (alpha)"
+          ]
+        }
+      ],
+      "blockers": []
+    },
+    {
+      "platform": "react-native-skia",
+      "overall": "full",
+      "exporterAvailable": false,
+      "exporterNote": "Code generation is planned for phase 4. Use timing-spec + exported SVG path data.",
+      "features": [
+        {
+          "feature": "shapes",
+          "level": "full",
+          "note": "Path/Rect/RoundedRect/Circle.",
+          "locations": [
+            "main/active-grid",
+            "main/active-list",
+            "main/active-profile",
+            "main/active-swap",
+            "main/active-wallet",
+            "main/circle",
+            "main/cutout-matte",
+            "main/hero-card",
+            "main/icon-grid",
+            "main/icon-list",
+            "main/icon-profile",
+            "main/icon-swap",
+            "main/icon-wallet",
+            "main/island",
+            "main/nav-bar",
+            "main/phone-body",
+            "main/row-1",
+            "main/row-2",
+            "main/row-3",
+            "main/row-4",
+            "main/screen",
+            "main/title"
+          ]
+        },
+        {
+          "feature": "drop-shadow",
+          "level": "full",
+          "note": "Shadow image filter.",
+          "locations": [
+            "main/circle",
+            "main/nav-bar"
+          ]
+        },
+        {
+          "feature": "strokes",
+          "level": "full",
+          "note": "style=\"stroke\".",
+          "locations": [
+            "main/active-grid",
+            "main/active-list",
+            "main/active-profile",
+            "main/active-swap",
+            "main/active-wallet",
+            "main/icon-grid",
+            "main/icon-list",
+            "main/icon-profile",
+            "main/icon-swap",
+            "main/icon-wallet"
+          ]
+        },
+        {
+          "feature": "masks",
+          "level": "full",
+          "note": "Mask component (alpha/luminance).",
+          "locations": [
+            "main/nav-bar (alpha)"
+          ]
+        }
+      ],
+      "blockers": []
+    },
+    {
+      "platform": "css",
+      "overall": "partial",
+      "exporterAvailable": false,
+      "exporterNote": "CSS keyframe generation is planned for phase 4. timing-spec includes CSS timing functions.",
+      "features": [
+        {
+          "feature": "shapes",
+          "level": "partial",
+          "note": "SVG or border-radius boxes.",
+          "locations": [
+            "main/active-grid",
+            "main/active-list",
+            "main/active-profile",
+            "main/active-swap",
+            "main/active-wallet",
+            "main/circle",
+            "main/cutout-matte",
+            "main/hero-card",
+            "main/icon-grid",
+            "main/icon-list",
+            "main/icon-profile",
+            "main/icon-swap",
+            "main/icon-wallet",
+            "main/island",
+            "main/nav-bar",
+            "main/phone-body",
+            "main/row-1",
+            "main/row-2",
+            "main/row-3",
+            "main/row-4",
+            "main/screen",
+            "main/title"
+          ]
+        },
+        {
+          "feature": "drop-shadow",
+          "level": "full",
+          "note": "filter: drop-shadow().",
+          "locations": [
+            "main/circle",
+            "main/nav-bar"
+          ]
+        },
+        {
+          "feature": "strokes",
+          "level": "full",
+          "note": "SVG.",
+          "locations": [
+            "main/active-grid",
+            "main/active-list",
+            "main/active-profile",
+            "main/active-swap",
+            "main/active-wallet",
+            "main/icon-grid",
+            "main/icon-list",
+            "main/icon-profile",
+            "main/icon-swap",
+            "main/icon-wallet"
+          ]
+        },
+        {
+          "feature": "masks",
+          "level": "full",
+          "note": "mask-image / clip-path.",
+          "locations": [
+            "main/nav-bar (alpha)"
+          ]
+        }
+      ],
+      "blockers": []
+    }
+  ],
+  "recommendations": [
+    "This scene uses only vector features available in Lottie and Skia; it is a good candidate for an interactive implementation.",
+    "Cinematic sequences (multiple scenes, camera moves, heavy effects) are usually better shipped as video; reserve interactive code for UI micro-interactions driven by gestures/state."
+  ],
+  "easings": []
+}

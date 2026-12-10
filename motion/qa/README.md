@@ -6,6 +6,21 @@ Run on 2026-12-10 against `src/core/navigation/banking-tab-bar.tsx` with the moc
 from `npm run dev`. Flows live in `maestro/`; `run-tab-bar-qa.sh` reruns them with screen recording
 and prints the duration of every transition it finds in the recording.
 
+## Sink and rise (current motion)
+
+On 2026-12-10 the tab bar moved to the sink-and-rise motion (see
+[motion/README.md](../README.md#bottom-navigation-shipped)). Checked again on both platforms:
+
+| Check | iOS simulator | Android emulator |
+| --- | --- | --- |
+| Circle sinks out of sight under the pill, cutout travels alone, circle rises at the new tab | pass | pass |
+| Circle stays under the pill (Android `elevation` would have lifted it) | pass | pass |
+| Interrupted: Settings → Accounts, then Cards about 0.1 s later | not run (Maestro too slow) | pass: the sink carries on, the circle rises at Cards |
+| Reduce Motion | not re-run | not verified (the code path assigns the end values directly) |
+
+The sections below are from the first pass, when the bubble travelled on an arc through the notch;
+their recordings show that earlier motion.
+
 ## What was tested
 
 | Check | iOS simulator | Android emulator | Web (Chrome) |
@@ -30,7 +45,9 @@ API 36, Expo Go 54.0.8. Chrome with react-native-web.
 | `evidence/ios-home-to-cards-24fps.png` | Non-adjacent transition: the bubble dips through the notch and stretches |
 | `evidence/ios-tab-bar.gif` | 5 s of the recording (Home → Accounts → Home → Cards) |
 | `evidence/android-light.png`, `evidence/android-dark.png` | Rest state, both themes |
-| `evidence/android-tab-bar-interrupted-30fps.png` | Accounts → Settings reversed back to Accounts just before arriving: the gear rides back in the bubble and cross-fades to the wallet, no blank bubble (2026-12-10 fix) |
+| `evidence/ios-tab-bar-sink-30fps.png` | Sink and rise: Cards → Settings |
+| `evidence/android-tab-bar-sink-30fps.png` | Sink and rise: Cards → Home |
+| `evidence/android-tab-bar-sink-interrupted-30fps.png` | Sink and rise, interrupted: Settings → Accounts, then Cards |
 | `evidence/android-home-to-cards-24fps.png`, `evidence/android-cards-to-home-24fps.png` | Non-adjacent transitions both ways |
 | `evidence/android-tab-bar.gif` | 5 s of the recording |
 

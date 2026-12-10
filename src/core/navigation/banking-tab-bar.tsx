@@ -3,27 +3,32 @@ import * as Haptics from 'expo-haptics';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Platform, Pressable, StyleSheet, View } from 'react-native';
 import Animated, {
-  Extrapolation,
-  interpolate,
+  Easing,
   useAnimatedProps,
+  useAnimatedReaction,
   useAnimatedStyle,
+  useReducedMotion,
   useSharedValue,
+  withDelay,
+  withSequence,
   withSpring,
+  withTiming,
 } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Path } from 'react-native-svg';
 
 import { Colors } from '../../shared/config/theme';
 import { useColorScheme } from '../../shared/hooks/use-color-scheme';
+import { EASE_IN_CUBIC, EASE_OUT_CUBIC } from '../../shared/motion';
 import {
+  EASE_IN_OUT_CUBIC,
   MOTION,
+  RISE_SPRING,
   TAB_BAR,
-  TRAVEL_SPRING,
-  iconOpacity,
+  circleOpacity,
   notchedBarPath,
-  restingIcons,
   slotCenter,
-  type IconFadeStart,
+  travelMs,
 } from './tab-bar-motion';
 
 const AnimatedPath = Animated.createAnimatedComponent(Path);
@@ -31,53 +36,88 @@ const AnimatedPath = Animated.createAnimatedComponent(Path);
 /** Everything above the pill that the bubble can occupy (its lifted top plus its shadow). */
 const OVERFLOW_TOP = TAB_BAR.bubble / 2 + TAB_BAR.bubbleLift + 8;
 
+/** How far the sunk circle sits below its rest position (dp). */
+const SINK_DP = TAB_BAR.bubble * MOTION.sinkDepth;
+
 /**
- * Floating bottom tab bar: a pill with a notch that follows the active tab, and a bubble that
- * carries the active icon through the notch on an arc with squash and stretch.
+ * Floating bottom tab bar: a pill with a U-shaped cutout at the active tab and a raised circle in
+ * it carrying the active icon. On a tab change the circle sinks into the bar, the cutout travels
+ * on its own, and the circle rises at the new tab with a small spring.
  *
- * Design source: motion/bottom-nav-notch (see tab-bar-motion.ts for the timing mapping).
- * All animation runs on the UI thread from a single `progress` shared value.
+ * Design source: motion/bottom-nav-sink (see tab-bar-motion.ts for the timing mapping).
+ * Everything runs on the UI thread. The circle is drawn under the pill, so sinking hides it
+ * behind the pill's surface; it shows wherever the cutout is.
  */
 export function BankingTabBar({ state, descriptors, navigation }: BottomTabBarProps) {
   const insets = useSafeAreaInsets();
   const colorScheme = useColorScheme() ?? 'light';
   const colors = Colors[colorScheme];
+  const reduceMotion = useReducedMotion();
   const count = state.routes.length;
   const activeIndex = state.index;
 
   const [barWidth, setBarWidth] = useState(0);
   const width = useSharedValue(0);
-  /** Fractional slot index the current transition started from. */
-  const fromIndex = useSharedValue(activeIndex);
-  /** Slot index the current transition is heading to. */
+  /** Cutout position as a (fractional) slot index. */
+  const notchX = useSharedValue(activeIndex);
+  /** Slot the circle sits at; it changes only while the circle is out of sight. */
+  const circleAt = useSharedValue(activeIndex);
+  /** 0 = circle up in the cutout, 1 = sunk under the pill. */
+  const sink = useSharedValue(0);
+  /** Tab the current transition is heading to, and its travel time (0 = instant). */
   const toIndex = useSharedValue(activeIndex);
-  /** 0 → 1 over one transition; may briefly exceed 1 while the spring overshoots. */
-  const progress = useSharedValue(1);
-  /** Icon opacities the current transition's cross-fades start from. */
-  const fade = useSharedValue<IconFadeStart>(restingIcons(activeIndex, count));
+  const travel = useSharedValue(0);
+  /** Time (ms) until the circle is out of sight, from the start of the current transition. */
+  const leaveMs = useSharedValue(0);
   const previousIndex = useRef(activeIndex);
+  /** When the sink in progress ends (Date.now() ms); 0 when the circle is not sinking. */
+  const sinkEndsAt = useRef(0);
 
-  // Follow navigation state (tab presses, deep links, programmatic navigation alike). Starting from
-  // the current fractional position keeps rapid or interrupted presses continuous.
+  // Follow navigation state (tab presses, deep links, programmatic navigation alike).
   useEffect(() => {
     if (previousIndex.current === activeIndex) return;
     previousIndex.current = activeIndex;
-    const p = Math.min(Math.max(progress.value, 0), 1);
-    const current = fromIndex.value + (toIndex.value - fromIndex.value) * p;
-    // The icons fade on from where they are now, which is mid-fade if a press interrupted.
-    const active: number[] = [];
-    const inactive: number[] = [];
-    for (let i = 0; i < count; i++) {
-      const o = iconOpacity(i, toIndex.value, fade.value, p);
-      active.push(o.active);
-      inactive.push(o.inactive);
+
+    if (reduceMotion) {
+      sinkEndsAt.current = 0;
+      travel.value = 0;
+      toIndex.value = activeIndex;
+      notchX.value = activeIndex;
+      circleAt.value = activeIndex;
+      sink.value = 0;
+      return;
     }
-    fade.value = { active, inactive };
-    fromIndex.value = current;
+
+    const ms = travelMs(Math.abs(activeIndex - notchX.value));
+    notchX.value = withTiming(activeIndex, { duration: ms, easing: EASE_IN_OUT_CUBIC });
+
+    if (activeIndex === circleAt.value && sink.value < 1) {
+      // Back to the tab the circle has not left yet: it just comes back up.
+      sinkEndsAt.current = 0;
+      leaveMs.value = 0;
+      travel.value = ms;
+      toIndex.value = activeIndex;
+      circleAt.value = activeIndex;
+      sink.value = withSpring(0, RISE_SPRING);
+      return;
+    }
+    // Sink (a sink already under way keeps its finish time rather than easing in again), move
+    // the circle while it is out of sight, then rise just before the cutout arrives.
+    const now = Date.now();
+    const continuing = sinkEndsAt.current > now;
+    const sinkMs = continuing
+      ? sinkEndsAt.current - now
+      : MOTION.sinkMs * (1 - Math.min(Math.max(sink.value, 0), 1));
+    sinkEndsAt.current = now + sinkMs;
+    leaveMs.value = sinkMs;
+    travel.value = ms;
     toIndex.value = activeIndex;
-    progress.value = 0;
-    progress.value = withSpring(1, TRAVEL_SPRING);
-  }, [activeIndex, count, fade, fromIndex, progress, toIndex]);
+    circleAt.value = withDelay(sinkMs, withTiming(activeIndex, { duration: 0 }));
+    sink.value = withSequence(
+      withTiming(1, { duration: sinkMs, easing: continuing ? Easing.linear : EASE_IN_CUBIC }),
+      withDelay(Math.max(ms - MOTION.riseLeadMs - sinkMs, 0), withSpring(0, RISE_SPRING)),
+    );
+  }, [activeIndex, circleAt, leaveMs, notchX, reduceMotion, sink, toIndex, travel]);
 
   const onLayout = useCallback(
     (e: { nativeEvent: { layout: { width: number } } }) => {
@@ -88,26 +128,20 @@ export function BankingTabBar({ state, descriptors, navigation }: BottomTabBarPr
     [width],
   );
 
-  // Notch and bubble share one x expression, so they cannot drift apart.
   const barProps = useAnimatedProps(() => {
     const w = width.value;
-    const idx = fromIndex.value + (toIndex.value - fromIndex.value) * progress.value;
-    return { d: w > 0 ? notchedBarPath(slotCenter(idx, count, w), w) : '' };
+    return { d: w > 0 ? notchedBarPath(slotCenter(notchX.value, count, w), w) : '' };
   });
 
   const bubbleStyle = useAnimatedStyle(() => {
-    const w = width.value;
-    const p = progress.value;
-    const idx = fromIndex.value + (toIndex.value - fromIndex.value) * p;
-    const cx = slotCenter(idx, count, w);
-    // Arc through the notch and squash/stretch both peak at mid-travel.
-    const s = Math.sin(Math.PI * Math.min(Math.max(p, 0), 1));
+    const s = sink.value;
+    const scale = 1 + (MOTION.sunkScale - 1) * s;
     return {
+      opacity: circleOpacity(s),
       transform: [
-        { translateX: cx - TAB_BAR.bubble / 2 },
-        { translateY: s * MOTION.dip },
-        { scaleX: 1 + MOTION.stretchX * s },
-        { scaleY: 1 - MOTION.squashY * s },
+        { translateX: slotCenter(circleAt.value, count, width.value) - TAB_BAR.bubble / 2 },
+        { translateY: s * SINK_DP },
+        { scale },
       ],
     };
   });
@@ -124,6 +158,30 @@ export function BankingTabBar({ state, descriptors, navigation }: BottomTabBarPr
       pointerEvents="box-none"
     >
       <View style={styles.bar} onLayout={onLayout}>
+        {/* Under the pill, so it can sink out of sight. boxShadow rather than Android elevation,
+            which would lift it above the pill whatever the order. */}
+        <Animated.View
+          pointerEvents="none"
+          style={[
+            styles.bubble,
+            { backgroundColor: colors.primary, boxShadow: `0px 6px 12px ${colors.primary}59` },
+            bubbleStyle,
+          ]}
+        >
+          {state.routes.map((route, index) => (
+            <ActiveIcon
+              key={route.key}
+              index={index}
+              circleAt={circleAt}
+              icon={descriptors[route.key].options.tabBarIcon?.({
+                focused: true,
+                color: colors.primaryContrast,
+                size: TAB_BAR.iconSize,
+              })}
+            />
+          ))}
+        </Animated.View>
+
         <Svg
           width="100%"
           height={TAB_BAR.height}
@@ -144,10 +202,10 @@ export function BankingTabBar({ state, descriptors, navigation }: BottomTabBarPr
             index={index}
             count={count}
             barWidth={barWidth}
-            width={width}
             toIndex={toIndex}
-            fade={fade}
-            progress={progress}
+            travel={travel}
+            circleAt={circleAt}
+            leaveMs={leaveMs}
             focused={activeIndex === index}
             colors={colors}
             options={descriptors[route.key].options}
@@ -172,46 +230,21 @@ export function BankingTabBar({ state, descriptors, navigation }: BottomTabBarPr
             }}
           />
         ))}
-
-        <Animated.View
-          pointerEvents="none"
-          style={[
-            styles.bubble,
-            { backgroundColor: colors.primary, shadowColor: colors.primary },
-            bubbleStyle,
-          ]}
-        >
-          {state.routes.map((route, index) => (
-            <ActiveIcon
-              key={route.key}
-              index={index}
-              toIndex={toIndex}
-              fade={fade}
-              progress={progress}
-              icon={descriptors[route.key].options.tabBarIcon?.({
-                focused: true,
-                color: colors.primaryContrast,
-                size: TAB_BAR.iconSize,
-              })}
-            />
-          ))}
-        </Animated.View>
       </View>
     </View>
   );
 }
 
 type SharedNumber = ReturnType<typeof useSharedValue<number>>;
-type SharedFade = ReturnType<typeof useSharedValue<IconFadeStart>>;
 
 type TabSlotProps = {
   index: number;
   count: number;
   barWidth: number;
-  width: SharedNumber;
   toIndex: SharedNumber;
-  fade: SharedFade;
-  progress: SharedNumber;
+  travel: SharedNumber;
+  circleAt: SharedNumber;
+  leaveMs: SharedNumber;
   focused: boolean;
   colors: (typeof Colors)['light'];
   options: BottomTabBarProps['descriptors'][string]['options'];
@@ -220,15 +253,15 @@ type TabSlotProps = {
   onLongPress: () => void;
 };
 
-/** One tab's touch target, inactive icon and label. Laid out around its slot centre. */
+/** One tab's touch target, bar icon and label. Laid out around its slot centre. */
 function TabSlot({
   index,
   count,
   barWidth,
-  width,
   toIndex,
-  fade,
-  progress,
+  travel,
+  circleAt,
+  leaveMs,
   focused,
   colors,
   options,
@@ -245,16 +278,48 @@ function TabSlot({
   const right =
     index === count - 1 ? barWidth : (center + slotCenter(index + 1, count, barWidth)) / 2;
 
-  const inactiveStyle = useAnimatedStyle(() => ({
-    opacity: iconOpacity(index, toIndex.value, fade.value, progress.value).inactive,
-  }));
+  const barIcon = useSharedValue(focused ? 0 : 1);
+  const labelIn = useSharedValue(focused ? 1 : 0);
 
-  const labelStyle = useAnimatedStyle(() => {
-    const p = progress.value;
-    const on = toIndex.value === index;
-    const opacity = on ? interpolate(p, MOTION.labelIn, [0, 1], Extrapolation.CLAMP) : 0;
-    return { opacity, transform: [{ translateY: (1 - opacity) * 4 }] };
-  });
+  // Each transition restarts these from their current values, so interruptions stay continuous.
+  useAnimatedReaction(
+    () => toIndex.value,
+    (to, previous) => {
+      if (previous === null || to === previous) return;
+      const ms = travel.value;
+      const target = to === index;
+      if (ms === 0) {
+        barIcon.value = target ? 0 : 1;
+        labelIn.value = target ? 1 : 0;
+        return;
+      }
+      if (target) {
+        barIcon.value = withDelay(
+          Math.max(ms - MOTION.barIconOutLeadMs, 0),
+          withTiming(0, { duration: MOTION.barIconOutMs, easing: EASE_IN_CUBIC }),
+        );
+        labelIn.value = withDelay(
+          ms - MOTION.riseLeadMs + MOTION.labelInDelayMs,
+          withTiming(1, { duration: MOTION.labelInMs, easing: EASE_OUT_CUBIC }),
+        );
+      } else {
+        // The tab the circle is leaving gets its icon back as the circle goes out of sight (it
+        // is drawn over the circle); any other, say an interrupted target, returns at once.
+        const leaving = circleAt.value === index;
+        barIcon.value = withDelay(
+          leaving ? Math.max(leaveMs.value - MOTION.barIconInLeadMs, 0) : 0,
+          withTiming(1, { duration: MOTION.barIconInMs, easing: EASE_OUT_CUBIC }),
+        );
+        labelIn.value = withTiming(0, { duration: MOTION.labelOutMs });
+      }
+    },
+  );
+
+  const inactiveStyle = useAnimatedStyle(() => ({ opacity: barIcon.value }));
+  const labelStyle = useAnimatedStyle(() => ({
+    opacity: labelIn.value,
+    transform: [{ translateY: (1 - labelIn.value) * 4 }],
+  }));
 
   return (
     <Pressable
@@ -288,17 +353,13 @@ function TabSlot({
 
 type ActiveIconProps = {
   index: number;
-  toIndex: SharedNumber;
-  fade: SharedFade;
-  progress: SharedNumber;
+  circleAt: SharedNumber;
   icon: React.ReactNode;
 };
 
-/** The active-state icon inside the bubble; cross-fades while the bubble travels. */
-function ActiveIcon({ index, toIndex, fade, progress, icon }: ActiveIconProps) {
-  const style = useAnimatedStyle(() => ({
-    opacity: iconOpacity(index, toIndex.value, fade.value, progress.value).active,
-  }));
+/** The active-state icon inside the circle: shown for the tab the circle sits at. */
+function ActiveIcon({ index, circleAt, icon }: ActiveIconProps) {
+  const style = useAnimatedStyle(() => ({ opacity: circleAt.value === index ? 1 : 0 }));
   return <Animated.View style={[styles.activeIcon, style]}>{icon}</Animated.View>;
 }
 
@@ -340,10 +401,6 @@ const styles = StyleSheet.create({
     borderRadius: TAB_BAR.bubble / 2,
     alignItems: 'center',
     justifyContent: 'center',
-    shadowOffset: { width: 0, height: 6 },
-    shadowOpacity: 0.35,
-    shadowRadius: 10,
-    elevation: 8,
   },
   activeIcon: {
     position: 'absolute',
