@@ -3,6 +3,7 @@ import * as Haptics from 'expo-haptics';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Platform, Pressable, StyleSheet, View } from 'react-native';
 import Animated, {
+  cancelAnimation,
   Easing,
   useAnimatedProps,
   useAnimatedReaction,
@@ -15,7 +16,7 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import Svg, { Path } from 'react-native-svg';
+import Svg, { ClipPath, Defs, G, Path } from 'react-native-svg';
 
 import { Colors } from '../../shared/config/theme';
 import { useColorScheme } from '../../shared/hooks/use-color-scheme';
@@ -30,6 +31,7 @@ import {
   slotCenter,
   travelMs,
 } from './tab-bar-motion';
+import { BRUSH, TAB_ICON_DRAWINGS, type BrushStroke, type TabIconDrawing } from './tab-icon-drawings';
 
 const AnimatedPath = Animated.createAnimatedComponent(Path);
 
@@ -72,6 +74,10 @@ export function BankingTabBar({ state, descriptors, navigation }: BottomTabBarPr
   const previousIndex = useRef(activeIndex);
   /** When the sink in progress ends (Date.now() ms); 0 when the circle is not sinking. */
   const sinkEndsAt = useRef(0);
+  /** Brush reveal: the tab whose active icon is being drawn (-1: none, every icon whole) and how
+   *  far into the reveal it is (ms, 0 → BRUSH.totalMs). */
+  const brushAt = useSharedValue(-1);
+  const brush = useSharedValue<number>(BRUSH.totalMs);
 
   // Follow navigation state (tab presses, deep links, programmatic navigation alike).
   useEffect(() => {
@@ -79,6 +85,10 @@ export function BankingTabBar({ state, descriptors, navigation }: BottomTabBarPr
     previousIndex.current = activeIndex;
 
     if (reduceMotion) {
+      // Finished icon at once.
+      cancelAnimation(brush);
+      brushAt.value = -1;
+      brush.value = BRUSH.totalMs;
       sinkEndsAt.current = 0;
       travel.value = 0;
       toIndex.value = activeIndex;
@@ -92,7 +102,11 @@ export function BankingTabBar({ state, descriptors, navigation }: BottomTabBarPr
     notchX.value = withTiming(activeIndex, { duration: ms, easing: EASE_IN_OUT_CUBIC });
 
     if (activeIndex === circleAt.value && sink.value < 1) {
-      // Back to the tab the circle has not left yet: it just comes back up.
+      // Back to the tab the circle has not left yet: it just comes back up, its icon whole (it
+      // never went out of sight, so there is nothing to draw again).
+      cancelAnimation(brush);
+      brushAt.value = -1;
+      brush.value = BRUSH.totalMs;
       sinkEndsAt.current = 0;
       leaveMs.value = 0;
       travel.value = ms;
@@ -113,11 +127,22 @@ export function BankingTabBar({ state, descriptors, navigation }: BottomTabBarPr
     travel.value = ms;
     toIndex.value = activeIndex;
     circleAt.value = withDelay(sinkMs, withTiming(activeIndex, { duration: 0 }));
+    const riseDelay = Math.max(ms - MOTION.riseLeadMs - sinkMs, 0);
     sink.value = withSequence(
       withTiming(1, { duration: sinkMs, easing: continuing ? Easing.linear : EASE_IN_CUBIC }),
-      withDelay(Math.max(ms - MOTION.riseLeadMs - sinkMs, 0), withSpring(0, RISE_SPRING)),
+      withDelay(riseDelay, withSpring(0, RISE_SPRING)),
     );
-  }, [activeIndex, circleAt, leaveMs, notchX, reduceMotion, sink, toIndex, travel]);
+    // Draw the new tab's icon from the start as the circle rises. This cancels a reveal still
+    // running for an earlier tab, which shows whole again (brushAt no longer points at it).
+    brushAt.value = activeIndex;
+    brush.value = withSequence(
+      withTiming(0, { duration: 0 }),
+      withDelay(
+        sinkMs + riseDelay + MOTION.brushDelayMs,
+        withTiming(BRUSH.totalMs, { duration: BRUSH.totalMs, easing: Easing.linear }),
+      ),
+    );
+  }, [activeIndex, brush, brushAt, circleAt, leaveMs, notchX, reduceMotion, sink, toIndex, travel]);
 
   const onLayout = useCallback(
     (e: { nativeEvent: { layout: { width: number } } }) => {
@@ -173,6 +198,10 @@ export function BankingTabBar({ state, descriptors, navigation }: BottomTabBarPr
               key={route.key}
               index={index}
               circleAt={circleAt}
+              brushAt={brushAt}
+              brush={brush}
+              clipId={`tab-brush-${index}`}
+              color={colors.primaryContrast}
               icon={descriptors[route.key].options.tabBarIcon?.({
                 focused: true,
                 color: colors.primaryContrast,
@@ -354,13 +383,131 @@ function TabSlot({
 type ActiveIconProps = {
   index: number;
   circleAt: SharedNumber;
+  brushAt: SharedNumber;
+  brush: SharedNumber;
+  clipId: string;
+  color: string;
   icon: React.ReactNode;
 };
 
-/** The active-state icon inside the circle: shown for the tab the circle sits at. */
-function ActiveIcon({ index, circleAt, icon }: ActiveIconProps) {
+/**
+ * The active-state icon inside the circle: shown for the tab the circle sits at. An icon with a
+ * brush drawing (tab-icon-drawings.ts, keyed by Ionicons name) is drawn stroke by stroke when its
+ * tab is selected; any other icon is shown as given.
+ */
+function ActiveIcon({ index, circleAt, brushAt, brush, clipId, color, icon }: ActiveIconProps) {
   const style = useAnimatedStyle(() => ({ opacity: circleAt.value === index ? 1 : 0 }));
-  return <Animated.View style={[styles.activeIcon, style]}>{icon}</Animated.View>;
+  const name = React.isValidElement<{ name?: unknown }>(icon) ? icon.props.name : undefined;
+  const drawing = typeof name === 'string' ? TAB_ICON_DRAWINGS[name] : undefined;
+  return (
+    <Animated.View style={[styles.activeIcon, style]}>
+      {drawing ? (
+        <BrushIcon
+          drawing={drawing}
+          index={index}
+          brushAt={brushAt}
+          brush={brush}
+          clipId={clipId}
+          color={color}
+        />
+      ) : (
+        icon
+      )}
+    </Animated.View>
+  );
+}
+
+type BrushIconProps = {
+  drawing: TabIconDrawing;
+  index: number;
+  brushAt: SharedNumber;
+  brush: SharedNumber;
+  clipId: string;
+  color: string;
+};
+
+/** Where tab `index` is in its reveal (ms); finished unless it is the one being drawn. */
+function revealMs(index: number, brushAt: SharedNumber, brush: SharedNumber): number {
+  'worklet';
+  return brushAt.value === index ? brush.value : BRUSH.totalMs;
+}
+
+/**
+ * The glyph drawn by hand: open strokes trace its outline in order (dash offset from the stroke's
+ * length to 0, round caps, clipped to the glyph so they stay inside its silhouette), then the
+ * glyph's fill floods in. Once finished it is the plain glyph, at the same size and position as
+ * the Ionicons one it replaces (same 512 box, shifted to the font's line ascender).
+ */
+function BrushIcon({ drawing, index, brushAt, brush, clipId, color }: BrushIconProps) {
+  const fillProps = useAnimatedProps(() => {
+    const ms = revealMs(index, brushAt, brush);
+    const t = (ms - (BRUSH.totalMs - BRUSH.fillMs)) / BRUSH.fillMs;
+    return { fillOpacity: Math.min(Math.max(t, 0), 1) };
+  });
+  return (
+    <Svg
+      width={TAB_BAR.iconSize}
+      height={TAB_BAR.iconSize}
+      viewBox={`0 ${BRUSH.viewBoxTop} ${BRUSH.box} ${BRUSH.box}`}
+    >
+      <Defs>
+        <ClipPath id={clipId}>
+          <Path d={drawing.glyph} clipRule="nonzero" />
+        </ClipPath>
+      </Defs>
+      <G clipPath={`url(#${clipId})`} clipRule="nonzero">
+        {drawing.strokes.map((stroke, i) => (
+          <BrushStrokePath
+            key={i}
+            stroke={stroke}
+            index={index}
+            brushAt={brushAt}
+            brush={brush}
+            color={color}
+          />
+        ))}
+      </G>
+      <AnimatedPath d={drawing.glyph} fill={color} animatedProps={fillProps} />
+    </Svg>
+  );
+}
+
+type BrushStrokePathProps = {
+  stroke: BrushStroke;
+  index: number;
+  brushAt: SharedNumber;
+  brush: SharedNumber;
+  color: string;
+};
+
+function BrushStrokePath({ stroke, index, brushAt, brush, color }: BrushStrokePathProps) {
+  const { length, startMs, durationMs, ease } = stroke;
+  const props = useAnimatedProps(() => {
+    const ms = revealMs(index, brushAt, brush);
+    const t = Math.min(Math.max((ms - startMs) / durationMs, 0), 1);
+    // Share drawn: the stroke's own speed profile (quick on straights, slower round corners).
+    const x = t * (ease.length - 1);
+    const k = Math.min(Math.floor(x), ease.length - 2);
+    const drawn = ease[k] + (ease[k + 1] - ease[k]) * (x - k);
+    return {
+      strokeDashoffset: length * (1 - drawn),
+      // Nothing before the brush touches down (a round cap would leave a dot), and gone once the
+      // fill is whole so the finished icon is exactly the glyph.
+      strokeOpacity: drawn > 0 && ms < BRUSH.totalMs ? 1 : 0,
+    };
+  });
+  return (
+    <AnimatedPath
+      d={stroke.d}
+      fill="none"
+      stroke={color}
+      strokeWidth={BRUSH.width}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeDasharray={[length, length]}
+      animatedProps={props}
+    />
+  );
 }
 
 const styles = StyleSheet.create({

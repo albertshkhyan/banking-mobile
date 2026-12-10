@@ -18,6 +18,30 @@ On 2026-12-10 the tab bar moved to the sink-and-rise motion (see
 | Interrupted: Settings → Accounts, then Cards about 0.1 s later | not run (Maestro too slow) | pass: the sink carries on, the circle rises at Cards |
 | Reduce Motion | not re-run | not verified (the code path assigns the end values directly) |
 
+## Brush reveal on the active icon
+
+Checked on 2026-12-11 on both platforms, recorded at 60 fps (`simctl io recordVideo`, `adb shell
+screenrecord`). Every transition was then read frame by frame.
+
+| Check | iOS simulator | Android emulator |
+| --- | --- | --- |
+| The finished icon matches the font icon it replaces (area and centre, before and after) | pass: 0.02 / 0.16 px offset, area +0.1 % | pass: 0.03 / 0.02 px offset, area −1.4 % |
+| The tip follows the glyph's contour, in the authored order | pass | pass |
+| The reveal starts as the circle rises (first stroke in the first frame where the circle shows) | pass | pass |
+| The icon is whole once the reveal ends (about 250 ms after the rise starts) | pass | pass |
+| All 12 tab pairs (`maestro/tab-transitions.yaml`) | pass | not re-run (adb taps instead) |
+| Bar icons stay static, including the tabs the cutout sweeps across | pass | pass |
+| A press during a reveal: the icon shows whole at once and sinks; the new tab draws from the start | not caught (Maestro ≈ 1 s cadence) | pass: Home → Cards and Accounts → Settings, each cut off mid-reveal |
+| Presses before the rise (the circle never comes up): only the last tab draws | pass | pass |
+| Reduce Motion | not run | not run (the code path sets the finished value directly) |
+
+| File | Shows |
+| --- | --- |
+| `evidence/ios-brush-reveal-60fps.png` | Accounts → Home: roof from the peak, then walls, then the fill |
+| `evidence/android-brush-reveal-60fps.png` | Home → Accounts: the wallet's body, flap and clasp, then the fill |
+| `evidence/android-brush-interrupted-60fps.png` | Home cut off mid-reveal: whole on the next frame, sinks, Cards draws from the start |
+| `brush/stroke-order.png`, `brush/reveal-frames.png` | The generator's own preview: stroke order and speed, the reveal every 25 ms |
+
 The sections below are from the first pass, when the bubble travelled on an arc through the notch;
 their recordings show that earlier motion.
 
