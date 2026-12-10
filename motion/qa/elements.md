@@ -11,7 +11,9 @@ emulator, which cannot reach the mock API).
 | --- | --- | --- | --- |
 | Welcome entrance waits for the intro, then staggers in | ✅ | seen, not frame-checked | ✅ |
 | Home entrance after the intro (stored session, logged-in cold start) | ✅ | not run (no mock API) | not run |
-| Balance reveal: dots out, amount rises and counts up | ✅ | not run (no mock API) | not run |
+| Balance reveal: dots out, amount rises and counts up (first pass) | ✅ | not run (no mock API) | not run |
+| Balance reveal: dots out, amount rises, digits roll up from 0 | ✅ | ✅ | not run |
+| Balance ticker on pull to refresh: roll + green tint up, roll + red tint down | ✅ | ✅ | not run |
 | Cards entrance below the 3D card | ✅ | ✅ | ✅ |
 | Toggle: stretch, colour blend, lock and label pop | ✅ | ✅ | ✅ |
 | Copy confirmation: check pops, holds, returns | ✅ | ✅ | not run (would overwrite the clipboard) |
@@ -31,6 +33,8 @@ emulator, which cannot reach the mock API).
 | `evidence/ios-toggle-status-20fps.png` | the closed lock popping in with "Inactive" |
 | `evidence/ios-copy-confirm-8fps.png` | press, check pop, hold, return |
 | `evidence/android-cards-elements-2fps.png` | Android: cards entrance, toggle both ways, copy |
+| `evidence/android-balance-ticker-10fps.png` | Android: reveal rolling up from 0; refresh up (green) and down (red) |
+| `evidence/ios-balance-ticker-30fps.png` | iOS: reveal rolling up from 0; refresh down (red) and up (green) |
 
 ## Notes
 
@@ -38,5 +42,9 @@ emulator, which cannot reach the mock API).
   the settle. That matches the spring, but it reads quicker than the design's easeOutBack. If it
   feels abrupt on a device, lower the damping ratio rather than lengthening the duration.
 - The flow declines iOS's "Save Password?" sheet for the throwaway QA login.
-- Not run on a physical device, and the balance reveal was not seen on Android, where the home
-  screen cannot load data from the emulator.
+- Not run on a physical device. The first pass could not load Home on Android; the ticker pass
+  ran the mock API on the host, forwarded with `adb reverse tcp:3099 tcp:3099`, and signed in with a
+  throwaway login. The balance changes came from a scratch copy of the mock server whose summary
+  alternates by $1,111.22; the repo's mock was not changed.
+- The emulator records at about 10 fps, so the Android sheet samples the roll coarsely.
+- The ticker's Reduce Motion path (digits change in place) was not run on a device.

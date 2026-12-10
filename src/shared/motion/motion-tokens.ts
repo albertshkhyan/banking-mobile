@@ -10,8 +10,12 @@
  * | Reveal  | rise 16 dp + fade, 420 ms easeOutCubic, 60 ms stagger        | Reveal             |
  * | Press   | scale 0.97 in 90 ms easeOutQuad; spring back 300 ms          | PressableScale     |
  * | Toggle  | 300 ms spring, thumb stretches 4 dp mid-travel, colour follows | CardStatusToggle |
- * | Value   | mask out 150 ms; amount rises 6 dp and counts up over 700 ms | BalanceCard        |
+ * | Value   | mask out 150 ms; amount rises 6 dp, digits roll up over 700 ms | BalanceCard      |
+ * | Ticker  | changed digits roll 600 ms easeOutCubic, 40 ms apart from the right; tint 150 / 600 / 400 ms | RollingNumber, BalanceCard |
  * | Confirm | check pops 250 ms easeOutBack, holds 1.2 s, returns 200 ms   | CopyNumberCard     |
+ *
+ * The ticker's source is its own project, motion/balance-ticker (PROJECTS['balance-ticker'] in
+ * build.mjs).
  *
  * The design draws overshoot with easeOutBack; the code uses springs (duration + damping ratio)
  * for the same moves, so an interrupted press or toggle carries its velocity instead of jumping.
@@ -58,5 +62,14 @@ export const MOTION = {
     popMs: 250,
     holdMs: 1200,
     backMs: 200,
+  },
+  ticker: {
+    rollMs: 600,
+    /** Between changed digit columns, rightmost first. */
+    staggerMs: 40,
+    /** The amount tints green (up) or red (down): in, held, back to white. */
+    tintInMs: 150,
+    tintHoldMs: 600,
+    tintOutMs: 400,
   },
 } as const;

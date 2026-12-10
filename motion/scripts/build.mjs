@@ -366,8 +366,8 @@ async function setupElements() {
   await on(track, 'fill', [kf(T.start, '#E0E0E0', 'easeOutCubic'), kf(T.start + T.duration, theme.accent)]);
   await marker(T.start, 'toggle');
 
-  // 4. Value reveal: masked dots shrink away, the amount rises in while it counts up (the count
-  // itself is code; the design shows the move).
+  // 4. Value reveal: masked dots shrink away, the amount rises in while its digits roll up from 0
+  // (the roll is code, RollingNumber; motion/balance-ticker designs it).
   const V = ELEMENTS.value;
   await label('VALUE · dots out 150 ms · rise 6 dp, 700 ms', 590);
   const cardY = 670 * u;
@@ -536,6 +536,110 @@ PROJECTS['bottom-nav-sink'] = async function bottomNavSink() {
   await on(circle, 'opacity', circleOpacity);
   for (const [i, layer] of active.entries()) if (activeKeys[i].length > 1) await on(layer, 'opacity', activeKeys[i]);
   for (const [i, layer] of inactive.entries()) if (inactiveKeys[i].length > 1) await on(layer, 'opacity', inactiveKeys[i]);
+  return { target: 'main', scale: 0.5 };
+};
+
+// ---------------------------------------------------------------------------
+// Balance ticker: when the balance changes, each changed digit rolls to its new value, the
+// columns staggered from the right like an odometer, and the amount tints briefly green (up) or
+// red (down). The balance card at 2×, rising by $1,111.22 and falling back, so the loop is
+// seamless. src/shared/motion/motion-tokens.ts (MOTION.ticker) quotes these numbers in ms.
+
+const TICKER = {
+  values: ['$62,500.50', '$63,611.72'], // +$1,111.22: small steps keep each strip inside the frame
+  changes: [0.4, 1.9], // up, then back down
+  roll: 0.6, // easeOutCubic
+  stagger: 0.04, // between changed columns, rightmost first
+  tintIn: 0.15,
+  tintHold: 0.6,
+  tintOut: 0.4,
+  up: '#86EFAC',
+  down: '#FCA5A5',
+  end: 3.2,
+};
+
+PROJECTS['balance-ticker'] = async function balanceTicker() {
+  const theme = JSON.parse(fs.readFileSync(path.join(motionDir, 'theme.json'), 'utf8'));
+  const u = 2;
+  const W = 390 * u;
+  const H = 300 * u;
+  const cx = W / 2;
+  await fresh('balance-ticker', {
+    name: 'Balance ticker',
+    description: 'Balance changes: changed digits roll to their new value, staggered from the right, and the amount tints green or red for a moment. Source of truth for MOTION.ticker in src/shared/motion/motion-tokens.ts.',
+    width: W,
+    height: H,
+    fps: 60,
+    duration: TICKER.end,
+    // The card sits on the Home header's blue gradient in the app.
+    background: theme.gradientStart,
+  });
+  const add = (type, layer, extra = {}) => call('add_layer', { type, layer, ...extra });
+  const on = (layer, property, keyframes) => call('animate_property', { layerId: layer.id, property, keyframes });
+
+  await add('text', { name: 'Label', text: { content: 'TICKER · roll 600 ms · stagger 40 ms', fontSize: 12 * u, fontWeight: 600 }, fill: '#E0F2FE', transform: { position: [cx, 40 * u] } });
+  const cardW = 342 * u;
+  const cardH = 150 * u;
+  const cardY = 160 * u;
+  await add('shape', { name: 'Balance card', shape: { kind: 'rect', width: cardW, height: cardH, cornerRadius: 24 * u }, fill: { type: 'linearGradient', from: [0, -cardH / 2], to: [0, cardH / 2], stops: [{ offset: 0, color: theme.gradientStart }, { offset: 1, color: '#0E7490' }] }, transform: { position: [cx, cardY] } });
+  const left = cx - cardW / 2 + 24 * u;
+  await add('text', { name: 'Total Balance', text: { content: 'Total Balance', fontSize: 14 * u, fontWeight: 600, align: 'left' }, fill: '#E0F2FE', transform: { position: [left, cardY - 40 * u] } }); // align left: x is the left edge
+
+  // The amount, one layer per character at fixed advances (the app uses tabular figures).
+  const fontSize = 38 * u;
+  const lineH = 44 * u;
+  const amountY = cardY + 12 * u;
+  const advance = (ch) => (/\d|\$/.test(ch) ? 0.64 : 0.3) * fontSize;
+  const [a, b] = TICKER.values;
+  const textLayers = [];
+  const columns = []; // { strip, from, to, rank }
+  let x = left;
+  const changed = [...a].map((ch, i) => ch !== b[i]);
+  const ranks = new Map([...changed.keys()].filter((i) => changed[i]).reverse().map((i, r) => [i, r]));
+  for (const [i, ch] of [...a].entries()) {
+    const w = advance(ch);
+    const centre = x + w / 2;
+    x += w;
+    if (!changed[i]) {
+      textLayers.push(await add('text', { name: `Char ${i} "${ch}"`, text: { content: ch, fontSize, fontWeight: 700 }, fill: theme.onBrand, transform: { position: [centre, amountY] } }));
+      continue;
+    }
+    // A clipped window one line tall; inside it a strip of digits slides so the digit shows. The
+    // app's strip holds 0–9; here it holds only the digits this roll passes, because the QA
+    // checks count clipped-away digits as off-frame.
+    const window = await add('group', { name: `Column ${i}`, clip: { width: w + 8, height: lineH }, transform: { position: [centre, amountY] } });
+    const strip = await add('group', { name: `Strip ${i}`, transform: { position: [0, -Number(ch) * lineH] } }, { groupId: window.id });
+    const lo = Math.min(Number(ch), Number(b[i]));
+    const hi = Math.max(Number(ch), Number(b[i]));
+    for (let d = lo; d <= hi; d++) {
+      textLayers.push(await add('text', { name: `Strip ${i} digit ${d}`, text: { content: String(d), fontSize, fontWeight: 700 }, fill: theme.onBrand, transform: { position: [0, d * lineH] } }, { groupId: strip.id }));
+    }
+    columns.push({ strip, from: Number(ch), to: Number(b[i]), rank: ranks.get(i) });
+  }
+
+  // Roll each changed column, rightmost first; then back down for the loop.
+  for (const { strip, from, to, rank } of columns) {
+    const keys = [kf(0, [0, -from * lineH], 'hold')];
+    for (const [k, t] of TICKER.changes.entries()) {
+      const [d0, d1] = k === 0 ? [from, to] : [to, from];
+      const t0 = t + rank * TICKER.stagger;
+      keys.push(kf(t0, [0, -d0 * lineH], 'easeOutCubic'), kf(t0 + TICKER.roll, [0, -d1 * lineH], 'hold'));
+    }
+    await on(strip, 'transform.position', keys);
+  }
+  // Tint: every character of the amount, the same way.
+  for (const layer of textLayers) {
+    const keys = [kf(0, theme.onBrand, 'hold')];
+    for (const [k, t] of TICKER.changes.entries()) {
+      const tint = k === 0 ? TICKER.up : TICKER.down;
+      const hold = t + TICKER.tintIn + TICKER.tintHold;
+      keys.push(kf(t, theme.onBrand, 'easeOutCubic'), kf(t + TICKER.tintIn, tint, 'hold'), kf(hold, tint, 'easeInOutCubic'), kf(hold + TICKER.tintOut, theme.onBrand, 'hold'));
+    }
+    await on(layer, 'fill', keys);
+  }
+  for (const [k, t] of TICKER.changes.entries()) {
+    await call('add_marker', { compositionId: 'main', time: t, label: k === 0 ? 'balance up' : 'balance down', kind: 'event' });
+  }
   return { target: 'main', scale: 0.5 };
 };
 

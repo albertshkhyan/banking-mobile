@@ -19,6 +19,7 @@ motion/
 ├── bottom-nav-notch/          the previous tab bar design (arc through the notch), kept for reference
 ├── intro/                     cold-start intro; also exports the Lottie in exports/lottie/
 ├── elements/                  shared element motions: reveal, press, toggle, value, confirm
+├── balance-ticker/            balance changes: digits roll, amount tints
 ├── blender/card_studio.py     bakes the 3D card's reflection map; renders its hero still and turntable
 ├── card/renders/              the card's hero still and turntable, lit by the same studio
 └── qa/                        Maestro flows, QA runner and the evidence it produced
@@ -196,7 +197,7 @@ another, on a 390 × 844 dp phone at 2×.
 | Reveal | rise 16 dp + fade, 420 ms easeOutCubic, 60 ms stagger (capped after 8 steps) | `Reveal` | welcome, home, cards screens |
 | Press | 0.97 in 90 ms easeOutQuad, spring back 300 ms (damping ratio 0.6) | `PressableScale` | every `Button`, action pills, balance eye, bell, View All, copy |
 | Toggle | 300 ms spring, thumb stretches 4 dp mid-travel, track colour follows | `CardStatusToggle` | card status, plus a selection haptic |
-| Value | dots shrink out 150 ms, amount rises 6 dp and counts up over 700 ms | `BalanceCard`, `MaskedBalanceDots` | home balance |
+| Value | dots shrink out 150 ms, amount rises 6 dp while its digits roll up from 0 over 700 ms | `BalanceCard`, `MaskedBalanceDots`, `RollingNumber` | home balance |
 | Confirm | check pops 250 ms easeOutBack, holds 1.2 s, crossfades back 200 ms | `CopyNumberCard` | copy card number; the status lock pops the same way |
 
 The primitives live in [`src/shared/motion/`](../src/shared/motion/), and
@@ -210,7 +211,7 @@ and opened when the intro's background starts to fade (`onUncover`). Every `Reve
 it; screens visited later play on mount.
 
 **Reduce Motion.** `Reveal` becomes a 200 ms fade with no rise or stagger; the balance amount
-fades in at its final value without counting; springs (press, toggle) and Reanimated layout
+fades in at its final value without rolling; springs (press, toggle) and Reanimated layout
 animations (dots, check, lock) complete at once.
 
 **Review notes.** The design QA scored 91. The critique's remaining items were checked and left:
@@ -223,6 +224,45 @@ Behaviour changes that came with the motion: the card status lock now shows clos
 is inactive (it always showed open), and `Button` presses scale instead of dimming. `Button` still
 ignores its `style` prop, as before; fixing that would move the welcome and login layouts, so it is
 left for a separate change.
+
+## Balance ticker (shipped)
+
+Design: [`balance-ticker/project.mgm.json`](balance-ticker/project.mgm.json), built by
+`PROJECTS['balance-ticker']` in `scripts/build.mjs`. The balance card on the Home header's blue,
+rising by $1,111.22 and falling back, 3.2 s, first frame = last frame.
+
+![Balance ticker design render](balance-ticker/renders/balance-ticker.gif)
+
+| Track | Spec | Code |
+| --- | --- | --- |
+| Roll | each changed digit rolls to its new value, 600 ms easeOutCubic | `RollingNumber` (`MOTION.ticker.rollMs`) |
+| Stagger | 40 ms between changed columns, rightmost first, like an odometer | `staggerMs` |
+| Tint | amount turns green (up) or red (down) in 150 ms, holds 600 ms, back to white in 400 ms | `useChangeTint` in `BalanceCard` |
+
+**How it is built.** [`RollingNumber`](../src/shared/motion/rolling-number.tsx) splits the
+formatted amount into characters. Each digit is a window one line tall over a strip of 0–9 (one
+multi-line `Text`), moved on the UI thread; signs and separators stay put. Columns are matched from
+the right, so a new leading digit leaves the others alone, and a change during a roll carries on
+from where the strip is. The step between digits is measured (strip height minus one line, over
+nine), so platform font padding cannot drift it. The tint is a Reanimated CSS colour transition on
+each glyph. The balance reveal uses the same columns: on reveal every digit rolls up from 0, which
+replaced the JS-thread count-up.
+
+**Trigger.** Pull to refresh on Home refetches the profile, summary, unread count and
+transactions; a changed balance rolls. The mock API returns a fixed balance, so to see it locally
+run a copy of `scripts/mock-server.js` whose `/accounts/summary` changes between calls.
+
+**Reduce Motion.** Digits change in place (no roll); the tint stays, since it is colour, not
+movement.
+
+**Review notes.** The design QA scored 68. What it flags was checked and left: "layers start
+moving together" counts the digits inside one column; the follow-through and squash suggestions
+would bounce digits past their window, which reads as an error on a balance. Two findings were
+fixed: the QA counted clipped-away digits as off-frame (the design's strips now hold only the
+digits each roll passes), and it measured the white amount against the page instead of the card
+(the design now sits on the header's blue, as in the app). On Android the first build gave every
+strip digit its own `Text`, about 160 colour transitions per change, and the tint faded back
+unevenly; one `Text` per strip fixed it.
 
 ## 3D card studio (shipped)
 

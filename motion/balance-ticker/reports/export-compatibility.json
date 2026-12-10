@@ -1,0 +1,380 @@
+{
+  "target": "main",
+  "featuresUsed": [
+    {
+      "feature": "text",
+      "locations": [
+        "main/char-0",
+        "main/char-1-6",
+        "main/char-3",
+        "main/char-7",
+        "main/label",
+        "main/strip-2-digit-2",
+        "main/strip-2-digit-3",
+        "main/strip-4-digit-5",
+        "main/strip-4-digit-6",
+        "main/strip-5-digit-0",
+        "main/strip-5-digit-1",
+        "main/strip-6-digit-0",
+        "main/strip-6-digit-1",
+        "main/strip-8-digit-5",
+        "main/strip-8-digit-6",
+        "main/strip-8-digit-7",
+        "main/strip-9-digit-0",
+        "main/strip-9-digit-1",
+        "main/strip-9-digit-2",
+        "main/total-balance"
+      ]
+    },
+    {
+      "feature": "shapes",
+      "locations": [
+        "main/balance-card"
+      ]
+    },
+    {
+      "feature": "gradients",
+      "locations": [
+        "main/balance-card"
+      ]
+    },
+    {
+      "feature": "group-clipping",
+      "locations": [
+        "main/column-2",
+        "main/column-4",
+        "main/column-5",
+        "main/column-6",
+        "main/column-8",
+        "main/column-9"
+      ]
+    }
+  ],
+  "video": [
+    {
+      "format": "mp4",
+      "compatible": true,
+      "issues": [],
+      "alpha": false,
+      "audio": true
+    },
+    {
+      "format": "webm",
+      "compatible": true,
+      "issues": [],
+      "alpha": true,
+      "audio": true
+    },
+    {
+      "format": "mov",
+      "compatible": true,
+      "issues": [],
+      "alpha": true,
+      "audio": true
+    },
+    {
+      "format": "gif",
+      "compatible": true,
+      "issues": [],
+      "alpha": false,
+      "audio": false
+    },
+    {
+      "format": "png-sequence",
+      "compatible": true,
+      "issues": [],
+      "alpha": true,
+      "audio": false
+    }
+  ],
+  "platforms": [
+    {
+      "platform": "lottie",
+      "overall": "partial",
+      "exporterAvailable": true,
+      "exporterNote": "export_lottie: one composition to Lottie JSON, checked against the Lottie schema and compared frame by frame with Skottie. Images, video, particles, nested compositions, effects and motion blur are not exported yet (reported per layer).",
+      "features": [
+        {
+          "feature": "text",
+          "level": "partial",
+          "note": "export_lottie writes glyph outlines, so no fonts are needed on device; animated font size or letter spacing is not exported.",
+          "locations": [
+            "main/char-0",
+            "main/char-1-6",
+            "main/char-3",
+            "main/char-7",
+            "main/label",
+            "main/strip-2-digit-2",
+            "main/strip-2-digit-3",
+            "main/strip-4-digit-5",
+            "main/strip-4-digit-6",
+            "main/strip-5-digit-0",
+            "main/strip-5-digit-1",
+            "main/strip-6-digit-0",
+            "main/strip-6-digit-1",
+            "main/strip-8-digit-5",
+            "main/strip-8-digit-6",
+            "main/strip-8-digit-7",
+            "main/strip-9-digit-0",
+            "main/strip-9-digit-1",
+            "main/strip-9-digit-2",
+            "main/total-balance"
+          ]
+        },
+        {
+          "feature": "shapes",
+          "level": "full",
+          "note": "Shape layers.",
+          "locations": [
+            "main/balance-card"
+          ]
+        },
+        {
+          "feature": "gradients",
+          "level": "full",
+          "note": "Gradient fills/strokes.",
+          "locations": [
+            "main/balance-card"
+          ]
+        },
+        {
+          "feature": "group-clipping",
+          "level": "full",
+          "note": "Precomp / mask.",
+          "locations": [
+            "main/column-2",
+            "main/column-4",
+            "main/column-5",
+            "main/column-6",
+            "main/column-8",
+            "main/column-9"
+          ]
+        }
+      ],
+      "blockers": []
+    },
+    {
+      "platform": "react-native-reanimated",
+      "overall": "partial",
+      "exporterAvailable": false,
+      "exporterNote": "Code generation is planned for phase 4. The timing-spec export already provides Reanimated withTiming/withSpring calls per segment.",
+      "features": [
+        {
+          "feature": "text",
+          "level": "full",
+          "note": "Text components (uses device fonts).",
+          "locations": [
+            "main/char-0",
+            "main/char-1-6",
+            "main/char-3",
+            "main/char-7",
+            "main/label",
+            "main/strip-2-digit-2",
+            "main/strip-2-digit-3",
+            "main/strip-4-digit-5",
+            "main/strip-4-digit-6",
+            "main/strip-5-digit-0",
+            "main/strip-5-digit-1",
+            "main/strip-6-digit-0",
+            "main/strip-6-digit-1",
+            "main/strip-8-digit-5",
+            "main/strip-8-digit-6",
+            "main/strip-8-digit-7",
+            "main/strip-9-digit-0",
+            "main/strip-9-digit-1",
+            "main/strip-9-digit-2",
+            "main/total-balance"
+          ]
+        },
+        {
+          "feature": "shapes",
+          "level": "partial",
+          "note": "Views with borderRadius for rect/ellipse; arbitrary paths need react-native-svg or Skia.",
+          "locations": [
+            "main/balance-card"
+          ]
+        },
+        {
+          "feature": "gradients",
+          "level": "partial",
+          "note": "expo-linear-gradient / react-native-linear-gradient.",
+          "locations": [
+            "main/balance-card"
+          ]
+        },
+        {
+          "feature": "group-clipping",
+          "level": "full",
+          "note": "overflow: hidden.",
+          "locations": [
+            "main/column-2",
+            "main/column-4",
+            "main/column-5",
+            "main/column-6",
+            "main/column-8",
+            "main/column-9"
+          ]
+        }
+      ],
+      "blockers": []
+    },
+    {
+      "platform": "react-native-skia",
+      "overall": "full",
+      "exporterAvailable": false,
+      "exporterNote": "Code generation is planned for phase 4. Use timing-spec + exported SVG path data.",
+      "features": [
+        {
+          "feature": "text",
+          "level": "full",
+          "note": "Text/Glyphs with bundled fonts (useFont).",
+          "locations": [
+            "main/char-0",
+            "main/char-1-6",
+            "main/char-3",
+            "main/char-7",
+            "main/label",
+            "main/strip-2-digit-2",
+            "main/strip-2-digit-3",
+            "main/strip-4-digit-5",
+            "main/strip-4-digit-6",
+            "main/strip-5-digit-0",
+            "main/strip-5-digit-1",
+            "main/strip-6-digit-0",
+            "main/strip-6-digit-1",
+            "main/strip-8-digit-5",
+            "main/strip-8-digit-6",
+            "main/strip-8-digit-7",
+            "main/strip-9-digit-0",
+            "main/strip-9-digit-1",
+            "main/strip-9-digit-2",
+            "main/total-balance"
+          ]
+        },
+        {
+          "feature": "shapes",
+          "level": "full",
+          "note": "Path/Rect/RoundedRect/Circle.",
+          "locations": [
+            "main/balance-card"
+          ]
+        },
+        {
+          "feature": "gradients",
+          "level": "full",
+          "note": "LinearGradient/RadialGradient shaders.",
+          "locations": [
+            "main/balance-card"
+          ]
+        },
+        {
+          "feature": "group-clipping",
+          "level": "full",
+          "note": "Group clip.",
+          "locations": [
+            "main/column-2",
+            "main/column-4",
+            "main/column-5",
+            "main/column-6",
+            "main/column-8",
+            "main/column-9"
+          ]
+        }
+      ],
+      "blockers": []
+    },
+    {
+      "platform": "css",
+      "overall": "partial",
+      "exporterAvailable": false,
+      "exporterNote": "CSS keyframe generation is planned for phase 4. timing-spec includes CSS timing functions.",
+      "features": [
+        {
+          "feature": "text",
+          "level": "full",
+          "note": "",
+          "locations": [
+            "main/char-0",
+            "main/char-1-6",
+            "main/char-3",
+            "main/char-7",
+            "main/label",
+            "main/strip-2-digit-2",
+            "main/strip-2-digit-3",
+            "main/strip-4-digit-5",
+            "main/strip-4-digit-6",
+            "main/strip-5-digit-0",
+            "main/strip-5-digit-1",
+            "main/strip-6-digit-0",
+            "main/strip-6-digit-1",
+            "main/strip-8-digit-5",
+            "main/strip-8-digit-6",
+            "main/strip-8-digit-7",
+            "main/strip-9-digit-0",
+            "main/strip-9-digit-1",
+            "main/strip-9-digit-2",
+            "main/total-balance"
+          ]
+        },
+        {
+          "feature": "shapes",
+          "level": "partial",
+          "note": "SVG or border-radius boxes.",
+          "locations": [
+            "main/balance-card"
+          ]
+        },
+        {
+          "feature": "gradients",
+          "level": "full",
+          "note": "",
+          "locations": [
+            "main/balance-card"
+          ]
+        },
+        {
+          "feature": "group-clipping",
+          "level": "full",
+          "note": "",
+          "locations": [
+            "main/column-2",
+            "main/column-4",
+            "main/column-5",
+            "main/column-6",
+            "main/column-8",
+            "main/column-9"
+          ]
+        }
+      ],
+      "blockers": []
+    }
+  ],
+  "recommendations": [
+    "This scene uses only vector features available in Lottie and Skia; it is a good candidate for an interactive implementation.",
+    "Cinematic sequences (multiple scenes, camera moves, heavy effects) are usually better shipped as video; reserve interactive code for UI micro-interactions driven by gestures/state."
+  ],
+  "easings": [
+    {
+      "source": "hold",
+      "css": "steps(1, end)",
+      "reanimated": "withDelay(duration, withTiming(target, { duration: 0 }))",
+      "maxError": 0,
+      "exact": true,
+      "note": "Value jumps at the next keyframe."
+    },
+    {
+      "source": "easeOutCubic",
+      "css": "cubic-bezier(0.33, 1, 0.68, 1)",
+      "reanimated": "withTiming(target, { duration: 150, easing: Easing.bezier(0.33, 1, 0.68, 1) })",
+      "maxError": 0.0028,
+      "exact": false
+    },
+    {
+      "source": "easeInOutCubic",
+      "css": "cubic-bezier(0.65, 0, 0.35, 1)",
+      "reanimated": "withTiming(target, { duration: 400, easing: Easing.bezier(0.65, 0, 0.35, 1) })",
+      "maxError": 0.0095,
+      "exact": false
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import { useRouter } from 'expo-router';
@@ -25,6 +25,7 @@ const RECENT_TRANSACTIONS_LIMIT = 5;
 /**
  * Home dashboard: welcome header, balance card, notification badge, recent transactions.
  * Composes home components; data from GET /me, /accounts/summary, /notifications/unread-count, /transactions.
+ * Pull to refresh refetches all four; a changed balance rolls to its new value on the card.
  */
 export function HomeScreen() {
   const router = useRouter();
@@ -39,6 +40,21 @@ export function HomeScreen() {
   const summaryQuery = useAccountsSummaryQuery();
   const unreadQuery = useUnreadCountQuery();
   const transactionsQuery = useRecentTransactionsQuery(RECENT_TRANSACTIONS_LIMIT);
+  const [refreshing, setRefreshing] = useState(false);
+
+  const refresh = async () => {
+    setRefreshing(true);
+    try {
+      await Promise.all([
+        meQuery.refetch(),
+        summaryQuery.refetch(),
+        unreadQuery.refetch(),
+        transactionsQuery.refetch(),
+      ]);
+    } finally {
+      setRefreshing(false);
+    }
+  };
 
   const isLoading =
     meQuery.isLoading ||
@@ -86,6 +102,14 @@ export function HomeScreen() {
           style={styles.scroll}
           contentContainerStyle={styles.scrollContent}
           showsVerticalScrollIndicator={false}
+          refreshControl={
+            <RefreshControl
+              refreshing={refreshing}
+              onRefresh={refresh}
+              tintColor={String(gradientStart)}
+              colors={[String(gradientStart)]}
+            />
+          }
         >
           <LinearGradient
             colors={[String(gradientStart), String(gradientEnd)]}

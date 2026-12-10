@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-10T19:26:06.516Z",
+  "at": "2026-12-10T19:57:58.830Z",
   "results": {
     "intro": {
       "validation": {
@@ -2262,6 +2262,1021 @@
             "layerId": null,
             "message": "3 layers start moving at 0.12s simultaneously (circle, active-swap, active-circle)",
             "suggestion": "Offset their start times by 40–80 ms in order of importance (staging / visual hierarchy)."
+          }
+        ]
+      },
+      "lottie": []
+    },
+    "balance-ticker": {
+      "validation": {
+        "ok": true,
+        "issues": []
+      },
+      "critique": {
+        "recommendations": [
+          {
+            "principle": "staggering",
+            "severity": "minor",
+            "layerId": null,
+            "message": "5 layers start moving at 0.40s simultaneously (strip-9-digit-0, strip-9-digit-1, strip-9-digit-2, strip-9, column-9)",
+            "suggestion": "Offset their start times by 40–80 ms in order of importance (staging / visual hierarchy)."
+          },
+          {
+            "principle": "staggering",
+            "severity": "minor",
+            "layerId": null,
+            "message": "5 layers start moving at 0.43s simultaneously (strip-8-digit-5, strip-8-digit-6, strip-8-digit-7, strip-8, column-8)",
+            "suggestion": "Offset their start times by 40–80 ms in order of importance (staging / visual hierarchy)."
+          },
+          {
+            "principle": "staggering",
+            "severity": "minor",
+            "layerId": null,
+            "message": "4 layers start moving at 0.47s simultaneously (strip-6-digit-0, strip-6-digit-1, strip-6, column-6)",
+            "suggestion": "Offset their start times by 40–80 ms in order of importance (staging / visual hierarchy)."
+          },
+          {
+            "principle": "staggering",
+            "severity": "minor",
+            "layerId": null,
+            "message": "4 layers start moving at 0.52s simultaneously (strip-5-digit-0, strip-5-digit-1, strip-5, column-5)",
+            "suggestion": "Offset their start times by 40–80 ms in order of importance (staging / visual hierarchy)."
+          },
+          {
+            "principle": "staggering",
+            "severity": "minor",
+            "layerId": null,
+            "message": "4 layers start moving at 0.55s simultaneously (strip-4-digit-5, strip-4-digit-6, strip-4, column-4)",
+            "suggestion": "Offset their start times by 40–80 ms in order of importance (staging / visual hierarchy)."
+          },
+          {
+            "principle": "staggering",
+            "severity": "minor",
+            "layerId": null,
+            "message": "4 layers start moving at 0.60s simultaneously (strip-2-digit-2, strip-2-digit-3, strip-2, column-2)",
+            "suggestion": "Offset their start times by 40–80 ms in order of importance (staging / visual hierarchy)."
+          },
+          {
+            "principle": "follow-through",
+            "severity": "suggestion",
+            "layerId": "strip-9-digit-1",
+            "message": "The 176px move ending at 0.97s stops dead without follow-through",
+            "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+          },
+          {
+            "principle": "squash-stretch",
+            "severity": "suggestion",
+            "layerId": "strip-9-digit-1",
+            "message": "Fast movement (0.87 diagonals/s) with no squash/stretch",
+            "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+          },
+          {
+            "principle": "follow-through",
+            "severity": "suggestion",
+            "layerId": "strip-9-digit-1",
+            "message": "The 176px move ending at 2.47s stops dead without follow-through",
+            "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+          },
+          {
+            "principle": "squash-stretch",
+            "severity": "suggestion",
+            "layerId": "strip-9-digit-1",
+            "message": "Fast movement (0.87 diagonals/s) with no squash/stretch",
+            "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+          },
+          {
+            "principle": "follow-through",
+            "severity": "suggestion",
+            "layerId": "strip-9-digit-2",
+            "message": "The 176px move ending at 0.97s stops dead without follow-through",
+            "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+          },
+          {
+            "principle": "squash-stretch",
+            "severity": "suggestion",
+            "layerId": "strip-9-digit-2",
+            "message": "Fast movement (0.87 diagonals/s) with no squash/stretch",
+            "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+          },
+          {
+            "principle": "follow-through",
+            "severity": "suggestion",
+            "layerId": "strip-9-digit-2",
+            "message": "The 176px move ending at 2.47s stops dead without follow-through",
+            "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+          },
+          {
+            "principle": "squash-stretch",
+            "severity": "suggestion",
+            "layerId": "strip-9-digit-2",
+            "message": "Fast movement (0.87 diagonals/s) with no squash/stretch",
+            "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+          },
+          {
+            "principle": "follow-through",
+            "severity": "suggestion",
+            "layerId": "strip-9",
+            "message": "The 176px move ending at 0.97s stops dead without follow-through",
+            "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing.",
+            "toolCall": {
+              "tool": "set_easing",
+              "arguments": {
+                "compositionId": "main",
+                "layerId": "strip-9",
+                "property": "transform.position",
+                "time": 0,
+                "easing": {
+                  "type": "spring",
+                  "stiffness": 180,
+                  "damping": 14,
+                  "mass": 1,
+                  "velocity": 0
+                }
+              }
+            }
+          },
+          {
+            "principle": "squash-stretch",
+            "severity": "suggestion",
+            "layerId": "strip-9",
+            "message": "Fast movement (0.87 diagonals/s) with no squash/stretch",
+            "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+          },
+          {
+            "principle": "follow-through",
+            "severity": "suggestion",
+            "layerId": "strip-9",
+            "message": "The 176px move ending at 2.47s stops dead without follow-through",
+            "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing.",
+            "toolCall": {
+              "tool": "set_easing",
+              "arguments": {
+                "compositionId": "main",
+                "layerId": "strip-9",
+                "property": "transform.position",
+                "time": 1,
+                "easing": {
+                  "type": "spring",
+                  "stiffness": 180,
+                  "damping": 14,
+                  "mass": 1,
+                  "velocity": 0
+                }
+              }
+            }
+          },
+          {
+            "principle": "squash-stretch",
+            "severity": "suggestion",
+            "layerId": "strip-9",
+            "message": "Fast movement (0.87 diagonals/s) with no squash/stretch",
+            "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+          },
+          {
+            "principle": "follow-through",
+            "severity": "suggestion",
+            "layerId": "column-9",
+            "message": "The 176px move ending at 0.97s stops dead without follow-through",
+            "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+          },
+          {
+            "principle": "squash-stretch",
+            "severity": "suggestion",
+            "layerId": "column-9",
+            "message": "Fast movement (0.87 diagonals/s) with no squash/stretch",
+            "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+          },
+          {
+            "principle": "follow-through",
+            "severity": "suggestion",
+            "layerId": "column-9",
+            "message": "The 176px move ending at 2.47s stops dead without follow-through",
+            "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+          },
+          {
+            "principle": "squash-stretch",
+            "severity": "suggestion",
+            "layerId": "column-9",
+            "message": "Fast movement (0.87 diagonals/s) with no squash/stretch",
+            "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+          },
+          {
+            "principle": "follow-through",
+            "severity": "suggestion",
+            "layerId": "strip-9-digit-0",
+            "message": "The 176px move ending at 0.97s stops dead without follow-through",
+            "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+          },
+          {
+            "principle": "squash-stretch",
+            "severity": "suggestion",
+            "layerId": "strip-9-digit-0",
+            "message": "Fast movement (0.87 diagonals/s) with no squash/stretch",
+            "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+          },
+          {
+            "principle": "follow-through",
+            "severity": "suggestion",
+            "layerId": "strip-9-digit-0",
+            "message": "The 176px move ending at 2.47s stops dead without follow-through",
+            "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+          },
+          {
+            "principle": "squash-stretch",
+            "severity": "suggestion",
+            "layerId": "strip-9-digit-0",
+            "message": "Fast movement (0.87 diagonals/s) with no squash/stretch",
+            "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+          },
+          {
+            "principle": "follow-through",
+            "severity": "suggestion",
+            "layerId": "strip-8-digit-5",
+            "message": "The 176px move ending at 1.02s stops dead without follow-through",
+            "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+          },
+          {
+            "principle": "squash-stretch",
+            "severity": "suggestion",
+            "layerId": "strip-8-digit-5",
+            "message": "Fast movement (0.84 diagonals/s) with no squash/stretch",
+            "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+          },
+          {
+            "principle": "follow-through",
+            "severity": "suggestion",
+            "layerId": "strip-8-digit-5",
+            "message": "The 176px move ending at 2.52s stops dead without follow-through",
+            "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+          },
+          {
+            "principle": "squash-stretch",
+            "severity": "suggestion",
+            "layerId": "strip-8-digit-5",
+            "message": "Fast movement (0.84 diagonals/s) with no squash/stretch",
+            "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+          },
+          {
+            "principle": "follow-through",
+            "severity": "suggestion",
+            "layerId": "strip-8-digit-6",
+            "message": "The 176px move ending at 1.02s stops dead without follow-through",
+            "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+          },
+          {
+            "principle": "squash-stretch",
+            "severity": "suggestion",
+            "layerId": "strip-8-digit-6",
+            "message": "Fast movement (0.84 diagonals/s) with no squash/stretch",
+            "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+          },
+          {
+            "principle": "follow-through",
+            "severity": "suggestion",
+            "layerId": "strip-8-digit-6",
+            "message": "The 176px move ending at 2.52s stops dead without follow-through",
+            "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+          },
+          {
+            "principle": "squash-stretch",
+            "severity": "suggestion",
+            "layerId": "strip-8-digit-6",
+            "message": "Fast movement (0.84 diagonals/s) with no squash/stretch",
+            "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+          },
+          {
+            "principle": "follow-through",
+            "severity": "suggestion",
+            "layerId": "strip-8-digit-7",
+            "message": "The 176px move ending at 1.02s stops dead without follow-through",
+            "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+          },
+          {
+            "principle": "squash-stretch",
+            "severity": "suggestion",
+            "layerId": "strip-8-digit-7",
+            "message": "Fast movement (0.84 diagonals/s) with no squash/stretch",
+            "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+          },
+          {
+            "principle": "follow-through",
+            "severity": "suggestion",
+            "layerId": "strip-8-digit-7",
+            "message": "The 176px move ending at 2.52s stops dead without follow-through",
+            "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+          },
+          {
+            "principle": "squash-stretch",
+            "severity": "suggestion",
+            "layerId": "strip-8-digit-7",
+            "message": "Fast movement (0.84 diagonals/s) with no squash/stretch",
+            "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+          },
+          {
+            "principle": "follow-through",
+            "severity": "suggestion",
+            "layerId": "strip-8",
+            "message": "The 176px move ending at 1.02s stops dead without follow-through",
+            "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing.",
+            "toolCall": {
+              "tool": "set_easing",
+              "arguments": {
+                "compositionId": "main",
+                "layerId": "strip-8",
+                "property": "transform.position",
+                "time": 0,
+                "easing": {
+                  "type": "spring",
+                  "stiffness": 180,
+                  "damping": 14,
+                  "mass": 1,
+                  "velocity": 0
+                }
+              }
+            }
+          },
+          {
+            "principle": "squash-stretch",
+            "severity": "suggestion",
+            "layerId": "strip-8",
+            "message": "Fast movement (0.84 diagonals/s) with no squash/stretch",
+            "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+          },
+          {
+            "principle": "follow-through",
+            "severity": "suggestion",
+            "layerId": "strip-8",
+            "message": "The 176px move ending at 2.52s stops dead without follow-through",
+            "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing.",
+            "toolCall": {
+              "tool": "set_easing",
+              "arguments": {
+                "compositionId": "main",
+                "layerId": "strip-8",
+                "property": "transform.position",
+                "time": 1.04,
+                "easing": {
+                  "type": "spring",
+                  "stiffness": 180,
+                  "damping": 14,
+                  "mass": 1,
+                  "velocity": 0
+                }
+              }
+            }
+          },
+          {
+            "principle": "squash-stretch",
+            "severity": "suggestion",
+            "layerId": "strip-8",
+            "message": "Fast movement (0.84 diagonals/s) with no squash/stretch",
+            "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+          },
+          {
+            "principle": "follow-through",
+            "severity": "suggestion",
+            "layerId": "column-8",
+            "message": "The 176px move ending at 1.02s stops dead without follow-through",
+            "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+          },
+          {
+            "principle": "squash-stretch",
+            "severity": "suggestion",
+            "layerId": "column-8",
+            "message": "Fast movement (0.84 diagonals/s) with no squash/stretch",
+            "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+          },
+          {
+            "principle": "follow-through",
+            "severity": "suggestion",
+            "layerId": "column-8",
+            "message": "The 176px move ending at 2.52s stops dead without follow-through",
+            "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+          },
+          {
+            "principle": "squash-stretch",
+            "severity": "suggestion",
+            "layerId": "column-8",
+            "message": "Fast movement (0.84 diagonals/s) with no squash/stretch",
+            "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+          }
+        ],
+        "measured": {
+          "layers": 33,
+          "simultaneousStarts": [
+            {
+              "time": 0.4,
+              "layerIds": [
+                "strip-9-digit-0",
+                "strip-9-digit-1",
+                "strip-9-digit-2",
+                "strip-9",
+                "column-9"
+              ]
+            },
+            {
+              "time": 0.43333333333333335,
+              "layerIds": [
+                "strip-8-digit-5",
+                "strip-8-digit-6",
+                "strip-8-digit-7",
+                "strip-8",
+                "column-8"
+              ]
+            },
+            {
+              "time": 0.4666666666666667,
+              "layerIds": [
+                "strip-6-digit-0",
+                "strip-6-digit-1",
+                "strip-6",
+                "column-6"
+              ]
+            },
+            {
+              "time": 0.5166666666666667,
+              "layerIds": [
+                "strip-5-digit-0",
+                "strip-5-digit-1",
+                "strip-5",
+                "column-5"
+              ]
+            },
+            {
+              "time": 0.55,
+              "layerIds": [
+                "strip-4-digit-5",
+                "strip-4-digit-6",
+                "strip-4",
+                "column-4"
+              ]
+            },
+            {
+              "time": 0.6,
+              "layerIds": [
+                "strip-2-digit-2",
+                "strip-2-digit-3",
+                "strip-2",
+                "column-2"
+              ]
+            }
+          ],
+          "timeToFirstMotion": 0.4
+        }
+      },
+      "compat": {
+        "target": "main",
+        "featuresUsed": [
+          {
+            "feature": "text",
+            "locations": [
+              "main/char-0",
+              "main/char-1-6",
+              "main/char-3",
+              "main/char-7",
+              "main/label",
+              "main/strip-2-digit-2",
+              "main/strip-2-digit-3",
+              "main/strip-4-digit-5",
+              "main/strip-4-digit-6",
+              "main/strip-5-digit-0",
+              "main/strip-5-digit-1",
+              "main/strip-6-digit-0",
+              "main/strip-6-digit-1",
+              "main/strip-8-digit-5",
+              "main/strip-8-digit-6",
+              "main/strip-8-digit-7",
+              "main/strip-9-digit-0",
+              "main/strip-9-digit-1",
+              "main/strip-9-digit-2",
+              "main/total-balance"
+            ]
+          },
+          {
+            "feature": "shapes",
+            "locations": [
+              "main/balance-card"
+            ]
+          },
+          {
+            "feature": "gradients",
+            "locations": [
+              "main/balance-card"
+            ]
+          },
+          {
+            "feature": "group-clipping",
+            "locations": [
+              "main/column-2",
+              "main/column-4",
+              "main/column-5",
+              "main/column-6",
+              "main/column-8",
+              "main/column-9"
+            ]
+          }
+        ],
+        "video": [
+          {
+            "format": "mp4",
+            "compatible": true,
+            "issues": [],
+            "alpha": false,
+            "audio": true
+          },
+          {
+            "format": "webm",
+            "compatible": true,
+            "issues": [],
+            "alpha": true,
+            "audio": true
+          },
+          {
+            "format": "mov",
+            "compatible": true,
+            "issues": [],
+            "alpha": true,
+            "audio": true
+          },
+          {
+            "format": "gif",
+            "compatible": true,
+            "issues": [],
+            "alpha": false,
+            "audio": false
+          },
+          {
+            "format": "png-sequence",
+            "compatible": true,
+            "issues": [],
+            "alpha": true,
+            "audio": false
+          }
+        ],
+        "platforms": [
+          {
+            "platform": "lottie",
+            "overall": "partial",
+            "exporterAvailable": true,
+            "exporterNote": "export_lottie: one composition to Lottie JSON, checked against the Lottie schema and compared frame by frame with Skottie. Images, video, particles, nested compositions, effects and motion blur are not exported yet (reported per layer).",
+            "features": [
+              {
+                "feature": "text",
+                "level": "partial",
+                "note": "export_lottie writes glyph outlines, so no fonts are needed on device; animated font size or letter spacing is not exported.",
+                "locations": [
+                  "main/char-0",
+                  "main/char-1-6",
+                  "main/char-3",
+                  "main/char-7",
+                  "main/label",
+                  "main/strip-2-digit-2",
+                  "main/strip-2-digit-3",
+                  "main/strip-4-digit-5",
+                  "main/strip-4-digit-6",
+                  "main/strip-5-digit-0",
+                  "main/strip-5-digit-1",
+                  "main/strip-6-digit-0",
+                  "main/strip-6-digit-1",
+                  "main/strip-8-digit-5",
+                  "main/strip-8-digit-6",
+                  "main/strip-8-digit-7",
+                  "main/strip-9-digit-0",
+                  "main/strip-9-digit-1",
+                  "main/strip-9-digit-2",
+                  "main/total-balance"
+                ]
+              },
+              {
+                "feature": "shapes",
+                "level": "full",
+                "note": "Shape layers.",
+                "locations": [
+                  "main/balance-card"
+                ]
+              },
+              {
+                "feature": "gradients",
+                "level": "full",
+                "note": "Gradient fills/strokes.",
+                "locations": [
+                  "main/balance-card"
+                ]
+              },
+              {
+                "feature": "group-clipping",
+                "level": "full",
+                "note": "Precomp / mask.",
+                "locations": [
+                  "main/column-2",
+                  "main/column-4",
+                  "main/column-5",
+                  "main/column-6",
+                  "main/column-8",
+                  "main/column-9"
+                ]
+              }
+            ],
+            "blockers": []
+          },
+          {
+            "platform": "react-native-reanimated",
+            "overall": "partial",
+            "exporterAvailable": false,
+            "exporterNote": "Code generation is planned for phase 4. The timing-spec export already provides Reanimated withTiming/withSpring calls per segment.",
+            "features": [
+              {
+                "feature": "text",
+                "level": "full",
+                "note": "Text components (uses device fonts).",
+                "locations": [
+                  "main/char-0",
+                  "main/char-1-6",
+                  "main/char-3",
+                  "main/char-7",
+                  "main/label",
+                  "main/strip-2-digit-2",
+                  "main/strip-2-digit-3",
+                  "main/strip-4-digit-5",
+                  "main/strip-4-digit-6",
+                  "main/strip-5-digit-0",
+                  "main/strip-5-digit-1",
+                  "main/strip-6-digit-0",
+                  "main/strip-6-digit-1",
+                  "main/strip-8-digit-5",
+                  "main/strip-8-digit-6",
+                  "main/strip-8-digit-7",
+                  "main/strip-9-digit-0",
+                  "main/strip-9-digit-1",
+                  "main/strip-9-digit-2",
+                  "main/total-balance"
+                ]
+              },
+              {
+                "feature": "shapes",
+                "level": "partial",
+                "note": "Views with borderRadius for rect/ellipse; arbitrary paths need react-native-svg or Skia.",
+                "locations": [
+                  "main/balance-card"
+                ]
+              },
+              {
+                "feature": "gradients",
+                "level": "partial",
+                "note": "expo-linear-gradient / react-native-linear-gradient.",
+                "locations": [
+                  "main/balance-card"
+                ]
+              },
+              {
+                "feature": "group-clipping",
+                "level": "full",
+                "note": "overflow: hidden.",
+                "locations": [
+                  "main/column-2",
+                  "main/column-4",
+                  "main/column-5",
+                  "main/column-6",
+                  "main/column-8",
+                  "main/column-9"
+                ]
+              }
+            ],
+            "blockers": []
+          },
+          {
+            "platform": "react-native-skia",
+            "overall": "full",
+            "exporterAvailable": false,
+            "exporterNote": "Code generation is planned for phase 4. Use timing-spec + exported SVG path data.",
+            "features": [
+              {
+                "feature": "text",
+                "level": "full",
+                "note": "Text/Glyphs with bundled fonts (useFont).",
+                "locations": [
+                  "main/char-0",
+                  "main/char-1-6",
+                  "main/char-3",
+                  "main/char-7",
+                  "main/label",
+                  "main/strip-2-digit-2",
+                  "main/strip-2-digit-3",
+                  "main/strip-4-digit-5",
+                  "main/strip-4-digit-6",
+                  "main/strip-5-digit-0",
+                  "main/strip-5-digit-1",
+                  "main/strip-6-digit-0",
+                  "main/strip-6-digit-1",
+                  "main/strip-8-digit-5",
+                  "main/strip-8-digit-6",
+                  "main/strip-8-digit-7",
+                  "main/strip-9-digit-0",
+                  "main/strip-9-digit-1",
+                  "main/strip-9-digit-2",
+                  "main/total-balance"
+                ]
+              },
+              {
+                "feature": "shapes",
+                "level": "full",
+                "note": "Path/Rect/RoundedRect/Circle.",
+                "locations": [
+                  "main/balance-card"
+                ]
+              },
+              {
+                "feature": "gradients",
+                "level": "full",
+                "note": "LinearGradient/RadialGradient shaders.",
+                "locations": [
+                  "main/balance-card"
+                ]
+              },
+              {
+                "feature": "group-clipping",
+                "level": "full",
+                "note": "Group clip.",
+                "locations": [
+                  "main/column-2",
+                  "main/column-4",
+                  "main/column-5",
+                  "main/column-6",
+                  "main/column-8",
+                  "main/column-9"
+                ]
+              }
+            ],
+            "blockers": []
+          },
+          {
+            "platform": "css",
+            "overall": "partial",
+            "exporterAvailable": false,
+            "exporterNote": "CSS keyframe generation is planned for phase 4. timing-spec includes CSS timing functions.",
+            "features": [
+              {
+                "feature": "text",
+                "level": "full",
+                "note": "",
+                "locations": [
+                  "main/char-0",
+                  "main/char-1-6",
+                  "main/char-3",
+                  "main/char-7",
+                  "main/label",
+                  "main/strip-2-digit-2",
+                  "main/strip-2-digit-3",
+                  "main/strip-4-digit-5",
+                  "main/strip-4-digit-6",
+                  "main/strip-5-digit-0",
+                  "main/strip-5-digit-1",
+                  "main/strip-6-digit-0",
+                  "main/strip-6-digit-1",
+                  "main/strip-8-digit-5",
+                  "main/strip-8-digit-6",
+                  "main/strip-8-digit-7",
+                  "main/strip-9-digit-0",
+                  "main/strip-9-digit-1",
+                  "main/strip-9-digit-2",
+                  "main/total-balance"
+                ]
+              },
+              {
+                "feature": "shapes",
+                "level": "partial",
+                "note": "SVG or border-radius boxes.",
+                "locations": [
+                  "main/balance-card"
+                ]
+              },
+              {
+                "feature": "gradients",
+                "level": "full",
+                "note": "",
+                "locations": [
+                  "main/balance-card"
+                ]
+              },
+              {
+                "feature": "group-clipping",
+                "level": "full",
+                "note": "",
+                "locations": [
+                  "main/column-2",
+                  "main/column-4",
+                  "main/column-5",
+                  "main/column-6",
+                  "main/column-8",
+                  "main/column-9"
+                ]
+              }
+            ],
+            "blockers": []
+          }
+        ],
+        "recommendations": [
+          "This scene uses only vector features available in Lottie and Skia; it is a good candidate for an interactive implementation.",
+          "Cinematic sequences (multiple scenes, camera moves, heavy effects) are usually better shipped as video; reserve interactive code for UI micro-interactions driven by gestures/state."
+        ],
+        "easings": [
+          {
+            "source": "hold",
+            "css": "steps(1, end)",
+            "reanimated": "withDelay(duration, withTiming(target, { duration: 0 }))",
+            "maxError": 0,
+            "exact": true,
+            "note": "Value jumps at the next keyframe."
+          },
+          {
+            "source": "easeOutCubic",
+            "css": "cubic-bezier(0.33, 1, 0.68, 1)",
+            "reanimated": "withTiming(target, { duration: 150, easing: Easing.bezier(0.33, 1, 0.68, 1) })",
+            "maxError": 0.0028,
+            "exact": false
+          },
+          {
+            "source": "easeInOutCubic",
+            "css": "cubic-bezier(0.65, 0, 0.35, 1)",
+            "reanimated": "withTiming(target, { duration: 400, easing: Easing.bezier(0.65, 0, 0.35, 1) })",
+            "maxError": 0.0095,
+            "exact": false
+          }
+        ]
+      },
+      "mp4": {
+        "jobId": "12048ce7",
+        "output": "/Users/albert/banking-mobile/motion/balance-ticker/renders/balance-ticker.mp4",
+        "format": "mp4",
+        "width": 390,
+        "height": 300,
+        "fps": 60,
+        "frames": 192,
+        "duration": 3.2,
+        "elapsedMs": 375,
+        "warnings": [],
+        "compatibility": {
+          "compatible": true,
+          "issues": []
+        },
+        "revision": 60,
+        "verification": {
+          "ok": true,
+          "problems": [],
+          "probe": {
+            "file": "/Users/albert/banking-mobile/motion/balance-ticker/renders/balance-ticker.mp4",
+            "container": "mov,mp4,m4a,3gp,3g2,mj2",
+            "codec": "h264",
+            "width": 390,
+            "height": 300,
+            "fps": 60,
+            "frames": 192,
+            "duration": 3.2,
+            "pixelFormat": "yuv420p",
+            "hasAlpha": false,
+            "audioCodec": null,
+            "sizeBytes": 62470
+          },
+          "decodedFrames": 192,
+          "expected": {
+            "width": 390,
+            "height": 300,
+            "fps": 60,
+            "frames": 192
+          }
+        },
+        "preview": "/Users/albert/banking-mobile/motion/balance-ticker/renders/balance-ticker.contact.png"
+      },
+      "gif": {
+        "jobId": "9ed292d2",
+        "output": "/Users/albert/banking-mobile/motion/balance-ticker/renders/balance-ticker.gif",
+        "format": "gif",
+        "width": 195,
+        "height": 150,
+        "fps": 60,
+        "frames": 192,
+        "duration": 3.2,
+        "elapsedMs": 405,
+        "warnings": [],
+        "compatibility": {
+          "compatible": true,
+          "issues": []
+        },
+        "revision": 60,
+        "verification": {
+          "ok": true,
+          "problems": [],
+          "probe": {
+            "file": "/Users/albert/banking-mobile/motion/balance-ticker/renders/balance-ticker.gif",
+            "container": "gif",
+            "codec": "gif",
+            "width": 195,
+            "height": 150,
+            "fps": 100,
+            "frames": 192,
+            "duration": 3.2,
+            "pixelFormat": "bgra",
+            "hasAlpha": true,
+            "audioCodec": null,
+            "sizeBytes": 74786
+          },
+          "decodedFrames": 192,
+          "expected": {
+            "width": 195,
+            "height": 150,
+            "fps": 60,
+            "frames": 192
+          }
+        },
+        "preview": null
+      },
+      "spec": {
+        "kind": "timing-spec",
+        "files": [
+          "/Users/albert/banking-mobile/motion/balance-ticker/exports/timing-spec/main.timing.json"
+        ],
+        "details": {
+          "layers": 33
+        },
+        "outputDir": "/Users/albert/banking-mobile/motion/balance-ticker/exports/timing-spec"
+      },
+      "bundle": {
+        "kind": "bundle",
+        "files": [
+          "/Users/albert/banking-mobile/motion/balance-ticker/exports/bundle/project.mgm.json",
+          "/Users/albert/banking-mobile/motion/balance-ticker/exports/bundle/ATTRIBUTION.md"
+        ],
+        "details": {
+          "assets": 0
+        },
+        "outputDir": "/Users/albert/banking-mobile/motion/balance-ticker/exports/bundle"
+      },
+      "qa": {
+        "score": 68,
+        "summary": {
+          "errors": 0,
+          "warnings": 0,
+          "recommendations": 46
+        },
+        "markdown": "/Users/albert/banking-mobile/motion/balance-ticker/reports/qa-main-r60.md",
+        "json": "/Users/albert/banking-mobile/motion/balance-ticker/reports/qa-main-r60.json",
+        "contactSheet": "/Users/albert/banking-mobile/motion/balance-ticker/reports/qa-main-r60.png",
+        "topRecommendations": [
+          {
+            "principle": "staggering",
+            "severity": "minor",
+            "layerId": null,
+            "message": "5 layers start moving at 0.40s simultaneously (strip-9-digit-0, strip-9-digit-1, strip-9-digit-2, strip-9, column-9)",
+            "suggestion": "Offset their start times by 40–80 ms in order of importance (staging / visual hierarchy)."
+          },
+          {
+            "principle": "staggering",
+            "severity": "minor",
+            "layerId": null,
+            "message": "5 layers start moving at 0.43s simultaneously (strip-8-digit-5, strip-8-digit-6, strip-8-digit-7, strip-8, column-8)",
+            "suggestion": "Offset their start times by 40–80 ms in order of importance (staging / visual hierarchy)."
+          },
+          {
+            "principle": "staggering",
+            "severity": "minor",
+            "layerId": null,
+            "message": "4 layers start moving at 0.47s simultaneously (strip-6-digit-0, strip-6-digit-1, strip-6, column-6)",
+            "suggestion": "Offset their start times by 40–80 ms in order of importance (staging / visual hierarchy)."
+          },
+          {
+            "principle": "staggering",
+            "severity": "minor",
+            "layerId": null,
+            "message": "4 layers start moving at 0.52s simultaneously (strip-5-digit-0, strip-5-digit-1, strip-5, column-5)",
+            "suggestion": "Offset their start times by 40–80 ms in order of importance (staging / visual hierarchy)."
+          },
+          {
+            "principle": "staggering",
+            "severity": "minor",
+            "layerId": null,
+            "message": "4 layers start moving at 0.55s simultaneously (strip-4-digit-5, strip-4-digit-6, strip-4, column-4)",
+            "suggestion": "Offset their start times by 40–80 ms in order of importance (staging / visual hierarchy)."
+          },
+          {
+            "principle": "staggering",
+            "severity": "minor",
+            "layerId": null,
+            "message": "4 layers start moving at 0.60s simultaneously (strip-2-digit-2, strip-2-digit-3, strip-2, column-2)",
+            "suggestion": "Offset their start times by 40–80 ms in order of importance (staging / visual hierarchy)."
+          },
+          {
+            "principle": "follow-through",
+            "severity": "suggestion",
+            "layerId": "strip-9-digit-1",
+            "message": "The 176px move ending at 0.97s stops dead without follow-through",
+            "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+          },
+          {
+            "principle": "squash-stretch",
+            "severity": "suggestion",
+            "layerId": "strip-9-digit-1",
+            "message": "Fast movement (0.87 diagonals/s) with no squash/stretch",
+            "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
           }
         ]
       },

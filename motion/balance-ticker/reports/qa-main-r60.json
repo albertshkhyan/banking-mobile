@@ -1,0 +1,1648 @@
+{
+  "project": "Balance ticker",
+  "target": "main",
+  "timeline": [],
+  "assets": [],
+  "clipping": [],
+  "motion": {
+    "target": "main",
+    "fps": 60,
+    "duration": 3.2,
+    "width": 780,
+    "height": 600,
+    "sampleStep": 1,
+    "layers": [
+      {
+        "layerId": "strip-9-digit-1",
+        "visibleFrom": 0,
+        "visibleTo": 3.183333333333333,
+        "totalDistance": 352,
+        "peakSpeed": 855.781893004123,
+        "peakSpeedRelative": 0.8696323818415566,
+        "peakScaleRate": 0,
+        "movements": [
+          {
+            "start": 0.4,
+            "end": 0.9666666666666667,
+            "duration": 0.5666666666666667,
+            "distance": 175.96982167352536,
+            "peakSpeed": 855.7818930041162,
+            "startAbruptness": 1,
+            "endAbruptness": 0.005025125628139161,
+            "speedVariation": 0.8365724616956504,
+            "overshoot": false
+          },
+          {
+            "start": 1.9,
+            "end": 2.466666666666667,
+            "duration": 0.5666666666666669,
+            "distance": 175.96982167352536,
+            "peakSpeed": 855.781893004123,
+            "startAbruptness": 1,
+            "endAbruptness": 0.0050251256281391215,
+            "speedVariation": 0.8365724616956505,
+            "overshoot": false
+          }
+        ],
+        "opacityFlips": 0,
+        "maxOpacityFlipsPerSecond": 0,
+        "offscreenRatio": 0,
+        "easingsUsed": [
+          "hold",
+          "easeOutCubic",
+          "easeInOutCubic"
+        ]
+      },
+      {
+        "layerId": "strip-9-digit-2",
+        "visibleFrom": 0,
+        "visibleTo": 3.183333333333333,
+        "totalDistance": 352,
+        "peakSpeed": 855.781893004123,
+        "peakSpeedRelative": 0.8696323818415566,
+        "peakScaleRate": 3.996802888650565e-14,
+        "movements": [
+          {
+            "start": 0.4,
+            "end": 0.9666666666666667,
+            "duration": 0.5666666666666667,
+            "distance": 175.96982167352542,
+            "peakSpeed": 855.7818930041162,
+            "startAbruptness": 1,
+            "endAbruptness": 0.005025125628143147,
+            "speedVariation": 0.8365724616956498,
+            "overshoot": false
+          },
+          {
+            "start": 1.9,
+            "end": 2.466666666666667,
+            "duration": 0.5666666666666669,
+            "distance": 175.9698216735253,
+            "peakSpeed": 855.781893004123,
+            "startAbruptness": 1,
+            "endAbruptness": 0.005025125628135136,
+            "speedVariation": 0.8365724616956511,
+            "overshoot": false
+          }
+        ],
+        "opacityFlips": 0,
+        "maxOpacityFlipsPerSecond": 0,
+        "offscreenRatio": 0,
+        "easingsUsed": [
+          "hold",
+          "easeOutCubic",
+          "easeInOutCubic"
+        ]
+      },
+      {
+        "layerId": "strip-9",
+        "visibleFrom": 0,
+        "visibleTo": 3.183333333333333,
+        "totalDistance": 352.0000000000001,
+        "peakSpeed": 855.781893004123,
+        "peakSpeedRelative": 0.8696323818415566,
+        "peakScaleRate": 2.664535259100375e-14,
+        "movements": [
+          {
+            "start": 0.4,
+            "end": 0.9666666666666667,
+            "duration": 0.5666666666666667,
+            "distance": 175.96982167352542,
+            "peakSpeed": 855.7818930041162,
+            "startAbruptness": 1,
+            "endAbruptness": 0.005025125628139161,
+            "speedVariation": 0.8365724616956502,
+            "overshoot": false
+          },
+          {
+            "start": 1.9,
+            "end": 2.466666666666667,
+            "duration": 0.5666666666666669,
+            "distance": 175.96982167352542,
+            "peakSpeed": 855.781893004123,
+            "startAbruptness": 1,
+            "endAbruptness": 0.0050251256281391215,
+            "speedVariation": 0.8365724616956502,
+            "overshoot": false
+          }
+        ],
+        "opacityFlips": 0,
+        "maxOpacityFlipsPerSecond": 0,
+        "offscreenRatio": 0,
+        "easingsUsed": [
+          "hold",
+          "easeOutCubic"
+        ]
+      },
+      {
+        "layerId": "column-9",
+        "visibleFrom": 0,
+        "visibleTo": 3.183333333333333,
+        "totalDistance": 352.0000000000001,
+        "peakSpeed": 855.781893004123,
+        "peakSpeedRelative": 0.8696323818415566,
+        "peakScaleRate": 2.664535259100375e-14,
+        "movements": [
+          {
+            "start": 0.4,
+            "end": 0.9666666666666667,
+            "duration": 0.5666666666666667,
+            "distance": 175.96982167352542,
+            "peakSpeed": 855.7818930041162,
+            "startAbruptness": 1,
+            "endAbruptness": 0.005025125628139161,
+            "speedVariation": 0.8365724616956502,
+            "overshoot": false
+          },
+          {
+            "start": 1.9,
+            "end": 2.466666666666667,
+            "duration": 0.5666666666666669,
+            "distance": 175.96982167352542,
+            "peakSpeed": 855.781893004123,
+            "startAbruptness": 1,
+            "endAbruptness": 0.0050251256281391215,
+            "speedVariation": 0.8365724616956502,
+            "overshoot": false
+          }
+        ],
+        "opacityFlips": 0,
+        "maxOpacityFlipsPerSecond": 0,
+        "offscreenRatio": 0,
+        "easingsUsed": []
+      },
+      {
+        "layerId": "strip-9-digit-0",
+        "visibleFrom": 0,
+        "visibleTo": 3.183333333333333,
+        "totalDistance": 352,
+        "peakSpeed": 855.7818930041196,
+        "peakSpeedRelative": 0.8696323818415531,
+        "peakScaleRate": 1.3322676295501882e-14,
+        "movements": [
+          {
+            "start": 0.4,
+            "end": 0.9666666666666667,
+            "duration": 0.5666666666666667,
+            "distance": 175.96982167352536,
+            "peakSpeed": 855.7818930041162,
+            "startAbruptness": 1,
+            "endAbruptness": 0.005025125628139161,
+            "speedVariation": 0.8365724616956501,
+            "overshoot": false
+          },
+          {
+            "start": 1.9,
+            "end": 2.466666666666667,
+            "duration": 0.5666666666666669,
+            "distance": 175.96982167352536,
+            "peakSpeed": 855.7818930041196,
+            "startAbruptness": 1,
+            "endAbruptness": 0.0050251256281391415,
+            "speedVariation": 0.8365724616956505,
+            "overshoot": false
+          }
+        ],
+        "opacityFlips": 0,
+        "maxOpacityFlipsPerSecond": 0,
+        "offscreenRatio": 0,
+        "easingsUsed": [
+          "hold",
+          "easeOutCubic",
+          "easeInOutCubic"
+        ]
+      },
+      {
+        "layerId": "strip-8-digit-5",
+        "visibleFrom": 0,
+        "visibleTo": 3.183333333333333,
+        "totalDistance": 352.0000000000001,
+        "peakSpeed": 827.100411522631,
+        "peakSpeedRelative": 0.8404867020142618,
+        "peakScaleRate": 2.6645352591003763e-14,
+        "movements": [
+          {
+            "start": 0.43333333333333335,
+            "end": 1.0166666666666666,
+            "duration": 0.5833333333333333,
+            "distance": 175.9896488340193,
+            "peakSpeed": 827.100411522631,
+            "startAbruptness": 0.6277942576923584,
+            "endAbruptness": 0.003032061035282473,
+            "speedVariation": 0.8325003674654826,
+            "overshoot": false
+          },
+          {
+            "start": 1.9333333333333333,
+            "end": 2.5166666666666666,
+            "duration": 0.5833333333333333,
+            "distance": 175.9896488340193,
+            "peakSpeed": 827.100411522631,
+            "startAbruptness": 0.6277942576923501,
+            "endAbruptness": 0.003032061035282473,
+            "speedVariation": 0.8325003674654835,
+            "overshoot": false
+          }
+        ],
+        "opacityFlips": 0,
+        "maxOpacityFlipsPerSecond": 0,
+        "offscreenRatio": 0,
+        "easingsUsed": [
+          "hold",
+          "easeOutCubic",
+          "easeInOutCubic"
+        ]
+      },
+      {
+        "layerId": "strip-8-digit-6",
+        "visibleFrom": 0,
+        "visibleTo": 3.183333333333333,
+        "totalDistance": 352,
+        "peakSpeed": 827.100411522631,
+        "peakSpeedRelative": 0.8404867020142618,
+        "peakScaleRate": 1.3322676295501882e-14,
+        "movements": [
+          {
+            "start": 0.43333333333333335,
+            "end": 1.0166666666666666,
+            "duration": 0.5833333333333333,
+            "distance": 175.98964883401925,
+            "peakSpeed": 827.100411522631,
+            "startAbruptness": 0.6277942576923542,
+            "endAbruptness": 0.003032061035282473,
+            "speedVariation": 0.8325003674654826,
+            "overshoot": false
+          },
+          {
+            "start": 1.9333333333333333,
+            "end": 2.5166666666666666,
+            "duration": 0.5833333333333333,
+            "distance": 175.98964883401925,
+            "peakSpeed": 827.100411522631,
+            "startAbruptness": 0.6277942576923501,
+            "endAbruptness": 0.003032061035282473,
+            "speedVariation": 0.8325003674654838,
+            "overshoot": false
+          }
+        ],
+        "opacityFlips": 0,
+        "maxOpacityFlipsPerSecond": 0,
+        "offscreenRatio": 0,
+        "easingsUsed": [
+          "hold",
+          "easeOutCubic",
+          "easeInOutCubic"
+        ]
+      },
+      {
+        "layerId": "strip-8-digit-7",
+        "visibleFrom": 0,
+        "visibleTo": 3.183333333333333,
+        "totalDistance": 352,
+        "peakSpeed": 827.100411522631,
+        "peakSpeedRelative": 0.8404867020142618,
+        "peakScaleRate": 3.996802888650565e-14,
+        "movements": [
+          {
+            "start": 0.43333333333333335,
+            "end": 1.0166666666666666,
+            "duration": 0.5833333333333333,
+            "distance": 175.98964883401925,
+            "peakSpeed": 827.100411522631,
+            "startAbruptness": 0.6277942576923542,
+            "endAbruptness": 0.003032061035282473,
+            "speedVariation": 0.8325003674654826,
+            "overshoot": false
+          },
+          {
+            "start": 1.9333333333333333,
+            "end": 2.5166666666666666,
+            "duration": 0.5833333333333333,
+            "distance": 175.98964883401925,
+            "peakSpeed": 827.100411522631,
+            "startAbruptness": 0.6277942576923501,
+            "endAbruptness": 0.003032061035282473,
+            "speedVariation": 0.8325003674654838,
+            "overshoot": false
+          }
+        ],
+        "opacityFlips": 0,
+        "maxOpacityFlipsPerSecond": 0,
+        "offscreenRatio": 0,
+        "easingsUsed": [
+          "hold",
+          "easeOutCubic",
+          "easeInOutCubic"
+        ]
+      },
+      {
+        "layerId": "strip-8",
+        "visibleFrom": 0,
+        "visibleTo": 3.183333333333333,
+        "totalDistance": 352.0000000000001,
+        "peakSpeed": 827.100411522631,
+        "peakSpeedRelative": 0.8404867020142618,
+        "peakScaleRate": 1.3322676295501882e-14,
+        "movements": [
+          {
+            "start": 0.43333333333333335,
+            "end": 1.0166666666666666,
+            "duration": 0.5833333333333333,
+            "distance": 175.9896488340193,
+            "peakSpeed": 827.100411522631,
+            "startAbruptness": 0.6277942576923584,
+            "endAbruptness": 0.003032061035282473,
+            "speedVariation": 0.8325003674654826,
+            "overshoot": false
+          },
+          {
+            "start": 1.9333333333333333,
+            "end": 2.5166666666666666,
+            "duration": 0.5833333333333333,
+            "distance": 175.9896488340193,
+            "peakSpeed": 827.100411522631,
+            "startAbruptness": 0.6277942576923501,
+            "endAbruptness": 0.003032061035282473,
+            "speedVariation": 0.8325003674654835,
+            "overshoot": false
+          }
+        ],
+        "opacityFlips": 0,
+        "maxOpacityFlipsPerSecond": 0,
+        "offscreenRatio": 0,
+        "easingsUsed": [
+          "hold",
+          "easeOutCubic"
+        ]
+      },
+      {
+        "layerId": "column-8",
+        "visibleFrom": 0,
+        "visibleTo": 3.183333333333333,
+        "totalDistance": 352.0000000000001,
+        "peakSpeed": 827.100411522631,
+        "peakSpeedRelative": 0.8404867020142618,
+        "peakScaleRate": 1.3322676295501882e-14,
+        "movements": [
+          {
+            "start": 0.43333333333333335,
+            "end": 1.0166666666666666,
+            "duration": 0.5833333333333333,
+            "distance": 175.9896488340193,
+            "peakSpeed": 827.100411522631,
+            "startAbruptness": 0.6277942576923584,
+            "endAbruptness": 0.003032061035282473,
+            "speedVariation": 0.8325003674654826,
+            "overshoot": false
+          },
+          {
+            "start": 1.9333333333333333,
+            "end": 2.5166666666666666,
+            "duration": 0.5833333333333333,
+            "distance": 175.9896488340193,
+            "peakSpeed": 827.100411522631,
+            "startAbruptness": 0.6277942576923501,
+            "endAbruptness": 0.003032061035282473,
+            "speedVariation": 0.8325003674654835,
+            "overshoot": false
+          }
+        ],
+        "opacityFlips": 0,
+        "maxOpacityFlipsPerSecond": 0,
+        "offscreenRatio": 0,
+        "easingsUsed": []
+      },
+      {
+        "layerId": "strip-2-digit-2",
+        "visibleFrom": 0,
+        "visibleTo": 3.183333333333333,
+        "totalDistance": 176,
+        "peakSpeed": 427.8909465020547,
+        "peakSpeedRelative": 0.43481619092077134,
+        "peakScaleRate": 2.6645352591003763e-14,
+        "movements": [
+          {
+            "start": 0.6,
+            "end": 1.1666666666666667,
+            "duration": 0.5666666666666668,
+            "distance": 87.98491083676265,
+            "peakSpeed": 427.8909465020547,
+            "startAbruptness": 1,
+            "endAbruptness": 0.005025125628135216,
+            "speedVariation": 0.8365724616956498,
+            "overshoot": false
+          },
+          {
+            "start": 2.1,
+            "end": 2.6666666666666665,
+            "duration": 0.5666666666666664,
+            "distance": 87.98491083676265,
+            "peakSpeed": 427.8909465020547,
+            "startAbruptness": 1,
+            "endAbruptness": 0.005025125628143187,
+            "speedVariation": 0.8365724616956491,
+            "overshoot": false
+          }
+        ],
+        "opacityFlips": 0,
+        "maxOpacityFlipsPerSecond": 0,
+        "offscreenRatio": 0,
+        "easingsUsed": [
+          "hold",
+          "easeOutCubic",
+          "easeInOutCubic"
+        ]
+      },
+      {
+        "layerId": "strip-2-digit-3",
+        "visibleFrom": 0,
+        "visibleTo": 3.183333333333333,
+        "totalDistance": 176,
+        "peakSpeed": 427.8909465020547,
+        "peakSpeedRelative": 0.43481619092077134,
+        "peakScaleRate": 0,
+        "movements": [
+          {
+            "start": 0.6,
+            "end": 1.1666666666666667,
+            "duration": 0.5666666666666668,
+            "distance": 87.98491083676265,
+            "peakSpeed": 427.8909465020547,
+            "startAbruptness": 1,
+            "endAbruptness": 0.005025125628135216,
+            "speedVariation": 0.8365724616956496,
+            "overshoot": false
+          },
+          {
+            "start": 2.1,
+            "end": 2.6666666666666665,
+            "duration": 0.5666666666666664,
+            "distance": 87.98491083676265,
+            "peakSpeed": 427.8909465020547,
+            "startAbruptness": 1,
+            "endAbruptness": 0.005025125628135216,
+            "speedVariation": 0.8365724616956499,
+            "overshoot": false
+          }
+        ],
+        "opacityFlips": 0,
+        "maxOpacityFlipsPerSecond": 0,
+        "offscreenRatio": 0,
+        "easingsUsed": [
+          "hold",
+          "easeOutCubic",
+          "easeInOutCubic"
+        ]
+      },
+      {
+        "layerId": "strip-2",
+        "visibleFrom": 0,
+        "visibleTo": 3.183333333333333,
+        "totalDistance": 176,
+        "peakSpeed": 427.8909465020547,
+        "peakSpeedRelative": 0.43481619092077134,
+        "peakScaleRate": 1.3322676295501882e-14,
+        "movements": [
+          {
+            "start": 0.6,
+            "end": 1.1666666666666667,
+            "duration": 0.5666666666666668,
+            "distance": 87.98491083676265,
+            "peakSpeed": 427.8909465020547,
+            "startAbruptness": 1,
+            "endAbruptness": 0.005025125628135216,
+            "speedVariation": 0.8365724616956498,
+            "overshoot": false
+          },
+          {
+            "start": 2.1,
+            "end": 2.6666666666666665,
+            "duration": 0.5666666666666664,
+            "distance": 87.98491083676265,
+            "peakSpeed": 427.8909465020547,
+            "startAbruptness": 1,
+            "endAbruptness": 0.005025125628143187,
+            "speedVariation": 0.8365724616956491,
+            "overshoot": false
+          }
+        ],
+        "opacityFlips": 0,
+        "maxOpacityFlipsPerSecond": 0,
+        "offscreenRatio": 0,
+        "easingsUsed": [
+          "hold",
+          "easeOutCubic"
+        ]
+      },
+      {
+        "layerId": "column-2",
+        "visibleFrom": 0,
+        "visibleTo": 3.183333333333333,
+        "totalDistance": 176,
+        "peakSpeed": 427.8909465020547,
+        "peakSpeedRelative": 0.43481619092077134,
+        "peakScaleRate": 1.3322676295501882e-14,
+        "movements": [
+          {
+            "start": 0.6,
+            "end": 1.1666666666666667,
+            "duration": 0.5666666666666668,
+            "distance": 87.98491083676265,
+            "peakSpeed": 427.8909465020547,
+            "startAbruptness": 1,
+            "endAbruptness": 0.005025125628135216,
+            "speedVariation": 0.8365724616956498,
+            "overshoot": false
+          },
+          {
+            "start": 2.1,
+            "end": 2.6666666666666665,
+            "duration": 0.5666666666666664,
+            "distance": 87.98491083676265,
+            "peakSpeed": 427.8909465020547,
+            "startAbruptness": 1,
+            "endAbruptness": 0.005025125628143187,
+            "speedVariation": 0.8365724616956491,
+            "overshoot": false
+          }
+        ],
+        "opacityFlips": 0,
+        "maxOpacityFlipsPerSecond": 0,
+        "offscreenRatio": 0,
+        "easingsUsed": []
+      },
+      {
+        "layerId": "strip-6-digit-0",
+        "visibleFrom": 0,
+        "visibleTo": 3.183333333333333,
+        "totalDistance": 176,
+        "peakSpeed": 423.08353909464927,
+        "peakSpeedRelative": 0.429930977540632,
+        "peakScaleRate": 3.996802888650562e-14,
+        "movements": [
+          {
+            "start": 0.4666666666666667,
+            "end": 1.0333333333333334,
+            "duration": 0.5666666666666668,
+            "distance": 87.95859533607683,
+            "peakSpeed": 423.08353909464927,
+            "startAbruptness": 0.20684334977478,
+            "endAbruptness": 0.008805623615764084,
+            "speedVariation": 0.8145449622810041,
+            "overshoot": false
+          },
+          {
+            "start": 1.9666666666666666,
+            "end": 2.533333333333333,
+            "duration": 0.5666666666666667,
+            "distance": 87.95859533607683,
+            "peakSpeed": 423.08353909464927,
+            "startAbruptness": 0.20684334977478,
+            "endAbruptness": 0.008805623615764084,
+            "speedVariation": 0.8145449622810044,
+            "overshoot": false
+          }
+        ],
+        "opacityFlips": 0,
+        "maxOpacityFlipsPerSecond": 0,
+        "offscreenRatio": 0,
+        "easingsUsed": [
+          "hold",
+          "easeOutCubic",
+          "easeInOutCubic"
+        ]
+      },
+      {
+        "layerId": "strip-6-digit-1",
+        "visibleFrom": 0,
+        "visibleTo": 3.183333333333333,
+        "totalDistance": 176,
+        "peakSpeed": 423.08353909464927,
+        "peakSpeedRelative": 0.429930977540632,
+        "peakScaleRate": 0,
+        "movements": [
+          {
+            "start": 0.4666666666666667,
+            "end": 1.0333333333333334,
+            "duration": 0.5666666666666668,
+            "distance": 87.95859533607683,
+            "peakSpeed": 423.08353909464927,
+            "startAbruptness": 0.20684334977478,
+            "endAbruptness": 0.008805623615764084,
+            "speedVariation": 0.8145449622810041,
+            "overshoot": false
+          },
+          {
+            "start": 1.9666666666666666,
+            "end": 2.533333333333333,
+            "duration": 0.5666666666666667,
+            "distance": 87.95859533607683,
+            "peakSpeed": 423.08353909464927,
+            "startAbruptness": 0.20684334977478,
+            "endAbruptness": 0.008805623615764084,
+            "speedVariation": 0.8145449622810044,
+            "overshoot": false
+          }
+        ],
+        "opacityFlips": 0,
+        "maxOpacityFlipsPerSecond": 0,
+        "offscreenRatio": 0,
+        "easingsUsed": [
+          "hold",
+          "easeOutCubic",
+          "easeInOutCubic"
+        ]
+      },
+      {
+        "layerId": "strip-6",
+        "visibleFrom": 0,
+        "visibleTo": 3.183333333333333,
+        "totalDistance": 176,
+        "peakSpeed": 423.08353909464927,
+        "peakSpeedRelative": 0.429930977540632,
+        "peakScaleRate": 1.3322676295501882e-14,
+        "movements": [
+          {
+            "start": 0.4666666666666667,
+            "end": 1.0333333333333334,
+            "duration": 0.5666666666666668,
+            "distance": 87.95859533607683,
+            "peakSpeed": 423.08353909464927,
+            "startAbruptness": 0.20684334977478,
+            "endAbruptness": 0.008805623615764084,
+            "speedVariation": 0.8145449622810041,
+            "overshoot": false
+          },
+          {
+            "start": 1.9666666666666666,
+            "end": 2.533333333333333,
+            "duration": 0.5666666666666667,
+            "distance": 87.95859533607683,
+            "peakSpeed": 423.08353909464927,
+            "startAbruptness": 0.20684334977478,
+            "endAbruptness": 0.008805623615764084,
+            "speedVariation": 0.8145449622810044,
+            "overshoot": false
+          }
+        ],
+        "opacityFlips": 0,
+        "maxOpacityFlipsPerSecond": 0,
+        "offscreenRatio": 0,
+        "easingsUsed": [
+          "hold",
+          "easeOutCubic"
+        ]
+      },
+      {
+        "layerId": "column-6",
+        "visibleFrom": 0,
+        "visibleTo": 3.183333333333333,
+        "totalDistance": 176,
+        "peakSpeed": 423.08353909464927,
+        "peakSpeedRelative": 0.429930977540632,
+        "peakScaleRate": 1.3322676295501882e-14,
+        "movements": [
+          {
+            "start": 0.4666666666666667,
+            "end": 1.0333333333333334,
+            "duration": 0.5666666666666668,
+            "distance": 87.95859533607683,
+            "peakSpeed": 423.08353909464927,
+            "startAbruptness": 0.20684334977478,
+            "endAbruptness": 0.008805623615764084,
+            "speedVariation": 0.8145449622810041,
+            "overshoot": false
+          },
+          {
+            "start": 1.9666666666666666,
+            "end": 2.533333333333333,
+            "duration": 0.5666666666666667,
+            "distance": 87.95859533607683,
+            "peakSpeed": 423.08353909464927,
+            "startAbruptness": 0.20684334977478,
+            "endAbruptness": 0.008805623615764084,
+            "speedVariation": 0.8145449622810044,
+            "overshoot": false
+          }
+        ],
+        "opacityFlips": 0,
+        "maxOpacityFlipsPerSecond": 0,
+        "offscreenRatio": 0,
+        "easingsUsed": []
+      },
+      {
+        "layerId": "strip-4-digit-5",
+        "visibleFrom": 0,
+        "visibleTo": 3.183333333333333,
+        "totalDistance": 176.0000000000001,
+        "peakSpeed": 418.3032921810718,
+        "peakSpeedRelative": 0.4250733642360875,
+        "peakScaleRate": 2.6645352591003763e-14,
+        "movements": [
+          {
+            "start": 0.55,
+            "end": 1.1166666666666667,
+            "duration": 0.5666666666666667,
+            "distance": 87.96684910836763,
+            "peakSpeed": 418.3032921810718,
+            "startAbruptness": 0.4160896901749882,
+            "endAbruptness": 0.007867369355122137,
+            "speedVariation": 0.8031865924137103,
+            "overshoot": false
+          },
+          {
+            "start": 2.05,
+            "end": 2.6166666666666667,
+            "duration": 0.5666666666666669,
+            "distance": 87.96684910836763,
+            "peakSpeed": 418.3032921810718,
+            "startAbruptness": 0.4160896901749882,
+            "endAbruptness": 0.007867369355122137,
+            "speedVariation": 0.8031865924137095,
+            "overshoot": false
+          }
+        ],
+        "opacityFlips": 0,
+        "maxOpacityFlipsPerSecond": 0,
+        "offscreenRatio": 0,
+        "easingsUsed": [
+          "hold",
+          "easeOutCubic",
+          "easeInOutCubic"
+        ]
+      },
+      {
+        "layerId": "strip-4-digit-6",
+        "visibleFrom": 0,
+        "visibleTo": 3.183333333333333,
+        "totalDistance": 176,
+        "peakSpeed": 418.3032921810718,
+        "peakSpeedRelative": 0.4250733642360875,
+        "peakScaleRate": 0,
+        "movements": [
+          {
+            "start": 0.55,
+            "end": 1.1166666666666667,
+            "duration": 0.5666666666666667,
+            "distance": 87.96684910836757,
+            "peakSpeed": 418.3032921810718,
+            "startAbruptness": 0.4160896901749801,
+            "endAbruptness": 0.007867369355122137,
+            "speedVariation": 0.8031865924137116,
+            "overshoot": false
+          },
+          {
+            "start": 2.05,
+            "end": 2.6166666666666667,
+            "duration": 0.5666666666666669,
+            "distance": 87.96684910836763,
+            "peakSpeed": 418.3032921810718,
+            "startAbruptness": 0.4160896901749882,
+            "endAbruptness": 0.00786736935513029,
+            "speedVariation": 0.8031865924137085,
+            "overshoot": false
+          }
+        ],
+        "opacityFlips": 0,
+        "maxOpacityFlipsPerSecond": 0,
+        "offscreenRatio": 0,
+        "easingsUsed": [
+          "hold",
+          "easeOutCubic",
+          "easeInOutCubic"
+        ]
+      },
+      {
+        "layerId": "strip-4",
+        "visibleFrom": 0,
+        "visibleTo": 3.183333333333333,
+        "totalDistance": 176.0000000000001,
+        "peakSpeed": 418.3032921810718,
+        "peakSpeedRelative": 0.4250733642360875,
+        "peakScaleRate": 1.3322676295501882e-14,
+        "movements": [
+          {
+            "start": 0.55,
+            "end": 1.1166666666666667,
+            "duration": 0.5666666666666667,
+            "distance": 87.96684910836763,
+            "peakSpeed": 418.3032921810718,
+            "startAbruptness": 0.4160896901749882,
+            "endAbruptness": 0.007867369355122137,
+            "speedVariation": 0.8031865924137103,
+            "overshoot": false
+          },
+          {
+            "start": 2.05,
+            "end": 2.6166666666666667,
+            "duration": 0.5666666666666669,
+            "distance": 87.96684910836763,
+            "peakSpeed": 418.3032921810718,
+            "startAbruptness": 0.4160896901749882,
+            "endAbruptness": 0.007867369355122137,
+            "speedVariation": 0.8031865924137095,
+            "overshoot": false
+          }
+        ],
+        "opacityFlips": 0,
+        "maxOpacityFlipsPerSecond": 0,
+        "offscreenRatio": 0,
+        "easingsUsed": [
+          "hold",
+          "easeOutCubic"
+        ]
+      },
+      {
+        "layerId": "column-4",
+        "visibleFrom": 0,
+        "visibleTo": 3.183333333333333,
+        "totalDistance": 176.0000000000001,
+        "peakSpeed": 418.3032921810718,
+        "peakSpeedRelative": 0.4250733642360875,
+        "peakScaleRate": 1.3322676295501882e-14,
+        "movements": [
+          {
+            "start": 0.55,
+            "end": 1.1166666666666667,
+            "duration": 0.5666666666666667,
+            "distance": 87.96684910836763,
+            "peakSpeed": 418.3032921810718,
+            "startAbruptness": 0.4160896901749882,
+            "endAbruptness": 0.007867369355122137,
+            "speedVariation": 0.8031865924137103,
+            "overshoot": false
+          },
+          {
+            "start": 2.05,
+            "end": 2.6166666666666667,
+            "duration": 0.5666666666666669,
+            "distance": 87.96684910836763,
+            "peakSpeed": 418.3032921810718,
+            "startAbruptness": 0.4160896901749882,
+            "endAbruptness": 0.007867369355122137,
+            "speedVariation": 0.8031865924137095,
+            "overshoot": false
+          }
+        ],
+        "opacityFlips": 0,
+        "maxOpacityFlipsPerSecond": 0,
+        "offscreenRatio": 0,
+        "easingsUsed": []
+      },
+      {
+        "layerId": "strip-5-digit-0",
+        "visibleFrom": 0,
+        "visibleTo": 3.183333333333333,
+        "totalDistance": 176,
+        "peakSpeed": 408.8242798353906,
+        "peakSpeedRelative": 0.4154409378537726,
+        "peakScaleRate": 3.996802888650562e-14,
+        "movements": [
+          {
+            "start": 0.5166666666666667,
+            "end": 1.0833333333333333,
+            "duration": 0.5666666666666665,
+            "distance": 87.97991632373112,
+            "peakSpeed": 408.8242798353906,
+            "startAbruptness": 0.8420138850442348,
+            "endAbruptness": 0.006123149491209081,
+            "speedVariation": 0.8148110260043554,
+            "overshoot": false
+          },
+          {
+            "start": 2.0166666666666666,
+            "end": 2.5833333333333335,
+            "duration": 0.5666666666666669,
+            "distance": 87.97991632373112,
+            "peakSpeed": 408.8242798353906,
+            "startAbruptness": 0.8420138850442265,
+            "endAbruptness": 0.006123149491209081,
+            "speedVariation": 0.8148110260043558,
+            "overshoot": false
+          }
+        ],
+        "opacityFlips": 0,
+        "maxOpacityFlipsPerSecond": 0,
+        "offscreenRatio": 0,
+        "easingsUsed": [
+          "hold",
+          "easeOutCubic",
+          "easeInOutCubic"
+        ]
+      },
+      {
+        "layerId": "strip-5-digit-1",
+        "visibleFrom": 0,
+        "visibleTo": 3.183333333333333,
+        "totalDistance": 176,
+        "peakSpeed": 408.8242798353906,
+        "peakSpeedRelative": 0.4154409378537726,
+        "peakScaleRate": 0,
+        "movements": [
+          {
+            "start": 0.5166666666666667,
+            "end": 1.0833333333333333,
+            "duration": 0.5666666666666665,
+            "distance": 87.97991632373112,
+            "peakSpeed": 408.8242798353906,
+            "startAbruptness": 0.8420138850442348,
+            "endAbruptness": 0.006123149491209081,
+            "speedVariation": 0.8148110260043554,
+            "overshoot": false
+          },
+          {
+            "start": 2.0166666666666666,
+            "end": 2.5833333333333335,
+            "duration": 0.5666666666666669,
+            "distance": 87.97991632373112,
+            "peakSpeed": 408.8242798353906,
+            "startAbruptness": 0.8420138850442265,
+            "endAbruptness": 0.006123149491209081,
+            "speedVariation": 0.8148110260043558,
+            "overshoot": false
+          }
+        ],
+        "opacityFlips": 0,
+        "maxOpacityFlipsPerSecond": 0,
+        "offscreenRatio": 0,
+        "easingsUsed": [
+          "hold",
+          "easeOutCubic",
+          "easeInOutCubic"
+        ]
+      },
+      {
+        "layerId": "strip-5",
+        "visibleFrom": 0,
+        "visibleTo": 3.183333333333333,
+        "totalDistance": 176,
+        "peakSpeed": 408.8242798353906,
+        "peakSpeedRelative": 0.4154409378537726,
+        "peakScaleRate": 1.3322676295501882e-14,
+        "movements": [
+          {
+            "start": 0.5166666666666667,
+            "end": 1.0833333333333333,
+            "duration": 0.5666666666666665,
+            "distance": 87.97991632373112,
+            "peakSpeed": 408.8242798353906,
+            "startAbruptness": 0.8420138850442348,
+            "endAbruptness": 0.006123149491209081,
+            "speedVariation": 0.8148110260043554,
+            "overshoot": false
+          },
+          {
+            "start": 2.0166666666666666,
+            "end": 2.5833333333333335,
+            "duration": 0.5666666666666669,
+            "distance": 87.97991632373112,
+            "peakSpeed": 408.8242798353906,
+            "startAbruptness": 0.8420138850442265,
+            "endAbruptness": 0.006123149491209081,
+            "speedVariation": 0.8148110260043558,
+            "overshoot": false
+          }
+        ],
+        "opacityFlips": 0,
+        "maxOpacityFlipsPerSecond": 0,
+        "offscreenRatio": 0,
+        "easingsUsed": [
+          "hold",
+          "easeOutCubic"
+        ]
+      },
+      {
+        "layerId": "column-5",
+        "visibleFrom": 0,
+        "visibleTo": 3.183333333333333,
+        "totalDistance": 176,
+        "peakSpeed": 408.8242798353906,
+        "peakSpeedRelative": 0.4154409378537726,
+        "peakScaleRate": 1.3322676295501882e-14,
+        "movements": [
+          {
+            "start": 0.5166666666666667,
+            "end": 1.0833333333333333,
+            "duration": 0.5666666666666665,
+            "distance": 87.97991632373112,
+            "peakSpeed": 408.8242798353906,
+            "startAbruptness": 0.8420138850442348,
+            "endAbruptness": 0.006123149491209081,
+            "speedVariation": 0.8148110260043554,
+            "overshoot": false
+          },
+          {
+            "start": 2.0166666666666666,
+            "end": 2.5833333333333335,
+            "duration": 0.5666666666666669,
+            "distance": 87.97991632373112,
+            "peakSpeed": 408.8242798353906,
+            "startAbruptness": 0.8420138850442265,
+            "endAbruptness": 0.006123149491209081,
+            "speedVariation": 0.8148110260043558,
+            "overshoot": false
+          }
+        ],
+        "opacityFlips": 0,
+        "maxOpacityFlipsPerSecond": 0,
+        "offscreenRatio": 0,
+        "easingsUsed": []
+      },
+      {
+        "layerId": "label",
+        "visibleFrom": 0,
+        "visibleTo": 3.183333333333333,
+        "totalDistance": 0,
+        "peakSpeed": 0,
+        "peakSpeedRelative": 0,
+        "peakScaleRate": 0,
+        "movements": [],
+        "opacityFlips": 0,
+        "maxOpacityFlipsPerSecond": 0,
+        "offscreenRatio": 0,
+        "easingsUsed": []
+      },
+      {
+        "layerId": "balance-card",
+        "visibleFrom": 0,
+        "visibleTo": 3.183333333333333,
+        "totalDistance": 0,
+        "peakSpeed": 0,
+        "peakSpeedRelative": 0,
+        "peakScaleRate": 0,
+        "movements": [],
+        "opacityFlips": 0,
+        "maxOpacityFlipsPerSecond": 0,
+        "offscreenRatio": 0,
+        "easingsUsed": []
+      },
+      {
+        "layerId": "total-balance",
+        "visibleFrom": 0,
+        "visibleTo": 3.183333333333333,
+        "totalDistance": 0,
+        "peakSpeed": 0,
+        "peakSpeedRelative": 0,
+        "peakScaleRate": 0,
+        "movements": [],
+        "opacityFlips": 0,
+        "maxOpacityFlipsPerSecond": 0,
+        "offscreenRatio": 0,
+        "easingsUsed": []
+      },
+      {
+        "layerId": "char-0",
+        "visibleFrom": 0,
+        "visibleTo": 3.183333333333333,
+        "totalDistance": 0,
+        "peakSpeed": 0,
+        "peakSpeedRelative": 0,
+        "peakScaleRate": 0,
+        "movements": [],
+        "opacityFlips": 0,
+        "maxOpacityFlipsPerSecond": 0,
+        "offscreenRatio": 0,
+        "easingsUsed": [
+          "hold",
+          "easeOutCubic",
+          "easeInOutCubic"
+        ]
+      },
+      {
+        "layerId": "char-1-6",
+        "visibleFrom": 0,
+        "visibleTo": 3.183333333333333,
+        "totalDistance": 0,
+        "peakSpeed": 0,
+        "peakSpeedRelative": 0,
+        "peakScaleRate": 0,
+        "movements": [],
+        "opacityFlips": 0,
+        "maxOpacityFlipsPerSecond": 0,
+        "offscreenRatio": 0,
+        "easingsUsed": [
+          "hold",
+          "easeOutCubic",
+          "easeInOutCubic"
+        ]
+      },
+      {
+        "layerId": "char-3",
+        "visibleFrom": 0,
+        "visibleTo": 3.183333333333333,
+        "totalDistance": 0,
+        "peakSpeed": 0,
+        "peakSpeedRelative": 0,
+        "peakScaleRate": 0,
+        "movements": [],
+        "opacityFlips": 0,
+        "maxOpacityFlipsPerSecond": 0,
+        "offscreenRatio": 0,
+        "easingsUsed": [
+          "hold",
+          "easeOutCubic",
+          "easeInOutCubic"
+        ]
+      },
+      {
+        "layerId": "char-7",
+        "visibleFrom": 0,
+        "visibleTo": 3.183333333333333,
+        "totalDistance": 0,
+        "peakSpeed": 0,
+        "peakSpeedRelative": 0,
+        "peakScaleRate": 0,
+        "movements": [],
+        "opacityFlips": 0,
+        "maxOpacityFlipsPerSecond": 0,
+        "offscreenRatio": 0,
+        "easingsUsed": [
+          "hold",
+          "easeOutCubic",
+          "easeInOutCubic"
+        ]
+      }
+    ],
+    "simultaneousStarts": [
+      {
+        "time": 0.4,
+        "layerIds": [
+          "strip-9-digit-0",
+          "strip-9-digit-1",
+          "strip-9-digit-2",
+          "strip-9",
+          "column-9"
+        ]
+      },
+      {
+        "time": 0.43333333333333335,
+        "layerIds": [
+          "strip-8-digit-5",
+          "strip-8-digit-6",
+          "strip-8-digit-7",
+          "strip-8",
+          "column-8"
+        ]
+      },
+      {
+        "time": 0.4666666666666667,
+        "layerIds": [
+          "strip-6-digit-0",
+          "strip-6-digit-1",
+          "strip-6",
+          "column-6"
+        ]
+      },
+      {
+        "time": 0.5166666666666667,
+        "layerIds": [
+          "strip-5-digit-0",
+          "strip-5-digit-1",
+          "strip-5",
+          "column-5"
+        ]
+      },
+      {
+        "time": 0.55,
+        "layerIds": [
+          "strip-4-digit-5",
+          "strip-4-digit-6",
+          "strip-4",
+          "column-4"
+        ]
+      },
+      {
+        "time": 0.6,
+        "layerIds": [
+          "strip-2-digit-2",
+          "strip-2-digit-3",
+          "strip-2",
+          "column-2"
+        ]
+      }
+    ],
+    "idleSpans": [],
+    "timeToFirstMotion": 0.4
+  },
+  "recommendations": [
+    {
+      "principle": "staggering",
+      "severity": "minor",
+      "layerId": null,
+      "message": "5 layers start moving at 0.40s simultaneously (strip-9-digit-0, strip-9-digit-1, strip-9-digit-2, strip-9, column-9)",
+      "suggestion": "Offset their start times by 40–80 ms in order of importance (staging / visual hierarchy)."
+    },
+    {
+      "principle": "staggering",
+      "severity": "minor",
+      "layerId": null,
+      "message": "5 layers start moving at 0.43s simultaneously (strip-8-digit-5, strip-8-digit-6, strip-8-digit-7, strip-8, column-8)",
+      "suggestion": "Offset their start times by 40–80 ms in order of importance (staging / visual hierarchy)."
+    },
+    {
+      "principle": "staggering",
+      "severity": "minor",
+      "layerId": null,
+      "message": "4 layers start moving at 0.47s simultaneously (strip-6-digit-0, strip-6-digit-1, strip-6, column-6)",
+      "suggestion": "Offset their start times by 40–80 ms in order of importance (staging / visual hierarchy)."
+    },
+    {
+      "principle": "staggering",
+      "severity": "minor",
+      "layerId": null,
+      "message": "4 layers start moving at 0.52s simultaneously (strip-5-digit-0, strip-5-digit-1, strip-5, column-5)",
+      "suggestion": "Offset their start times by 40–80 ms in order of importance (staging / visual hierarchy)."
+    },
+    {
+      "principle": "staggering",
+      "severity": "minor",
+      "layerId": null,
+      "message": "4 layers start moving at 0.55s simultaneously (strip-4-digit-5, strip-4-digit-6, strip-4, column-4)",
+      "suggestion": "Offset their start times by 40–80 ms in order of importance (staging / visual hierarchy)."
+    },
+    {
+      "principle": "staggering",
+      "severity": "minor",
+      "layerId": null,
+      "message": "4 layers start moving at 0.60s simultaneously (strip-2-digit-2, strip-2-digit-3, strip-2, column-2)",
+      "suggestion": "Offset their start times by 40–80 ms in order of importance (staging / visual hierarchy)."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "strip-9-digit-1",
+      "message": "The 176px move ending at 0.97s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "strip-9-digit-1",
+      "message": "Fast movement (0.87 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "strip-9-digit-1",
+      "message": "The 176px move ending at 2.47s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "strip-9-digit-1",
+      "message": "Fast movement (0.87 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "strip-9-digit-2",
+      "message": "The 176px move ending at 0.97s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "strip-9-digit-2",
+      "message": "Fast movement (0.87 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "strip-9-digit-2",
+      "message": "The 176px move ending at 2.47s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "strip-9-digit-2",
+      "message": "Fast movement (0.87 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "strip-9",
+      "message": "The 176px move ending at 0.97s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing.",
+      "toolCall": {
+        "tool": "set_easing",
+        "arguments": {
+          "compositionId": "main",
+          "layerId": "strip-9",
+          "property": "transform.position",
+          "time": 0,
+          "easing": {
+            "type": "spring",
+            "stiffness": 180,
+            "damping": 14,
+            "mass": 1,
+            "velocity": 0
+          }
+        }
+      }
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "strip-9",
+      "message": "Fast movement (0.87 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "strip-9",
+      "message": "The 176px move ending at 2.47s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing.",
+      "toolCall": {
+        "tool": "set_easing",
+        "arguments": {
+          "compositionId": "main",
+          "layerId": "strip-9",
+          "property": "transform.position",
+          "time": 1,
+          "easing": {
+            "type": "spring",
+            "stiffness": 180,
+            "damping": 14,
+            "mass": 1,
+            "velocity": 0
+          }
+        }
+      }
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "strip-9",
+      "message": "Fast movement (0.87 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "column-9",
+      "message": "The 176px move ending at 0.97s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "column-9",
+      "message": "Fast movement (0.87 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "column-9",
+      "message": "The 176px move ending at 2.47s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "column-9",
+      "message": "Fast movement (0.87 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "strip-9-digit-0",
+      "message": "The 176px move ending at 0.97s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "strip-9-digit-0",
+      "message": "Fast movement (0.87 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "strip-9-digit-0",
+      "message": "The 176px move ending at 2.47s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "strip-9-digit-0",
+      "message": "Fast movement (0.87 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "strip-8-digit-5",
+      "message": "The 176px move ending at 1.02s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "strip-8-digit-5",
+      "message": "Fast movement (0.84 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "strip-8-digit-5",
+      "message": "The 176px move ending at 2.52s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "strip-8-digit-5",
+      "message": "Fast movement (0.84 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "strip-8-digit-6",
+      "message": "The 176px move ending at 1.02s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "strip-8-digit-6",
+      "message": "Fast movement (0.84 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "strip-8-digit-6",
+      "message": "The 176px move ending at 2.52s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "strip-8-digit-6",
+      "message": "Fast movement (0.84 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "strip-8-digit-7",
+      "message": "The 176px move ending at 1.02s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "strip-8-digit-7",
+      "message": "Fast movement (0.84 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "strip-8-digit-7",
+      "message": "The 176px move ending at 2.52s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "strip-8-digit-7",
+      "message": "Fast movement (0.84 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "strip-8",
+      "message": "The 176px move ending at 1.02s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing.",
+      "toolCall": {
+        "tool": "set_easing",
+        "arguments": {
+          "compositionId": "main",
+          "layerId": "strip-8",
+          "property": "transform.position",
+          "time": 0,
+          "easing": {
+            "type": "spring",
+            "stiffness": 180,
+            "damping": 14,
+            "mass": 1,
+            "velocity": 0
+          }
+        }
+      }
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "strip-8",
+      "message": "Fast movement (0.84 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "strip-8",
+      "message": "The 176px move ending at 2.52s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing.",
+      "toolCall": {
+        "tool": "set_easing",
+        "arguments": {
+          "compositionId": "main",
+          "layerId": "strip-8",
+          "property": "transform.position",
+          "time": 1.04,
+          "easing": {
+            "type": "spring",
+            "stiffness": 180,
+            "damping": 14,
+            "mass": 1,
+            "velocity": 0
+          }
+        }
+      }
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "strip-8",
+      "message": "Fast movement (0.84 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "column-8",
+      "message": "The 176px move ending at 1.02s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "column-8",
+      "message": "Fast movement (0.84 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "column-8",
+      "message": "The 176px move ending at 2.52s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "column-8",
+      "message": "Fast movement (0.84 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    }
+  ],
+  "contactSheet": "qa-main-r60.png",
+  "renderVerification": {
+    "ok": true,
+    "problems": [],
+    "probe": {
+      "file": "renders/balance-ticker.mp4",
+      "container": "mov,mp4,m4a,3gp,3g2,mj2",
+      "codec": "h264",
+      "width": 390,
+      "height": 300,
+      "fps": 60,
+      "frames": 192,
+      "duration": 3.2,
+      "pixelFormat": "yuv420p",
+      "hasAlpha": false,
+      "audioCodec": null,
+      "sizeBytes": 62470
+    },
+    "decodedFrames": 192,
+    "expected": {
+      "width": 390,
+      "height": 300,
+      "fps": 60,
+      "frames": 192
+    }
+  },
+  "generatedAt": "2026-12-10T19:57:58.825Z",
+  "score": 68,
+  "summary": {
+    "errors": 0,
+    "warnings": 0,
+    "recommendations": 46
+  }
+}

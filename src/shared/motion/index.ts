@@ -8,3 +8,4 @@ export {
 } from './motion-tokens';
 export { PressableScale, type PressableScaleProps, type PressHaptic } from './pressable-scale';
 export { Reveal, type RevealProps } from './reveal';
+export { RollingNumber, type RollingNumberProps } from './rolling-number';
