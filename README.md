@@ -19,7 +19,9 @@ All of it runs in an Expo app built on Clean Architecture with a mock-first API.
 &nbsp;&nbsp;
 <img src="assets/demo/cards-3d-demo.gif" width="250" alt="The 3D card flips to its back, reveals the security code, flips back to the full card number, hides it again and turns as it is dragged" />
 &nbsp;&nbsp;
-<img src="assets/demo/home-screen-demo.gif" width="250" alt="Home screen with the balance card, notification badge and recent transactions" />
+<img src="assets/demo/tab-bar-demo.gif" width="250" alt="Switching between Accounts, Cards, Settings and Home: the selected circle sinks into the bar and rises under the new tab, where its icon is drawn in with a brush" />
+
+[**See all demos ↓**](#demos)
 
 </div>
 
@@ -27,6 +29,7 @@ All of it runs in an Expo app built on Clean Architecture with a mock-first API.
 
 ## Table of contents
 
+- [Demos](#demos)
 - [Highlights](#highlights)
 - [Tech stack](#tech-stack)
 - [Get started](#get-started)
@@ -37,6 +40,42 @@ All of it runs in an Expo app built on Clean Architecture with a mock-first API.
 - [Documentation](#documentation)
 - [Credits](#credits)
 - [Learn more](#learn-more)
+
+---
+
+## Demos
+
+Recorded at normal speed on the iPhone 17 Pro simulator, from the app as it is in this repo.
+
+<table>
+  <tr>
+    <th>Launch</th>
+    <th>First look at Home</th>
+    <th>Tab bar</th>
+  </tr>
+  <tr>
+    <td align="center"><img src="assets/demo/launch-intro-demo.gif" width="240" alt="Cold-start intro: a tile ripples in, the bank icon is drawn base, columns and roof, then the SecureBank wordmark and tagline rise in" /></td>
+    <td align="center"><img src="assets/demo/home-hand-pull-demo.gif" width="240" alt="A hand reaches out from under the Dynamic Island, grips the dashboard so it folds around the fingers, pulls it up into place and lets go" /></td>
+    <td align="center"><img src="assets/demo/tab-bar-demo.gif" width="240" alt="Switching between Accounts, Cards, Settings and Home with the sink-and-rise tab bar" /></td>
+  </tr>
+  <tr>
+    <td>The SecureBank mark draws itself in (tile, base, columns, roof), then the wordmark rises in and hands over to the first screen. Tap to skip; with Reduce Motion it only fades.</td>
+    <td>A hand made in Blender comes out from under the Dynamic Island and pulls the dashboard into place, with soft folds and a contact shadow. It plays once per session.</td>
+    <td>The selected circle sinks into the bar, which closes over it, and rises under the new tab. Then the icon is drawn in with a tapered brush stroke.</td>
+  </tr>
+</table>
+
+<div align="center">
+  <img src="assets/demo/tab-bar-closeup-demo.gif" width="600" alt="Close-up of the tab bar: the circle sinks, the bar closes behind it, the circle rises under the next tab and its icon is brushed in" />
+  <br />
+  <sub>The tab bar up close: sink, rise, brush.</sub>
+</div>
+
+<div align="center">
+  <img src="assets/demo/cards-3d-demo.gif" width="240" alt="The 3D card flips to its back, reveals the security code, flips back to the full card number, hides it again and turns as it is dragged" />
+  <br />
+  <sub>The 3D card: tap to flip, drag to turn, tap the eye to reveal the number.</sub>
+</div>
 
 ---
 
