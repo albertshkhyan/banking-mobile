@@ -34,12 +34,12 @@ on Clean Architecture, with a mock API so it runs with no backend.
   </tr>
   <tr>
     <td align="center"><img src="assets/demo/launch-intro-demo.gif" width="240" alt="Cold-start intro: a tile ripples in, the bank icon is drawn base, columns and roof, then the SecureBank wordmark and tagline rise in" /></td>
-    <td align="center"><img src="assets/demo/home-hand-pull-demo.gif" width="240" alt="A hand reaches out from under the Dynamic Island, grips the dashboard so it folds around the fingers, pulls it up into place and lets go" /></td>
+    <td align="center"><img src="assets/demo/home-hand-pull-demo.gif" width="240" alt="A hand reaches out from the top of the screen, grips the dashboard so it folds around the fingers, pulls it up into place and lets go" /></td>
     <td align="center"><img src="assets/demo/tab-bar-demo.gif" width="240" alt="Switching between Accounts, Cards, Settings and Home with the sink-and-rise tab bar" /></td>
   </tr>
   <tr>
     <td>The SecureBank mark draws itself in (tile, base, columns, roof), then the wordmark rises and hands over to the first screen.</td>
-    <td>A hand reaches out from under the Dynamic Island, grips the dashboard like fabric and pulls it into place, with soft folds and a contact shadow.</td>
+    <td>A hand reaches out from the top of the screen (from under the Dynamic Island on iPhone), grips the dashboard like fabric and pulls it into place, with soft folds and a contact shadow.</td>
     <td>The selected circle sinks into the bar, rises under the new tab, and its icon is drawn in with a tapered brush stroke.</td>
   </tr>
 </table>
@@ -65,7 +65,7 @@ on Clean Architecture, with a mock API so it runs with no backend.
     <th width="67%">What you are seeing</th>
   </tr>
   <tr>
-    <td align="center"><img src="assets/demo/all-cards-wheel-demo.gif" width="240" alt="Eight 3D cards on a vertical wheel: a slow drag turns it one card, a fling spins it two and snaps, and a tap on the card above brings it to the front, with the label naming the card in front each time" /></td>
+    <td align="center"><img src="assets/demo/all-cards-wheel-demo.gif" width="240" alt="Eight 3D cards on a vertical wheel: a slow drag turns it one card, a fling spins it three and snaps, and a tap on the card above brings it to the front, with the label naming the card in front each time" /></td>
     <td valign="top">
       Every card as a 3D model on one wheel. Drag and it follows your finger; fling and it spins
       with momentum and snaps to a card, with a haptic tick at each one. The label names the card
@@ -76,7 +76,7 @@ on Clean Architecture, with a mock API so it runs with no backend.
   </tr>
 </table>
 
-<sub>All demos are recorded at normal speed on the iPhone 17 Pro simulator, from the app as it is in this repo.</sub>
+<sub>All demos are recorded at normal speed on an Android emulator with host GPU (Pixel-class, API 36), from the app as it is in this repo. The cards are lit and reflect the studio environment, as they are on any phone with a GPU.</sub>
 
 ---
 
