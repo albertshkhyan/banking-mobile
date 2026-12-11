@@ -1,57 +1,36 @@
 <div align="center">
 
+<img src="assets/demo/banner.png" width="100%" alt="Banking Mobile: a React Native banking app with a real 3D card and a dashboard pulled into place by hand. Three iPhone screens: Home, Home with a hand gripping the dashboard, and the Cards screen with the 3D card" />
+
 # Banking Mobile
 
-**A React Native banking app with a payment card you can pick up and turn over, and a dashboard
-pulled into place by hand.**
+**Pick up your card. Watch your dashboard get pulled into place.**
 
-Flip it, spin it, reveal the number: a real 3D card rendered with three.js. Open the app and a
-hand reaches out from under the Dynamic Island, grips the dashboard like fabric and pulls it up.
-All of it runs in an Expo app built on Clean Architecture with a mock-first API.
+A React Native banking app where the payment card is a real 3D object you can flip and turn, and
+the dashboard arrives with a hand that reaches out from under the Dynamic Island. Built with Expo
+on Clean Architecture, with a mock API so it runs with no backend.
 
 ![Expo SDK 54](https://img.shields.io/badge/Expo-SDK%2054-000020?logo=expo&logoColor=white)
 ![React Native 0.81](https://img.shields.io/badge/React%20Native-0.81-61DAFB?logo=react&logoColor=black)
 ![TypeScript 5.9](https://img.shields.io/badge/TypeScript-5.9-3178C6?logo=typescript&logoColor=white)
 ![three.js](https://img.shields.io/badge/three.js-r187-000000?logo=threedotjs&logoColor=white)
+![Reanimated 4](https://img.shields.io/badge/Reanimated-4-6E56CF)
+![Blender](https://img.shields.io/badge/motion-Blender%205-E87D0D?logo=blender&logoColor=white)
 ![Platforms](https://img.shields.io/badge/platforms-iOS%20%C2%B7%20Android%20%C2%B7%20Web-555555)
 
-<img src="assets/demo/home-hand-pull-demo.gif" width="250" alt="After the SecureBank intro, a hand reaches down from under the Dynamic Island, grips the dashboard so its surface folds around the fingers, pulls the balance card and transactions up into place and lets go" />
-&nbsp;&nbsp;
-<img src="assets/demo/cards-3d-demo.gif" width="250" alt="The 3D card flips to its back, reveals the security code, flips back to the full card number, hides it again and turns as it is dragged" />
-&nbsp;&nbsp;
-<img src="assets/demo/tab-bar-demo.gif" width="250" alt="Switching between Accounts, Cards, Settings and Home: the selected circle sinks into the bar and rises under the new tab, where its icon is drawn in with a brush" />
-
-[**See all demos ↓**](#demos)
+**[Demos](#demos)** &nbsp;·&nbsp; **[Why it stands out](#why-it-stands-out)** &nbsp;·&nbsp; **[Try it in a minute](#try-it-in-a-minute)** &nbsp;·&nbsp; **[Features](#highlights)** &nbsp;·&nbsp; **[Docs](#documentation)**
 
 </div>
 
 ---
 
-## Table of contents
-
-- [Demos](#demos)
-- [Highlights](#highlights)
-- [Tech stack](#tech-stack)
-- [Get started](#get-started)
-- [Scripts](#scripts)
-- [Environment](#environment)
-- [Project structure](#project-structure)
-- [Auth flow](#auth-flow)
-- [Documentation](#documentation)
-- [Credits](#credits)
-- [Learn more](#learn-more)
-
----
-
 ## Demos
-
-Recorded at normal speed on the iPhone 17 Pro simulator, from the app as it is in this repo.
 
 <table>
   <tr>
-    <th>Launch</th>
-    <th>First look at Home</th>
-    <th>Tab bar</th>
+    <th width="33%">✨ Launch</th>
+    <th width="33%">✋ First look at Home</th>
+    <th width="33%">🧭 Tab bar</th>
   </tr>
   <tr>
     <td align="center"><img src="assets/demo/launch-intro-demo.gif" width="240" alt="Cold-start intro: a tile ripples in, the bank icon is drawn base, columns and roof, then the SecureBank wordmark and tagline rise in" /></td>
@@ -59,23 +38,79 @@ Recorded at normal speed on the iPhone 17 Pro simulator, from the app as it is i
     <td align="center"><img src="assets/demo/tab-bar-demo.gif" width="240" alt="Switching between Accounts, Cards, Settings and Home with the sink-and-rise tab bar" /></td>
   </tr>
   <tr>
-    <td>The SecureBank mark draws itself in (tile, base, columns, roof), then the wordmark rises in and hands over to the first screen. Tap to skip; with Reduce Motion it only fades.</td>
-    <td>A hand made in Blender comes out from under the Dynamic Island and pulls the dashboard into place, with soft folds and a contact shadow. It plays once per session.</td>
-    <td>The selected circle sinks into the bar, which closes over it, and rises under the new tab. Then the icon is drawn in with a tapered brush stroke.</td>
+    <td>The SecureBank mark draws itself in (tile, base, columns, roof), then the wordmark rises and hands over to the first screen.</td>
+    <td>A hand reaches out from under the Dynamic Island, grips the dashboard like fabric and pulls it into place, with soft folds and a contact shadow.</td>
+    <td>The selected circle sinks into the bar, rises under the new tab, and its icon is drawn in with a tapered brush stroke.</td>
   </tr>
 </table>
 
-<div align="center">
-  <img src="assets/demo/tab-bar-closeup-demo.gif" width="600" alt="Close-up of the tab bar: the circle sinks, the bar closes behind it, the circle rises under the next tab and its icon is brushed in" />
-  <br />
-  <sub>The tab bar up close: sink, rise, brush.</sub>
-</div>
+<table>
+  <tr>
+    <th width="33%">💳 3D card</th>
+    <th width="67%">🔍 The tab bar up close</th>
+  </tr>
+  <tr>
+    <td align="center"><img src="assets/demo/cards-3d-demo.gif" width="240" alt="The 3D card flips to its back, reveals the security code, flips back to the full card number, hides it again and turns as it is dragged" /></td>
+    <td align="center"><img src="assets/demo/tab-bar-closeup-demo.gif" width="520" alt="Close-up of the tab bar: the circle sinks, the bar closes behind it, the circle rises under the next tab and its icon is brushed in" /></td>
+  </tr>
+  <tr>
+    <td>Tap to flip, drag to turn, tap the eye to reveal the number.</td>
+    <td>Sink, rise, brush: every tab switch, at normal speed.</td>
+  </tr>
+</table>
 
-<div align="center">
-  <img src="assets/demo/cards-3d-demo.gif" width="240" alt="The 3D card flips to its back, reveals the security code, flips back to the full card number, hides it again and turns as it is dragged" />
-  <br />
-  <sub>The 3D card: tap to flip, drag to turn, tap the eye to reveal the number.</sub>
-</div>
+<sub>All demos are recorded at normal speed on the iPhone 17 Pro simulator, from the app as it is in this repo.</sub>
+
+---
+
+## Why it stands out
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>💳 A card you can hold</h3>
+      A real 3D model rendered with three.js, reflecting a studio baked in Blender. Flip it, fling
+      it, tilt your phone and watch the light slide across the chip.
+    </td>
+    <td width="50%" valign="top">
+      <h3>✋ Motion with weight</h3>
+      A rigged hand and a cloth simulation, rendered in Blender and played over the real UI on one
+      Reanimated clock. The dashboard moves exactly when the hand pulls.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>🔐 Private by default</h3>
+      Balances and card numbers stay masked until you tap the eye. Biometric sign-in, tokens in
+      secure storage, VoiceOver labels and Reduce Motion respected throughout.
+    </td>
+    <td width="50%" valign="top">
+      <h3>🧱 Built to grow</h3>
+      Clean Architecture (domain → data → presentation), dependency injection, typed routes,
+      TanStack Query, and a mock API that starts with the app.
+    </td>
+  </tr>
+</table>
+
+---
+
+## Try it in a minute
+
+```bash
+npm install
+npm run dev        # mock API + Expo; press i (iOS), a (Android) or w (web)
+```
+
+On the login screen, tap **Use demo account**. Home greets you with the hand-pull entrance, and
+the **Cards** tab has the 3D card. More options are under [Get started](#get-started).
+
+---
+
+## Contents
+
+- [Demos](#demos) · [Why it stands out](#why-it-stands-out) · [Try it in a minute](#try-it-in-a-minute)
+- [Highlights](#highlights) · [Tech stack](#tech-stack) · [Get started](#get-started) · [Scripts](#scripts) · [Environment](#environment)
+- [Project structure](#project-structure) · [Auth flow](#auth-flow) · [Documentation](#documentation) · [Credits](#credits) · [Learn more](#learn-more)
 
 ---
 
