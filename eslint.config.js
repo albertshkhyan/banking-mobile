@@ -9,7 +9,10 @@ module.exports = defineConfig([
   },
   {
     // React Three Fiber JSX elements (<mesh>, <group>, …) take three.js props the DOM rule doesn't know.
-    files: ['src/presentation/components/cards/card-3d/**/*.tsx'],
+    files: [
+      'src/presentation/components/cards/card-3d/**/*.tsx',
+      'src/presentation/components/cards/card-stack-3d/**/*.tsx',
+    ],
     rules: { 'react/no-unknown-property': 'off' },
   },
 ]);

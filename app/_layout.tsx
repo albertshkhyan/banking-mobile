@@ -36,6 +36,7 @@ export default function RootLayout() {
                 <Stack.Screen name="login" />
                 <Stack.Screen name="create-account" />
                 <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+                <Stack.Screen name="all-cards" />
               </Stack>
             </EntranceGate>
             <StatusBar style="auto" />

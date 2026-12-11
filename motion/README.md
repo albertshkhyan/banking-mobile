@@ -570,6 +570,52 @@ arcs, anticipation) are character-animation principles that don't apply to a pla
 contrast findings measure text that is invisible until the hand-off. QA on devices:
 [`qa/skeleton.md`](qa/skeleton.md).
 
+## All cards stack (shipped)
+
+"All cards" on the Cards tab opens every card as a 3D model, fanned out in one canvas like a hand
+of cards: the active card in front at full size, the others behind it above and below, each a
+little smaller. Tapping a card brings it to the front and returns to the Cards tab with it active.
+
+**One canvas.** `DebitCreditCard3D` owns a GL context per card, and Android allows only a handful.
+[`card-stack-3d/`](../src/presentation/components/cards/card-stack-3d/) draws all eight
+`CardModel`s in a single `Canvas` with an orthographic camera whose frustum is the view's size, so
+one scene unit is one dp and the hit targets are plain rectangles (`card-stack-layout.ts`): each
+card's is clipped to the strip of it that shows, so the targets never overlap. The model, textures
+and studio map are loaded once and shared.
+
+**Layout** (`card-stack-layout.ts`, in dp):
+
+| Constant | Value | Meaning |
+| --- | --- | --- |
+| `SIDE_PADDING` | 24 | the featured card spans the screen minus this each side |
+| `SCALE_PER_STEP` / `SCALE_MIN` | 0.025 / 0.84 | each card behind is this much smaller |
+| `Z_STEP` | 8 | depth between neighbours (the card is about 3 dp thick) |
+| `STEP_MIN_RATIO` / `STEP_MAX_RATIO` | 0.22 / 0.5 | the visible strip of each card, as a share of its height |
+
+The step is whatever fits the canvas height (about 68 dp on an iPhone 15, 52 dp on an SE); if
+even the minimum strip does not fit, the cards shrink. The stack is centred on the canvas.
+
+**Motion** (`card-stack-motion.ts`): each card has springs for height, depth and size.
+
+| Moment | Spec |
+| --- | --- |
+| Entrance | every card starts at the featured slot, hidden behind the front card, and deals out to its own slot once its turn comes: 60 ms per place from the featured card outwards (`MOTION.reveal.staggerMs`), `TURN_SPRING` (0.6 s, damping ratio 0.8). Cards mount in the same order, so the text geometry is built 60 ms apart. |
+| Tap | a selection haptic; the tapped card springs to the front with `SELECT_SPRING` (0.42 s, damping ratio 0.85) while the others re-fan with `TURN_SPRING`; the screen navigates once it has landed (about 400 ms, 600 ms at most). |
+| Reduce Motion | the stack mounts at rest, each card asking for one frame as its model appears; a tap snaps and navigates at once. |
+| Frames | on demand: the canvas renders only while a spring moves, one frame at a time on a software renderer, with trailing frames on iOS (`scene-support.tsx`, shared with the single card). |
+
+**Finishes.** The model's base colour is the classic blue card. Every other finish draws the body
+as a plain material in its colour (`card-finishes.ts`: colour, metalness, roughness, ink) and lays
+the chip, strip and panels over it from `assets/models/card/card-overlay.png`, with the labels
+from `card-overlay-labels.png` tinted per finish. Both are keyed out of the base colour by
+[`scripts/card-overlay.py`](scripts/card-overlay.py): the background is a noise-free vertical
+gradient, so each row's background is its median over plain columns, a pixel's alpha follows its
+distance from that, and its colour is un-blended so light finishes get no blue fringe. Without
+the studio environment, metalness is scaled by 0.4, as for the chip. The data comes from
+`GET /cards` (eight cards, one per finish) through a `Card` entity, repository and `useCardsQuery`.
+
+QA: [qa/all-cards.md](qa/all-cards.md).
+
 ## Conventions
 
 - Commit `project.mgm.json`, `exports/`, `reports/` and the small renders. `.mgm/` (revision

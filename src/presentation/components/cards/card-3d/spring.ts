@@ -12,6 +12,13 @@ export interface SpringConfig {
   dampingRatio: number;
 }
 
+/**
+ * Flips, releases and the card's entrance. Slightly underdamped: the card speeds up, carries the
+ * momentum of a fling and lands with a barely visible overshoot (~1.5%) instead of crawling to a
+ * stop.
+ */
+export const TURN_SPRING: SpringConfig = { response: 0.6, dampingRatio: 0.8 };
+
 /** Fixed integration step, so the spring moves the same at any frame rate. */
 const STEP = 1 / 240;
 

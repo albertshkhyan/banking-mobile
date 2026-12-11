@@ -21,9 +21,11 @@ import * as Haptics from 'expo-haptics';
 import { LinearGradient } from 'expo-linear-gradient';
 import type { WebGLRenderer } from 'three';
 
+import type { CardFinish } from '../../../../domain/entities/card';
 import { ThemedText } from '../../../../shared/ui';
 import { Spacing } from '../../../../shared/config/theme';
 import { useThemeColor } from '../../../../shared/hooks';
+import { CARD_FINISH_STYLES } from '../card-finishes';
 import { DebitCreditFlipCard, type DebitCreditCardData } from '../debit-credit-flip-card';
 import { displayCardNumber, formatCardExpiry } from '../card-display-format';
 import { CARD_ASPECT, type CardFace } from './card-layout';
@@ -38,7 +40,6 @@ import { createCardRenderer, isSoftwareRendered } from './software-rendering';
 const STAGE_HEIGHT_RATIO = 1.2;
 /** Card frame inset (top and bottom) as a share of the stage height. */
 const CARD_FRAME_INSET = `${((1 - 1 / STAGE_HEIGHT_RATIO) / 2) * 100}%` as const;
-const PLACEHOLDER_GRADIENT = ['#1E3F85', '#2E7A8B'] as const;
 const PLACEHOLDER_RADIUS = 12;
 
 const EYE_ICON_SIZE = 24;
@@ -50,6 +51,8 @@ const CARD_RENDERER = Platform.OS === 'ios' ? createCardRenderer : undefined;
 
 export interface DebitCreditCard3DProps {
   data: DebitCreditCardData;
+  /** The card's look (see ../card-finishes.ts); the textured blue card by default. */
+  finish?: CardFinish;
   /**
    * Horizontal space (px) the 3D stage may extend past its container on each side, e.g. the
    * screen's padding, so the card has room to turn. At rest the card spans the container width.
@@ -59,16 +62,20 @@ export interface DebitCreditCard3DProps {
 
 /** Interactive 3D card (the Meshy model): tap to flip, drag to turn, eye button to reveal details. */
 export function DebitCreditCard3D(props: DebitCreditCard3DProps) {
+  const style = CARD_FINISH_STYLES[props.finish ?? 'classic'];
   return (
-    <Card3DErrorBoundary fallback={<DebitCreditFlipCard data={props.data} />}>
+    <Card3DErrorBoundary
+      fallback={<DebitCreditFlipCard data={props.data} gradient={style.gradient} ink={style.ink.printed} />}
+    >
       <Card3D {...props} />
     </Card3DErrorBoundary>
   );
 }
 
-function Card3D({ data, bleed = 0 }: DebitCreditCard3DProps) {
+function Card3D({ data, finish = 'classic', bleed = 0 }: DebitCreditCard3DProps) {
   const reduceMotion = useReducedMotion();
   const background = useThemeColor({}, 'background');
+  const placeholderGradient = CARD_FINISH_STYLES[finish].gradient;
   const [motion] = useState(() => new CardMotion());
   const [face, setFace] = useState<CardFace>('front');
   const [detailsVisible, setDetailsVisible] = useState(false);
@@ -167,6 +174,7 @@ function Card3D({ data, bleed = 0 }: DebitCreditCard3DProps) {
                     cardWidthPx={cardWidth}
                     background={background}
                     data={data}
+                    finish={finish}
                     detailsVisible={detailsVisible}
                     onReady={handleReady}
                   />
@@ -184,7 +192,7 @@ function Card3D({ data, bleed = 0 }: DebitCreditCard3DProps) {
         <View style={styles.cardFrame} pointerEvents="box-none">
           {!ready && (
             <Animated.View style={styles.placeholder} exiting={FadeOut.duration(200)} pointerEvents="none">
-              <LinearGradient colors={[...PLACEHOLDER_GRADIENT]} style={StyleSheet.absoluteFill} />
+              <LinearGradient colors={[...placeholderGradient]} style={StyleSheet.absoluteFill} />
             </Animated.View>
           )}
           <Animated.View style={[styles.eyeButtonWrap, eyeStyle]} pointerEvents={moving ? 'none' : 'box-none'}>
@@ -217,7 +225,7 @@ interface BoundaryProps {
 }
 
 /** If WebGL or the model can't load, show the 2D card instead of an empty space. */
-class Card3DErrorBoundary extends Component<BoundaryProps, { failed: boolean }> {
+export class Card3DErrorBoundary extends Component<BoundaryProps, { failed: boolean }> {
   state = { failed: false };
 
   static getDerivedStateFromError() {

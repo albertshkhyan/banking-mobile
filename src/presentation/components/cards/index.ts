@@ -6,7 +6,10 @@ export {
   type CardTransactionItem,
 } from './card-transactions';
 export { CardStatusCard, type CardStatusCardProps } from './card-status-card';
-export { CardsScreenHeader } from './cards-screen-header';
+export { CardsScreenHeader, type CardsScreenHeaderProps } from './cards-screen-header';
+export { CardPlaceholder } from './card-placeholder';
+export { CARD_FINISH_STYLES, type CardFinishStyle } from './card-finishes';
+export { CardStack3D, type CardStack3DProps } from './card-stack-3d';
 export { CopyNumberCard, type CopyNumberCardProps } from './copy-number-card';
 export { DebitCreditCard3D, type DebitCreditCard3DProps } from './card-3d';
 export {

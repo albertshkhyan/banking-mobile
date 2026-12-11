@@ -1,0 +1,62 @@
+# All cards: from the Cards tab, open the stack of every card, pick the gold one and land back on
+# the Cards tab with it active. Needs the mock API (npm run dev) and the app already open in Expo
+# Go, on the welcome screen or signed in (motion/qa/run-tab-bar-qa.sh shows how to open it with
+# simctl / adb). Signs in with the demo account (src/mocks/users.json) when the welcome screen
+# shows. Run:
+#   maestro test -e APP_ID=host.exp.Exponent motion/qa/maestro/all-cards.yaml
+# APP_ID: host.exp.Exponent (iOS Expo Go) or host.exp.exponent (Android Expo Go).
+appId: ${APP_ID}
+env:
+  QA_EMAIL: demo@securebank.test
+  QA_PASSWORD: Demo1234!
+---
+- extendedWaitUntil:
+    visible: "Create Account|Recent Transactions|Card Transactions"
+    timeout: 60000
+- runFlow:
+    when:
+      visible: "Create Account"
+    commands:
+      - tapOn: "Login"
+      - extendedWaitUntil:
+          visible: "your.email@example.com"
+          timeout: 10000
+      - tapOn: "your.email@example.com"
+      - inputText: ${QA_EMAIL}
+      - tapOn: "Enter your password"
+      - inputText: ${QA_PASSWORD}
+      - hideKeyboard
+      # Hiding the keyboard can submit the form on iOS; tap Login only if it is still there.
+      - tapOn:
+          text: "Login"
+          optional: true
+      - extendedWaitUntil:
+          visible: "Recent Transactions"
+          timeout: 20000
+      # Decline the iOS "Save Password?" sheet for the throwaway QA login.
+      - tapOn:
+          text: "Not Now"
+          optional: true
+- tapOn:
+    id: tab-cards
+- extendedWaitUntil:
+    visible: "All cards"
+    timeout: 10000
+- tapOn: "All cards"
+- extendedWaitUntil:
+    visible: "Gold card.*"
+    timeout: 15000
+# The deal takes a few seconds on the iOS Simulator's software renderer.
+- waitForAnimationToEnd:
+    timeout: 10000
+- takeScreenshot: all-cards-stack
+- tapOn:
+    id: card-stack-c4
+- extendedWaitUntil:
+    visible: "Card Transactions"
+    timeout: 10000
+- waitForAnimationToEnd:
+    timeout: 5000
+- takeScreenshot: all-cards-selected
+# The 3D card's accessibility label names the active card.
+- assertVisible: "Card ending in 8431.*"

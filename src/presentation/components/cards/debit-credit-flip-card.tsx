@@ -49,9 +49,13 @@ const DEFAULT_DETAILS_VISIBLE = false;
 
 export interface DebitCreditFlipCardProps {
   data: DebitCreditCardData;
+  /** Top → bottom colours of the front; the classic blue by default. */
+  gradient?: readonly [string, string];
+  /** Colour of the number, holder and expiry; white by default. */
+  ink?: string;
 }
 
-export function DebitCreditFlipCard({ data }: DebitCreditFlipCardProps) {
+export function DebitCreditFlipCard({ data, gradient = CARD_GRADIENT, ink = '#FFF' }: DebitCreditFlipCardProps) {
   const flipped = useSharedValue(0);
   const [detailsVisible, setDetailsVisible] = useState(DEFAULT_DETAILS_VISIBLE);
   const [isBackVisible, setIsBackVisible] = useState(false);
@@ -101,7 +105,7 @@ export function DebitCreditFlipCard({ data }: DebitCreditFlipCardProps) {
           <View style={[styles.perspectiveWrap, { transform: [{ perspective: PERSPECTIVE }] }]}>
           <Animated.View style={[styles.face, styles.frontFace, frontAnimatedStyle]}>
             <LinearGradient
-              colors={[...CARD_GRADIENT]}
+              colors={[...gradient]}
               start={{ x: 0.5, y: 0 }}
               end={{ x: 0.5, y: 1 }}
               style={styles.gradient}
@@ -124,7 +128,7 @@ export function DebitCreditFlipCard({ data }: DebitCreditFlipCardProps) {
                 </View>
                 <View style={styles.eyePlaceholder} />
               </View>
-            <ThemedText style={styles.cardNumber} lightColor="#FFF" darkColor="#FFF">
+            <ThemedText style={styles.cardNumber} lightColor={ink} darkColor={ink}>
               {displayNumber}
             </ThemedText>
             <View style={styles.bottomRow}>
@@ -132,7 +136,7 @@ export function DebitCreditFlipCard({ data }: DebitCreditFlipCardProps) {
                 <ThemedText style={styles.label} lightColor={LABEL_MUTED} darkColor={LABEL_MUTED}>
                   CARD HOLDER
                 </ThemedText>
-                <ThemedText style={styles.holder} lightColor="#FFF" darkColor="#FFF" numberOfLines={1}>
+                <ThemedText style={styles.holder} lightColor={ink} darkColor={ink} numberOfLines={1}>
                   {data.holderName.toUpperCase()}
                 </ThemedText>
               </View>
@@ -140,7 +144,7 @@ export function DebitCreditFlipCard({ data }: DebitCreditFlipCardProps) {
                 <ThemedText style={styles.label} lightColor={LABEL_MUTED} darkColor={LABEL_MUTED}>
                   EXPIRES
                 </ThemedText>
-                <ThemedText style={styles.holder} lightColor="#FFF" darkColor="#FFF">
+                <ThemedText style={styles.holder} lightColor={ink} darkColor={ink}>
                   {formatCardExpiry(data.expiryMonth, data.expiryYear)}
                 </ThemedText>
               </View>

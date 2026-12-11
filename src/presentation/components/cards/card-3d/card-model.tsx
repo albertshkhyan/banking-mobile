@@ -11,7 +11,9 @@ import {
 } from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 
+import type { CardFinish } from '../../../../domain/entities/card';
 import type { DebitCreditCardData } from '../debit-credit-flip-card';
+import { CARD_FINISH_STYLES } from '../card-finishes';
 import { displayCardNumber, formatCardExpiry } from '../card-display-format';
 import { CARD_FACE_Z, TEXT_SLOTS, type TextSlot } from './card-layout';
 import { toLoaderUrl, useLoader, useThree } from './r3f';
@@ -23,6 +25,10 @@ const MODEL = require('../../../../../assets/models/card/card.glb');
 const BASE_COLOR_MAP = require('../../../../../assets/models/card/card-base-color.jpg');
 /** glTF packing: G = roughness, B = metalness. */
 const METAL_ROUGHNESS_MAP = require('../../../../../assets/models/card/card-metal-roughness.png');
+/** Chip, magnetic strip, signature panel and CVV box, keyed out of the base colour (see motion/scripts/card-overlay.py). */
+const OVERLAY_MAP = require('../../../../../assets/models/card/card-overlay.png');
+/** The small labels, white on transparent, tinted per finish. */
+const LABELS_MAP = require('../../../../../assets/models/card/card-overlay-labels.png');
 
 /**
  * The chip's metalness. With the studio environment it is fully metallic and mirrors the softboxes.
@@ -31,12 +37,26 @@ const METAL_ROUGHNESS_MAP = require('../../../../../assets/models/card/card-meta
  */
 const METALNESS = 1;
 const METALNESS_WITHOUT_ENVIRONMENT = 0.4;
+/** Metallic finishes are scaled the same way without an environment. */
+const FINISH_METALNESS_SCALE = METALNESS_WITHOUT_ENVIRONMENT / METALNESS;
 const MAX_ANISOTROPY = 8;
 /** Printed text floats this far above the face to avoid z-fighting. */
 const PRINT_OFFSET = 0.0006;
 /** Embossed digits, like a physical card. */
 const EMBOSS_DEPTH = 0.004;
 const TABULAR = '0123456789•';
+
+/**
+ * The overlays share the body's geometry and so its depth: they pass the depth test on equal
+ * depth, and a negative polygon offset pulls them a hair closer for drivers that round differently.
+ */
+const OVERLAY_SETTINGS = {
+  transparent: true,
+  depthWrite: false,
+  polygonOffset: true,
+  polygonOffsetFactor: -1,
+  polygonOffsetUnits: -1,
+} as const;
 
 const NUMBER_TEXT: Omit<TextGeometryOptions, 'capHeight' | 'maxWidth' | 'align'> = {
   tabularChars: TABULAR,
@@ -81,6 +101,10 @@ function CardText({ text, slot, options, material, z }: CardTextProps) {
 export interface CardModelProps {
   data: DebitCreditCardData;
   detailsVisible: boolean;
+  /** The card's look (see ../card-finishes.ts). 'classic' is the textured blue card. */
+  finish?: CardFinish;
+  /** 'front' leaves out the back's security code, for cards that are never turned over. */
+  faces?: 'both' | 'front';
   /**
    * GL drawn on the CPU (see software-rendering.ts): skip lighting, showing the texture's own
    * colours, and anisotropic filtering. Lit, a frame there takes about a second.
@@ -95,35 +119,79 @@ export interface CardModelProps {
 export function CardModel({
   data,
   detailsVisible,
+  finish = 'classic',
+  faces = 'both',
   softwareRendered = false,
   environment = false,
   onReady,
 }: CardModelProps) {
   const gltf = useLoader(GLTFLoader, toLoaderUrl(MODEL));
-  const [baseColor, metalRoughness] = useLoader(TextureLoader, [
+  const [baseColor, metalRoughness, overlay, labels] = useLoader(TextureLoader, [
     toLoaderUrl(BASE_COLOR_MAP),
     toLoaderUrl(METAL_ROUGHNESS_MAP),
+    toLoaderUrl(OVERLAY_MAP),
+    toLoaderUrl(LABELS_MAP),
   ]);
   const maxAnisotropy = useThree((state) => state.gl.capabilities.getMaxAnisotropy());
+  const style = CARD_FINISH_STYLES[finish];
+  const classic = finish === 'classic';
 
   const geometry = useMemo(() => findMesh(gltf.scene).geometry, [gltf]);
 
-  const cardMaterial = useMemo(() => {
-    for (const texture of [baseColor, metalRoughness]) {
+  useMemo(() => {
+    for (const texture of [baseColor, metalRoughness, overlay, labels]) {
       texture.flipY = false; // glTF UVs have their origin at the top-left
       texture.anisotropy = softwareRendered ? 1 : Math.min(MAX_ANISOTROPY, maxAnisotropy);
       texture.needsUpdate = true;
     }
-    baseColor.colorSpace = SRGBColorSpace;
-    if (softwareRendered) return new MeshBasicMaterial({ map: baseColor });
+    for (const texture of [baseColor, overlay, labels]) texture.colorSpace = SRGBColorSpace;
+  }, [baseColor, metalRoughness, overlay, labels, maxAnisotropy, softwareRendered]);
+
+  const cardMaterial = useMemo(() => {
+    if (classic) {
+      if (softwareRendered) return new MeshBasicMaterial({ map: baseColor });
+      return new MeshStandardMaterial({
+        map: baseColor,
+        roughnessMap: metalRoughness,
+        metalnessMap: metalRoughness,
+        roughness: 1,
+        metalness: environment ? METALNESS : METALNESS_WITHOUT_ENVIRONMENT,
+      });
+    }
+    if (softwareRendered) return new MeshBasicMaterial({ color: style.color });
     return new MeshStandardMaterial({
-      map: baseColor,
-      roughnessMap: metalRoughness,
-      metalnessMap: metalRoughness,
-      roughness: 1,
-      metalness: environment ? METALNESS : METALNESS_WITHOUT_ENVIRONMENT,
+      color: style.color,
+      metalness: environment ? style.metalness : style.metalness * FINISH_METALNESS_SCALE,
+      roughness: style.roughness,
     });
-  }, [baseColor, metalRoughness, maxAnisotropy, softwareRendered, environment]);
+  }, [classic, style, baseColor, metalRoughness, softwareRendered, environment]);
+
+  /** Chip and panels, then the labels, laid over a plain-coloured body. */
+  const overlayMaterials = useMemo(() => {
+    if (classic) return null;
+    if (softwareRendered) {
+      return {
+        overlay: new MeshBasicMaterial({ map: overlay, ...OVERLAY_SETTINGS }),
+        labels: new MeshBasicMaterial({ map: labels, color: style.labelColor, ...OVERLAY_SETTINGS }),
+      };
+    }
+    return {
+      overlay: new MeshStandardMaterial({
+        map: overlay,
+        roughnessMap: metalRoughness,
+        metalnessMap: metalRoughness,
+        roughness: 1,
+        metalness: environment ? METALNESS : METALNESS_WITHOUT_ENVIRONMENT,
+        ...OVERLAY_SETTINGS,
+      }),
+      labels: new MeshStandardMaterial({
+        map: labels,
+        color: style.labelColor,
+        roughness: 0.6,
+        ...OVERLAY_SETTINGS,
+      }),
+    };
+  }, [classic, style, overlay, labels, metalRoughness, softwareRendered, environment]);
 
   const textMaterials = useMemo(() => {
     const material = (color: string, roughness: number, metalness = 0) =>
@@ -131,13 +199,19 @@ export function CardModel({
         ? new MeshBasicMaterial({ color })
         : new MeshStandardMaterial({ color, roughness, metalness });
     return {
-      embossed: material('#E8ECF4', 0.35, 0.25),
-      printed: material('#FFFFFF', 0.6),
+      embossed: material(style.ink.embossed, 0.35, 0.25),
+      printed: material(style.ink.printed, 0.6),
       cvv: material('#1A1A1A', 0.8),
     };
-  }, [softwareRendered]);
+  }, [softwareRendered, style]);
 
   useEffect(() => () => cardMaterial.dispose(), [cardMaterial]);
+  useEffect(
+    () => () => {
+      if (overlayMaterials) Object.values(overlayMaterials).forEach((material) => material.dispose());
+    },
+    [overlayMaterials]
+  );
   useEffect(
     () => () => Object.values(textMaterials).forEach((material) => material.dispose()),
     [textMaterials]
@@ -153,6 +227,12 @@ export function CardModel({
   return (
     <group>
       <mesh geometry={geometry} material={cardMaterial} />
+      {overlayMaterials && (
+        <>
+          <mesh geometry={geometry} material={overlayMaterials.overlay} renderOrder={1} />
+          <mesh geometry={geometry} material={overlayMaterials.labels} renderOrder={2} />
+        </>
+      )}
 
       {/* Embossed digits start slightly inside the face so no gap shows at grazing angles. */}
       <CardText
@@ -177,15 +257,17 @@ export function CardModel({
         z={printZ}
       />
 
-      <group rotation={[0, Math.PI, 0]}>
-        <CardText
-          text={cvv}
-          slot={TEXT_SLOTS.cvv}
-          options={CVV_TEXT}
-          material={textMaterials.cvv}
-          z={printZ}
-        />
-      </group>
+      {faces === 'both' && (
+        <group rotation={[0, Math.PI, 0]}>
+          <CardText
+            text={cvv}
+            slot={TEXT_SLOTS.cvv}
+            options={CVV_TEXT}
+            material={textMaterials.cvv}
+            z={printZ}
+          />
+        </group>
+      )}
     </group>
   );
 }
