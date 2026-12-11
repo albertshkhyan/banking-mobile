@@ -1,0 +1,4529 @@
+{
+  "recommendations": [
+    {
+      "principle": "ui-accessibility",
+      "severity": "major",
+      "layerId": "welcome-back",
+      "message": "Text contrast against the background is 1.05:1 (WCAG AA needs 4.5:1)",
+      "suggestion": "Lighten/darken the text fill or add a backing shape.",
+      "toolCall": {
+        "tool": "update_layer",
+        "arguments": {
+          "compositionId": "main",
+          "layerId": "welcome-back",
+          "patch": {
+            "fill": "#ffffff"
+          }
+        }
+      }
+    },
+    {
+      "principle": "ui-accessibility",
+      "severity": "major",
+      "layerId": "alex",
+      "message": "Text contrast against the background is 1.05:1 (WCAG AA needs 4.5:1)",
+      "suggestion": "Lighten/darken the text fill or add a backing shape.",
+      "toolCall": {
+        "tool": "update_layer",
+        "arguments": {
+          "compositionId": "main",
+          "layerId": "alex",
+          "patch": {
+            "fill": "#ffffff"
+          }
+        }
+      }
+    },
+    {
+      "principle": "ui-accessibility",
+      "severity": "major",
+      "layerId": "total-balance",
+      "message": "Text contrast against the background is 1.10:1 (WCAG AA needs 4.5:1)",
+      "suggestion": "Lighten/darken the text fill or add a backing shape.",
+      "toolCall": {
+        "tool": "update_layer",
+        "arguments": {
+          "compositionId": "main",
+          "layerId": "total-balance",
+          "patch": {
+            "fill": "#ffffff"
+          }
+        }
+      }
+    },
+    {
+      "principle": "ui-accessibility",
+      "severity": "major",
+      "layerId": "available-funds",
+      "message": "Text contrast against the background is 1.60:1 (WCAG AA needs 4.5:1)",
+      "suggestion": "Lighten/darken the text fill or add a backing shape.",
+      "toolCall": {
+        "tool": "update_layer",
+        "arguments": {
+          "compositionId": "main",
+          "layerId": "available-funds",
+          "patch": {
+            "fill": "#ffffff"
+          }
+        }
+      }
+    },
+    {
+      "principle": "cinematic-composition",
+      "severity": "major",
+      "layerId": "header-gradient",
+      "message": "Layer \"header-gradient\" is cut off by the frame edge for 264 frames (overflow up to 48px)",
+      "suggestion": "Reposition or rescale so the element is framed intentionally (or confirm the crop is deliberate)."
+    },
+    {
+      "principle": "cinematic-composition",
+      "severity": "major",
+      "layerId": "block-1-onbrand",
+      "message": "Layer \"block-1-onbrand\" is cut off by the frame edge for 184 frames (overflow up to 822px)",
+      "suggestion": "Reposition or rescale so the element is framed intentionally (or confirm the crop is deliberate)."
+    },
+    {
+      "principle": "cinematic-composition",
+      "severity": "major",
+      "layerId": "block-2-onbrand",
+      "message": "Layer \"block-2-onbrand\" is cut off by the frame edge for 186 frames (overflow up to 802px)",
+      "suggestion": "Reposition or rescale so the element is framed intentionally (or confirm the crop is deliberate)."
+    },
+    {
+      "principle": "cinematic-composition",
+      "severity": "major",
+      "layerId": "block-3-onbrand",
+      "message": "Layer \"block-3-onbrand\" is cut off by the frame edge for 184 frames (overflow up to 818px)",
+      "suggestion": "Reposition or rescale so the element is framed intentionally (or confirm the crop is deliberate)."
+    },
+    {
+      "principle": "cinematic-composition",
+      "severity": "major",
+      "layerId": "block-4-onbrand",
+      "message": "Layer \"block-4-onbrand\" is cut off by the frame edge for 184 frames (overflow up to 740px)",
+      "suggestion": "Reposition or rescale so the element is framed intentionally (or confirm the crop is deliberate)."
+    },
+    {
+      "principle": "cinematic-composition",
+      "severity": "major",
+      "layerId": "block-5-onbrand",
+      "message": "Layer \"block-5-onbrand\" is cut off by the frame edge for 184 frames (overflow up to 740px)",
+      "suggestion": "Reposition or rescale so the element is framed intentionally (or confirm the crop is deliberate)."
+    },
+    {
+      "principle": "cinematic-composition",
+      "severity": "major",
+      "layerId": "block-6-onbrand",
+      "message": "Layer \"block-6-onbrand\" is cut off by the frame edge for 186 frames (overflow up to 718px)",
+      "suggestion": "Reposition or rescale so the element is framed intentionally (or confirm the crop is deliberate)."
+    },
+    {
+      "principle": "cinematic-composition",
+      "severity": "major",
+      "layerId": "block-7-onbrand",
+      "message": "Layer \"block-7-onbrand\" is cut off by the frame edge for 186 frames (overflow up to 694px)",
+      "suggestion": "Reposition or rescale so the element is framed intentionally (or confirm the crop is deliberate)."
+    },
+    {
+      "principle": "cinematic-composition",
+      "severity": "major",
+      "layerId": "block-8-onbrand",
+      "message": "Layer \"block-8-onbrand\" is cut off by the frame edge for 186 frames (overflow up to 681px)",
+      "suggestion": "Reposition or rescale so the element is framed intentionally (or confirm the crop is deliberate)."
+    },
+    {
+      "principle": "cinematic-composition",
+      "severity": "major",
+      "layerId": "block-9-surface",
+      "message": "Layer \"block-9-surface\" is cut off by the frame edge for 186 frames (overflow up to 613px)",
+      "suggestion": "Reposition or rescale so the element is framed intentionally (or confirm the crop is deliberate)."
+    },
+    {
+      "principle": "cinematic-composition",
+      "severity": "major",
+      "layerId": "block-10-surface",
+      "message": "Layer \"block-10-surface\" is cut off by the frame edge for 186 frames (overflow up to 613px)",
+      "suggestion": "Reposition or rescale so the element is framed intentionally (or confirm the crop is deliberate)."
+    },
+    {
+      "principle": "cinematic-composition",
+      "severity": "major",
+      "layerId": "block-11-surface",
+      "message": "Layer \"block-11-surface\" is cut off by the frame edge for 186 frames (overflow up to 586px)",
+      "suggestion": "Reposition or rescale so the element is framed intentionally (or confirm the crop is deliberate)."
+    },
+    {
+      "principle": "cinematic-composition",
+      "severity": "major",
+      "layerId": "block-12-surface",
+      "message": "Layer \"block-12-surface\" is cut off by the frame edge for 186 frames (overflow up to 578px)",
+      "suggestion": "Reposition or rescale so the element is framed intentionally (or confirm the crop is deliberate)."
+    },
+    {
+      "principle": "cinematic-composition",
+      "severity": "major",
+      "layerId": "block-13-surface",
+      "message": "Layer \"block-13-surface\" is cut off by the frame edge for 188 frames (overflow up to 594px)",
+      "suggestion": "Reposition or rescale so the element is framed intentionally (or confirm the crop is deliberate)."
+    },
+    {
+      "principle": "cinematic-composition",
+      "severity": "major",
+      "layerId": "block-14-surface",
+      "message": "Layer \"block-14-surface\" is cut off by the frame edge for 186 frames (overflow up to 586px)",
+      "suggestion": "Reposition or rescale so the element is framed intentionally (or confirm the crop is deliberate)."
+    },
+    {
+      "principle": "cinematic-composition",
+      "severity": "major",
+      "layerId": "block-15-surface",
+      "message": "Layer \"block-15-surface\" is cut off by the frame edge for 186 frames (overflow up to 634px)",
+      "suggestion": "Reposition or rescale so the element is framed intentionally (or confirm the crop is deliberate)."
+    },
+    {
+      "principle": "cinematic-composition",
+      "severity": "major",
+      "layerId": "block-16-surface",
+      "message": "Layer \"block-16-surface\" is cut off by the frame edge for 186 frames (overflow up to 626px)",
+      "suggestion": "Reposition or rescale so the element is framed intentionally (or confirm the crop is deliberate)."
+    },
+    {
+      "principle": "cinematic-composition",
+      "severity": "major",
+      "layerId": "block-17-surface",
+      "message": "Layer \"block-17-surface\" is cut off by the frame edge for 186 frames (overflow up to 642px)",
+      "suggestion": "Reposition or rescale so the element is framed intentionally (or confirm the crop is deliberate)."
+    },
+    {
+      "principle": "cinematic-composition",
+      "severity": "major",
+      "layerId": "block-18-surface",
+      "message": "Layer \"block-18-surface\" is cut off by the frame edge for 186 frames (overflow up to 634px)",
+      "suggestion": "Reposition or rescale so the element is framed intentionally (or confirm the crop is deliberate)."
+    },
+    {
+      "principle": "cinematic-composition",
+      "severity": "major",
+      "layerId": "block-19-surface",
+      "message": "Layer \"block-19-surface\" is cut off by the frame edge for 186 frames (overflow up to 681px)",
+      "suggestion": "Reposition or rescale so the element is framed intentionally (or confirm the crop is deliberate)."
+    },
+    {
+      "principle": "cinematic-composition",
+      "severity": "major",
+      "layerId": "block-20-surface",
+      "message": "Layer \"block-20-surface\" is cut off by the frame edge for 186 frames (overflow up to 673px)",
+      "suggestion": "Reposition or rescale so the element is framed intentionally (or confirm the crop is deliberate)."
+    },
+    {
+      "principle": "cinematic-composition",
+      "severity": "major",
+      "layerId": "block-21-surface",
+      "message": "Layer \"block-21-surface\" is cut off by the frame edge for 186 frames (overflow up to 690px)",
+      "suggestion": "Reposition or rescale so the element is framed intentionally (or confirm the crop is deliberate)."
+    },
+    {
+      "principle": "cinematic-composition",
+      "severity": "major",
+      "layerId": "block-22-surface",
+      "message": "Layer \"block-22-surface\" is cut off by the frame edge for 186 frames (overflow up to 681px)",
+      "suggestion": "Reposition or rescale so the element is framed intentionally (or confirm the crop is deliberate)."
+    },
+    {
+      "principle": "cinematic-composition",
+      "severity": "major",
+      "layerId": "block-23-surface",
+      "message": "Layer \"block-23-surface\" is cut off by the frame edge for 186 frames (overflow up to 729px)",
+      "suggestion": "Reposition or rescale so the element is framed intentionally (or confirm the crop is deliberate)."
+    },
+    {
+      "principle": "cinematic-composition",
+      "severity": "major",
+      "layerId": "block-24-surface",
+      "message": "Layer \"block-24-surface\" is cut off by the frame edge for 186 frames (overflow up to 721px)",
+      "suggestion": "Reposition or rescale so the element is framed intentionally (or confirm the crop is deliberate)."
+    },
+    {
+      "principle": "cinematic-composition",
+      "severity": "major",
+      "layerId": "block-25-surface",
+      "message": "Layer \"block-25-surface\" is cut off by the frame edge for 186 frames (overflow up to 737px)",
+      "suggestion": "Reposition or rescale so the element is framed intentionally (or confirm the crop is deliberate)."
+    },
+    {
+      "principle": "cinematic-composition",
+      "severity": "major",
+      "layerId": "block-26-surface",
+      "message": "Layer \"block-26-surface\" is cut off by the frame edge for 186 frames (overflow up to 729px)",
+      "suggestion": "Reposition or rescale so the element is framed intentionally (or confirm the crop is deliberate)."
+    },
+    {
+      "principle": "cinematic-composition",
+      "severity": "major",
+      "layerId": "block-27-surface",
+      "message": "Layer \"block-27-surface\" is cut off by the frame edge for 184 frames (overflow up to 776px)",
+      "suggestion": "Reposition or rescale so the element is framed intentionally (or confirm the crop is deliberate)."
+    },
+    {
+      "principle": "cinematic-composition",
+      "severity": "major",
+      "layerId": "block-28-surface",
+      "message": "Layer \"block-28-surface\" is cut off by the frame edge for 186 frames (overflow up to 769px)",
+      "suggestion": "Reposition or rescale so the element is framed intentionally (or confirm the crop is deliberate)."
+    },
+    {
+      "principle": "cinematic-composition",
+      "severity": "major",
+      "layerId": "block-29-surface",
+      "message": "Layer \"block-29-surface\" is cut off by the frame edge for 184 frames (overflow up to 785px)",
+      "suggestion": "Reposition or rescale so the element is framed intentionally (or confirm the crop is deliberate)."
+    },
+    {
+      "principle": "cinematic-composition",
+      "severity": "major",
+      "layerId": "block-30-surface",
+      "message": "Layer \"block-30-surface\" is cut off by the frame edge for 184 frames (overflow up to 776px)",
+      "suggestion": "Reposition or rescale so the element is framed intentionally (or confirm the crop is deliberate)."
+    },
+    {
+      "principle": "cinematic-composition",
+      "severity": "major",
+      "layerId": "block-29-band",
+      "message": "Layer \"block-29-band\" is cut off by the frame edge for 36 frames (overflow up to 274px)",
+      "suggestion": "Reposition or rescale so the element is framed intentionally (or confirm the crop is deliberate)."
+    },
+    {
+      "principle": "cinematic-composition",
+      "severity": "major",
+      "layerId": "block-27-band",
+      "message": "Layer \"block-27-band\" is cut off by the frame edge for 34 frames (overflow up to 264px)",
+      "suggestion": "Reposition or rescale so the element is framed intentionally (or confirm the crop is deliberate)."
+    },
+    {
+      "principle": "cinematic-composition",
+      "severity": "major",
+      "layerId": "block-28-band",
+      "message": "Layer \"block-28-band\" is cut off by the frame edge for 36 frames (overflow up to 272px)",
+      "suggestion": "Reposition or rescale so the element is framed intentionally (or confirm the crop is deliberate)."
+    },
+    {
+      "principle": "cinematic-composition",
+      "severity": "major",
+      "layerId": "block-30-band",
+      "message": "Layer \"block-30-band\" is cut off by the frame edge for 34 frames (overflow up to 264px)",
+      "suggestion": "Reposition or rescale so the element is framed intentionally (or confirm the crop is deliberate)."
+    },
+    {
+      "principle": "cinematic-composition",
+      "severity": "major",
+      "layerId": "block-23-band",
+      "message": "Layer \"block-23-band\" is cut off by the frame edge for 34 frames (overflow up to 269px)",
+      "suggestion": "Reposition or rescale so the element is framed intentionally (or confirm the crop is deliberate)."
+    },
+    {
+      "principle": "cinematic-composition",
+      "severity": "major",
+      "layerId": "block-24-band",
+      "message": "Layer \"block-24-band\" is cut off by the frame edge for 36 frames (overflow up to 277px)",
+      "suggestion": "Reposition or rescale so the element is framed intentionally (or confirm the crop is deliberate)."
+    },
+    {
+      "principle": "cinematic-composition",
+      "severity": "major",
+      "layerId": "block-25-band",
+      "message": "Layer \"block-25-band\" is cut off by the frame edge for 34 frames (overflow up to 261px)",
+      "suggestion": "Reposition or rescale so the element is framed intentionally (or confirm the crop is deliberate)."
+    },
+    {
+      "principle": "cinematic-composition",
+      "severity": "major",
+      "layerId": "block-26-band",
+      "message": "Layer \"block-26-band\" is cut off by the frame edge for 34 frames (overflow up to 269px)",
+      "suggestion": "Reposition or rescale so the element is framed intentionally (or confirm the crop is deliberate)."
+    },
+    {
+      "principle": "cinematic-composition",
+      "severity": "major",
+      "layerId": "block-19-band",
+      "message": "Layer \"block-19-band\" is cut off by the frame edge for 34 frames (overflow up to 268px)",
+      "suggestion": "Reposition or rescale so the element is framed intentionally (or confirm the crop is deliberate)."
+    },
+    {
+      "principle": "cinematic-composition",
+      "severity": "major",
+      "layerId": "block-20-band",
+      "message": "Layer \"block-20-band\" is cut off by the frame edge for 34 frames (overflow up to 276px)",
+      "suggestion": "Reposition or rescale so the element is framed intentionally (or confirm the crop is deliberate)."
+    },
+    {
+      "principle": "cinematic-composition",
+      "severity": "major",
+      "layerId": "block-21-band",
+      "message": "Layer \"block-21-band\" is cut off by the frame edge for 34 frames (overflow up to 277px)",
+      "suggestion": "Reposition or rescale so the element is framed intentionally (or confirm the crop is deliberate)."
+    },
+    {
+      "principle": "cinematic-composition",
+      "severity": "major",
+      "layerId": "block-22-band",
+      "message": "Layer \"block-22-band\" is cut off by the frame edge for 34 frames (overflow up to 268px)",
+      "suggestion": "Reposition or rescale so the element is framed intentionally (or confirm the crop is deliberate)."
+    },
+    {
+      "principle": "cinematic-composition",
+      "severity": "major",
+      "layerId": "block-15-band",
+      "message": "Layer \"block-15-band\" is cut off by the frame edge for 32 frames (overflow up to 261px)",
+      "suggestion": "Reposition or rescale so the element is framed intentionally (or confirm the crop is deliberate)."
+    },
+    {
+      "principle": "cinematic-composition",
+      "severity": "major",
+      "layerId": "block-16-band",
+      "message": "Layer \"block-16-band\" is cut off by the frame edge for 34 frames (overflow up to 279px)",
+      "suggestion": "Reposition or rescale so the element is framed intentionally (or confirm the crop is deliberate)."
+    },
+    {
+      "principle": "cinematic-composition",
+      "severity": "major",
+      "layerId": "block-17-band",
+      "message": "Layer \"block-17-band\" is cut off by the frame edge for 32 frames (overflow up to 263px)",
+      "suggestion": "Reposition or rescale so the element is framed intentionally (or confirm the crop is deliberate)."
+    },
+    {
+      "principle": "cinematic-composition",
+      "severity": "major",
+      "layerId": "block-18-band",
+      "message": "Layer \"block-18-band\" is cut off by the frame edge for 32 frames (overflow up to 261px)",
+      "suggestion": "Reposition or rescale so the element is framed intentionally (or confirm the crop is deliberate)."
+    },
+    {
+      "principle": "cinematic-composition",
+      "severity": "major",
+      "layerId": "block-13-band",
+      "message": "Layer \"block-13-band\" is cut off by the frame edge for 36 frames (overflow up to 279px)",
+      "suggestion": "Reposition or rescale so the element is framed intentionally (or confirm the crop is deliberate)."
+    },
+    {
+      "principle": "cinematic-composition",
+      "severity": "major",
+      "layerId": "block-11-band",
+      "message": "Layer \"block-11-band\" is cut off by the frame edge for 32 frames (overflow up to 271px)",
+      "suggestion": "Reposition or rescale so the element is framed intentionally (or confirm the crop is deliberate)."
+    },
+    {
+      "principle": "cinematic-composition",
+      "severity": "major",
+      "layerId": "block-12-band",
+      "message": "Layer \"block-12-band\" is cut off by the frame edge for 32 frames (overflow up to 263px)",
+      "suggestion": "Reposition or rescale so the element is framed intentionally (or confirm the crop is deliberate)."
+    },
+    {
+      "principle": "cinematic-composition",
+      "severity": "major",
+      "layerId": "block-14-band",
+      "message": "Layer \"block-14-band\" is cut off by the frame edge for 32 frames (overflow up to 271px)",
+      "suggestion": "Reposition or rescale so the element is framed intentionally (or confirm the crop is deliberate)."
+    },
+    {
+      "principle": "cinematic-composition",
+      "severity": "major",
+      "layerId": "block-9-band",
+      "message": "Layer \"block-9-band\" is cut off by the frame edge for 32 frames (overflow up to 266px)",
+      "suggestion": "Reposition or rescale so the element is framed intentionally (or confirm the crop is deliberate)."
+    },
+    {
+      "principle": "cinematic-composition",
+      "severity": "major",
+      "layerId": "block-10-band",
+      "message": "Layer \"block-10-band\" is cut off by the frame edge for 32 frames (overflow up to 266px)",
+      "suggestion": "Reposition or rescale so the element is framed intentionally (or confirm the crop is deliberate)."
+    },
+    {
+      "principle": "cinematic-composition",
+      "severity": "major",
+      "layerId": "block-8-band",
+      "message": "Layer \"block-8-band\" is cut off by the frame edge for 34 frames (overflow up to 268px)",
+      "suggestion": "Reposition or rescale so the element is framed intentionally (or confirm the crop is deliberate)."
+    },
+    {
+      "principle": "cinematic-composition",
+      "severity": "major",
+      "layerId": "block-6-band",
+      "message": "Layer \"block-6-band\" is cut off by the frame edge for 36 frames (overflow up to 280px)",
+      "suggestion": "Reposition or rescale so the element is framed intentionally (or confirm the crop is deliberate)."
+    },
+    {
+      "principle": "cinematic-composition",
+      "severity": "major",
+      "layerId": "block-7-band",
+      "message": "Layer \"block-7-band\" is cut off by the frame edge for 34 frames (overflow up to 280px)",
+      "suggestion": "Reposition or rescale so the element is framed intentionally (or confirm the crop is deliberate)."
+    },
+    {
+      "principle": "cinematic-composition",
+      "severity": "major",
+      "layerId": "block-4-band",
+      "message": "Layer \"block-4-band\" is cut off by the frame edge for 34 frames (overflow up to 280px)",
+      "suggestion": "Reposition or rescale so the element is framed intentionally (or confirm the crop is deliberate)."
+    },
+    {
+      "principle": "cinematic-composition",
+      "severity": "major",
+      "layerId": "block-5-band",
+      "message": "Layer \"block-5-band\" is cut off by the frame edge for 34 frames (overflow up to 280px)",
+      "suggestion": "Reposition or rescale so the element is framed intentionally (or confirm the crop is deliberate)."
+    },
+    {
+      "principle": "cinematic-composition",
+      "severity": "major",
+      "layerId": "block-1-band",
+      "message": "Layer \"block-1-band\" is cut off by the frame edge for 38 frames (overflow up to 270px)",
+      "suggestion": "Reposition or rescale so the element is framed intentionally (or confirm the crop is deliberate)."
+    },
+    {
+      "principle": "cinematic-composition",
+      "severity": "major",
+      "layerId": "block-2-band",
+      "message": "Layer \"block-2-band\" is cut off by the frame edge for 38 frames (overflow up to 274px)",
+      "suggestion": "Reposition or rescale so the element is framed intentionally (or confirm the crop is deliberate)."
+    },
+    {
+      "principle": "cinematic-composition",
+      "severity": "major",
+      "layerId": "block-3-band",
+      "message": "Layer \"block-3-band\" is cut off by the frame edge for 38 frames (overflow up to 274px)",
+      "suggestion": "Reposition or rescale so the element is framed intentionally (or confirm the crop is deliberate)."
+    },
+    {
+      "principle": "ui-accessibility",
+      "severity": "minor",
+      "layerId": "row-2-amount",
+      "message": "Text contrast against the background is 3.61:1 (WCAG AA needs 4.5:1)",
+      "suggestion": "Lighten/darken the text fill or add a backing shape.",
+      "toolCall": {
+        "tool": "update_layer",
+        "arguments": {
+          "compositionId": "main",
+          "layerId": "row-2-amount",
+          "patch": {
+            "fill": "#ffffff"
+          }
+        }
+      }
+    },
+    {
+      "principle": "staggering",
+      "severity": "minor",
+      "layerId": null,
+      "message": "60 layers start moving at 0.30s simultaneously (block-1-band, block-1-onbrand, block-2-band, block-2-onbrand, block-3-band, block-3-onbrand)",
+      "suggestion": "Offset their start times by 40–80 ms in order of importance (staging / visual hierarchy)."
+    },
+    {
+      "principle": "reduced-motion",
+      "severity": "minor",
+      "layerId": null,
+      "message": "Large movement or camera zoom without a reduced-motion alternative",
+      "suggestion": "duplicate_scene, replace slides/zooms with short cross-fades, and set reducedMotionCompositionId on the original composition."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-4-band",
+      "message": "The 1651px move ending at 1.40s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing.",
+      "toolCall": {
+        "tool": "set_easing",
+        "arguments": {
+          "compositionId": "main",
+          "layerId": "block-4-band",
+          "property": "transform.position",
+          "time": 0,
+          "easing": {
+            "type": "spring",
+            "stiffness": 180,
+            "damping": 14,
+            "mass": 1,
+            "velocity": 0
+          }
+        }
+      }
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-4-band",
+      "message": "Fast movement (53.27 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-4-band",
+      "message": "Long straight travel (1651px) at 0.30s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-4-band",
+      "message": "The 3302px move ending at 2.90s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing.",
+      "toolCall": {
+        "tool": "set_easing",
+        "arguments": {
+          "compositionId": "main",
+          "layerId": "block-4-band",
+          "property": "transform.position",
+          "time": 1.4000000000000001,
+          "easing": {
+            "type": "spring",
+            "stiffness": 180,
+            "damping": 14,
+            "mass": 1,
+            "velocity": 0
+          }
+        }
+      }
+    },
+    {
+      "principle": "anticipation",
+      "severity": "suggestion",
+      "layerId": "block-4-band",
+      "message": "Large move (3302px) at 1.78s starts without anticipation",
+      "suggestion": "Precede it with a 5–15% counter-move or use easeInOutBack."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-4-band",
+      "message": "Fast movement (53.27 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-4-band",
+      "message": "Long straight travel (3302px) at 1.78s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-5-band",
+      "message": "The 1651px move ending at 1.40s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing.",
+      "toolCall": {
+        "tool": "set_easing",
+        "arguments": {
+          "compositionId": "main",
+          "layerId": "block-5-band",
+          "property": "transform.position",
+          "time": 0,
+          "easing": {
+            "type": "spring",
+            "stiffness": 180,
+            "damping": 14,
+            "mass": 1,
+            "velocity": 0
+          }
+        }
+      }
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-5-band",
+      "message": "Fast movement (53.27 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-5-band",
+      "message": "Long straight travel (1651px) at 0.30s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-5-band",
+      "message": "The 3302px move ending at 2.90s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing.",
+      "toolCall": {
+        "tool": "set_easing",
+        "arguments": {
+          "compositionId": "main",
+          "layerId": "block-5-band",
+          "property": "transform.position",
+          "time": 1.4000000000000001,
+          "easing": {
+            "type": "spring",
+            "stiffness": 180,
+            "damping": 14,
+            "mass": 1,
+            "velocity": 0
+          }
+        }
+      }
+    },
+    {
+      "principle": "anticipation",
+      "severity": "suggestion",
+      "layerId": "block-5-band",
+      "message": "Large move (3302px) at 1.78s starts without anticipation",
+      "suggestion": "Precede it with a 5–15% counter-move or use easeInOutBack."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-5-band",
+      "message": "Fast movement (53.27 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-5-band",
+      "message": "Long straight travel (3302px) at 1.78s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-7-band",
+      "message": "The 1651px move ending at 1.40s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing.",
+      "toolCall": {
+        "tool": "set_easing",
+        "arguments": {
+          "compositionId": "main",
+          "layerId": "block-7-band",
+          "property": "transform.position",
+          "time": 0,
+          "easing": {
+            "type": "spring",
+            "stiffness": 180,
+            "damping": 14,
+            "mass": 1,
+            "velocity": 0
+          }
+        }
+      }
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-7-band",
+      "message": "Fast movement (53.27 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-7-band",
+      "message": "Long straight travel (1651px) at 0.30s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-7-band",
+      "message": "The 3302px move ending at 2.90s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing.",
+      "toolCall": {
+        "tool": "set_easing",
+        "arguments": {
+          "compositionId": "main",
+          "layerId": "block-7-band",
+          "property": "transform.position",
+          "time": 1.4000000000000001,
+          "easing": {
+            "type": "spring",
+            "stiffness": 180,
+            "damping": 14,
+            "mass": 1,
+            "velocity": 0
+          }
+        }
+      }
+    },
+    {
+      "principle": "anticipation",
+      "severity": "suggestion",
+      "layerId": "block-7-band",
+      "message": "Large move (3302px) at 1.78s starts without anticipation",
+      "suggestion": "Precede it with a 5–15% counter-move or use easeInOutBack."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-7-band",
+      "message": "Fast movement (53.27 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-7-band",
+      "message": "Long straight travel (3302px) at 1.78s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-11-band",
+      "message": "The 1651px move ending at 1.40s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing.",
+      "toolCall": {
+        "tool": "set_easing",
+        "arguments": {
+          "compositionId": "main",
+          "layerId": "block-11-band",
+          "property": "transform.position",
+          "time": 0,
+          "easing": {
+            "type": "spring",
+            "stiffness": 180,
+            "damping": 14,
+            "mass": 1,
+            "velocity": 0
+          }
+        }
+      }
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-11-band",
+      "message": "Fast movement (53.27 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-11-band",
+      "message": "Long straight travel (1651px) at 0.30s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-11-band",
+      "message": "The 3302px move ending at 2.90s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing.",
+      "toolCall": {
+        "tool": "set_easing",
+        "arguments": {
+          "compositionId": "main",
+          "layerId": "block-11-band",
+          "property": "transform.position",
+          "time": 1.4000000000000001,
+          "easing": {
+            "type": "spring",
+            "stiffness": 180,
+            "damping": 14,
+            "mass": 1,
+            "velocity": 0
+          }
+        }
+      }
+    },
+    {
+      "principle": "anticipation",
+      "severity": "suggestion",
+      "layerId": "block-11-band",
+      "message": "Large move (3302px) at 1.78s starts without anticipation",
+      "suggestion": "Precede it with a 5–15% counter-move or use easeInOutBack."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-11-band",
+      "message": "Fast movement (53.27 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-11-band",
+      "message": "Long straight travel (3302px) at 1.78s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-14-band",
+      "message": "The 1651px move ending at 1.40s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing.",
+      "toolCall": {
+        "tool": "set_easing",
+        "arguments": {
+          "compositionId": "main",
+          "layerId": "block-14-band",
+          "property": "transform.position",
+          "time": 0,
+          "easing": {
+            "type": "spring",
+            "stiffness": 180,
+            "damping": 14,
+            "mass": 1,
+            "velocity": 0
+          }
+        }
+      }
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-14-band",
+      "message": "Fast movement (53.27 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-14-band",
+      "message": "Long straight travel (1651px) at 0.30s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-14-band",
+      "message": "The 3302px move ending at 2.90s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing.",
+      "toolCall": {
+        "tool": "set_easing",
+        "arguments": {
+          "compositionId": "main",
+          "layerId": "block-14-band",
+          "property": "transform.position",
+          "time": 1.4000000000000001,
+          "easing": {
+            "type": "spring",
+            "stiffness": 180,
+            "damping": 14,
+            "mass": 1,
+            "velocity": 0
+          }
+        }
+      }
+    },
+    {
+      "principle": "anticipation",
+      "severity": "suggestion",
+      "layerId": "block-14-band",
+      "message": "Large move (3302px) at 1.78s starts without anticipation",
+      "suggestion": "Precede it with a 5–15% counter-move or use easeInOutBack."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-14-band",
+      "message": "Fast movement (53.27 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-14-band",
+      "message": "Long straight travel (3302px) at 1.78s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-17-band",
+      "message": "The 1651px move ending at 1.40s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing.",
+      "toolCall": {
+        "tool": "set_easing",
+        "arguments": {
+          "compositionId": "main",
+          "layerId": "block-17-band",
+          "property": "transform.position",
+          "time": 0,
+          "easing": {
+            "type": "spring",
+            "stiffness": 180,
+            "damping": 14,
+            "mass": 1,
+            "velocity": 0
+          }
+        }
+      }
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-17-band",
+      "message": "Fast movement (53.27 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-17-band",
+      "message": "Long straight travel (1651px) at 0.30s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-17-band",
+      "message": "The 3302px move ending at 2.90s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing.",
+      "toolCall": {
+        "tool": "set_easing",
+        "arguments": {
+          "compositionId": "main",
+          "layerId": "block-17-band",
+          "property": "transform.position",
+          "time": 1.4000000000000001,
+          "easing": {
+            "type": "spring",
+            "stiffness": 180,
+            "damping": 14,
+            "mass": 1,
+            "velocity": 0
+          }
+        }
+      }
+    },
+    {
+      "principle": "anticipation",
+      "severity": "suggestion",
+      "layerId": "block-17-band",
+      "message": "Large move (3302px) at 1.78s starts without anticipation",
+      "suggestion": "Precede it with a 5–15% counter-move or use easeInOutBack."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-17-band",
+      "message": "Fast movement (53.27 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-17-band",
+      "message": "Long straight travel (3302px) at 1.78s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-20-band",
+      "message": "The 1651px move ending at 1.40s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing.",
+      "toolCall": {
+        "tool": "set_easing",
+        "arguments": {
+          "compositionId": "main",
+          "layerId": "block-20-band",
+          "property": "transform.position",
+          "time": 0,
+          "easing": {
+            "type": "spring",
+            "stiffness": 180,
+            "damping": 14,
+            "mass": 1,
+            "velocity": 0
+          }
+        }
+      }
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-20-band",
+      "message": "Fast movement (53.27 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-20-band",
+      "message": "Long straight travel (1651px) at 0.30s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-20-band",
+      "message": "The 3302px move ending at 2.90s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing.",
+      "toolCall": {
+        "tool": "set_easing",
+        "arguments": {
+          "compositionId": "main",
+          "layerId": "block-20-band",
+          "property": "transform.position",
+          "time": 1.4000000000000001,
+          "easing": {
+            "type": "spring",
+            "stiffness": 180,
+            "damping": 14,
+            "mass": 1,
+            "velocity": 0
+          }
+        }
+      }
+    },
+    {
+      "principle": "anticipation",
+      "severity": "suggestion",
+      "layerId": "block-20-band",
+      "message": "Large move (3302px) at 1.78s starts without anticipation",
+      "suggestion": "Precede it with a 5–15% counter-move or use easeInOutBack."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-20-band",
+      "message": "Fast movement (53.27 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-20-band",
+      "message": "Long straight travel (3302px) at 1.78s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-1-band",
+      "message": "The 1651px move ending at 1.40s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing.",
+      "toolCall": {
+        "tool": "set_easing",
+        "arguments": {
+          "compositionId": "main",
+          "layerId": "block-1-band",
+          "property": "transform.position",
+          "time": 0,
+          "easing": {
+            "type": "spring",
+            "stiffness": 180,
+            "damping": 14,
+            "mass": 1,
+            "velocity": 0
+          }
+        }
+      }
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-1-band",
+      "message": "Fast movement (53.27 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-1-band",
+      "message": "Long straight travel (1651px) at 0.30s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-1-band",
+      "message": "The 3302px move ending at 2.90s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing.",
+      "toolCall": {
+        "tool": "set_easing",
+        "arguments": {
+          "compositionId": "main",
+          "layerId": "block-1-band",
+          "property": "transform.position",
+          "time": 1.4000000000000001,
+          "easing": {
+            "type": "spring",
+            "stiffness": 180,
+            "damping": 14,
+            "mass": 1,
+            "velocity": 0
+          }
+        }
+      }
+    },
+    {
+      "principle": "anticipation",
+      "severity": "suggestion",
+      "layerId": "block-1-band",
+      "message": "Large move (3302px) at 1.78s starts without anticipation",
+      "suggestion": "Precede it with a 5–15% counter-move or use easeInOutBack."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-1-band",
+      "message": "Fast movement (53.27 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-1-band",
+      "message": "Long straight travel (3302px) at 1.78s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-3-band",
+      "message": "The 1651px move ending at 1.40s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing.",
+      "toolCall": {
+        "tool": "set_easing",
+        "arguments": {
+          "compositionId": "main",
+          "layerId": "block-3-band",
+          "property": "transform.position",
+          "time": 0,
+          "easing": {
+            "type": "spring",
+            "stiffness": 180,
+            "damping": 14,
+            "mass": 1,
+            "velocity": 0
+          }
+        }
+      }
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-3-band",
+      "message": "Fast movement (53.27 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-3-band",
+      "message": "Long straight travel (1651px) at 0.30s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-3-band",
+      "message": "The 3302px move ending at 2.90s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing.",
+      "toolCall": {
+        "tool": "set_easing",
+        "arguments": {
+          "compositionId": "main",
+          "layerId": "block-3-band",
+          "property": "transform.position",
+          "time": 1.4000000000000001,
+          "easing": {
+            "type": "spring",
+            "stiffness": 180,
+            "damping": 14,
+            "mass": 1,
+            "velocity": 0
+          }
+        }
+      }
+    },
+    {
+      "principle": "anticipation",
+      "severity": "suggestion",
+      "layerId": "block-3-band",
+      "message": "Large move (3302px) at 1.78s starts without anticipation",
+      "suggestion": "Precede it with a 5–15% counter-move or use easeInOutBack."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-3-band",
+      "message": "Fast movement (53.27 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-3-band",
+      "message": "Long straight travel (3302px) at 1.78s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-8-band",
+      "message": "The 1651px move ending at 1.40s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing.",
+      "toolCall": {
+        "tool": "set_easing",
+        "arguments": {
+          "compositionId": "main",
+          "layerId": "block-8-band",
+          "property": "transform.position",
+          "time": 0,
+          "easing": {
+            "type": "spring",
+            "stiffness": 180,
+            "damping": 14,
+            "mass": 1,
+            "velocity": 0
+          }
+        }
+      }
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-8-band",
+      "message": "Fast movement (53.27 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-8-band",
+      "message": "Long straight travel (1651px) at 0.30s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-8-band",
+      "message": "The 3302px move ending at 2.90s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing.",
+      "toolCall": {
+        "tool": "set_easing",
+        "arguments": {
+          "compositionId": "main",
+          "layerId": "block-8-band",
+          "property": "transform.position",
+          "time": 1.4000000000000001,
+          "easing": {
+            "type": "spring",
+            "stiffness": 180,
+            "damping": 14,
+            "mass": 1,
+            "velocity": 0
+          }
+        }
+      }
+    },
+    {
+      "principle": "anticipation",
+      "severity": "suggestion",
+      "layerId": "block-8-band",
+      "message": "Large move (3302px) at 1.78s starts without anticipation",
+      "suggestion": "Precede it with a 5–15% counter-move or use easeInOutBack."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-8-band",
+      "message": "Fast movement (53.27 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-8-band",
+      "message": "Long straight travel (3302px) at 1.78s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-9-band",
+      "message": "The 1651px move ending at 1.40s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing.",
+      "toolCall": {
+        "tool": "set_easing",
+        "arguments": {
+          "compositionId": "main",
+          "layerId": "block-9-band",
+          "property": "transform.position",
+          "time": 0,
+          "easing": {
+            "type": "spring",
+            "stiffness": 180,
+            "damping": 14,
+            "mass": 1,
+            "velocity": 0
+          }
+        }
+      }
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-9-band",
+      "message": "Fast movement (53.27 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-9-band",
+      "message": "Long straight travel (1651px) at 0.30s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-9-band",
+      "message": "The 3302px move ending at 2.90s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing.",
+      "toolCall": {
+        "tool": "set_easing",
+        "arguments": {
+          "compositionId": "main",
+          "layerId": "block-9-band",
+          "property": "transform.position",
+          "time": 1.4000000000000001,
+          "easing": {
+            "type": "spring",
+            "stiffness": 180,
+            "damping": 14,
+            "mass": 1,
+            "velocity": 0
+          }
+        }
+      }
+    },
+    {
+      "principle": "anticipation",
+      "severity": "suggestion",
+      "layerId": "block-9-band",
+      "message": "Large move (3302px) at 1.78s starts without anticipation",
+      "suggestion": "Precede it with a 5–15% counter-move or use easeInOutBack."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-9-band",
+      "message": "Fast movement (53.27 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-9-band",
+      "message": "Long straight travel (3302px) at 1.78s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-10-band",
+      "message": "The 1651px move ending at 1.40s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing.",
+      "toolCall": {
+        "tool": "set_easing",
+        "arguments": {
+          "compositionId": "main",
+          "layerId": "block-10-band",
+          "property": "transform.position",
+          "time": 0,
+          "easing": {
+            "type": "spring",
+            "stiffness": 180,
+            "damping": 14,
+            "mass": 1,
+            "velocity": 0
+          }
+        }
+      }
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-10-band",
+      "message": "Fast movement (53.27 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-10-band",
+      "message": "Long straight travel (1651px) at 0.30s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-10-band",
+      "message": "The 3302px move ending at 2.90s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing.",
+      "toolCall": {
+        "tool": "set_easing",
+        "arguments": {
+          "compositionId": "main",
+          "layerId": "block-10-band",
+          "property": "transform.position",
+          "time": 1.4000000000000001,
+          "easing": {
+            "type": "spring",
+            "stiffness": 180,
+            "damping": 14,
+            "mass": 1,
+            "velocity": 0
+          }
+        }
+      }
+    },
+    {
+      "principle": "anticipation",
+      "severity": "suggestion",
+      "layerId": "block-10-band",
+      "message": "Large move (3302px) at 1.78s starts without anticipation",
+      "suggestion": "Precede it with a 5–15% counter-move or use easeInOutBack."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-10-band",
+      "message": "Fast movement (53.27 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-10-band",
+      "message": "Long straight travel (3302px) at 1.78s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-12-band",
+      "message": "The 1651px move ending at 1.40s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing.",
+      "toolCall": {
+        "tool": "set_easing",
+        "arguments": {
+          "compositionId": "main",
+          "layerId": "block-12-band",
+          "property": "transform.position",
+          "time": 0,
+          "easing": {
+            "type": "spring",
+            "stiffness": 180,
+            "damping": 14,
+            "mass": 1,
+            "velocity": 0
+          }
+        }
+      }
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-12-band",
+      "message": "Fast movement (53.27 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-12-band",
+      "message": "Long straight travel (1651px) at 0.30s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-12-band",
+      "message": "The 3302px move ending at 2.90s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing.",
+      "toolCall": {
+        "tool": "set_easing",
+        "arguments": {
+          "compositionId": "main",
+          "layerId": "block-12-band",
+          "property": "transform.position",
+          "time": 1.4000000000000001,
+          "easing": {
+            "type": "spring",
+            "stiffness": 180,
+            "damping": 14,
+            "mass": 1,
+            "velocity": 0
+          }
+        }
+      }
+    },
+    {
+      "principle": "anticipation",
+      "severity": "suggestion",
+      "layerId": "block-12-band",
+      "message": "Large move (3302px) at 1.78s starts without anticipation",
+      "suggestion": "Precede it with a 5–15% counter-move or use easeInOutBack."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-12-band",
+      "message": "Fast movement (53.27 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-12-band",
+      "message": "Long straight travel (3302px) at 1.78s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-13-band",
+      "message": "The 1651px move ending at 1.40s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing.",
+      "toolCall": {
+        "tool": "set_easing",
+        "arguments": {
+          "compositionId": "main",
+          "layerId": "block-13-band",
+          "property": "transform.position",
+          "time": 0,
+          "easing": {
+            "type": "spring",
+            "stiffness": 180,
+            "damping": 14,
+            "mass": 1,
+            "velocity": 0
+          }
+        }
+      }
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-13-band",
+      "message": "Fast movement (53.27 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-13-band",
+      "message": "Long straight travel (1651px) at 0.30s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-13-band",
+      "message": "The 3302px move ending at 2.90s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing.",
+      "toolCall": {
+        "tool": "set_easing",
+        "arguments": {
+          "compositionId": "main",
+          "layerId": "block-13-band",
+          "property": "transform.position",
+          "time": 1.4000000000000001,
+          "easing": {
+            "type": "spring",
+            "stiffness": 180,
+            "damping": 14,
+            "mass": 1,
+            "velocity": 0
+          }
+        }
+      }
+    },
+    {
+      "principle": "anticipation",
+      "severity": "suggestion",
+      "layerId": "block-13-band",
+      "message": "Large move (3302px) at 1.78s starts without anticipation",
+      "suggestion": "Precede it with a 5–15% counter-move or use easeInOutBack."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-13-band",
+      "message": "Fast movement (53.27 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-13-band",
+      "message": "Long straight travel (3302px) at 1.78s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-15-band",
+      "message": "The 1651px move ending at 1.40s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing.",
+      "toolCall": {
+        "tool": "set_easing",
+        "arguments": {
+          "compositionId": "main",
+          "layerId": "block-15-band",
+          "property": "transform.position",
+          "time": 0,
+          "easing": {
+            "type": "spring",
+            "stiffness": 180,
+            "damping": 14,
+            "mass": 1,
+            "velocity": 0
+          }
+        }
+      }
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-15-band",
+      "message": "Fast movement (53.27 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-15-band",
+      "message": "Long straight travel (1651px) at 0.30s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-15-band",
+      "message": "The 3302px move ending at 2.90s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing.",
+      "toolCall": {
+        "tool": "set_easing",
+        "arguments": {
+          "compositionId": "main",
+          "layerId": "block-15-band",
+          "property": "transform.position",
+          "time": 1.4000000000000001,
+          "easing": {
+            "type": "spring",
+            "stiffness": 180,
+            "damping": 14,
+            "mass": 1,
+            "velocity": 0
+          }
+        }
+      }
+    },
+    {
+      "principle": "anticipation",
+      "severity": "suggestion",
+      "layerId": "block-15-band",
+      "message": "Large move (3302px) at 1.78s starts without anticipation",
+      "suggestion": "Precede it with a 5–15% counter-move or use easeInOutBack."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-15-band",
+      "message": "Fast movement (53.27 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-15-band",
+      "message": "Long straight travel (3302px) at 1.78s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-16-band",
+      "message": "The 1651px move ending at 1.40s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing.",
+      "toolCall": {
+        "tool": "set_easing",
+        "arguments": {
+          "compositionId": "main",
+          "layerId": "block-16-band",
+          "property": "transform.position",
+          "time": 0,
+          "easing": {
+            "type": "spring",
+            "stiffness": 180,
+            "damping": 14,
+            "mass": 1,
+            "velocity": 0
+          }
+        }
+      }
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-16-band",
+      "message": "Fast movement (53.27 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-16-band",
+      "message": "Long straight travel (1651px) at 0.30s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-16-band",
+      "message": "The 3302px move ending at 2.90s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing.",
+      "toolCall": {
+        "tool": "set_easing",
+        "arguments": {
+          "compositionId": "main",
+          "layerId": "block-16-band",
+          "property": "transform.position",
+          "time": 1.4000000000000001,
+          "easing": {
+            "type": "spring",
+            "stiffness": 180,
+            "damping": 14,
+            "mass": 1,
+            "velocity": 0
+          }
+        }
+      }
+    },
+    {
+      "principle": "anticipation",
+      "severity": "suggestion",
+      "layerId": "block-16-band",
+      "message": "Large move (3302px) at 1.78s starts without anticipation",
+      "suggestion": "Precede it with a 5–15% counter-move or use easeInOutBack."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-16-band",
+      "message": "Fast movement (53.27 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-16-band",
+      "message": "Long straight travel (3302px) at 1.78s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-18-band",
+      "message": "The 1651px move ending at 1.40s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing.",
+      "toolCall": {
+        "tool": "set_easing",
+        "arguments": {
+          "compositionId": "main",
+          "layerId": "block-18-band",
+          "property": "transform.position",
+          "time": 0,
+          "easing": {
+            "type": "spring",
+            "stiffness": 180,
+            "damping": 14,
+            "mass": 1,
+            "velocity": 0
+          }
+        }
+      }
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-18-band",
+      "message": "Fast movement (53.27 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-18-band",
+      "message": "Long straight travel (1651px) at 0.30s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-18-band",
+      "message": "The 3302px move ending at 2.90s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing.",
+      "toolCall": {
+        "tool": "set_easing",
+        "arguments": {
+          "compositionId": "main",
+          "layerId": "block-18-band",
+          "property": "transform.position",
+          "time": 1.4000000000000001,
+          "easing": {
+            "type": "spring",
+            "stiffness": 180,
+            "damping": 14,
+            "mass": 1,
+            "velocity": 0
+          }
+        }
+      }
+    },
+    {
+      "principle": "anticipation",
+      "severity": "suggestion",
+      "layerId": "block-18-band",
+      "message": "Large move (3302px) at 1.78s starts without anticipation",
+      "suggestion": "Precede it with a 5–15% counter-move or use easeInOutBack."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-18-band",
+      "message": "Fast movement (53.27 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-18-band",
+      "message": "Long straight travel (3302px) at 1.78s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-19-band",
+      "message": "The 1651px move ending at 1.40s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing.",
+      "toolCall": {
+        "tool": "set_easing",
+        "arguments": {
+          "compositionId": "main",
+          "layerId": "block-19-band",
+          "property": "transform.position",
+          "time": 0,
+          "easing": {
+            "type": "spring",
+            "stiffness": 180,
+            "damping": 14,
+            "mass": 1,
+            "velocity": 0
+          }
+        }
+      }
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-19-band",
+      "message": "Fast movement (53.27 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-19-band",
+      "message": "Long straight travel (1651px) at 0.30s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-19-band",
+      "message": "The 3302px move ending at 2.90s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing.",
+      "toolCall": {
+        "tool": "set_easing",
+        "arguments": {
+          "compositionId": "main",
+          "layerId": "block-19-band",
+          "property": "transform.position",
+          "time": 1.4000000000000001,
+          "easing": {
+            "type": "spring",
+            "stiffness": 180,
+            "damping": 14,
+            "mass": 1,
+            "velocity": 0
+          }
+        }
+      }
+    },
+    {
+      "principle": "anticipation",
+      "severity": "suggestion",
+      "layerId": "block-19-band",
+      "message": "Large move (3302px) at 1.78s starts without anticipation",
+      "suggestion": "Precede it with a 5–15% counter-move or use easeInOutBack."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-19-band",
+      "message": "Fast movement (53.27 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-19-band",
+      "message": "Long straight travel (3302px) at 1.78s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-21-band",
+      "message": "The 1651px move ending at 1.40s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing.",
+      "toolCall": {
+        "tool": "set_easing",
+        "arguments": {
+          "compositionId": "main",
+          "layerId": "block-21-band",
+          "property": "transform.position",
+          "time": 0,
+          "easing": {
+            "type": "spring",
+            "stiffness": 180,
+            "damping": 14,
+            "mass": 1,
+            "velocity": 0
+          }
+        }
+      }
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-21-band",
+      "message": "Fast movement (53.27 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-21-band",
+      "message": "Long straight travel (1651px) at 0.30s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-21-band",
+      "message": "The 3302px move ending at 2.90s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing.",
+      "toolCall": {
+        "tool": "set_easing",
+        "arguments": {
+          "compositionId": "main",
+          "layerId": "block-21-band",
+          "property": "transform.position",
+          "time": 1.4000000000000001,
+          "easing": {
+            "type": "spring",
+            "stiffness": 180,
+            "damping": 14,
+            "mass": 1,
+            "velocity": 0
+          }
+        }
+      }
+    },
+    {
+      "principle": "anticipation",
+      "severity": "suggestion",
+      "layerId": "block-21-band",
+      "message": "Large move (3302px) at 1.78s starts without anticipation",
+      "suggestion": "Precede it with a 5–15% counter-move or use easeInOutBack."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-21-band",
+      "message": "Fast movement (53.27 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-21-band",
+      "message": "Long straight travel (3302px) at 1.78s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-22-band",
+      "message": "The 1651px move ending at 1.40s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing.",
+      "toolCall": {
+        "tool": "set_easing",
+        "arguments": {
+          "compositionId": "main",
+          "layerId": "block-22-band",
+          "property": "transform.position",
+          "time": 0,
+          "easing": {
+            "type": "spring",
+            "stiffness": 180,
+            "damping": 14,
+            "mass": 1,
+            "velocity": 0
+          }
+        }
+      }
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-22-band",
+      "message": "Fast movement (53.27 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-22-band",
+      "message": "Long straight travel (1651px) at 0.30s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-22-band",
+      "message": "The 3302px move ending at 2.90s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing.",
+      "toolCall": {
+        "tool": "set_easing",
+        "arguments": {
+          "compositionId": "main",
+          "layerId": "block-22-band",
+          "property": "transform.position",
+          "time": 1.4000000000000001,
+          "easing": {
+            "type": "spring",
+            "stiffness": 180,
+            "damping": 14,
+            "mass": 1,
+            "velocity": 0
+          }
+        }
+      }
+    },
+    {
+      "principle": "anticipation",
+      "severity": "suggestion",
+      "layerId": "block-22-band",
+      "message": "Large move (3302px) at 1.78s starts without anticipation",
+      "suggestion": "Precede it with a 5–15% counter-move or use easeInOutBack."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-22-band",
+      "message": "Fast movement (53.27 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-22-band",
+      "message": "Long straight travel (3302px) at 1.78s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-23-band",
+      "message": "The 1651px move ending at 1.40s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing.",
+      "toolCall": {
+        "tool": "set_easing",
+        "arguments": {
+          "compositionId": "main",
+          "layerId": "block-23-band",
+          "property": "transform.position",
+          "time": 0,
+          "easing": {
+            "type": "spring",
+            "stiffness": 180,
+            "damping": 14,
+            "mass": 1,
+            "velocity": 0
+          }
+        }
+      }
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-23-band",
+      "message": "Fast movement (53.27 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-23-band",
+      "message": "Long straight travel (1651px) at 0.30s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-23-band",
+      "message": "The 3302px move ending at 2.90s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing.",
+      "toolCall": {
+        "tool": "set_easing",
+        "arguments": {
+          "compositionId": "main",
+          "layerId": "block-23-band",
+          "property": "transform.position",
+          "time": 1.4000000000000001,
+          "easing": {
+            "type": "spring",
+            "stiffness": 180,
+            "damping": 14,
+            "mass": 1,
+            "velocity": 0
+          }
+        }
+      }
+    },
+    {
+      "principle": "anticipation",
+      "severity": "suggestion",
+      "layerId": "block-23-band",
+      "message": "Large move (3302px) at 1.78s starts without anticipation",
+      "suggestion": "Precede it with a 5–15% counter-move or use easeInOutBack."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-23-band",
+      "message": "Fast movement (53.27 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-23-band",
+      "message": "Long straight travel (3302px) at 1.78s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-24-band",
+      "message": "The 1651px move ending at 1.40s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing.",
+      "toolCall": {
+        "tool": "set_easing",
+        "arguments": {
+          "compositionId": "main",
+          "layerId": "block-24-band",
+          "property": "transform.position",
+          "time": 0,
+          "easing": {
+            "type": "spring",
+            "stiffness": 180,
+            "damping": 14,
+            "mass": 1,
+            "velocity": 0
+          }
+        }
+      }
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-24-band",
+      "message": "Fast movement (53.27 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-24-band",
+      "message": "Long straight travel (1651px) at 0.30s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-24-band",
+      "message": "The 3302px move ending at 2.90s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing.",
+      "toolCall": {
+        "tool": "set_easing",
+        "arguments": {
+          "compositionId": "main",
+          "layerId": "block-24-band",
+          "property": "transform.position",
+          "time": 1.4000000000000001,
+          "easing": {
+            "type": "spring",
+            "stiffness": 180,
+            "damping": 14,
+            "mass": 1,
+            "velocity": 0
+          }
+        }
+      }
+    },
+    {
+      "principle": "anticipation",
+      "severity": "suggestion",
+      "layerId": "block-24-band",
+      "message": "Large move (3302px) at 1.78s starts without anticipation",
+      "suggestion": "Precede it with a 5–15% counter-move or use easeInOutBack."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-24-band",
+      "message": "Fast movement (53.27 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-24-band",
+      "message": "Long straight travel (3302px) at 1.78s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-25-band",
+      "message": "The 1651px move ending at 1.40s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing.",
+      "toolCall": {
+        "tool": "set_easing",
+        "arguments": {
+          "compositionId": "main",
+          "layerId": "block-25-band",
+          "property": "transform.position",
+          "time": 0,
+          "easing": {
+            "type": "spring",
+            "stiffness": 180,
+            "damping": 14,
+            "mass": 1,
+            "velocity": 0
+          }
+        }
+      }
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-25-band",
+      "message": "Fast movement (53.27 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-25-band",
+      "message": "Long straight travel (1651px) at 0.30s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-25-band",
+      "message": "The 3302px move ending at 2.90s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing.",
+      "toolCall": {
+        "tool": "set_easing",
+        "arguments": {
+          "compositionId": "main",
+          "layerId": "block-25-band",
+          "property": "transform.position",
+          "time": 1.4000000000000001,
+          "easing": {
+            "type": "spring",
+            "stiffness": 180,
+            "damping": 14,
+            "mass": 1,
+            "velocity": 0
+          }
+        }
+      }
+    },
+    {
+      "principle": "anticipation",
+      "severity": "suggestion",
+      "layerId": "block-25-band",
+      "message": "Large move (3302px) at 1.78s starts without anticipation",
+      "suggestion": "Precede it with a 5–15% counter-move or use easeInOutBack."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-25-band",
+      "message": "Fast movement (53.27 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-25-band",
+      "message": "Long straight travel (3302px) at 1.78s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-26-band",
+      "message": "The 1651px move ending at 1.40s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing.",
+      "toolCall": {
+        "tool": "set_easing",
+        "arguments": {
+          "compositionId": "main",
+          "layerId": "block-26-band",
+          "property": "transform.position",
+          "time": 0,
+          "easing": {
+            "type": "spring",
+            "stiffness": 180,
+            "damping": 14,
+            "mass": 1,
+            "velocity": 0
+          }
+        }
+      }
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-26-band",
+      "message": "Fast movement (53.27 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-26-band",
+      "message": "Long straight travel (1651px) at 0.30s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-26-band",
+      "message": "The 3302px move ending at 2.90s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing.",
+      "toolCall": {
+        "tool": "set_easing",
+        "arguments": {
+          "compositionId": "main",
+          "layerId": "block-26-band",
+          "property": "transform.position",
+          "time": 1.4000000000000001,
+          "easing": {
+            "type": "spring",
+            "stiffness": 180,
+            "damping": 14,
+            "mass": 1,
+            "velocity": 0
+          }
+        }
+      }
+    },
+    {
+      "principle": "anticipation",
+      "severity": "suggestion",
+      "layerId": "block-26-band",
+      "message": "Large move (3302px) at 1.78s starts without anticipation",
+      "suggestion": "Precede it with a 5–15% counter-move or use easeInOutBack."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-26-band",
+      "message": "Fast movement (53.27 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-26-band",
+      "message": "Long straight travel (3302px) at 1.78s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-27-band",
+      "message": "The 1651px move ending at 1.40s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing.",
+      "toolCall": {
+        "tool": "set_easing",
+        "arguments": {
+          "compositionId": "main",
+          "layerId": "block-27-band",
+          "property": "transform.position",
+          "time": 0,
+          "easing": {
+            "type": "spring",
+            "stiffness": 180,
+            "damping": 14,
+            "mass": 1,
+            "velocity": 0
+          }
+        }
+      }
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-27-band",
+      "message": "Fast movement (53.27 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-27-band",
+      "message": "Long straight travel (1651px) at 0.30s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-27-band",
+      "message": "The 3302px move ending at 2.90s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing.",
+      "toolCall": {
+        "tool": "set_easing",
+        "arguments": {
+          "compositionId": "main",
+          "layerId": "block-27-band",
+          "property": "transform.position",
+          "time": 1.4000000000000001,
+          "easing": {
+            "type": "spring",
+            "stiffness": 180,
+            "damping": 14,
+            "mass": 1,
+            "velocity": 0
+          }
+        }
+      }
+    },
+    {
+      "principle": "anticipation",
+      "severity": "suggestion",
+      "layerId": "block-27-band",
+      "message": "Large move (3302px) at 1.78s starts without anticipation",
+      "suggestion": "Precede it with a 5–15% counter-move or use easeInOutBack."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-27-band",
+      "message": "Fast movement (53.27 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-27-band",
+      "message": "Long straight travel (3302px) at 1.78s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-28-band",
+      "message": "The 1651px move ending at 1.40s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing.",
+      "toolCall": {
+        "tool": "set_easing",
+        "arguments": {
+          "compositionId": "main",
+          "layerId": "block-28-band",
+          "property": "transform.position",
+          "time": 0,
+          "easing": {
+            "type": "spring",
+            "stiffness": 180,
+            "damping": 14,
+            "mass": 1,
+            "velocity": 0
+          }
+        }
+      }
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-28-band",
+      "message": "Fast movement (53.27 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-28-band",
+      "message": "Long straight travel (1651px) at 0.30s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-28-band",
+      "message": "The 3302px move ending at 2.90s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing.",
+      "toolCall": {
+        "tool": "set_easing",
+        "arguments": {
+          "compositionId": "main",
+          "layerId": "block-28-band",
+          "property": "transform.position",
+          "time": 1.4000000000000001,
+          "easing": {
+            "type": "spring",
+            "stiffness": 180,
+            "damping": 14,
+            "mass": 1,
+            "velocity": 0
+          }
+        }
+      }
+    },
+    {
+      "principle": "anticipation",
+      "severity": "suggestion",
+      "layerId": "block-28-band",
+      "message": "Large move (3302px) at 1.78s starts without anticipation",
+      "suggestion": "Precede it with a 5–15% counter-move or use easeInOutBack."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-28-band",
+      "message": "Fast movement (53.27 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-28-band",
+      "message": "Long straight travel (3302px) at 1.78s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-29-band",
+      "message": "The 1651px move ending at 1.40s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing.",
+      "toolCall": {
+        "tool": "set_easing",
+        "arguments": {
+          "compositionId": "main",
+          "layerId": "block-29-band",
+          "property": "transform.position",
+          "time": 0,
+          "easing": {
+            "type": "spring",
+            "stiffness": 180,
+            "damping": 14,
+            "mass": 1,
+            "velocity": 0
+          }
+        }
+      }
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-29-band",
+      "message": "Fast movement (53.27 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-29-band",
+      "message": "Long straight travel (1651px) at 0.30s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-29-band",
+      "message": "The 3302px move ending at 2.90s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing.",
+      "toolCall": {
+        "tool": "set_easing",
+        "arguments": {
+          "compositionId": "main",
+          "layerId": "block-29-band",
+          "property": "transform.position",
+          "time": 1.4000000000000001,
+          "easing": {
+            "type": "spring",
+            "stiffness": 180,
+            "damping": 14,
+            "mass": 1,
+            "velocity": 0
+          }
+        }
+      }
+    },
+    {
+      "principle": "anticipation",
+      "severity": "suggestion",
+      "layerId": "block-29-band",
+      "message": "Large move (3302px) at 1.78s starts without anticipation",
+      "suggestion": "Precede it with a 5–15% counter-move or use easeInOutBack."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-29-band",
+      "message": "Fast movement (53.27 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-29-band",
+      "message": "Long straight travel (3302px) at 1.78s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-30-band",
+      "message": "The 1651px move ending at 1.40s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing.",
+      "toolCall": {
+        "tool": "set_easing",
+        "arguments": {
+          "compositionId": "main",
+          "layerId": "block-30-band",
+          "property": "transform.position",
+          "time": 0,
+          "easing": {
+            "type": "spring",
+            "stiffness": 180,
+            "damping": 14,
+            "mass": 1,
+            "velocity": 0
+          }
+        }
+      }
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-30-band",
+      "message": "Fast movement (53.27 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-30-band",
+      "message": "Long straight travel (1651px) at 0.30s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-30-band",
+      "message": "The 3302px move ending at 2.90s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing.",
+      "toolCall": {
+        "tool": "set_easing",
+        "arguments": {
+          "compositionId": "main",
+          "layerId": "block-30-band",
+          "property": "transform.position",
+          "time": 1.4000000000000001,
+          "easing": {
+            "type": "spring",
+            "stiffness": 180,
+            "damping": 14,
+            "mass": 1,
+            "velocity": 0
+          }
+        }
+      }
+    },
+    {
+      "principle": "anticipation",
+      "severity": "suggestion",
+      "layerId": "block-30-band",
+      "message": "Large move (3302px) at 1.78s starts without anticipation",
+      "suggestion": "Precede it with a 5–15% counter-move or use easeInOutBack."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-30-band",
+      "message": "Fast movement (53.27 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-30-band",
+      "message": "Long straight travel (3302px) at 1.78s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-2-band",
+      "message": "The 1651px move ending at 1.40s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing.",
+      "toolCall": {
+        "tool": "set_easing",
+        "arguments": {
+          "compositionId": "main",
+          "layerId": "block-2-band",
+          "property": "transform.position",
+          "time": 0,
+          "easing": {
+            "type": "spring",
+            "stiffness": 180,
+            "damping": 14,
+            "mass": 1,
+            "velocity": 0
+          }
+        }
+      }
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-2-band",
+      "message": "Fast movement (53.27 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-2-band",
+      "message": "Long straight travel (1651px) at 0.30s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-2-band",
+      "message": "The 3302px move ending at 2.90s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing.",
+      "toolCall": {
+        "tool": "set_easing",
+        "arguments": {
+          "compositionId": "main",
+          "layerId": "block-2-band",
+          "property": "transform.position",
+          "time": 1.4000000000000001,
+          "easing": {
+            "type": "spring",
+            "stiffness": 180,
+            "damping": 14,
+            "mass": 1,
+            "velocity": 0
+          }
+        }
+      }
+    },
+    {
+      "principle": "anticipation",
+      "severity": "suggestion",
+      "layerId": "block-2-band",
+      "message": "Large move (3302px) at 1.78s starts without anticipation",
+      "suggestion": "Precede it with a 5–15% counter-move or use easeInOutBack."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-2-band",
+      "message": "Fast movement (53.27 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-2-band",
+      "message": "Long straight travel (3302px) at 1.78s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-6-band",
+      "message": "The 1651px move ending at 1.40s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing.",
+      "toolCall": {
+        "tool": "set_easing",
+        "arguments": {
+          "compositionId": "main",
+          "layerId": "block-6-band",
+          "property": "transform.position",
+          "time": 0,
+          "easing": {
+            "type": "spring",
+            "stiffness": 180,
+            "damping": 14,
+            "mass": 1,
+            "velocity": 0
+          }
+        }
+      }
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-6-band",
+      "message": "Fast movement (53.27 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-6-band",
+      "message": "Long straight travel (1651px) at 0.30s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-6-band",
+      "message": "The 3302px move ending at 2.90s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing.",
+      "toolCall": {
+        "tool": "set_easing",
+        "arguments": {
+          "compositionId": "main",
+          "layerId": "block-6-band",
+          "property": "transform.position",
+          "time": 1.4000000000000001,
+          "easing": {
+            "type": "spring",
+            "stiffness": 180,
+            "damping": 14,
+            "mass": 1,
+            "velocity": 0
+          }
+        }
+      }
+    },
+    {
+      "principle": "anticipation",
+      "severity": "suggestion",
+      "layerId": "block-6-band",
+      "message": "Large move (3302px) at 1.78s starts without anticipation",
+      "suggestion": "Precede it with a 5–15% counter-move or use easeInOutBack."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-6-band",
+      "message": "Fast movement (53.27 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-6-band",
+      "message": "Long straight travel (3302px) at 1.78s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-5-onbrand",
+      "message": "The 941px move ending at 1.40s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-5-onbrand",
+      "message": "Fast movement (30.38 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-5-onbrand",
+      "message": "Long straight travel (941px) at 0.30s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-5-onbrand",
+      "message": "The 1883px move ending at 2.90s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+    },
+    {
+      "principle": "anticipation",
+      "severity": "suggestion",
+      "layerId": "block-5-onbrand",
+      "message": "Large move (1883px) at 1.78s starts without anticipation",
+      "suggestion": "Precede it with a 5–15% counter-move or use easeInOutBack."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-5-onbrand",
+      "message": "Fast movement (30.38 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-5-onbrand",
+      "message": "Long straight travel (1883px) at 1.78s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-3-onbrand",
+      "message": "The 931px move ending at 1.40s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-3-onbrand",
+      "message": "Fast movement (30.05 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-3-onbrand",
+      "message": "Long straight travel (931px) at 0.30s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-3-onbrand",
+      "message": "The 1863px move ending at 2.90s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+    },
+    {
+      "principle": "anticipation",
+      "severity": "suggestion",
+      "layerId": "block-3-onbrand",
+      "message": "Large move (1863px) at 1.78s starts without anticipation",
+      "suggestion": "Precede it with a 5–15% counter-move or use easeInOutBack."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-3-onbrand",
+      "message": "Fast movement (30.05 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-3-onbrand",
+      "message": "Long straight travel (1863px) at 1.78s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-11-surface",
+      "message": "The 921px move ending at 1.40s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-11-surface",
+      "message": "Fast movement (29.73 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-11-surface",
+      "message": "Long straight travel (921px) at 0.30s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-11-surface",
+      "message": "The 1843px move ending at 2.90s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+    },
+    {
+      "principle": "anticipation",
+      "severity": "suggestion",
+      "layerId": "block-11-surface",
+      "message": "Large move (1843px) at 1.78s starts without anticipation",
+      "suggestion": "Precede it with a 5–15% counter-move or use easeInOutBack."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-11-surface",
+      "message": "Fast movement (29.73 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-11-surface",
+      "message": "Long straight travel (1843px) at 1.78s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-15-surface",
+      "message": "The 921px move ending at 1.40s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-15-surface",
+      "message": "Fast movement (29.73 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-15-surface",
+      "message": "Long straight travel (921px) at 0.30s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-15-surface",
+      "message": "The 1843px move ending at 2.90s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+    },
+    {
+      "principle": "anticipation",
+      "severity": "suggestion",
+      "layerId": "block-15-surface",
+      "message": "Large move (1843px) at 1.78s starts without anticipation",
+      "suggestion": "Precede it with a 5–15% counter-move or use easeInOutBack."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-15-surface",
+      "message": "Fast movement (29.73 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-15-surface",
+      "message": "Long straight travel (1843px) at 1.78s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-19-surface",
+      "message": "The 921px move ending at 1.40s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-19-surface",
+      "message": "Fast movement (29.73 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-19-surface",
+      "message": "Long straight travel (921px) at 0.30s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-19-surface",
+      "message": "The 1843px move ending at 2.90s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+    },
+    {
+      "principle": "anticipation",
+      "severity": "suggestion",
+      "layerId": "block-19-surface",
+      "message": "Large move (1843px) at 1.78s starts without anticipation",
+      "suggestion": "Precede it with a 5–15% counter-move or use easeInOutBack."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-19-surface",
+      "message": "Fast movement (29.73 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-19-surface",
+      "message": "Long straight travel (1843px) at 1.78s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-23-surface",
+      "message": "The 921px move ending at 1.40s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-23-surface",
+      "message": "Fast movement (29.73 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-23-surface",
+      "message": "Long straight travel (921px) at 0.30s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-23-surface",
+      "message": "The 1843px move ending at 2.90s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+    },
+    {
+      "principle": "anticipation",
+      "severity": "suggestion",
+      "layerId": "block-23-surface",
+      "message": "Large move (1843px) at 1.78s starts without anticipation",
+      "suggestion": "Precede it with a 5–15% counter-move or use easeInOutBack."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-23-surface",
+      "message": "Fast movement (29.73 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-23-surface",
+      "message": "Long straight travel (1843px) at 1.78s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-27-surface",
+      "message": "The 921px move ending at 1.40s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-27-surface",
+      "message": "Fast movement (29.73 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-27-surface",
+      "message": "Long straight travel (921px) at 0.30s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-27-surface",
+      "message": "The 1843px move ending at 2.90s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+    },
+    {
+      "principle": "anticipation",
+      "severity": "suggestion",
+      "layerId": "block-27-surface",
+      "message": "Large move (1843px) at 1.78s starts without anticipation",
+      "suggestion": "Precede it with a 5–15% counter-move or use easeInOutBack."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-27-surface",
+      "message": "Fast movement (29.73 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-27-surface",
+      "message": "Long straight travel (1843px) at 1.78s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-14-surface",
+      "message": "The 901px move ending at 1.40s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-14-surface",
+      "message": "Fast movement (29.09 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-14-surface",
+      "message": "Long straight travel (901px) at 0.30s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-14-surface",
+      "message": "The 1803px move ending at 2.90s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+    },
+    {
+      "principle": "anticipation",
+      "severity": "suggestion",
+      "layerId": "block-14-surface",
+      "message": "Large move (1803px) at 1.78s starts without anticipation",
+      "suggestion": "Precede it with a 5–15% counter-move or use easeInOutBack."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-14-surface",
+      "message": "Fast movement (29.09 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-14-surface",
+      "message": "Long straight travel (1803px) at 1.78s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-30-surface",
+      "message": "The 901px move ending at 1.40s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-30-surface",
+      "message": "Fast movement (29.09 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-30-surface",
+      "message": "Long straight travel (901px) at 0.30s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-30-surface",
+      "message": "The 1803px move ending at 2.90s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+    },
+    {
+      "principle": "anticipation",
+      "severity": "suggestion",
+      "layerId": "block-30-surface",
+      "message": "Large move (1803px) at 1.78s starts without anticipation",
+      "suggestion": "Precede it with a 5–15% counter-move or use easeInOutBack."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-30-surface",
+      "message": "Fast movement (29.09 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-30-surface",
+      "message": "Long straight travel (1803px) at 1.78s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-10-surface",
+      "message": "The 901px move ending at 1.40s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-10-surface",
+      "message": "Fast movement (29.09 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-10-surface",
+      "message": "Long straight travel (901px) at 0.30s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-10-surface",
+      "message": "The 1803px move ending at 2.90s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+    },
+    {
+      "principle": "anticipation",
+      "severity": "suggestion",
+      "layerId": "block-10-surface",
+      "message": "Large move (1803px) at 1.78s starts without anticipation",
+      "suggestion": "Precede it with a 5–15% counter-move or use easeInOutBack."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-10-surface",
+      "message": "Fast movement (29.09 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-10-surface",
+      "message": "Long straight travel (1803px) at 1.78s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-18-surface",
+      "message": "The 901px move ending at 1.40s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-18-surface",
+      "message": "Fast movement (29.09 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-18-surface",
+      "message": "Long straight travel (901px) at 0.30s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-18-surface",
+      "message": "The 1803px move ending at 2.90s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+    },
+    {
+      "principle": "anticipation",
+      "severity": "suggestion",
+      "layerId": "block-18-surface",
+      "message": "Large move (1803px) at 1.78s starts without anticipation",
+      "suggestion": "Precede it with a 5–15% counter-move or use easeInOutBack."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-18-surface",
+      "message": "Fast movement (29.09 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-18-surface",
+      "message": "Long straight travel (1803px) at 1.78s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-22-surface",
+      "message": "The 901px move ending at 1.40s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-22-surface",
+      "message": "Fast movement (29.09 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-22-surface",
+      "message": "Long straight travel (901px) at 0.30s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-22-surface",
+      "message": "The 1803px move ending at 2.90s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+    },
+    {
+      "principle": "anticipation",
+      "severity": "suggestion",
+      "layerId": "block-22-surface",
+      "message": "Large move (1803px) at 1.78s starts without anticipation",
+      "suggestion": "Precede it with a 5–15% counter-move or use easeInOutBack."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-22-surface",
+      "message": "Fast movement (29.09 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-22-surface",
+      "message": "Long straight travel (1803px) at 1.78s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-26-surface",
+      "message": "The 901px move ending at 1.40s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-26-surface",
+      "message": "Fast movement (29.09 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-26-surface",
+      "message": "Long straight travel (901px) at 0.30s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-26-surface",
+      "message": "The 1803px move ending at 2.90s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+    },
+    {
+      "principle": "anticipation",
+      "severity": "suggestion",
+      "layerId": "block-26-surface",
+      "message": "Large move (1803px) at 1.78s starts without anticipation",
+      "suggestion": "Precede it with a 5–15% counter-move or use easeInOutBack."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-26-surface",
+      "message": "Fast movement (29.09 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-26-surface",
+      "message": "Long straight travel (1803px) at 1.78s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-17-surface",
+      "message": "The 895px move ending at 1.40s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-17-surface",
+      "message": "Fast movement (28.89 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-17-surface",
+      "message": "Long straight travel (895px) at 0.30s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-17-surface",
+      "message": "The 1791px move ending at 2.90s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+    },
+    {
+      "principle": "anticipation",
+      "severity": "suggestion",
+      "layerId": "block-17-surface",
+      "message": "Large move (1791px) at 1.78s starts without anticipation",
+      "suggestion": "Precede it with a 5–15% counter-move or use easeInOutBack."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-17-surface",
+      "message": "Fast movement (28.89 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-17-surface",
+      "message": "Long straight travel (1791px) at 1.78s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-13-surface",
+      "message": "The 895px move ending at 1.40s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-13-surface",
+      "message": "Fast movement (28.89 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-13-surface",
+      "message": "Long straight travel (895px) at 0.30s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-13-surface",
+      "message": "The 1791px move ending at 2.90s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+    },
+    {
+      "principle": "anticipation",
+      "severity": "suggestion",
+      "layerId": "block-13-surface",
+      "message": "Large move (1791px) at 1.78s starts without anticipation",
+      "suggestion": "Precede it with a 5–15% counter-move or use easeInOutBack."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-13-surface",
+      "message": "Fast movement (28.89 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-13-surface",
+      "message": "Long straight travel (1791px) at 1.78s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-21-surface",
+      "message": "The 895px move ending at 1.40s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-21-surface",
+      "message": "Fast movement (28.89 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-21-surface",
+      "message": "Long straight travel (895px) at 0.30s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-21-surface",
+      "message": "The 1791px move ending at 2.90s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+    },
+    {
+      "principle": "anticipation",
+      "severity": "suggestion",
+      "layerId": "block-21-surface",
+      "message": "Large move (1791px) at 1.78s starts without anticipation",
+      "suggestion": "Precede it with a 5–15% counter-move or use easeInOutBack."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-21-surface",
+      "message": "Fast movement (28.89 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-21-surface",
+      "message": "Long straight travel (1791px) at 1.78s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-25-surface",
+      "message": "The 895px move ending at 1.40s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-25-surface",
+      "message": "Fast movement (28.89 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-25-surface",
+      "message": "Long straight travel (895px) at 0.30s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-25-surface",
+      "message": "The 1791px move ending at 2.90s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+    },
+    {
+      "principle": "anticipation",
+      "severity": "suggestion",
+      "layerId": "block-25-surface",
+      "message": "Large move (1791px) at 1.78s starts without anticipation",
+      "suggestion": "Precede it with a 5–15% counter-move or use easeInOutBack."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-25-surface",
+      "message": "Fast movement (28.89 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-25-surface",
+      "message": "Long straight travel (1791px) at 1.78s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-29-surface",
+      "message": "The 895px move ending at 1.40s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-29-surface",
+      "message": "Fast movement (28.89 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-29-surface",
+      "message": "Long straight travel (895px) at 0.30s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-29-surface",
+      "message": "The 1791px move ending at 2.90s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+    },
+    {
+      "principle": "anticipation",
+      "severity": "suggestion",
+      "layerId": "block-29-surface",
+      "message": "Large move (1791px) at 1.78s starts without anticipation",
+      "suggestion": "Precede it with a 5–15% counter-move or use easeInOutBack."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-29-surface",
+      "message": "Fast movement (28.89 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-29-surface",
+      "message": "Long straight travel (1791px) at 1.78s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-8-onbrand",
+      "message": "The 875px move ending at 1.40s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-8-onbrand",
+      "message": "Fast movement (28.25 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-8-onbrand",
+      "message": "Long straight travel (875px) at 0.30s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-8-onbrand",
+      "message": "The 1751px move ending at 2.90s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+    },
+    {
+      "principle": "anticipation",
+      "severity": "suggestion",
+      "layerId": "block-8-onbrand",
+      "message": "Large move (1751px) at 1.78s starts without anticipation",
+      "suggestion": "Precede it with a 5–15% counter-move or use easeInOutBack."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-8-onbrand",
+      "message": "Fast movement (28.25 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-8-onbrand",
+      "message": "Long straight travel (1751px) at 1.78s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-4-onbrand",
+      "message": "The 865px move ending at 1.40s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-4-onbrand",
+      "message": "Fast movement (27.92 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-4-onbrand",
+      "message": "Long straight travel (865px) at 0.30s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-4-onbrand",
+      "message": "The 1731px move ending at 2.90s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+    },
+    {
+      "principle": "anticipation",
+      "severity": "suggestion",
+      "layerId": "block-4-onbrand",
+      "message": "Large move (1731px) at 1.78s starts without anticipation",
+      "suggestion": "Precede it with a 5–15% counter-move or use easeInOutBack."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-4-onbrand",
+      "message": "Fast movement (27.92 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-4-onbrand",
+      "message": "Long straight travel (1731px) at 1.78s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-7-onbrand",
+      "message": "The 855px move ending at 1.40s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-7-onbrand",
+      "message": "Fast movement (27.60 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-7-onbrand",
+      "message": "Long straight travel (855px) at 0.30s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-7-onbrand",
+      "message": "The 1711px move ending at 2.90s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+    },
+    {
+      "principle": "anticipation",
+      "severity": "suggestion",
+      "layerId": "block-7-onbrand",
+      "message": "Large move (1711px) at 1.78s starts without anticipation",
+      "suggestion": "Precede it with a 5–15% counter-move or use easeInOutBack."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-7-onbrand",
+      "message": "Fast movement (27.60 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-7-onbrand",
+      "message": "Long straight travel (1711px) at 1.78s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-1-onbrand",
+      "message": "The 855px move ending at 1.40s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-1-onbrand",
+      "message": "Fast movement (27.60 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-1-onbrand",
+      "message": "Long straight travel (855px) at 0.30s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-1-onbrand",
+      "message": "The 1711px move ending at 2.90s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+    },
+    {
+      "principle": "anticipation",
+      "severity": "suggestion",
+      "layerId": "block-1-onbrand",
+      "message": "Large move (1711px) at 1.78s starts without anticipation",
+      "suggestion": "Precede it with a 5–15% counter-move or use easeInOutBack."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-1-onbrand",
+      "message": "Fast movement (27.60 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-1-onbrand",
+      "message": "Long straight travel (1711px) at 1.78s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-20-surface",
+      "message": "The 835px move ending at 1.40s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-20-surface",
+      "message": "Fast movement (26.96 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-20-surface",
+      "message": "Long straight travel (835px) at 0.30s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-20-surface",
+      "message": "The 1671px move ending at 2.90s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+    },
+    {
+      "principle": "anticipation",
+      "severity": "suggestion",
+      "layerId": "block-20-surface",
+      "message": "Large move (1671px) at 1.78s starts without anticipation",
+      "suggestion": "Precede it with a 5–15% counter-move or use easeInOutBack."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-20-surface",
+      "message": "Fast movement (26.96 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-20-surface",
+      "message": "Long straight travel (1671px) at 1.78s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-12-surface",
+      "message": "The 835px move ending at 1.40s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-12-surface",
+      "message": "Fast movement (26.96 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-12-surface",
+      "message": "Long straight travel (835px) at 0.30s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-12-surface",
+      "message": "The 1671px move ending at 2.90s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+    },
+    {
+      "principle": "anticipation",
+      "severity": "suggestion",
+      "layerId": "block-12-surface",
+      "message": "Large move (1671px) at 1.78s starts without anticipation",
+      "suggestion": "Precede it with a 5–15% counter-move or use easeInOutBack."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-12-surface",
+      "message": "Fast movement (26.96 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-12-surface",
+      "message": "Long straight travel (1671px) at 1.78s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-16-surface",
+      "message": "The 835px move ending at 1.40s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-16-surface",
+      "message": "Fast movement (26.96 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-16-surface",
+      "message": "Long straight travel (835px) at 0.30s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-16-surface",
+      "message": "The 1671px move ending at 2.90s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+    },
+    {
+      "principle": "anticipation",
+      "severity": "suggestion",
+      "layerId": "block-16-surface",
+      "message": "Large move (1671px) at 1.78s starts without anticipation",
+      "suggestion": "Precede it with a 5–15% counter-move or use easeInOutBack."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-16-surface",
+      "message": "Fast movement (26.96 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-16-surface",
+      "message": "Long straight travel (1671px) at 1.78s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-24-surface",
+      "message": "The 835px move ending at 1.40s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-24-surface",
+      "message": "Fast movement (26.96 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-24-surface",
+      "message": "Long straight travel (835px) at 0.30s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-24-surface",
+      "message": "The 1671px move ending at 2.90s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+    },
+    {
+      "principle": "anticipation",
+      "severity": "suggestion",
+      "layerId": "block-24-surface",
+      "message": "Large move (1671px) at 1.78s starts without anticipation",
+      "suggestion": "Precede it with a 5–15% counter-move or use easeInOutBack."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-24-surface",
+      "message": "Fast movement (26.96 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-24-surface",
+      "message": "Long straight travel (1671px) at 1.78s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-28-surface",
+      "message": "The 835px move ending at 1.40s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-28-surface",
+      "message": "Fast movement (26.96 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-28-surface",
+      "message": "Long straight travel (835px) at 0.30s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-28-surface",
+      "message": "The 1671px move ending at 2.90s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+    },
+    {
+      "principle": "anticipation",
+      "severity": "suggestion",
+      "layerId": "block-28-surface",
+      "message": "Large move (1671px) at 1.78s starts without anticipation",
+      "suggestion": "Precede it with a 5–15% counter-move or use easeInOutBack."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-28-surface",
+      "message": "Fast movement (26.96 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-28-surface",
+      "message": "Long straight travel (1671px) at 1.78s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-2-onbrand",
+      "message": "The 815px move ending at 1.40s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-2-onbrand",
+      "message": "Fast movement (26.31 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-2-onbrand",
+      "message": "Long straight travel (815px) at 0.30s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-2-onbrand",
+      "message": "The 1631px move ending at 2.90s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+    },
+    {
+      "principle": "anticipation",
+      "severity": "suggestion",
+      "layerId": "block-2-onbrand",
+      "message": "Large move (1631px) at 1.78s starts without anticipation",
+      "suggestion": "Precede it with a 5–15% counter-move or use easeInOutBack."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-2-onbrand",
+      "message": "Fast movement (26.31 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-2-onbrand",
+      "message": "Long straight travel (1631px) at 1.78s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-6-onbrand",
+      "message": "The 815px move ending at 1.40s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-6-onbrand",
+      "message": "Fast movement (26.31 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-6-onbrand",
+      "message": "Long straight travel (815px) at 0.30s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-6-onbrand",
+      "message": "The 1631px move ending at 2.90s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+    },
+    {
+      "principle": "anticipation",
+      "severity": "suggestion",
+      "layerId": "block-6-onbrand",
+      "message": "Large move (1631px) at 1.78s starts without anticipation",
+      "suggestion": "Precede it with a 5–15% counter-move or use easeInOutBack."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-6-onbrand",
+      "message": "Fast movement (26.31 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-6-onbrand",
+      "message": "Long straight travel (1631px) at 1.78s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-9-surface",
+      "message": "Fast movement (25.02 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-9-surface",
+      "message": "The 445px move ending at 1.40s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+    },
+    {
+      "principle": "anticipation",
+      "severity": "suggestion",
+      "layerId": "block-9-surface",
+      "message": "Large move (445px) at 0.82s starts without anticipation",
+      "suggestion": "Precede it with a 5–15% counter-move or use easeInOutBack."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-9-surface",
+      "message": "Fast movement (25.02 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "anticipation",
+      "severity": "suggestion",
+      "layerId": "block-9-surface",
+      "message": "Large move (1106px) at 1.78s starts without anticipation",
+      "suggestion": "Precede it with a 5–15% counter-move or use easeInOutBack."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-9-surface",
+      "message": "Fast movement (25.02 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "arcs",
+      "severity": "suggestion",
+      "layerId": "block-9-surface",
+      "message": "Long straight travel (1106px) at 1.78s",
+      "suggestion": "Curve the path with create_motion_path for a more natural arc."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "block-9-surface",
+      "message": "The 445px move ending at 2.90s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing."
+    },
+    {
+      "principle": "anticipation",
+      "severity": "suggestion",
+      "layerId": "block-9-surface",
+      "message": "Large move (445px) at 2.32s starts without anticipation",
+      "suggestion": "Precede it with a 5–15% counter-move or use easeInOutBack."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "block-9-surface",
+      "message": "Fast movement (25.02 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "natural-timing",
+      "severity": "suggestion",
+      "layerId": null,
+      "message": "Nothing moves between 2.90s and 4.40s",
+      "suggestion": "Add subtle secondary motion (slow drift, camera push-in) or tighten the timeline."
+    }
+  ],
+  "measured": {
+    "layers": 132,
+    "simultaneousStarts": [
+      {
+        "time": 0.3,
+        "layerIds": [
+          "block-1-band",
+          "block-1-onbrand",
+          "block-2-band",
+          "block-2-onbrand",
+          "block-3-band",
+          "block-3-onbrand",
+          "block-4-band",
+          "block-4-onbrand",
+          "block-5-band",
+          "block-5-onbrand",
+          "block-6-band",
+          "block-6-onbrand",
+          "block-7-band",
+          "block-7-onbrand",
+          "block-8-band",
+          "block-8-onbrand",
+          "block-9-band",
+          "block-9-surface",
+          "block-10-band",
+          "block-10-surface",
+          "block-11-band",
+          "block-11-surface",
+          "block-12-band",
+          "block-12-surface",
+          "block-13-band",
+          "block-13-surface",
+          "block-14-band",
+          "block-14-surface",
+          "block-15-band",
+          "block-15-surface",
+          "block-16-band",
+          "block-16-surface",
+          "block-17-band",
+          "block-17-surface",
+          "block-18-band",
+          "block-18-surface",
+          "block-19-band",
+          "block-19-surface",
+          "block-20-band",
+          "block-20-surface",
+          "block-21-band",
+          "block-21-surface",
+          "block-22-band",
+          "block-22-surface",
+          "block-23-band",
+          "block-23-surface",
+          "block-24-band",
+          "block-24-surface",
+          "block-25-band",
+          "block-25-surface",
+          "block-26-band",
+          "block-26-surface",
+          "block-27-band",
+          "block-27-surface",
+          "block-28-band",
+          "block-28-surface",
+          "block-29-band",
+          "block-29-surface",
+          "block-30-band",
+          "block-30-surface"
+        ]
+      }
+    ],
+    "timeToFirstMotion": 0.3
+  }
+}

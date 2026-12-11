@@ -8,7 +8,7 @@ import Animated from 'react-native-reanimated';
 
 import { Colors, Spacing } from '../../shared/config/theme';
 import { useThemeColor } from '../../shared/hooks/use-theme-color';
-import { Reveal, SkipEntrances } from '../../shared/motion';
+import { Reveal, SkeletonHandoff, SkipEntrances } from '../../shared/motion';
 import { useMeQuery } from '../hooks/use-me-query';
 import { useAccountsSummaryQuery } from '../hooks/use-accounts-summary-query';
 import { useUnreadCountQuery } from '../hooks/use-unread-count-query';
@@ -17,7 +17,7 @@ import {
   BalanceCard,
   HomeErrorState,
   HomeHeader,
-  HomeLoadingState,
+  HomeSkeleton,
   RecentTransactionsSection,
   useHandPullEntrance,
 } from '../components/home';
@@ -28,6 +28,8 @@ const RECENT_TRANSACTIONS_LIMIT = 5;
  * Home dashboard: welcome header, balance card, notification badge, recent transactions.
  * Composes home components; data from GET /me, /accounts/summary, /notifications/unread-count, /transactions.
  * Pull to refresh refetches all four; a changed balance rolls to its new value on the card.
+ * While the first load runs, a skeleton of the screen shimmers in its place, then fades out over
+ * the content as it arrives (shared/motion/skeleton).
  * The first visit of a session plays the hand-pull entrance (components/home/hand-pull): the
  * content waits low, a hand grips the surface and pulls it up into place.
  */
@@ -74,19 +76,7 @@ export function HomeScreen() {
   const transactions = transactionsQuery.data ?? [];
   const entrance = useHandPullEntrance(!isLoading && !error, String(gradientStart));
 
-  if (isLoading) {
-    return (
-      <>
-        <StatusBar style="light" />
-        <HomeLoadingState
-          paddingTop={insets.top}
-          backgroundColor={gradientStart}
-        />
-      </>
-    );
-  }
-
-  if (error) {
+  if (!isLoading && error) {
     return (
       <>
         <StatusBar style="light" />
@@ -103,52 +93,61 @@ export function HomeScreen() {
     <View style={styles.wrapper}>
       <StatusBar style="light" />
       {entrance.backdrop}
-      <SafeAreaView style={styles.wrapper} edges={['left', 'right', 'bottom']}>
-        <ScrollView
-          style={styles.scroll}
-          contentContainerStyle={styles.scrollContent}
-          showsVerticalScrollIndicator={false}
-          refreshControl={
-            <RefreshControl
-              refreshing={refreshing}
-              onRefresh={refresh}
-              tintColor={String(gradientStart)}
-              colors={[String(gradientStart)]}
-            />
-          }
-        >
-          <SkipEntrances skip={entrance.active}>
-            <Animated.View style={entrance.contentStyle} onLayout={entrance.onContentLayout}>
-              <LinearGradient
-                colors={[String(gradientStart), String(gradientEnd)]}
-                style={[styles.gradientBlock, { paddingTop: insets.top }]}
-              >
-                <Reveal index={0}>
-                  <HomeHeader
-                    firstName={firstName}
-                    unreadCount={unreadCount}
-                    onNotificationsPress={() => router.push('/(tabs)/settings')}
-                  />
-                </Reveal>
-                {summary && (
-                  <Reveal index={1}>
-                    <BalanceCard
-                      summary={summary}
-                      balanceVisible={balanceVisible}
-                      onToggleVisibility={() => setBalanceVisible((v) => !v)}
+      {!isLoading && (
+        <SafeAreaView style={styles.wrapper} edges={['left', 'right', 'bottom']}>
+          <ScrollView
+            style={styles.scroll}
+            contentContainerStyle={styles.scrollContent}
+            showsVerticalScrollIndicator={false}
+            refreshControl={
+              <RefreshControl
+                refreshing={refreshing}
+                onRefresh={refresh}
+                tintColor={String(gradientStart)}
+                colors={[String(gradientStart)]}
+              />
+            }
+          >
+            <SkipEntrances skip={entrance.active}>
+              <Animated.View style={entrance.contentStyle} onLayout={entrance.onContentLayout}>
+                <LinearGradient
+                  colors={[String(gradientStart), String(gradientEnd)]}
+                  style={[styles.gradientBlock, { paddingTop: insets.top }]}
+                >
+                  <Reveal index={0}>
+                    <HomeHeader
+                      firstName={firstName}
+                      unreadCount={unreadCount}
+                      onNotificationsPress={() => router.push('/(tabs)/settings')}
                     />
                   </Reveal>
-                )}
-              </LinearGradient>
-              <RecentTransactionsSection
-                transactions={transactions}
-                onViewAll={() => router.push('/(tabs)/accounts')}
-                revealIndex={2}
-              />
-            </Animated.View>
-          </SkipEntrances>
-        </ScrollView>
-      </SafeAreaView>
+                  {summary && (
+                    <Reveal index={1}>
+                      <BalanceCard
+                        summary={summary}
+                        balanceVisible={balanceVisible}
+                        onToggleVisibility={() => setBalanceVisible((v) => !v)}
+                      />
+                    </Reveal>
+                  )}
+                </LinearGradient>
+                <RecentTransactionsSection
+                  transactions={transactions}
+                  onViewAll={() => router.push('/(tabs)/accounts')}
+                  revealIndex={2}
+                />
+              </Animated.View>
+            </SkipEntrances>
+          </ScrollView>
+        </SafeAreaView>
+      )}
+      <SkeletonHandoff visible={isLoading}>
+        <HomeSkeleton
+          gradientStart={String(gradientStart)}
+          gradientEnd={String(gradientEnd)}
+          offsetY={entrance.holdOffsetDp}
+        />
+      </SkeletonHandoff>
       {entrance.overlay}
     </View>
   );

@@ -643,6 +643,123 @@ PROJECTS['balance-ticker'] = async function balanceTicker() {
   return { target: 'main', scale: 0.5 };
 };
 
+// ---------------------------------------------------------------------------
+// Skeleton loading: Home's layout drawn as placeholder blocks while its data loads. One soft
+// highlight band sweeps the whole screen on a diagonal, so every block lights up as the band
+// passes it; then the data arrives and the skeleton fades out over the real content.
+// src/shared/motion/motion-tokens.ts (MOTION.skeleton) quotes these numbers in ms, and
+// src/presentation/components/home/home-skeleton.tsx draws the same blocks.
+
+const SKELETON = {
+  sweeps: [0.3, 1.8], // two passes of the band
+  sweep: 1.1, // easeInOutSine, across the whole screen
+  rest: 0.4, // between passes: the period is 1.5 s
+  bandDp: 140, // width of the highlight band
+  tilt: 0.35, // the band leans: x shifts by 0.35 dp per dp down the screen
+  handoff: 3.4, // data arrives
+  out: 0.2, // skeleton fades out, easeOutCubic
+  end: 4.4,
+  onBrand: { base: 'rgba(255,255,255,0.16)', highlight: 'rgba(255,255,255,0.30)' },
+  surface: { base: '#E9EDF3', highlight: 'rgba(255,255,255,0.75)' },
+};
+
+/** Home's skeleton in dp on a 390 × 844 screen with a 59 dp top inset: [tone, x, y, w, h, r]. */
+/** Measured from the app on a 390 × 844 screen with a 59 dp top inset (iPhone 17 Pro). */
+const SKELETON_ROWS_TOP = 403;
+
+function homeSkeletonBlocks() {
+  const blocks = [
+    ['onBrand', 24, 63, 110, 14, 7], // "Welcome back,"
+    ['onBrand', 24, 84, 150, 28, 8], // name
+    ['onBrand', 332, 59, 34, 34, 17], // bell
+    // The balance card starts masked, so its blocks follow the dots, not the amounts.
+    ['onBrand', 48, 180, 100, 14, 7], // "Total Balance"
+    ['onBrand', 314, 175, 24, 24, 12], // eye
+    ['onBrand', 48, 211, 150, 14, 7], // masked amount
+    ['onBrand', 48, 246, 110, 12, 6], // "Available funds"
+    ['onBrand', 48, 267, 90, 8, 4], // masked available funds
+    ['surface', 24, 358, 190, 22, 8], // "Recent Transactions"
+    ['surface', 302, 361, 64, 16, 8], // "View All"
+  ];
+  for (let i = 0; i < 5; i++) {
+    const top = SKELETON_ROWS_TOP + i * 68;
+    blocks.push(['surface', 48, top + 12, 44, 44, 12], ['surface', 104, top + 15, 130, 16, 8], ['surface', 104, top + 40, 70, 12, 6], ['surface', 278, top + 26, 64, 16, 8]);
+  }
+  return blocks;
+}
+
+PROJECTS.skeleton = async function skeleton() {
+  const theme = JSON.parse(fs.readFileSync(path.join(motionDir, 'theme.json'), 'utf8'));
+  const u = 2;
+  const W = 390 * u;
+  const H = 844 * u;
+  await fresh('skeleton', {
+    name: 'Skeleton loading',
+    description: "Home's loading state: placeholder blocks in the dashboard's layout, a diagonal highlight band sweeping the screen, then a 200 ms hand-off to the real content. Source of truth for MOTION.skeleton in src/shared/motion/motion-tokens.ts.",
+    width: W,
+    height: H,
+    fps: 60,
+    duration: SKELETON.end,
+    background: theme.screen,
+  });
+  const add = (type, layer, extra = {}) => call('add_layer', { type, layer, ...extra });
+  const on = (layer, property, keyframes) => call('animate_property', { layerId: layer.id, property, keyframes });
+  const rect = (x, y, w, h, r) => ({ kind: 'rect', width: w * u, height: h * u, cornerRadius: r * u });
+  const at = (x, y, w, h) => [(x + w / 2) * u, (y + h / 2) * u];
+  const S = SKELETON;
+  const fadeIn = (layer) => on(layer, 'opacity', [kf(S.handoff, 0, 'easeOutCubic'), kf(S.handoff + S.out, 1)]);
+
+  // The frame both states share: the header gradient and the two cards.
+  await add('shape', { name: 'Header gradient', shape: { kind: 'rect', width: W, height: 331 * u + 24 * u, cornerRadius: 24 * u }, fill: { type: 'linearGradient', from: [0, -H / 4], to: [0, H / 4], stops: [{ offset: 0, color: theme.gradientStart }, { offset: 1, color: theme.gradientEnd }] }, transform: { position: [W / 2, (331 - 24) * u / 2] } });
+  await add('shape', { name: 'Balance card', shape: rect(0, 0, 342, 152, 24), fill: { type: 'linearGradient', from: [0, -76 * u], to: [0, 76 * u], stops: [{ offset: 0, color: theme.gradientStart }, { offset: 1, color: '#0E7490' }] }, transform: { position: at(24, 147, 342, 152) } });
+  await add('shape', { name: 'Transactions card', shape: rect(0, 0, 342, 356, 24), fill: theme.bar, transform: { position: at(24, SKELETON_ROWS_TOP - 8, 342, 356) } });
+
+  // The real content, faded in at the hand-off.
+  const text = (name, content, x, y, size, weight, fill, align = 'left') => add('text', { name, text: { content, fontSize: size * u, fontWeight: weight, align }, fill, opacity: 0, transform: { position: [x * u, y * u] } });
+  const content = [
+    await text('Welcome back,', 'Welcome back,', 24, 70, 15, 400, 'rgba(255,255,255,0.85)'),
+    await text('Alex', 'Alex', 24, 98, 28, 700, theme.onBrand),
+    await text('Total Balance', 'Total Balance', 48, 187, 14, 600, '#E0F2FE'),
+    await text('Available funds', 'Available funds', 48, 252, 13, 400, '#7DD3FC'),
+    await text('Recent Transactions', 'Recent Transactions', 24, 369, 22, 600, '#1A1A1A'),
+    await text('View All', 'View All', 366, 369, 15, 400, theme.accent, 'right'),
+  ];
+  content.push(await add('shape', { name: 'Bell', shape: rect(0, 0, 34, 34, 17), fill: 'rgba(255,255,255,0.25)', opacity: 0, transform: { position: at(332, 59, 34, 34) } }));
+  for (let d = 0; d < 6; d++) {
+    content.push(await add('shape', { name: `Mask dot ${d + 1}`, shape: { kind: 'ellipse', width: 10 * u, height: 10 * u }, fill: theme.onBrand, opacity: 0, transform: { position: [(53 + d * 18) * u, 216 * u] } }));
+    content.push(await add('shape', { name: `Small mask dot ${d + 1}`, shape: { kind: 'ellipse', width: 8 * u, height: 8 * u }, fill: 'rgba(255,255,255,0.9)', opacity: 0, transform: { position: [(52 + d * 14) * u, 271 * u] } }));
+  }
+  const rows = [['Starbucks Coffee', 'Today', '$8.50'], ['Salary Deposit', 'Yesterday', '+$5250.00'], ['Amazon Purchase', 'Dec 9', '$156.42'], ['Netflix Subscription', 'Dec 8', '$15.99'], ['Whole Foods', 'Dec 7', '$50.00']];
+  for (const [i, [title, date, amount]] of rows.entries()) {
+    const top = SKELETON_ROWS_TOP + i * 68;
+    content.push(await add('shape', { name: `Row ${i + 1} icon`, shape: rect(0, 0, 44, 44, 12), fill: 'rgba(75,85,99,0.12)', opacity: 0, transform: { position: at(48, top + 12, 44, 44) } }));
+    content.push(await text(`Row ${i + 1} title`, title, 104, top + 23, 16, 600, '#1A1A1A'));
+    content.push(await text(`Row ${i + 1} date`, date, 104, top + 46, 15, 400, '#6B7280'));
+    content.push(await text(`Row ${i + 1} amount`, amount, 342, top + 34, 16, 600, amount.startsWith('+') ? '#059669' : '#1A1A1A', 'right'));
+  }
+  for (const layer of content) await fadeIn(layer);
+
+  // The skeleton: each block clips its own copy of the band, placed where the shared band is.
+  const c0 = -S.bandDp / 2 - S.tilt * 844;
+  const c1 = 390 + S.bandDp / 2;
+  for (const [i, [tone, x, y, w, h, r]] of homeSkeletonBlocks().entries()) {
+    const colours = S[tone];
+    const block = await add('group', { name: `Block ${i + 1} (${tone})`, clip: { width: w * u, height: h * u, cornerRadius: r * u }, transform: { position: at(x, y, w, h) } });
+    await add('shape', { name: `Block ${i + 1} base`, shape: rect(0, 0, w, h, 0), fill: colours.base }, { groupId: block.id });
+    const band = await add('shape', { name: `Block ${i + 1} band`, shape: rect(0, 0, S.bandDp, h, 0), fill: { type: 'linearGradient', from: [-S.bandDp / 2 * u, 0], to: [S.bandDp / 2 * u, 0], stops: [{ offset: 0, color: 'rgba(255,255,255,0)' }, { offset: 0.5, color: colours.highlight }, { offset: 1, color: 'rgba(255,255,255,0)' }] } }, { groupId: block.id });
+    // Band centre in block-local dp: the shared centre, shifted by the lean at this block's row.
+    const cy = y + h / 2;
+    const local = (c) => [(c + S.tilt * cy - (x + w / 2)) * u, 0];
+    const keys = [kf(0, local(c0), 'hold')];
+    for (const t of S.sweeps) keys.push(kf(t, local(c0), 'easeInOutSine'), kf(t + S.sweep, local(c1), 'hold'));
+    await on(band, 'transform.position', keys);
+    await on(block, 'opacity', [kf(S.handoff, 1, 'easeOutCubic'), kf(S.handoff + S.out, 0)]);
+  }
+  for (const [k, t] of S.sweeps.entries()) await call('add_marker', { compositionId: 'main', time: t, label: `sweep ${k + 1}`, kind: 'cue' });
+  await call('add_marker', { compositionId: 'main', time: S.handoff, label: 'data arrives', kind: 'event' });
+  return { target: 'main', scale: 0.5 };
+};
+
 /**
  * lottie-ios (used by lottie-react-native on iOS) decodes a layer's start time `st` as required
  * and rejects the whole file, silently, when it is missing. motion-graphics-mcp omits the layer

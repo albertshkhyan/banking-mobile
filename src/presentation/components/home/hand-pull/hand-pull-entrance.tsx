@@ -100,6 +100,8 @@ const TRACK_Y = HAND_PULL.hand.track.map((p) => p[1]);
 export type HandPullEntrance = {
   /** Home is still to play its entrance: hold Reveals finished and the content low. */
   active: boolean;
+  /** How far down the content waits before the pull (0 once done): for a loading skeleton to match. */
+  holdOffsetDp: number;
   /** Put on the view that wraps all of Home's scrolling content. */
   contentStyle: ViewStyle;
   onContentLayout: (e: LayoutChangeEvent) => void;
@@ -231,6 +233,7 @@ export function useHandPullEntrance(contentReady: boolean, surfaceColor: string)
   const showLayers = phase !== 'done';
   return {
     active: phase !== 'done',
+    holdOffsetDp: phase === 'done' ? 0 : HAND_PULL.pullDp,
     contentStyle,
     onContentLayout,
     backdrop: showLayers ? <Backdrop color={surfaceColor} /> : null,
