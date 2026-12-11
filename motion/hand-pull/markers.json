@@ -26,6 +26,54 @@
       "frame": 37.5
     }
   },
+  "poses": {
+    "hidden": {
+      "ms": 0,
+      "frame": 0
+    },
+    "emerging": {
+      "ms": 90,
+      "frame": 3
+    },
+    "reaching": {
+      "ms": 190,
+      "frame": 6
+    },
+    "open-palm": {
+      "ms": 270,
+      "frame": 8
+    },
+    "contact": {
+      "ms": 330,
+      "frame": 10
+    },
+    "closing": {
+      "ms": 400,
+      "frame": 12
+    },
+    "firm-grip": {
+      "ms": 500,
+      "frame": 15
+    },
+    "pulling": {
+      "ms": 700,
+      "frame": 21
+    },
+    "max-stretch": {
+      "ms": 920,
+      "frame": 28
+    },
+    "release": {
+      "ms": 990,
+      "frame": 30
+    },
+    "retracting": {
+      "ms": 1130,
+      "frame": 34
+    }
+  },
   "pullDp": 110,
-  "overpullDp": 6
+  "overpullDp": 6,
+  "style": "A",
+  "handScale": 0.97
 }

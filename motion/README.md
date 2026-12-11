@@ -435,10 +435,14 @@ Nothing from the clip itself is used.
 
 | ms | Beat | Hand | Content |
 | --- | --- | --- | --- |
-| 0–320 | reach | open hand comes down out of the opening | waits 110 dp low |
-| 320–500 | grip | fingers curl into a fist; folds gather around it | holds |
-| 500–950 | pull | fist rises; folds stretch towards the opening | rises with the surface (easeInOutSine), 6 dp past rest |
-| 950–1250 | release, settle | lets go and withdraws in 230 ms; folds relax by 1250 | settles back the 6 dp (easeOutCubic) |
+| 0–320 | reach | open hand comes down out of the opening, wrist leading, fingers trailing | waits 110 dp low |
+| 320–500 | grip | fingers curl pinky first (60 ms stagger to the index); folds gather into the fist | holds |
+| 500–950 | pull | wrist leads, fist follows; folds stretch towards the opening | rises with the surface (easeInOutSine), 6 dp past rest |
+| 950–1250 | release, settle | opens index first and withdraws; the grip eases off over 240 ms; folds relax by 1250 | settles back the 6 dp (easeOutCubic) |
+
+**Poses** (one rig, keyed every frame; frame = ms × 30 / 1000, in `markers.json` and the `.blend`):
+hidden 0, emerging 90, reaching 190, open palm 270, contact 330, closing 400, firm grip 500,
+pulling 700, max stretch 920, release 990, retracting 1130 ms.
 
 **Blender.** [`blender/hand_pull.py`](blender/hand_pull.py) builds everything from code and runs
 headless with `--factory-startup`:
@@ -446,16 +450,40 @@ headless with `--factory-startup`:
 ```bash
 B=/Applications/Blender.app/Contents/MacOS/Blender
 $B --background --factory-startup --python-exit-code 1 --python motion/blender/hand_pull.py -- build
-#   ... -- preview   grip and release frames at half size (hand-pull/preview/), to check before rendering
-#   ... -- render    bakes the cloth, then the three passes for all 39 frames (about 2 min, Metal)
+#   ... -- preview   the 11 key poses, beauty only (hand-pull/preview/), to check before rendering
+#   ... -- lookdev   comparison tiles: three looks, front/side/three-quarter views, grip and surface close-ups
+#   ... -- sheet SCREENSHOT [V1_RENDERS]   the six comparison sheets (hand-pull/lookdev/)
+#   ... -- render    bakes the cloth, then the three passes for all 39 frames (about 5 min, Metal)
 #   ... -- pack      the app's atlases and hand-pull-data.ts
-#   ... -- all
+#   ... -- all       build, preview, render, pack
 ```
 
 - **Scene:** `hand-pull/hand-pull.blend` (editable). Fixed orthographic camera over a 400 × 360 dp
   window, 30 fps, frames 0–38. 1 Blender unit = 100 dp, with the opening at the origin.
-- **Hand:** an armature with five curling fingers, skinned with bone-parented metaballs and a soft
-  skin shader (subsurface and a light coat).
+- **Hand (v2):** a sculpted, realistic right hand,
+  [`hand-pull/source/hand.glb`](hand-pull/source/hand.glb) (3.5 MB, made with Meshy AI: 97.6k
+  vertices, watertight, no rig, UVs or materials). `build` imports it, turns it into rig space,
+  scales it to 1 BU from wrist to middle fingertip, replaces the flat cap where the sculpt stops above
+  the wrist with an extruded forearm, and decimates it to about 55k vertices. It is skinned to one
+  armature (forearm, palm, three bones per finger, three for the thumb) whose joints were measured on
+  the sculpt (`JOINTS` and `RADII` in the script: finger centrelines, where they bend, and the skin
+  creases), with dual-quaternion deformation and a corrective smooth that relaxes skin folding inside
+  bent joints. Weights are computed per finger chain, so neighbouring fingers never share weights,
+  and the wrist blends along a smooth band. Pose angles are relative to the sculpt's own, slightly
+  cupped rest pose; the fist is looser than a real one (72/88/48°), since a tighter one pushes the
+  sculpt's fingertips through its palm, and the fabric fills it. The thumb's fist pose is solved by
+  a grid search so it rests clear of the index finger. The rig's root is solved per frame from where
+  the knuckle line has to be, so the fist, the cloth hook and the content offset follow one curve.
+  Scale: the fist is about 60 dp across.
+- **Looks:** `STYLE` in the script. **A** (shipped): navy #1A3C8B jacket sleeve with a white shirt
+  cuff. It continues the header on both iOS and Android, and the cuff gives one premium accent.
+  **B**: a black sleeve that reads as part of the Dynamic Island; on Android, with no island, it
+  is a black bar. **C**: bare forearm (the extruded part shows a faint ring where it meets the sculpt). All share matte, slightly desaturated skin (no sheen or
+  coat), a cool key light and a cyan #0891B2 bounce that is light-linked to the hand only.
+- **Comparison sheets** (`hand-pull/lookdev/`, made before the production render): 01 v1 vs v2
+  in Home, 02 the three looks, 03 views of look A, 04 topology and rig (a blender-mcp viewport
+  screenshot of the saved `.blend`), 05 the eleven poses composited into Home, 06 grip and surface
+  close-ups. The tiles and composites they are made from are rebuilt and not committed.
 - **Surface:** a cloth patch in the app's header gradient (#1A3C8B → #0891B2), pinned at all four
   edges and at a disc under the fingertips. Two hooks do the work: one carries the disc with the
   fist, the other feeds a little cloth in from the opening so the pull is not one taut sheet. At
@@ -475,13 +503,14 @@ frames). The PNG masters (21 MB) are not committed. `render` rebuilds them from 
 The ratio passes are what let the folds sit on the real UI: a flat surface is fully transparent,
 so only the change in shading is drawn, and the edges disappear into whatever is behind them.
 
-**Runtime assets** (`assets/motion/hand-pull/`, WebP, `-q 90 -alpha_q 100`, 1.06 MB in all):
+**Runtime assets** (`assets/motion/hand-pull/`, WebP, `-q 90 -alpha_q 100`, 1.1 MB in all,
+38.6 MB decoded, v1 was 43 MB):
 
 | Atlas | Cells | Cell (dp) | Size |
 | --- | --- | --- | --- |
-| `hand.webp` | 32, from frame 1 | 180 × 190, a window that follows the wrist | 141 KB |
-| `shadow.webp` | 32, from frame 1, half resolution | 228 × 284 | 242 KB |
-| `folds.webp` | 24, frames 12–35 (the others are flat) | 400 × 360 | 674 KB |
+| `hand.webp` | 33, from frame 1 | 118 × 195, a window that follows the wrist, sized by `pack` from the frames' bounds | 162 KB |
+| `shadow.webp` | 33, from frame 1, half resolution | 166 × 289 | 190 KB |
+| `folds.webp` | 26, frames 10–35 (the others are flat) | 400 × 360 | 744 KB |
 
 Cells have 4 dp transparent gutters: without them Android's filtering pulled a light line from the
 neighbouring cell under the hand. `pack` also writes
@@ -518,10 +547,11 @@ is a hook that Home calls before its loading and error branches.
   - While the entrance waits or plays, Home's Reveal entrances mount finished (`SkipEntrances`), so
     the two motions do not stack.
 
-**Why not blender-mcp.** Same reason as the card studio: without the add-on's Allow Python switch,
-it cannot bake a cloth sim, render passes or run the packing step. Here it was also not approved
-for the session. The script is the reproducible path, and it is what a blender-mcp session would
-run anyway.
+**Why not blender-mcp for the build.** Same reason as the card studio: without the add-on's Allow
+Python switch, it cannot bake a cloth sim, render passes or run the packing step. The script is
+the reproducible path. blender-mcp is used to inspect the result: `build` saves the `.blend` with
+its viewports framed on the hand (solid shading, wireframe, bones in front) at the firm-grip
+frame, with nothing selected, so a viewport screenshot shows the topology and the rig (sheet 04).
 
 QA: [qa/hand-pull.md](qa/hand-pull.md).
 
