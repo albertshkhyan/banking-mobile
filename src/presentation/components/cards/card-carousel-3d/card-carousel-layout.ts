@@ -58,10 +58,14 @@ export interface CardRect {
   height: number;
 }
 
+/** Where a hit target sits; the screen keeps one view per slot across detents. */
+export type HitSlot = 'above' | 'front' | 'below';
+
 export interface HitRect {
   index: number;
   rect: CardRect;
   isFront: boolean;
+  slot: HitSlot;
 }
 
 /** Camera distance at which one scene unit is one dp on the z = 0 plane. */
@@ -215,9 +219,14 @@ export function hitRects(front: number, count: number, size: CarouselSize, m: Ca
       const top = offset > 0 ? Math.max(rect.top, frontBottom) : rect.top;
       const bottom = offset > 0 ? rect.top + rect.height : Math.min(rect.top + rect.height, frontRect.top);
       if (bottom - top <= 0) continue;
-      targets.push({ index, rect: { left: rect.left, top, width: rect.width, height: bottom - top }, isFront: false });
+      targets.push({
+        index,
+        rect: { left: rect.left, top, width: rect.width, height: bottom - top },
+        isFront: false,
+        slot: offset < 0 ? 'above' : 'below',
+      });
     }
   }
-  targets.push({ index: front, rect: frontRect, isFront: true });
+  targets.push({ index: front, rect: frontRect, isFront: true, slot: 'front' });
   return targets;
 }

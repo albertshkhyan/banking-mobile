@@ -1,4 +1,4 @@
-import { Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
+import { memo, Suspense, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import { Platform } from 'react-native';
 import { type Group, PerspectiveCamera } from 'three';
 
@@ -15,6 +15,7 @@ import {
   RESUME_FRAME_TIME,
 } from '../card-3d/scene-support';
 import { angleOf, type CarouselMetrics, isVisible, poseAt } from './card-carousel-layout';
+import { logger } from '../../../../shared/lib/logger';
 import type { CarouselMotion } from './card-carousel-motion';
 
 export interface CardCarouselSceneProps {
@@ -51,6 +52,28 @@ function CarouselCameraRig({ metrics }: { metrics: CarouselMetrics }) {
 }
 
 /** Steps the drum each frame and poses the card groups; renders only while it moves. */
+/** How many times the scene component rendered since the last report (debug only). */
+let sceneRenders = 0;
+
+/**
+ * Debug log of a turn's frame times, once it has settled: how smooth the wheel was. A scene
+ * render during a turn reconciles every card's meshes, which is the costliest thing the JS
+ * thread can do between two frames, so the count is reported too.
+ */
+function reportFrameTimes(ms: number[]): void {
+  const sorted = [...ms].sort((a, b) => a - b);
+  const sum = sorted.reduce((total, value) => total + value, 0);
+  logger.debug('wheel frames', {
+    frames: sorted.length,
+    avgMs: Math.round(sum / sorted.length),
+    p95Ms: Math.round(sorted[Math.floor(sorted.length * 0.95)] ?? 0),
+    maxMs: Math.round(sorted[sorted.length - 1] ?? 0),
+    over33Ms: sorted.filter((value) => value > 33).length,
+    sceneRenders,
+  });
+  sceneRenders = 0;
+}
+
 function CarouselRig({
   motion,
   groups,
@@ -59,6 +82,7 @@ function CarouselRig({
   groups: React.RefObject<Map<number, Group>>;
 }) {
   const resting = useRef(true);
+  const frameTimes = useRef<number[]>([]);
   const invalidate = useThree((state) => state.invalidate);
 
   useEffect(() => motion.attachRenderer(() => invalidate()), [motion, invalidate]);
@@ -79,15 +103,25 @@ function CarouselRig({
         group.scale.setScalar(m.unitsPerModel);
       });
     }
+    if (moving) {
+      if (!resting.current) frameTimes.current.push(delta * 1000);
+      invalidate();
+    } else if (frameTimes.current.length) {
+      reportFrameTimes(frameTimes.current);
+      frameTimes.current = [];
+    }
     resting.current = !moving;
     motion.reportMoving(moving);
-    if (moving) invalidate();
   });
 
   return null;
 }
 
-export function CardCarouselScene({
+/**
+ * Memoized: the screen re-renders on every detent and at each end of a turn (label, button,
+ * hit targets), and none of that may reach the meshes. Only a mount or a layout change does.
+ */
+export const CardCarouselScene = memo(function CardCarouselScene({
   cards,
   mounted,
   motion,
@@ -97,12 +131,18 @@ export function CardCarouselScene({
   background,
   onReady,
 }: CardCarouselSceneProps) {
+  sceneRenders += 1;
   const lit = environment && !softwareRendered;
   const groups = useRef(new Map<number, Group>());
-  const register = useCallback((index: number) => (node: Group | null) => {
-    if (node) groups.current.set(index, node);
-    else groups.current.delete(index);
-  }, []);
+  // One stable ref callback per card, so a render never detaches and reattaches the groups.
+  const register = useMemo(
+    () =>
+      cards.map((_, index) => (node: Group | null) => {
+        if (node) groups.current.set(index, node);
+        else groups.current.delete(index);
+      }),
+    [cards]
+  );
   const invalidate = useThree((state) => state.invalidate);
   // A card's model is in the scene: draw it (nothing may be moving), and the front one makes
   // the wheel ready.
@@ -132,7 +172,7 @@ export function CardCarouselScene({
           // Each card in its own boundary, so one still loading never hides the others.
           <Suspense key={card.id} fallback={null}>
             <group
-              ref={register(index)}
+              ref={register[index]}
               position={[0, pose.y, pose.z]}
               rotation={[pose.rotationX, 0, 0]}
               visible={isVisible(theta)}
@@ -153,4 +193,4 @@ export function CardCarouselScene({
       })}
     </>
   );
-}
+});
