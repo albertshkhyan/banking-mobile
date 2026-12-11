@@ -144,7 +144,7 @@ function Card3D({ data, finish = 'classic', bleed = 0 }: DebitCreditCard3DProps)
   const accessibilityLabel =
     face === 'front'
       ? `${detailsVisible && data.fullNumber ? `Card number ${displayCardNumber(data, true)}` : `Card ending in ${data.last4}`}, ${data.holderName}, expires ${expiry}`
-      : `Card back. Security code ${detailsVisible ? data.cvv.split('').join(' ') : 'hidden'}`;
+      : `Card back. Security code ${detailsVisible && data.cvv ? data.cvv.split('').join(' ') : 'hidden'}`;
 
   return (
     <View style={styles.wrapper}>

@@ -9,6 +9,8 @@ import {
 import { toLoaderUrl, useLoader, useThree } from './r3f';
 
 const ENV_MAP = require('../../../../../assets/models/card/card-env.jpg');
+/** For preloading alongside the card's own textures (card-model.tsx). */
+export const ENV_MAP_URL = toLoaderUrl(ENV_MAP);
 
 /**
  * Studio reflections for the card: a 1024 × 512 equirectangular map baked in Blender by
@@ -35,7 +37,7 @@ export function supportsEnvironment(gl: WebGLRenderer): boolean {
 
 /** Sets the studio map as the scene's environment. Suspends while the image loads. */
 export function CardEnvironment() {
-  const texture = useLoader(TextureLoader, toLoaderUrl(ENV_MAP));
+  const texture = useLoader(TextureLoader, ENV_MAP_URL);
   const scene = useThree((state) => state.scene);
   const invalidate = useThree((state) => state.invalidate);
 

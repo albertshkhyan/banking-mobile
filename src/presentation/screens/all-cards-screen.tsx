@@ -6,14 +6,14 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import type { Card } from '../../domain/entities/card';
 import { Spacing } from '../../shared/config/theme';
 import { Button, ThemedText, ThemedView } from '../../shared/ui';
-import { CardPlaceholder, CardsScreenHeader, CardStack3D } from '../components/cards';
+import { CardCarousel3D, CardPlaceholder, CardsScreenHeader } from '../components/cards';
 import { useCardsQuery } from '../hooks/use-cards-query';
 
 const SCREEN_PADDING = 24;
 
 /**
- * Every card, as 3D models fanned out in one canvas. Tapping a card brings it to the front and
- * returns to the Cards tab with that card active.
+ * Every card, as 3D models on a vertical wheel in one canvas. Swiping turns the wheel; the
+ * button makes the card in front the active one and returns to the Cards tab.
  */
 export function AllCardsScreen() {
   const router = useRouter();
@@ -40,7 +40,7 @@ export function AllCardsScreen() {
             <Button title="Try again" variant="link" onPress={() => cardsQuery.refetch()} />
           </View>
         ) : cards?.length ? (
-          <CardStack3D cards={cards} featuredId={cardId} onSelect={select} />
+          <CardCarousel3D cards={cards} featuredId={cardId} onSelect={select} />
         ) : (
           <View style={styles.loading}>
             <CardPlaceholder />

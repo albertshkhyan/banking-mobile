@@ -1,8 +1,8 @@
-# All cards: from the Cards tab, open the stack of every card, pick the gold one and land back on
-# the Cards tab with it active. Needs the mock API (npm run dev) and the app already open in Expo
-# Go, on the welcome screen or signed in (motion/qa/run-tab-bar-qa.sh shows how to open it with
-# simctl / adb). Signs in with the demo account (src/mocks/users.json) when the welcome screen
-# shows. Run:
+# All cards: from the Cards tab, open the wheel of every card, turn it to the gold card and make
+# it the active card, landing back on the Cards tab with it in place. Needs the mock API
+# (npm run dev) and the app already open in Expo Go, on the welcome screen or signed in
+# (motion/qa/run-tab-bar-qa.sh shows how to open it with simctl / adb). Signs in with the demo
+# account (src/mocks/users.json) when the welcome screen shows. Run:
 #   maestro test -e APP_ID=host.exp.Exponent motion/qa/maestro/all-cards.yaml
 # APP_ID: host.exp.Exponent (iOS Expo Go) or host.exp.exponent (Android Expo Go).
 appId: ${APP_ID}
@@ -44,14 +44,41 @@ env:
     timeout: 10000
 - tapOn: "All cards"
 - extendedWaitUntil:
-    visible: "Gold card.*"
+    visible: "Blue card · ending in 4242"
     timeout: 15000
-# The deal takes a few seconds on the iOS Simulator's software renderer.
+# The entrance nudge, and the other cards appearing, take a few seconds on the iOS Simulator's
+# software renderer.
 - waitForAnimationToEnd:
     timeout: 10000
-- takeScreenshot: all-cards-stack
+- takeScreenshot: all-cards-wheel
+# A slow swipe of about a fifth of the screen turns the wheel one card.
+- swipe:
+    start: "50%, 60%"
+    end: "50%, 40%"
+    duration: 800
+- extendedWaitUntil:
+    visible: "Black card · ending in 4444"
+    timeout: 10000
+- waitForAnimationToEnd:
+    timeout: 10000
+# Tapping the card below the front one brings it forward.
 - tapOn:
-    id: card-stack-c4
+    id: card-carousel-c3
+- extendedWaitUntil:
+    visible: "Rose gold card · ending in 5556"
+    timeout: 10000
+- waitForAnimationToEnd:
+    timeout: 10000
+- tapOn:
+    id: card-carousel-c4
+- extendedWaitUntil:
+    visible: "Gold card · ending in 8431"
+    timeout: 10000
+- waitForAnimationToEnd:
+    timeout: 10000
+- takeScreenshot: all-cards-gold-front
+- tapOn:
+    id: all-cards-activate
 - extendedWaitUntil:
     visible: "Card Transactions"
     timeout: 10000

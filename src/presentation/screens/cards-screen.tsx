@@ -28,7 +28,7 @@ const SAMPLE_TRANSACTIONS: CardTransactionItem[] = [
 
 /**
  * The active card (GET /cards; `cardId` picks one, else the first) with its status, number,
- * actions and transactions. "All cards" opens the stack of every card to pick another.
+ * actions and transactions. "All cards" opens the wheel of every card to pick another.
  */
 export function CardsScreen() {
   const router = useRouter();
@@ -63,14 +63,14 @@ export function CardsScreen() {
           ) : (
             <>
               <View style={styles.cardSection}>
-                {/* Keyed by card: picking another card in the stack remounts it in its own finish. */}
+                {/* Keyed by card: picking another card on the wheel remounts it in its own finish. */}
                 <DebitCreditCard3D key={card.id} data={card} finish={card.finish} bleed={SCREEN_PADDING} />
               </View>
               {/* Everything below the 3D card enters in order; the card has its own presentation. */}
               <Reveal index={0} style={styles.actionsRow}>
                 <CardStatusCard active={cardActive} onToggle={setCardActive} />
                 <View style={styles.actionsGap} />
-                <CopyNumberCard cardNumber={card.fullNumber} />
+                <CopyNumberCard cardNumber={card.fullNumber} disabled={!card.fullNumber} />
               </Reveal>
               <Reveal index={1} style={styles.pillsSection}>
                 <CardActionPills />

@@ -38,3 +38,6 @@ export function stepSpring(spring: SpringValue, target: number, config: SpringCo
 export function isAtRest(spring: SpringValue, target: number, epsilon: number): boolean {
   return Math.abs(spring.value - target) < epsilon && Math.abs(spring.velocity) < epsilon * 10;
 }
+
+/** Exponential smoothing rate (1/s) while a value follows the finger, see MathUtils.damp. */
+export const DRAG_RATE = 24;

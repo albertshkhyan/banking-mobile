@@ -4,8 +4,8 @@ import { ENVIRONMENT_DIFFUSE } from './card-environment';
 import { useFrame, useThree } from './r3f';
 
 /**
- * Pieces shared by every card scene (the single card in card-scene.tsx and the stack in
- * ../card-stack-3d): lights, and the frame pacing the renderers need.
+ * Pieces shared by every card scene (the single card in card-scene.tsx and the wheel in
+ * ../card-carousel-3d): lights, and the frame pacing the renderers need.
  */
 
 /** Step for the first frame after a pause, whose delta would otherwise span the whole pause. */

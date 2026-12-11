@@ -12,6 +12,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { getRepos } from '../../core';
+import { resetQueryCache } from '../../core/providers/query-persistence';
 import { Button, Input, ThemedText, ThemedView } from '../../shared/ui';
 import { Spacing } from '../../shared/config/theme';
 import { useThemeColor } from '../../shared/hooks/use-theme-color';
@@ -46,6 +47,7 @@ export function CreateAccountScreen() {
       setError(res.error.message || 'Registration failed');
       return;
     }
+    await resetQueryCache();
     router.replace('/(tabs)');
   }
 

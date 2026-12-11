@@ -15,9 +15,10 @@ import type { CardFinish } from '../../../../domain/entities/card';
 import type { DebitCreditCardData } from '../debit-credit-flip-card';
 import { CARD_FINISH_STYLES } from '../card-finishes';
 import { displayCardNumber, formatCardExpiry } from '../card-display-format';
+import { ENV_MAP_URL } from './card-environment';
 import { CARD_FACE_Z, TEXT_SLOTS, type TextSlot } from './card-layout';
 import { toLoaderUrl, useLoader, useThree } from './r3f';
-import { createTextGeometry, type TextGeometryOptions } from './text-geometry';
+import { acquireTextGeometry, releaseTextGeometry, type TextGeometryOptions } from './text-geometry';
 
 // eslint-disable-next-line @typescript-eslint/no-require-imports -- Metro asset (see metro.config.js)
 const MODEL = require('../../../../../assets/models/card/card.glb');
@@ -29,6 +30,20 @@ const METAL_ROUGHNESS_MAP = require('../../../../../assets/models/card/card-meta
 const OVERLAY_MAP = require('../../../../../assets/models/card/card-overlay.png');
 /** The small labels, white on transparent, tinted per finish. */
 const LABELS_MAP = require('../../../../../assets/models/card/card-overlay-labels.png');
+
+const MODEL_URL = toLoaderUrl(MODEL);
+/** One list for loading and preloading: R3F caches by loader plus these inputs, in this order. */
+const CARD_TEXTURES = [BASE_COLOR_MAP, METAL_ROUGHNESS_MAP, OVERLAY_MAP, LABELS_MAP].map(toLoaderUrl);
+
+/**
+ * Starts loading the model, its textures and the studio map, so a card mounting later finds
+ * them in R3F's cache instead of suspending. Needs no GL context; safe to call more than once.
+ */
+export function preloadCardAssets(): void {
+  useLoader.preload(GLTFLoader, MODEL_URL);
+  useLoader.preload(TextureLoader, CARD_TEXTURES);
+  useLoader.preload(TextureLoader, ENV_MAP_URL);
+}
 
 /**
  * The chip's metalness. With the studio environment it is fully metallic and mirrors the softboxes.
@@ -75,26 +90,55 @@ function findMesh(root: Object3D): Mesh {
   return found;
 }
 
-interface CardTextProps {
+export type CardTextKind = 'number' | 'holder' | 'expiry' | 'cvv';
+
+export interface CardTextSpec {
+  kind: CardTextKind;
   text: string;
   slot: TextSlot;
-  options: Omit<TextGeometryOptions, 'capHeight' | 'maxWidth' | 'align'>;
+  options: TextGeometryOptions;
+}
+
+function textSpec(kind: CardTextKind, text: string, options: Partial<TextGeometryOptions>): CardTextSpec {
+  const slot = TEXT_SLOTS[kind];
+  return {
+    kind,
+    text,
+    slot,
+    options: { ...options, capHeight: slot.capHeight, maxWidth: slot.maxWidth, align: slot.align },
+  };
+}
+
+/**
+ * The lines of text a card prints, with the exact geometry options the model renders them with,
+ * so they can be built ahead of time (see text-geometry.ts) under the same cache keys.
+ */
+export function cardTextSpecs(
+  data: DebitCreditCardData,
+  detailsVisible: boolean,
+  faces: 'both' | 'front'
+): CardTextSpec[] {
+  // The code is empty while a cached card refreshes: keep the mask rather than print nothing.
+  const cvv = detailsVisible && data.cvv ? data.cvv : '•'.repeat(data.cvv.length || 3);
+  const specs = [
+    textSpec('number', displayCardNumber(data, detailsVisible), NUMBER_TEXT),
+    textSpec('holder', data.holderName.toUpperCase(), HOLDER_TEXT),
+    textSpec('expiry', formatCardExpiry(data.expiryMonth, data.expiryYear), EXPIRY_TEXT),
+  ];
+  if (faces === 'both') specs.push(textSpec('cvv', cvv, CVV_TEXT));
+  return specs;
+}
+
+interface CardTextProps {
+  spec: CardTextSpec;
   material: Material;
   z: number;
 }
 
-function CardText({ text, slot, options, material, z }: CardTextProps) {
-  const geometry = useMemo<BufferGeometry>(
-    () =>
-      createTextGeometry(text, {
-        ...options,
-        capHeight: slot.capHeight,
-        maxWidth: slot.maxWidth,
-        align: slot.align,
-      }),
-    [text, slot, options]
-  );
-  useEffect(() => () => geometry.dispose(), [geometry]);
+function CardText({ spec, material, z }: CardTextProps) {
+  const { text, slot, options } = spec;
+  const geometry = useMemo<BufferGeometry>(() => acquireTextGeometry(text, options), [text, options]);
+  useEffect(() => () => releaseTextGeometry(geometry), [geometry]);
   return <mesh geometry={geometry} material={material} position={[slot.x, slot.y, z]} />;
 }
 
@@ -125,13 +169,8 @@ export function CardModel({
   environment = false,
   onReady,
 }: CardModelProps) {
-  const gltf = useLoader(GLTFLoader, toLoaderUrl(MODEL));
-  const [baseColor, metalRoughness, overlay, labels] = useLoader(TextureLoader, [
-    toLoaderUrl(BASE_COLOR_MAP),
-    toLoaderUrl(METAL_ROUGHNESS_MAP),
-    toLoaderUrl(OVERLAY_MAP),
-    toLoaderUrl(LABELS_MAP),
-  ]);
+  const gltf = useLoader(GLTFLoader, MODEL_URL);
+  const [baseColor, metalRoughness, overlay, labels] = useLoader(TextureLoader, CARD_TEXTURES);
   const maxAnisotropy = useThree((state) => state.gl.capabilities.getMaxAnisotropy());
   const style = CARD_FINISH_STYLES[finish];
   const classic = finish === 'classic';
@@ -220,8 +259,8 @@ export function CardModel({
     onReady?.();
   }, [onReady]);
 
-  const number = displayCardNumber(data, detailsVisible);
-  const cvv = detailsVisible ? data.cvv : '•'.repeat(data.cvv.length || 3);
+  const specs = useMemo(() => cardTextSpecs(data, detailsVisible, faces), [data, detailsVisible, faces]);
+  const [number, holder, expiry, cvv] = specs;
   const printZ = CARD_FACE_Z + PRINT_OFFSET;
 
   return (
@@ -235,37 +274,13 @@ export function CardModel({
       )}
 
       {/* Embossed digits start slightly inside the face so no gap shows at grazing angles. */}
-      <CardText
-        text={number}
-        slot={TEXT_SLOTS.number}
-        options={NUMBER_TEXT}
-        material={textMaterials.embossed}
-        z={CARD_FACE_Z - EMBOSS_DEPTH / 4}
-      />
-      <CardText
-        text={data.holderName.toUpperCase()}
-        slot={TEXT_SLOTS.holder}
-        options={HOLDER_TEXT}
-        material={textMaterials.printed}
-        z={printZ}
-      />
-      <CardText
-        text={formatCardExpiry(data.expiryMonth, data.expiryYear)}
-        slot={TEXT_SLOTS.expiry}
-        options={EXPIRY_TEXT}
-        material={textMaterials.printed}
-        z={printZ}
-      />
+      <CardText spec={number} material={textMaterials.embossed} z={CARD_FACE_Z - EMBOSS_DEPTH / 4} />
+      <CardText spec={holder} material={textMaterials.printed} z={printZ} />
+      <CardText spec={expiry} material={textMaterials.printed} z={printZ} />
 
-      {faces === 'both' && (
+      {cvv && (
         <group rotation={[0, Math.PI, 0]}>
-          <CardText
-            text={cvv}
-            slot={TEXT_SLOTS.cvv}
-            options={CVV_TEXT}
-            material={textMaterials.cvv}
-            z={printZ}
-          />
+          <CardText spec={cvv} material={textMaterials.cvv} z={printZ} />
         </group>
       )}
     </group>

@@ -68,3 +68,9 @@ export const TEXT_SLOTS = {
   expiry: slot('front', 1928, 904, 52, 400, 'right'),
   cvv: slot('back', 608, 1864, 52, 1300),
 } as const;
+
+/**
+ * Camera field of view (degrees) for every card scene: narrow enough to read as 3D without
+ * distorting the card. Shared by the single card (card-scene.tsx) and the wheel.
+ */
+export const CAMERA_FOV = 22;

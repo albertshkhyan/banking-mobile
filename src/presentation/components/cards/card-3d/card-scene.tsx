@@ -3,7 +3,7 @@ import { Platform } from 'react-native';
 import { type Group, MathUtils, PerspectiveCamera } from 'three';
 
 import { CardEnvironment } from './card-environment';
-import { CARD_WIDTH } from './card-layout';
+import { CAMERA_FOV, CARD_WIDTH } from './card-layout';
 import { CardModel, type CardModelProps } from './card-model';
 import type { CardMotion } from './card-motion';
 import { useFrame, useThree } from './r3f';
@@ -14,13 +14,8 @@ import {
   RenderOneFrameAtATime,
   RESUME_FRAME_TIME,
 } from './scene-support';
-import { isAtRest, stepSpring, TURN_SPRING, type SpringValue } from './spring';
+import { DRAG_RATE, isAtRest, stepSpring, TURN_SPRING, type SpringValue } from './spring';
 
-/** Narrow field of view: enough perspective to read as 3D without distorting the card. */
-export const CAMERA_FOV = 22;
-
-/** Exponential smoothing rate (1/s) while the card follows the finger. */
-const DRAG_RATE = 24;
 /** Pose the card eases in from when it first appears. */
 const ENTRANCE_ANGLE = -0.55;
 const ENTRANCE_TILT = 0.22;

@@ -2,8 +2,10 @@ import { Tabs } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 
 import { BankingTabBar } from '../../src/core/navigation';
+import { useWarmCards } from '../../src/presentation/hooks/use-warm-cards';
 
 export default function TabsLayout() {
+  useWarmCards();
   return (
     <Tabs
       tabBar={(props) => <BankingTabBar {...props} />}
