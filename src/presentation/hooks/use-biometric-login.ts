@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { getRepos, getUseCases } from '../../core/di/factory';
+import { resetQueryCache } from '../../core/providers/query-persistence';
 
 export function useBiometricLogin() {
   const [isLoading, setIsLoading] = useState(false);
@@ -29,6 +30,7 @@ export function useBiometricLogin() {
     try {
       const result = await biometricLogin({ authRepo, biometricRepo });
       if (result.ok) {
+        await resetQueryCache();
         return true;
       }
       setError(result.error.message ?? 'Biometric sign-in failed');

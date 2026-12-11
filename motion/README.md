@@ -570,6 +570,91 @@ arcs, anticipation) are character-animation principles that don't apply to a pla
 contrast findings measure text that is invisible until the hand-off. QA on devices:
 [`qa/skeleton.md`](qa/skeleton.md).
 
+## All cards carousel (shipped)
+
+"All cards" on the Cards tab opens every card as a 3D model on a vertical wheel, like a picker
+drum seen from the side: the card in front faces the viewer at full size, the cards above and
+below tilt away with the drum and recede, the back half is hidden. Swiping up or down turns the
+drum, and it settles on a card. A label under the wheel names the card in front, and the button
+below it ("Set as active card") makes that card active and returns to the Cards tab. Tapping a
+card above or below the front turns the drum to it; the button is the only way to select.
+
+**One canvas.** `DebitCreditCard3D` owns a GL context per card, and Android allows only a handful.
+[`card-carousel-3d/`](../src/presentation/components/cards/card-carousel-3d/) draws all eight
+`CardModel`s in one perspective `Canvas`. The camera sits at the distance where one scene unit is
+one dp on the plane of the front card, so the front card's hit target is a plain rectangle and the
+tilted neighbours' are the bounding boxes of their projected corners (`card-carousel-layout.ts`),
+each clipped away from the front card's. The model, textures and studio map are loaded once and
+shared.
+
+**Layout** (`card-carousel-layout.ts`, in dp):
+
+| Constant | Value | Meaning |
+| --- | --- | --- |
+| `SIDE_PADDING` | 24 | the front card spans the screen minus this each side |
+| `GAP` | 1.15 | the drum's radius over the smallest at which tangent cards touch, `h / (2 tan(π / n))` |
+| `CAMERA_FOV` | 22° | shared with the single card; the camera distance follows from the view height |
+| `CAROUSEL_MARGIN` | 16 | the visible cards keep this clear of the top and bottom of the wheel area |
+| `NEAR_SLACK` / `FAR_SLACK` | 2 / 1 | near plane two card heights before the front card, far plane one past the back of the drum |
+
+Card *i* sits at angle θ = *i*·step + rotation on a drum whose axis is horizontal: y = −R sin θ,
+z = R cos θ − R, tilted by θ, so the next card is below the front one and a swipe up brings it
+up, as in a list. A card shows while cos θ > 0.02 (hidden a degree before edge-on, where its
+thickness would still paint a hairline). On an iPhone 15 the card is 342 × 221 and R = 307; on
+a 375 × 520 wheel area the card and radius shrink (to 307 × 199 and 276) until the projected
+silhouette of the front card and its neighbours fits. The near and far planes hug the drum so the
+depth buffer resolves the printed overlays on tilted cards.
+
+**Motion** (`card-carousel-motion.ts`): one spring on the rotation, in radians, unbounded.
+
+| Moment | Spec |
+| --- | --- |
+| Entrance | the drum starts at rest with the active card in front and gets a nudge (`ENTRANCE_KICK` −3.5 rad/s, peaking at about 8°) that springs back with `TURN_SPRING` (0.6 s, damping ratio 0.8). The front card mounts first and shows under a placeholder; the rest mount nearest first, one per frame. |
+| Drag | after 8 dp vertically (12 dp sideways fails the gesture, so the back swipe still works): the drum's surface follows the finger one for one (`translationY / R`), damped at `DRAG_RATE` 24/s. A touch on a turning drum catches it. |
+| Release | the speed is projected 0.25 s ahead (`FLING_TIME`), clamped to 3 cards (`MAX_FLING_STEPS`), rounded to the nearest card, and the drum springs there with `TURN_SPRING` carrying the finger's speed. |
+| Detent | each card passing the front updates the label and plays a selection haptic. |
+| Tap | a card above or below turns the drum to it the short way round with the same spring. |
+| Button | disabled until the front card has drawn and while the drum moves; a selection haptic, then the Cards tab with that card. |
+| Reduce Motion | no entrance nudge, every card mounts at once; a drag still follows the finger, letting go lands on the nearest card at once, and so does a tap. The label is told by the motion itself, not by a frame. |
+| Frames | on demand: the canvas renders only while the drum moves, one frame at a time on a software renderer, with trailing frames on iOS (`scene-support.tsx`, shared with the single card). |
+
+**Finishes.** The model's base colour is the classic blue card. Every other finish draws the body
+as a plain material in its colour (`card-finishes.ts`: colour, metalness, roughness, ink) and lays
+the chip, strip and panels over it from `assets/models/card/card-overlay.png`, with the labels
+from `card-overlay-labels.png` tinted per finish. Both are keyed out of the base colour by
+[`scripts/card-overlay.py`](scripts/card-overlay.py): the background is a noise-free vertical
+gradient, so each row's background is its median over plain columns, a pixel's alpha follows its
+distance from that, and its colour is un-blended so light finishes get no blue fringe. Without
+the studio environment, metalness is scaled by 0.4, as for the chip. The data comes from
+`GET /cards` (eight cards, one per finish) through a `Card` entity, repository and `useCardsQuery`.
+
+QA: [qa/all-cards.md](qa/all-cards.md).
+
+## Cards load from cache (shipped)
+
+The Cards tab and All cards show the cards at once on a cold launch, and the 3D text is ready
+before either opens.
+
+**Persisted query.** `PersistQueryClientProvider` with an AsyncStorage persister
+(`src/core/providers/query-persistence.ts`) keeps the `['cards']` query under the key
+`banking-query-cache` for seven days (`CACHE_MAX_AGE_MS`), stamped with `CACHE_BUSTER` so a
+change of shape drops the old copy. Only successful cards queries are written, and every card is
+redacted first (`redactCardSecrets`: `fullNumber` and `cvv` become empty), so what rests on disk
+is the id, finish, last four digits, holder name and expiry: never the number or CVV. The
+restored copy is marked stale (`dataUpdatedAt` 0), so the screen draws the masked card from it
+and one refetch fills the secrets in; until then "Copy Number" is disabled and the 3D card's
+CVV reads as dots. Sign-in, biometric sign-in, account creation and sign-out clear both the
+in-memory and the on-disk cache (`resetQueryCache`), since the cache carries no user id.
+
+**Warm-up** (`useWarmCards`, mounted in the tabs layout): the model, four textures and the
+studio map start downloading at once (`preloadCardAssets`, through `useLoader.preload`, no GL
+needed), the cards query runs (an observer, so it waits for the restore), and once the cards
+are known the font is parsed and every card's text geometry (number, holder, expiry, CVV) is
+built one text per tick, after interactions, into a shared refcounted cache
+(`text-geometry.ts`, up to 48 entries, least recently used evicted). Measured on the Android
+emulator in development: 50–110 ms per card the first time, 0 ms once cached; on Chrome 2–8 ms.
+All cards then mounts its eight cards within a frame or two of the first one showing.
+
 ## Conventions
 
 - Commit `project.mgm.json`, `exports/`, `reports/` and the small renders. `.mgm/` (revision

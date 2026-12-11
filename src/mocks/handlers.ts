@@ -1,5 +1,6 @@
 import { http, HttpResponse } from 'msw';
 import type { AccountDto } from '../data/dto/account-dto';
+import type { CardDto } from '../data/dto/card-dto';
 import type { TransactionDto } from '../data/dto/transaction-dto';
 import type { NotificationDto } from '../data/dto/notification-dto';
 import type { AuthResponseDto, LoginResponseDto } from '../data/dto/auth-dto';
@@ -114,6 +115,21 @@ function authUserOf(user: MockUser): AuthResponseDto['user'] {
 
 function meOf(user: MockUser): MeDto {
   return { id: user.id, firstName: user.firstName, lastName: user.lastName };
+}
+
+/** The signed-in user's cards: eight finishes with standard test numbers. Same data as scripts/mock-server.js. */
+function cardsFor(user: MockUser): CardDto[] {
+  const holderName = `${user.firstName} ${user.lastName}`.trim();
+  return [
+    { id: 'c1', finish: 'classic', last4: '4242', fullNumber: '4242424242424242', holderName, expiryMonth: 12, expiryYear: 2028, cvv: '123' },
+    { id: 'c2', finish: 'black', last4: '4444', fullNumber: '5555555555554444', holderName, expiryMonth: 3, expiryYear: 2029, cvv: '318' },
+    { id: 'c3', finish: 'rose-gold', last4: '5556', fullNumber: '4000056655665556', holderName, expiryMonth: 7, expiryYear: 2027, cvv: '902' },
+    { id: 'c4', finish: 'gold', last4: '8431', fullNumber: '371449635398431', holderName, expiryMonth: 11, expiryYear: 2030, cvv: '1234' },
+    { id: 'c5', finish: 'lavender', last4: '3222', fullNumber: '2223003122003222', holderName, expiryMonth: 5, expiryYear: 2029, cvv: '457' },
+    { id: 'c6', finish: 'navy', last4: '1111', fullNumber: '4111111111111111', holderName, expiryMonth: 9, expiryYear: 2027, cvv: '764' },
+    { id: 'c7', finish: 'silver', last4: '5100', fullNumber: '5105105105105100', holderName, expiryMonth: 1, expiryYear: 2030, cvv: '285' },
+    { id: 'c8', finish: 'forest', last4: '1881', fullNumber: '4012888888881881', holderName, expiryMonth: 8, expiryYear: 2028, cvv: '640' },
+  ];
 }
 
 const accountsSummary: AccountsSummaryDto = {
@@ -257,6 +273,12 @@ export const handlers = [
     const unauth = requireAuth(request);
     if (unauth) return unauth;
     return HttpResponse.json(accounts);
+  }),
+  http.get('*/cards', async ({ request }) => {
+    await delay();
+    const unauth = requireAuth(request);
+    if (unauth) return unauth;
+    return HttpResponse.json(cardsFor(currentUser(request)));
   }),
   http.get('*/transactions', async ({ request }) => {
     await delay();

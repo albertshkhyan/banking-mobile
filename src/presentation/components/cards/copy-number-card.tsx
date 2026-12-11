@@ -17,6 +17,8 @@ const CHECK_COLOR = '#059669';
 export interface CopyNumberCardProps {
   /** Card number to copy (e.g. formatted "4242 4242 4242 4242" or digits only) */
   cardNumber: string;
+  /** No number to copy yet, e.g. a cached card still refreshing. */
+  disabled?: boolean;
 }
 
 function formatForClipboard(value: string): string {
@@ -28,7 +30,7 @@ function formatForClipboard(value: string): string {
   return groups.join(' ');
 }
 
-export function CopyNumberCard({ cardNumber }: CopyNumberCardProps) {
+export function CopyNumberCard({ cardNumber, disabled = false }: CopyNumberCardProps) {
   const surface = useThemeColor({}, 'surface');
   const primary = useThemeColor({}, 'primary');
   const textSecondary = useThemeColor({}, 'textSecondary');
@@ -64,10 +66,13 @@ export function CopyNumberCard({ cardNumber }: CopyNumberCardProps) {
         </ThemedText>
         <PressableScale
           onPress={handleCopy}
+          disabled={disabled}
           pressedScale={0.9}
           style={styles.copyButton}
           accessibilityLabel="Copy card number"
           accessibilityRole="button"
+          accessibilityState={{ disabled }}
+          accessibilityHint={disabled ? 'Available once the card has loaded' : undefined}
         >
           <LayoutAnimationConfig skipEntering>
             {copied ? (
@@ -80,7 +85,7 @@ export function CopyNumberCard({ cardNumber }: CopyNumberCardProps) {
               </Animated.View>
             ) : (
               <Animated.View key="copy" entering={FadeIn.duration(C.backMs).easing(EASE_OUT_CUBIC)}>
-                <Ionicons name="copy-outline" size={22} color={primary} />
+                <Ionicons name="copy-outline" size={22} color={disabled ? textSecondary : primary} />
               </Animated.View>
             )}
           </LayoutAnimationConfig>

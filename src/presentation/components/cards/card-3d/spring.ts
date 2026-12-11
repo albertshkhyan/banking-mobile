@@ -12,6 +12,13 @@ export interface SpringConfig {
   dampingRatio: number;
 }
 
+/**
+ * Flips, releases and the card's entrance. Slightly underdamped: the card speeds up, carries the
+ * momentum of a fling and lands with a barely visible overshoot (~1.5%) instead of crawling to a
+ * stop.
+ */
+export const TURN_SPRING: SpringConfig = { response: 0.6, dampingRatio: 0.8 };
+
 /** Fixed integration step, so the spring moves the same at any frame rate. */
 const STEP = 1 / 240;
 
@@ -31,3 +38,6 @@ export function stepSpring(spring: SpringValue, target: number, config: SpringCo
 export function isAtRest(spring: SpringValue, target: number, epsilon: number): boolean {
   return Math.abs(spring.value - target) < epsilon && Math.abs(spring.velocity) < epsilon * 10;
 }
+
+/** Exponential smoothing rate (1/s) while a value follows the finger, see MathUtils.damp. */
+export const DRAG_RATE = 24;

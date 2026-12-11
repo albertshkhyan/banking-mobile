@@ -5,11 +5,18 @@ import { Ionicons } from '@expo/vector-icons';
 import { ThemedText } from '../../../shared/ui';
 import { Spacing } from '../../../shared/config/theme';
 import { useThemeColor } from '../../../shared/hooks/use-theme-color';
+import { PressableScale } from '../../../shared/motion';
 
-const TITLE = 'My Cards';
+const DEFAULT_TITLE = 'My Cards';
 const CHEVRON_SIZE = 24;
 
-export function CardsScreenHeader() {
+export interface CardsScreenHeaderProps {
+  title?: string;
+  /** A link on the right, e.g. "All cards". */
+  action?: { label: string; onPress: () => void };
+}
+
+export function CardsScreenHeader({ title = DEFAULT_TITLE, action }: CardsScreenHeaderProps) {
   const router = useRouter();
   const iconColor = useThemeColor({}, 'text');
   const borderColor = useThemeColor({}, 'border');
@@ -26,8 +33,19 @@ export function CardsScreenHeader() {
         <Ionicons name="chevron-back" size={CHEVRON_SIZE} color={iconColor} />
       </Pressable>
       <ThemedText type="screenTitle" style={styles.title} numberOfLines={1}>
-        {TITLE}
+        {title}
       </ThemedText>
+      {action && (
+        <PressableScale
+          onPress={action.onPress}
+          accessibilityRole="link"
+          accessibilityLabel={action.label}
+          hitSlop={{ top: Spacing.sm, bottom: Spacing.sm, left: Spacing.sm, right: Spacing.sm }}
+          style={styles.action}
+        >
+          <ThemedText type="link">{action.label}</ThemedText>
+        </PressableScale>
+      )}
     </View>
   );
 }
@@ -46,5 +64,9 @@ const styles = StyleSheet.create({
   },
   title: {
     flex: 1,
+  },
+  action: {
+    paddingVertical: Spacing.xs,
+    paddingLeft: Spacing.md,
   },
 });

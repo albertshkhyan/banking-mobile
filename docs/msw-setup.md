@@ -46,6 +46,7 @@ The server in `scripts/mock-server.js` implements:
 | POST | `/auth/login` | Body: `{ email, password }`. 200 `{ user }` or 401 `{ message }` |
 | POST | `/auth/register` | Body: `{ name, email, password }`. 201 `{ user }` or 400 `{ message }` |
 | GET | `/accounts` | List of accounts |
+| GET | `/cards` | The signed-in user's cards (eight, one per finish) |
 | GET | `/transactions?limit=N` | Recent transactions |
 | GET | `/notifications` | List of notifications |
 

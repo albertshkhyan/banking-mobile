@@ -35,6 +35,24 @@ const transactions = [
   { id: 't5', accountId: '1', amount: -50, currency: 'USD', type: 'debit', description: 'Grocery', date: new Date(Date.now() - 4 * 864e5).toISOString(), merchant: 'Whole Foods', status: 'pending' },
 ];
 
+/**
+ * The signed-in user's cards: eight finishes, one card each, with standard test numbers (a Visa,
+ * Mastercards and an Amex, to exercise the number grouping). Shared with src/mocks/handlers.ts.
+ */
+function cardsFor(user) {
+  const holderName = displayName(user);
+  return [
+    { id: 'c1', finish: 'classic', last4: '4242', fullNumber: '4242424242424242', holderName, expiryMonth: 12, expiryYear: 2028, cvv: '123' },
+    { id: 'c2', finish: 'black', last4: '4444', fullNumber: '5555555555554444', holderName, expiryMonth: 3, expiryYear: 2029, cvv: '318' },
+    { id: 'c3', finish: 'rose-gold', last4: '5556', fullNumber: '4000056655665556', holderName, expiryMonth: 7, expiryYear: 2027, cvv: '902' },
+    { id: 'c4', finish: 'gold', last4: '8431', fullNumber: '371449635398431', holderName, expiryMonth: 11, expiryYear: 2030, cvv: '1234' },
+    { id: 'c5', finish: 'lavender', last4: '3222', fullNumber: '2223003122003222', holderName, expiryMonth: 5, expiryYear: 2029, cvv: '457' },
+    { id: 'c6', finish: 'navy', last4: '1111', fullNumber: '4111111111111111', holderName, expiryMonth: 9, expiryYear: 2027, cvv: '764' },
+    { id: 'c7', finish: 'silver', last4: '5100', fullNumber: '5105105105105100', holderName, expiryMonth: 1, expiryYear: 2030, cvv: '285' },
+    { id: 'c8', finish: 'forest', last4: '1881', fullNumber: '4012888888881881', holderName, expiryMonth: 8, expiryYear: 2028, cvv: '640' },
+  ];
+}
+
 const notifications = [
   { id: 'n1', title: 'Payment received', body: 'You received $200.', read: false, createdAt: new Date().toISOString() },
 ];
@@ -77,20 +95,27 @@ function getAuthHeader(req) {
 function requireAuth(res, req) {
   const token = getAuthHeader(req);
   if (!token) {
-    res.writeHead(401, { 'Content-Type': 'application/json' });
+    res.writeHead(401, { 'Content-Type': 'application/json', ...CORS_HEADERS });
     res.end(JSON.stringify({ message: 'Missing or invalid Authorization' }));
     return false;
   }
   if (!isAccessValid(token)) {
-    res.writeHead(401, { 'Content-Type': 'application/json' });
+    res.writeHead(401, { 'Content-Type': 'application/json', ...CORS_HEADERS });
     res.end(JSON.stringify({ message: 'Token expired or invalid' }));
     return false;
   }
   return true;
 }
 
+/** The web build runs on another origin (Metro's port), so the browser needs these to call us. */
+const CORS_HEADERS = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Headers': '*, Authorization',
+  'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+};
+
 function send(res, status, body) {
-  res.writeHead(status, { 'Content-Type': 'application/json' });
+  res.writeHead(status, { 'Content-Type': 'application/json', ...CORS_HEADERS });
   res.end(JSON.stringify(body));
 }
 
@@ -112,6 +137,12 @@ function readBody(req) {
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, `http://localhost:${PORT}`);
   const path = url.pathname;
+
+  if (req.method === 'OPTIONS') {
+    res.writeHead(204, CORS_HEADERS);
+    res.end();
+    return;
+  }
 
   if (path === '/auth/login' && req.method === 'POST') {
     try {
@@ -170,7 +201,7 @@ const server = http.createServer(async (req, res) => {
   }
 
   if (req.method !== 'GET') {
-    res.writeHead(405);
+    res.writeHead(405, CORS_HEADERS);
     res.end();
     return;
   }
@@ -178,7 +209,7 @@ const server = http.createServer(async (req, res) => {
   if (path === '/auth/me') {
     const token = getAuthHeader(req);
     if (!token || !isAccessValid(token)) {
-      res.writeHead(401);
+      res.writeHead(401, CORS_HEADERS);
       res.end();
       return;
     }
@@ -212,6 +243,11 @@ const server = http.createServer(async (req, res) => {
     send(res, 200, accounts);
     return;
   }
+  if (path === '/cards') {
+    if (!requireAuth(res, req)) return;
+    send(res, 200, cardsFor(currentUser(req)));
+    return;
+  }
   if (path === '/transactions') {
     if (!requireAuth(res, req)) return;
     const limit = Math.min(Number(url.searchParams.get('limit') ?? 10) || 10, 100);
@@ -224,12 +260,12 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
-  res.writeHead(404);
+  res.writeHead(404, CORS_HEADERS);
   res.end();
 });
 
 server.listen(PORT, () => {
-  console.log(`[mocks] API http://localhost:${PORT} (token auth: login -> accessToken/refreshToken, protected: /accounts, /transactions, /notifications)`);
+  console.log(`[mocks] API http://localhost:${PORT} (token auth: login -> accessToken/refreshToken, protected: /accounts, /cards, /transactions, /notifications)`);
   console.log('[mocks] Access token TTL:', ACCESS_TOKEN_TTL_MS, 'ms (401 after expiry to test refresh)');
   console.log(`[mocks] Demo sign-ins (passwords in src/mocks/users.json): ${seed.users.map((u) => u.email).join(', ')}`);
 });

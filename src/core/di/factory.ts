@@ -3,9 +3,11 @@ import { createTokenStorage } from '../../data/auth/token-storage';
 import { createAccountRepository } from '../../data/repositories/account-repository-impl';
 import { createAuthRepository } from '../../data/repositories/auth-repository-impl';
 import { createBiometricRepository } from '../../data/repositories/biometric-repository-impl';
+import { createCardRepository } from '../../data/repositories/card-repository-impl';
 import { createTransactionRepository } from '../../data/repositories/transaction-repository-impl';
 import { createNotificationRepository } from '../../data/repositories/notification-repository-impl';
 import { createGetAccounts } from '../../domain/use-cases/get-accounts';
+import { createGetCards } from '../../domain/use-cases/get-cards';
 import { createGetRecentTransactions } from '../../domain/use-cases/get-recent-transactions';
 import { createGetNotifications } from '../../domain/use-cases/get-notifications';
 import { createBiometricLogin } from '../../domain/use-cases/biometric-login';
@@ -29,6 +31,7 @@ function createRepos() {
     accountRepo: createAccountRepository(apiInstance),
     authRepo,
     biometricRepo: createBiometricRepository(),
+    cardRepo: createCardRepository(apiInstance),
     transactionRepo: createTransactionRepository(apiInstance),
     notificationRepo: createNotificationRepository(apiInstance),
   };
@@ -37,6 +40,7 @@ function createRepos() {
 function createUseCases() {
   return {
     getAccounts: createGetAccounts(),
+    getCards: createGetCards(),
     getRecentTransactions: createGetRecentTransactions(),
     getNotifications: createGetNotifications(),
     biometricLogin: createBiometricLogin(),
