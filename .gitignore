@@ -59,4 +59,7 @@ motion/card/renders/turntable-frames/
 # motion/blender/hand_pull.py. The .blend, previews and runtime atlases stay.
 motion/hand-pull/.raw/
 motion/hand-pull/renders/
+# Lookdev tiles and app composites (rebuilt by `-- lookdev` and `-- sheet`); the six sheets stay.
+motion/hand-pull/lookdev/tiles/
+motion/hand-pull/lookdev/comps/
 *.blend1
