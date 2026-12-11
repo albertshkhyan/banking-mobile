@@ -88,24 +88,28 @@ function CardCarousel({ cards, featuredId, onSelect }: CardCarousel3DProps) {
     setEnvironment(!software && supportsEnvironment(gl));
   }, []);
 
-  // Once the front card shows, the others mount nearest first, a frame apart, and the wheel
-  // gets its entrance nudge.
+  // Once the front card shows, the others mount nearest first, a frame apart; the wheel gets
+  // its entrance nudge after the last one, so no mount lands mid-spring.
   useEffect(() => {
     if (!ready) return;
     const all = Array.from({ length: cards.length }, (_, i) => i);
-    motion.startEntrance();
     if (reduceMotion) {
       setMounted(all);
+      motion.startEntrance();
       return;
     }
     const byDistance = all
       .filter((index) => index !== initialFront)
       .sort((a, b) => ringDistance(a, initialFront, cards.length) - ringDistance(b, initialFront, cards.length));
+    if (byDistance.length === 0) {
+      motion.startEntrance();
+      return;
+    }
     const timers = byDistance.map((index, order) =>
-      setTimeout(
-        () => setMounted((previous) => (previous.includes(index) ? previous : [...previous, index])),
-        (order + 1) * MOUNT_STAGGER_MS
-      )
+      setTimeout(() => {
+        setMounted((previous) => (previous.includes(index) ? previous : [...previous, index]));
+        if (order === byDistance.length - 1) motion.startEntrance();
+      }, (order + 1) * MOUNT_STAGGER_MS)
     );
     return () => timers.forEach(clearTimeout);
   }, [ready, reduceMotion, cards.length, initialFront, motion]);
@@ -185,12 +189,13 @@ function CardCarousel({ cards, featuredId, onSelect }: CardCarousel3DProps) {
             </Animated.View>
           )}
 
-          {hitTargets.map(({ index, rect, isFront }) => {
+          {hitTargets.map(({ index, rect, isFront, slot }) => {
             const card = cards[index];
             const style = CARD_FINISH_STYLES[card.finish];
             return (
+              // Keyed by slot, not card: a detent moves the three views instead of remaking them.
               <Pressable
-                key={card.id}
+                key={slot}
                 onPress={isFront ? undefined : () => motion.rotateTo(index)}
                 disabled={!ready}
                 style={[styles.hitTarget, rect]}

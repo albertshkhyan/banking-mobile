@@ -55,6 +55,22 @@ Reduce Motion on; the web wheel was checked by hand.
 | Warm-up timings logged | | ✅ 50–110 ms per card, then 0 | ✅ 2–8 ms per card |
 | Typecheck, lint | clean | | |
 
+## Smoothness (Android emulator, development bundle)
+
+Each turn logs its frame times at debug level once the drum settles (`wheel frames`). The
+numbers below are from `adb logcat` after `adb shell input swipe` flings and a 600 ms drag,
+two opens each.
+
+| Emulator | Entrance | Fling | Slow drag | three.js render | Scene renders in a turn |
+| --- | --- | --- | --- | --- | --- |
+| default AVD (software GPU, 2 GB, swapping) | 38–55 ms avg, max 240–370 | 70–270 ms avg, max 300–780 | 115–260 ms avg | 1–51 ms | 0 |
+| `-gpu host -memory 4096` | 17 ms avg, max 58 | 19–33 ms avg, p95 34–84 | 24 ms avg, max 115 | 1–15 ms | 0 |
+
+On the software AVD `dumpsys gfxinfo` showed 94–100 % janky UI frames, a 150 ms median and a
+GPU percentile of seconds, for the single card on the Cards tab as much as for the wheel: that
+environment is the bottleneck. On the GPU-backed emulator the wheel runs at about 60 fps with a
+few 60–110 ms frames (first draws of a card, shader compiles).
+
 ## Cache check (web)
 
 `localStorage['banking-query-cache']` after signing in and visiting the Cards tab: one query,
@@ -71,6 +87,10 @@ the only long digit runs are the `dataUpdatedAt` timestamps (no 15- or 16-digit 
   simulator presents GL frames seconds late with Reduce Motion on (a known simulator quirk, see
   the single card). The motion now notifies the screen as it settles, so the label and button
   never wait for a frame. The run passed after that.
+- **Re-render guard.** The screen re-renders on each detent and at both ends of a turn; the
+  scene is memoized and its group refs are stable so none of that reaches the meshes (the
+  `sceneRenders` count in the frame log stays 0 during a turn), and the hit targets are keyed by
+  slot so a detent moves three views instead of remaking them.
 - **Warm-up chunking.** The first warm-up built a whole card's text per tick, which on the
   emulator in development took 0.5–1.2 s of JS time each; it now builds one text per tick.
 - **One Expo Go crash, not reproduced.** During one cold launch on the simulator Expo Go

@@ -609,7 +609,7 @@ depth buffer resolves the printed overlays on tilted cards.
 
 | Moment | Spec |
 | --- | --- |
-| Entrance | the drum starts at rest with the active card in front and gets a nudge (`ENTRANCE_KICK` −3.5 rad/s, peaking at about 8°) that springs back with `TURN_SPRING` (0.6 s, damping ratio 0.8). The front card mounts first and shows under a placeholder; the rest mount nearest first, one per frame. |
+| Entrance | the front card mounts first and shows under a placeholder; the rest mount nearest first, one per frame. After the last one the drum, at rest with the active card in front, gets a nudge (`ENTRANCE_KICK` −3.5 rad/s, peaking at about 8°) that springs back with `TURN_SPRING` (0.6 s, damping ratio 0.8), so no mount lands mid-spring. |
 | Drag | after 8 dp vertically (12 dp sideways fails the gesture, so the back swipe still works): the drum's surface follows the finger one for one (`translationY / R`), damped at `DRAG_RATE` 24/s. A touch on a turning drum catches it. |
 | Release | the speed is projected 0.25 s ahead (`FLING_TIME`), clamped to 3 cards (`MAX_FLING_STEPS`), rounded to the nearest card, and the drum springs there with `TURN_SPRING` carrying the finger's speed. |
 | Detent | each card passing the front updates the label and plays a selection haptic. |
@@ -617,6 +617,17 @@ depth buffer resolves the printed overlays on tilted cards.
 | Button | disabled until the front card has drawn and while the drum moves; a selection haptic, then the Cards tab with that card. |
 | Reduce Motion | no entrance nudge, every card mounts at once; a drag still follows the finger, letting go lands on the nearest card at once, and so does a tap. The label is told by the motion itself, not by a frame. |
 | Frames | on demand: the canvas renders only while the drum moves, one frame at a time on a software renderer, with trailing frames on iOS (`scene-support.tsx`, shared with the single card). |
+
+**Keeping it smooth.** The scene component is memoized and the card groups keep one ref callback
+each, so a detent or the end of a turn (label, button, hit targets) never re-renders a mesh; the
+three hit targets are keyed by slot (above, front, below) so a detent moves them instead of
+remaking them. With `EXPO_PUBLIC_LOG_LEVEL=debug` every turn logs `wheel frames` (count, mean,
+p95, max, frames over 33 ms, scene renders) once the drum settles. Measured in development on
+the Android emulator with the host GPU (`emulator -gpu host -memory 4096`): entrance 17 ms a
+frame, flings 19–33 ms, a slow drag 24 ms, three.js's own render 1–15 ms, zero scene renders
+during a turn. With the AVD's default software GPU every frame is 150–700 ms, the single card
+on the Cards tab janks the same, and `dumpsys gfxinfo` reports seconds of GPU time: judge
+smoothness on a device or a GPU-backed emulator, never the iOS Simulator or a software AVD.
 
 **Finishes.** The model's base colour is the classic blue card. Every other finish draws the body
 as a plain material in its colour (`card-finishes.ts`: colour, metalness, roughness, ink) and lays
