@@ -492,13 +492,15 @@ atlas geometry, the hand window's track and the content offset sampled at 60 fps
 is a hook that Home calls before its loading and error branches.
 
 - **Clock:** one Reanimated value runs from 0 to 1250 ms, linear, on the UI thread. It picks the
-  atlas cells, moves the hand and shadow windows along the track, cross-fades neighbouring fold
-  frames, and gives the content its offset. The content is the wrapper around the header, balance
+  atlas cells (stepping at the render's 30 fps), moves the hand and shadow windows smoothly along
+  the track, and gives the content its offset. The folds are not cross-faded between frames:
+  stacking two translucent frames thins their combined coverage, so the folds would pulse. The content is the wrapper around the header, balance
   card and transactions, so they move together. The tab bar is outside the screen and stays put.
 - **Start:** Home's first focused entry in a session, once the data is in, the content has laid
   out, the cold-start intro has handed over, and the atlases have decoded (`Image.loadAsync`, off
   the JS thread). If the atlases are not ready 1.2 s later, the hand is skipped and the content
-  eases up in 320 ms. The atlases (about 43 MB decoded) are released when the entrance ends.
+  eases up in 320 ms. The atlases (about 43 MB decoded) are released when the entrance ends, when
+  they finish decoding after it has ended, or when Home unmounts first.
 - **Opening:** on iOS with a top inset of 55 dp or more, it is the Dynamic Island's centre line, so
   the hand comes out from under the island. Elsewhere it is the top of the app's content
   (`insets.top`).
@@ -506,7 +508,9 @@ is a hook that Home calls before its loading and error branches.
   are clipped at the opening. A backdrop in the header colour fills the gap the lowered content
   leaves. All layers have `pointerEvents="none"` and are hidden from accessibility.
 - **Ends cleanly:**
-  - Reduce Motion: Home renders at rest.
+  - Reduce Motion: Home renders at rest. Like the rest of the app, it reads the setting at launch
+    (Reanimated's `useReducedMotion`), so turning it on while the app runs takes effect after a
+    restart.
   - Leaving Home before the entrance is done, once Home's content has been on screen: it stops and
     Home is put at rest, so coming back finds it ready.
   - Coming back later in the session: nothing plays.
