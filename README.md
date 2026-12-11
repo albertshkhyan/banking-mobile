@@ -59,6 +59,23 @@ on Clean Architecture, with a mock API so it runs with no backend.
   </tr>
 </table>
 
+<table>
+  <tr>
+    <th width="33%">🎡 All cards</th>
+    <th width="67%">What you are seeing</th>
+  </tr>
+  <tr>
+    <td align="center"><img src="assets/demo/all-cards-wheel-demo.gif" width="240" alt="Eight 3D cards on a vertical wheel: a slow drag turns it one card, a fling spins it three and snaps, a tap on the card above brings it to the front, and Set as active card returns to the Cards tab with that card" /></td>
+    <td valign="top">
+      Every card as a 3D model on one wheel. Drag and it follows your finger; fling and it spins
+      with momentum and snaps to a card, with a haptic tick at each one. The label names the card
+      in front, a tap on a neighbour turns to it, and <b>Set as active card</b> takes you back to
+      the Cards tab with it. The cards come from a cache, so the wheel is there the moment the
+      screen opens.
+    </td>
+  </tr>
+</table>
+
 <sub>All demos are recorded at normal speed on the iPhone 17 Pro simulator, from the app as it is in this repo.</sub>
 
 ---
@@ -137,6 +154,18 @@ the **Cards** tab has the 3D card. More options are under [Get started](#get-sta
   about 55 fps there, instead of about one frame per second.
 - **Never a blank space.** If WebGL or the model fails to load, a 2D flip card takes its place.
 
+### Every card on a wheel
+
+- **A picker, in 3D.** "All cards" puts all eight cards on a vertical drum in one canvas: the
+  card in front faces you full size, the ones above and below tilt away with the wheel.
+- **Swipe, fling, snap.** The drum follows your finger one for one, carries a fling up to three
+  cards and settles on one with the same spring as the single card. A tap on a neighbour turns
+  to it; **Set as active card** makes it the card on the Cards tab.
+- **Instant.** The cards are cached on the device (never the number or security code) and the 3D
+  text is built before the screen opens, so the wheel appears at once, even offline.
+- **Accessible.** Each card is a button with its finish and last four digits, the label is a live
+  region, and with Reduce Motion on the wheel lands on a card at once instead of springing.
+
 ### Motion with a physical feel
 
 - **A hand pulls the dashboard in.** On the first visit to Home in a session, a hand reaches out
@@ -171,7 +200,8 @@ the **Cards** tab has the 3D card. More options are under [Get started](#get-sta
   with chips or by tapping a card. Pull to refresh, a skeleton while it loads, and a retry when it
   fails.
 - **Cards:** the 3D card, a card status switch, one-tap copy of the card number with a toast, and
-  the card's recent transactions.
+  the card's recent transactions. "All cards" opens every card on a 3D wheel to pick the active
+  one.
 
 ### Built to grow
 
@@ -309,6 +339,7 @@ EXPO_PUBLIC_MOCK_AUTH=logged_in npm run dev
 | [motion/qa/elements.md](motion/qa/elements.md) | Element motions QA evidence: entrances, press, toggle, balance reveal, copy confirmation |
 | [motion/qa/card.md](motion/qa/card.md) | 3D card studio QA evidence: reflections, colour calibration, device tilt |
 | [motion/qa/hand-pull.md](motion/qa/hand-pull.md) | Hand-pull entrance QA evidence: Dynamic Island and Android openings, beat timing, leaving mid-pull |
+| [motion/qa/all-cards.md](motion/qa/all-cards.md) | All cards wheel QA evidence: iOS, Android, web, Reduce Motion, cache check, frame times |
 | [docs/msw-setup.md](docs/msw-setup.md) | MSW and mock-first setup (app uses local mock server) |
 | [docs/migration-clean-architecture.md](docs/migration-clean-architecture.md) | Migration plan: Clean Architecture + mocks |
 | [docs/refinement-clean-arch.md](docs/refinement-clean-arch.md) | Refinements and boundaries |
