@@ -696,6 +696,13 @@ built one text per tick, after interactions, into a shared refcounted cache
 emulator in development: 50–110 ms per card the first time, 0 ms once cached; on Chrome 2–8 ms.
 All cards then mounts its eight cards within a frame or two of the first one showing.
 
+## README banner
+
+[`scripts/readme-banner.py`](scripts/readme-banner.py) builds `assets/demo/banner.png` from three
+iOS Simulator frames in `assets/demo/banner-frames/` (Home, the hand's firm grip, the Cards tab):
+`python3 motion/scripts/readme-banner.py`. When a screen changes, replace its frame with a
+1206 × 2622 one and rerun. It needs Pillow and macOS, for Helvetica Neue.
+
 ## Conventions
 
 - Commit `project.mgm.json`, `exports/`, `reports/` and the small renders. `.mgm/` (revision
