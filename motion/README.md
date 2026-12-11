@@ -20,6 +20,7 @@ motion/
 ├── intro/                     cold-start intro; also exports the Lottie in exports/lottie/
 ├── elements/                  shared element motions: reveal, press, toggle, value, confirm
 ├── balance-ticker/            balance changes: digits roll, amount tints
+├── skeleton/                  loading state: placeholder blocks, a sweeping band, hand-off to content
 ├── blender/card_studio.py     bakes the 3D card's reflection map; renders its hero still and turntable
 ├── card/renders/              the card's hero still and turntable, lit by the same studio
 └── qa/                        Maestro flows, QA runner and the evidence it produced
@@ -523,6 +524,51 @@ for the session. The script is the reproducible path, and it is what a blender-m
 run anyway.
 
 QA: [qa/hand-pull.md](qa/hand-pull.md).
+
+## Skeleton loading (shipped)
+
+Design: [`skeleton/project.mgm.json`](skeleton/project.mgm.json), built by `PROJECTS.skeleton` in
+`scripts/build.mjs`. Home's loading state at 390 × 844: placeholder blocks where the dashboard's
+text and rows will be, two passes of a leaning highlight band, then the 200 ms hand-off to the
+real content at 3.4 s. The block positions are measured from the app (59 dp top inset), so the
+design and the screen line up block for block.
+
+![Skeleton design render](skeleton/renders/skeleton.gif)
+
+| Track | Spec | Code (`MOTION.skeleton`) |
+| --- | --- | --- |
+| Sweep | the band crosses the screen in 1.1 s, easeInOutSine, then rests 400 ms (a 1.5 s cycle) | `sweepMs`, `restMs`, `EASE_IN_OUT_SINE` |
+| Band | 140 dp wide, transparent → highlight → transparent | `bandDp` |
+| Lean | the band's x shifts 0.35 dp per dp down the screen, so it reaches the lower blocks first | `tilt` |
+| Hand-off | when the data arrives the skeleton fades out over the content, 200 ms easeOutCubic | `outMs` |
+| Tones | on the blue: white at 16 %, highlight 30 %; on cards: `#E9EDF3` (dark `#2B3544`), highlight white 75 % (dark 8 %) | `TONES` in `skeleton.tsx` |
+
+**How it is built.** [`shared/motion/skeleton.tsx`](../src/shared/motion/skeleton.tsx) has three
+parts. `SkeletonGroup` runs one clock on the UI thread for every block inside it, and screen readers
+hear it as a single busy "Loading" element. `SkeletonBlock` is a rounded shape that clips its own
+slice of the band: it measures where it sits in the window and offsets the band by that, so the
+slices of separate blocks read as one band crossing the screen. `SkeletonHandoff` lays the skeleton
+over the screen, keeps it mounted while it fades out, then unmounts it. The content mounts under it
+in its final place.
+
+**Screens.** Home (`HomeSkeleton`) and Accounts (`AccountsSkeleton`) mirror their screen's spacing
+line for line. Text lines are blocks centred in a box of the text's line height, and the balance
+cards follow their masked state (dots), since that is how they first show. On Home, during the
+first visit's hand-pull, the skeleton waits 110 dp low with the content (`holdOffsetDp` from
+`useHandPullEntrance`), so the fade lands on content in the same place and the hand then pulls it
+up. On Accounts the content's own rise-in is skipped under the fade; rows that come in later with
+a new filter still rise in.
+
+**Reduce Motion.** No band; the blocks breathe between full and 55 % opacity every 900 ms.
+Not checked on a device: Reduce Motion was left off on both simulators.
+
+**Review notes.** The design QA scored 0 with 0 errors and 91 warnings, and none of them needs a
+change. Nearly all are framing warnings, and they come from the technique: each block's copy of
+the band waits off-frame between sweeps and is clipped by its block, and the header gradient runs
+past the top of the frame on purpose. The critique's 492 suggestions (squash, follow-through,
+arcs, anticipation) are character-animation principles that don't apply to a placeholder. Its
+contrast findings measure text that is invisible until the hand-off. QA on devices:
+[`qa/skeleton.md`](qa/skeleton.md).
 
 ## Conventions
 

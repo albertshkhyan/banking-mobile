@@ -164,7 +164,12 @@ the **Cards** tab has the 3D card. More options are under [Get started](#get-sta
 - **Create an account** from the welcome screen. On launch, an auth gate opens either the welcome
   screen or the app.
 - **Home:** your balance with a one-tap hide, a notification badge with the unread count, and
-  recent transactions, with loading and error states.
+  recent transactions. While it loads, a skeleton of the screen shimmers in its place and fades
+  out over the content as it arrives.
+- **Accounts:** the total across your accounts (hidden until you tap the eye) with a bar showing
+  each account's share, a card per account, and the latest transactions, filtered by account
+  with chips or by tapping a card. Pull to refresh, a skeleton while it loads, and a retry when it
+  fails.
 - **Cards:** the 3D card, a card status switch, one-tap copy of the card number with a toast, and
   the card's recent transactions.
 
