@@ -41,8 +41,9 @@ import { HAND_PULL } from './hand-pull-data';
  *
  * It plays once per app session, on Home's first focused entry, once the content has laid out
  * and the atlases are decoded. Leaving mid-way stops it and leaves Home at rest. With Reduce
- * Motion on, Home shows at rest straight away. The layers take no touches and are hidden from
- * accessibility; the tab bar is outside this screen and never moves.
+ * Motion on, Home shows at rest straight away (the setting is read at launch, as everywhere else
+ * in the app). The layers take no touches and are hidden from accessibility; the tab bar is
+ * outside this screen and never moves.
  */
 
 const HAND = require('../../../../../assets/motion/hand-pull/hand.webp');
@@ -123,9 +124,12 @@ export function useHandPullEntrance(contentReady: boolean, surfaceColor: string)
   const resting = useSharedValue(phase === 'done' ? 1 : 0);
   const fallback = useSharedValue(0);
   const atlasesRef = useRef<Atlases | null>(null);
+  // Read by the atlas load, which can resolve after the entrance has already ended.
+  const doneRef = useRef(phase === 'done');
 
   const finish = useCallback(() => {
     playedThisSession = true;
+    doneRef.current = true;
     resting.value = 1;
     setPhase('done');
   }, [resting]);
@@ -137,7 +141,8 @@ export function useHandPullEntrance(contentReady: boolean, surfaceColor: string)
     Promise.all([Image.loadAsync(HAND), Image.loadAsync(SHADOW), Image.loadAsync(FOLDS)])
       .then(([hand, shadow, folds]) => {
         const loaded = { hand, shadow, folds };
-        if (!alive) {
+        // Too late to be drawn (Home left, the fallback ran or Home unmounted): free them now.
+        if (!alive || doneRef.current) {
           Object.values(loaded).forEach((ref) => ref.release());
           return;
         }
@@ -154,24 +159,26 @@ export function useHandPullEntrance(contentReady: boolean, surfaceColor: string)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Free the decoded atlases once the entrance is over.
+  // Free the decoded atlases (about 43 MB) once the entrance is over.
   useEffect(() => {
     if (phase !== 'done' || !atlasesRef.current) return;
     const refs = atlasesRef.current;
     atlasesRef.current = null;
     setAtlases(null);
-    // Let the overlay unmount before releasing what it draws.
-    const id = setTimeout(() => Object.values(refs).forEach((ref) => ref.release()), 0);
-    return () => clearTimeout(id);
+    // Let the overlay unmount before releasing what it draws. Not cancelled on unmount, so the
+    // release still happens if Home goes away in the same tick.
+    setTimeout(() => Object.values(refs).forEach((ref) => ref.release()), 0);
   }, [phase]);
 
-  // Reduce Motion turned on before it played: show Home at rest.
-  useEffect(() => {
-    if (reduced && phase !== 'done') {
-      cancelAnimation(t);
-      finish();
-    }
-  }, [reduced, phase, t, finish]);
+  // Home unmounted before the entrance ended (sign-out, session expiry): free them with it.
+  useEffect(
+    () => () => {
+      const refs = atlasesRef.current;
+      atlasesRef.current = null;
+      if (refs) setTimeout(() => Object.values(refs).forEach((ref) => ref.release()), 0);
+    },
+    [],
+  );
 
   const canStart = phase === 'pending' && contentReady && laidOut && focused && gateOpen;
 
@@ -295,25 +302,19 @@ function HandPullLayers({ t, atlases, opening }: LayersProps) {
     };
   });
 
-  // Folds cross-fade between neighbouring frames, so they move smoothly at any refresh rate.
-  const foldsA = useAnimatedStyle(() => {
-    const p = frameAt(t.value) - HAND_PULL.folds.firstFrame;
-    const i = Math.floor(p);
+  // Folds step at the render's 30 fps, like the hand. (Cross-fading two translucent frames is not
+  // a blend: at the midpoint their combined coverage drops, so the folds would pulse lighter on
+  // every frame.)
+  const foldsIndex = useAnimatedStyle(() => {
+    const i = Math.round(frameAt(t.value)) - HAND_PULL.folds.firstFrame;
     const visible = i >= 0 && i < HAND_PULL.folds.count;
-    return { ...spriteOffset(HAND_PULL.folds, i), opacity: visible ? 1 - (p - i) : 0 };
-  });
-  const foldsB = useAnimatedStyle(() => {
-    const p = frameAt(t.value) - HAND_PULL.folds.firstFrame;
-    const i = Math.floor(p) + 1;
-    const visible = i >= 0 && i < HAND_PULL.folds.count;
-    return { ...spriteOffset(HAND_PULL.folds, i), opacity: visible ? p - Math.floor(p) : 0 };
+    return { ...spriteOffset(HAND_PULL.folds, i), opacity: visible ? 1 : 0 };
   });
 
   return (
     <View {...HIDDEN} style={StyleSheet.absoluteFill}>
       <View style={[styles.frame, { left: frameLeft, top: frameTop, width: F.width, height: F.height }]}>
-        <Sprite atlas={HAND_PULL.folds} source={atlases.folds} offsetStyle={foldsA} />
-        <Sprite atlas={HAND_PULL.folds} source={atlases.folds} offsetStyle={foldsB} />
+        <Sprite atlas={HAND_PULL.folds} source={atlases.folds} offsetStyle={foldsIndex} />
       </View>
       <View style={[styles.clip, { top: opening.y }]}>
         <Animated.View style={[styles.window, shadowWindow]}>
