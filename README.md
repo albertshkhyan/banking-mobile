@@ -28,6 +28,27 @@ on Clean Architecture, with a mock API so it runs with no backend.
 
 <table>
   <tr>
+    <th width="33%">🎬 The 41-second tour</th>
+    <th width="67%">What it shows</th>
+  </tr>
+  <tr>
+    <td align="center"><a href="assets/demo/app-tour.mp4"><img src="assets/demo/app-tour-poster.png" width="240" alt="Poster for the tour video: the hand grips the Home dashboard under the caption 'grabs your dashboard,', with a play button over the balance card" /></a></td>
+    <td valign="top">
+      A narrated tour of what makes the app different: the hand reaching out and pulling Home
+      into place (again in slow motion), the balance counting up, the 3D card flipping and
+      turning, every card on one wheel, and the tab bar. With music, word-by-word captions,
+      in 9:16.
+      <br /><br />
+      <a href="assets/demo/app-tour.mp4"><b>▶ Watch the tour (MP4, 6.6 MB)</b></a>
+      <br /><br />
+      <sub>Recorded from the app on an Android emulator and an iPhone simulator. Voice by the
+      Kokoro neural TTS model; music and sound effects are synthesized for this video.</sub>
+    </td>
+  </tr>
+</table>
+
+<table>
+  <tr>
     <th width="33%">✨ Launch</th>
     <th width="33%">✋ First look at Home</th>
     <th width="33%">🧭 Tab bar</th>
@@ -76,7 +97,7 @@ on Clean Architecture, with a mock API so it runs with no backend.
   </tr>
 </table>
 
-<sub>All demos are recorded at normal speed on an Android emulator with host GPU (Pixel-class, API 36), from the app as it is in this repo. The cards are lit and reflect the studio environment, as they are on any phone with a GPU.</sub>
+<sub>The GIF demos are recorded at normal speed on an Android emulator with host GPU (Pixel-class, API 36), from the app as it is in this repo. The cards are lit and reflect the studio environment, as they are on any phone with a GPU.</sub>
 
 ---
 
