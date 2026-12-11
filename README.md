@@ -28,20 +28,21 @@ on Clean Architecture, with a mock API so it runs with no backend.
 
 <table>
   <tr>
-    <th width="33%">🎬 The 22-second tour</th>
+    <th width="33%">🎬 The 41-second tour</th>
     <th width="67%">What it shows</th>
   </tr>
   <tr>
-    <td align="center"><a href="assets/demo/app-tour.mp4"><img src="assets/demo/app-tour-poster.png" width="240" alt="Poster for the narrated tour video: the hand grips the Home dashboard under a caption, with a play button below" /></a></td>
+    <td align="center"><a href="assets/demo/app-tour.mp4"><img src="assets/demo/app-tour-poster.png" width="240" alt="Poster for the tour video: the hand grips the Home dashboard under the caption 'grabs your dashboard,', with a play button over the balance card" /></a></td>
     <td valign="top">
-      A narrated walk through the app in one go: the launch intro, signing in with the demo
-      account, the hand pulling Home into place (at half speed), the balance counting up, the 3D
-      card turning and flipping, and every card on the wheel. With subtitles, in 9:16.
+      A narrated tour of what makes the app different: the hand reaching out and pulling Home
+      into place (again in slow motion), the balance counting up, the 3D card flipping and
+      turning, every card on one wheel, and the tab bar. With music, word-by-word captions,
+      in 9:16.
       <br /><br />
-      <a href="assets/demo/app-tour.mp4"><b>▶ Watch the tour (MP4, 2.3 MB)</b></a>
+      <a href="assets/demo/app-tour.mp4"><b>▶ Watch the tour (MP4, 6.6 MB)</b></a>
       <br /><br />
-      <sub>Recorded from the web build in headless Chromium and edited with
-      <a href="https://github.com/albertshkhyan/demopilot">DemoPilot</a>, with a macOS voice.</sub>
+      <sub>Recorded from the app on an Android emulator and an iPhone simulator. Voice by the
+      Kokoro neural TTS model; music and sound effects are synthesized for this video.</sub>
     </td>
   </tr>
 </table>
