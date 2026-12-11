@@ -65,7 +65,7 @@ on Clean Architecture, with a mock API so it runs with no backend.
     <th width="67%">What you are seeing</th>
   </tr>
   <tr>
-    <td align="center"><img src="assets/demo/all-cards-wheel-demo.gif" width="240" alt="Eight 3D cards on a vertical wheel: a slow drag turns it one card, a fling spins it three and snaps, a tap on the card above brings it to the front, and Set as active card returns to the Cards tab with that card" /></td>
+    <td align="center"><img src="assets/demo/all-cards-wheel-demo.gif" width="240" alt="Eight 3D cards on a vertical wheel: a slow drag turns it one card, a fling spins it two and snaps, and a tap on the card above brings it to the front, with the label naming the card in front each time" /></td>
     <td valign="top">
       Every card as a 3D model on one wheel. Drag and it follows your finger; fling and it spins
       with momentum and snaps to a card, with a haptic tick at each one. The label names the card

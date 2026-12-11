@@ -39,8 +39,9 @@ Reduce Motion on; the web wheel was checked by hand.
 - [`evidence/web-all-cards-wheel.png`](evidence/web-all-cards-wheel.png): Chrome, dark theme,
   opened with `?cardId=c4`: the gold card in front.
 - [`../../assets/demo/all-cards-wheel-demo.gif`](../../assets/demo/all-cards-wheel-demo.gif): the
-  README demo, recorded on the iPhone 17 Pro simulator (`simctl io recordVideo`, 15 fps GIF): a
-  slow drag, a fling, a neighbour tap and the button back to the Cards tab.
+  README demo, recorded on the iPhone 17 Pro simulator (`simctl io recordVideo`, 15 fps GIF, 6 s
+  loop): a slow drag, a fling and a neighbour tap, with the rests between them trimmed so the
+  loop stays on the wheel.
 
 ## What was checked
 
