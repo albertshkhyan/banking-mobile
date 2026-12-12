@@ -696,6 +696,44 @@ built one text per tick, after interactions, into a shared refcounted cache
 emulator in development: 50–110 ms per card the first time, 0 ms once cached; on Chrome 2–8 ms.
 All cards then mounts its eight cards within a frame or two of the first one showing.
 
+## Card freeze (shipped)
+
+Design: [`card-freeze/project.mgm.json`](card-freeze/project.mgm.json), built by
+`PROJECTS['card-freeze']` in `scripts/build.mjs`; renders in `card-freeze/renders/`, timing spec in
+`card-freeze/exports/timing-spec/main.timing.json`. Code: `FROST_MOTION` in
+[`card-frost-motion.ts`](../src/presentation/components/cards/card-3d/card-frost-motion.ts).
+
+The 3D card freezes under ice when the server says it is frozen (`POST /cards/:id/freeze`,
+`/unfreeze`; the card DTO carries `status`). The animation never runs ahead of the server:
+
+- **Freeze pressed:** the edges ice over to 32 % in 900 ms (easeOutCubic), mist rolls off the
+  edges and ice motes drift in; it creeps on to 42 % if the answer is slow. **Confirmed:** the rest
+  freezes in 1.5 s (easeOutQuad), fine stress cracks settle in, glints pop, success haptic; the
+  tile says "Frozen". **Failed:** the ice retreats in 650 ms, error toast.
+- **Unfreeze pressed:** cracks run out from where the ice breaks (380 ms, rigid haptic).
+  **Confirmed:** they reach the edges (260 ms) with shards thrown off, then the ice melts middle
+  first over 1.7 s (easeInOutSine), the crystals blurring, droplets running off and vapour rising.
+  **Failed:** the cracks close again.
+- **Reduce Motion:** each step is a 200 ms cross-fade; no particles, no crackle ticks.
+
+The ice is a shader over a shell of the card's own mesh
+([`card-frost-material.ts`](../src/presentation/components/cards/card-3d/card-frost-material.ts)),
+driven by the data atlas `assets/models/card/card-frost.png`; the card's own materials shift to
+icy blue with it, so the printed details stay readable. The design draws the same tracks with 2D
+stand-ins (the frost image behind a shrinking clear window, the cracks inside a growing circle)
+and plots them, with the two requests, under the card.
+
+Assets: AssetSeeker found no frost texture that is free for commercial use and carries the data
+the shader needs (Poly Haven: snow and winter HDRIs only; Openverse: non-seamless Flickr photos
+under BY / BY-SA / BY-ND), and its generation brief became
+[`scripts/frost-textures.py`](scripts/frost-textures.py): a deterministic generator for the atlas,
+the particle sprites and the design overlays (`frost/source/`); `--preview` writes the separate
+channels and the freeze front at four moments to `frost/lookdev/`.
+
+QA: [`qa/maestro/card-freeze.yaml`](qa/maestro/card-freeze.yaml) freezes and unfreezes the signed-in
+card with screenshots through both. To test the rollback, start the mock API with
+`MOCK_FREEZE_FAIL=1` (every freeze / unfreeze answers 503).
+
 ## README banner
 
 [`scripts/readme-banner.py`](scripts/readme-banner.py) builds `assets/demo/banner.png` from three

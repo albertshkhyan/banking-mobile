@@ -6,6 +6,7 @@ import type { Card } from '../../../../domain/entities/card';
 import { CardEnvironment } from '../card-3d/card-environment';
 import { CAMERA_FOV } from '../card-3d/card-layout';
 import { CardModel } from '../card-3d/card-model';
+import { frozenUniforms } from '../card-3d/card-frost';
 import { useFrame, useThree } from '../card-3d/r3f';
 import {
   CardLights,
@@ -17,6 +18,9 @@ import {
 import { angleOf, type CarouselMetrics, isVisible, poseAt } from './card-carousel-layout';
 import { logger } from '../../../../shared/lib/logger';
 import type { CarouselMotion } from './card-carousel-motion';
+
+/** Frozen cards rest under full ice in the wheel; the freeze itself plays on the Cards screen. */
+const FROZEN = frozenUniforms();
 
 export interface CardCarouselSceneProps {
   cards: Card[];
@@ -185,6 +189,7 @@ export const CardCarouselScene = memo(function CardCarouselScene({
                 detailsVisible={false}
                 softwareRendered={softwareRendered}
                 environment={lit}
+                frost={card.status === 'frozen' ? FROZEN : undefined}
                 onReady={modelReady[index]}
               />
             </group>

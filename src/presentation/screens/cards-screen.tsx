@@ -1,5 +1,6 @@
-import { useState } from 'react';
+import { useCallback } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
+import { Toast } from 'toastify-react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { Button, ThemedText, ThemedView } from '../../shared/ui';
@@ -16,6 +17,8 @@ import {
 import { Spacing } from '../../shared/config/theme';
 import { Reveal } from '../../shared/motion';
 import { selectCard, useCardsQuery } from '../hooks/use-cards-query';
+import { useCardFreezeMutation } from '../hooks/use-card-freeze-mutation';
+import type { FrostPending } from '../components/cards/card-3d/card-frost';
 
 const SCREEN_PADDING = 24;
 
@@ -29,13 +32,31 @@ const SAMPLE_TRANSACTIONS: CardTransactionItem[] = [
 /**
  * The active card (GET /cards; `cardId` picks one, else the first) with its status, number,
  * actions and transactions. "All cards" opens the wheel of every card to pick another.
+ *
+ * Freeze / Unfreeze: the card's status comes from the server only (the cards query, updated with
+ * the server's answer). While a request runs the card shows the start of the change and the tile
+ * says "Freezing…"; the ice completes, and "Frozen" shows, once the server confirms.
  */
 export function CardsScreen() {
   const router = useRouter();
   const { cardId } = useLocalSearchParams<{ cardId?: string }>();
   const cardsQuery = useCardsQuery();
   const card = selectCard(cardsQuery.data, cardId);
-  const [cardActive, setCardActive] = useState(true);
+  const freezeMutation = useCardFreezeMutation();
+  const frozen = card?.status === 'frozen';
+  const request = freezeMutation.isPending ? freezeMutation.variables : undefined;
+  const pending: FrostPending = request && request.cardId === card?.id ? (request.frozen ? 'freeze' : 'unfreeze') : null;
+
+  const toggleFreeze = useCallback(() => {
+    if (!card || freezeMutation.isPending) return;
+    freezeMutation.mutate(
+      { cardId: card.id, frozen: card.status !== 'frozen' },
+      {
+        onError: (error) =>
+          Toast.error(error.message || (card.status === 'frozen' ? "Couldn't unfreeze the card" : "Couldn't freeze the card")),
+      }
+    );
+  }, [card, freezeMutation]);
 
   const openAllCards = () =>
     router.push(card ? { pathname: '/all-cards', params: { cardId: card.id } } : '/all-cards');
@@ -64,11 +85,22 @@ export function CardsScreen() {
             <>
               <View style={styles.cardSection}>
                 {/* Keyed by card: picking another card on the wheel remounts it in its own finish. */}
-                <DebitCreditCard3D key={card.id} data={card} finish={card.finish} bleed={SCREEN_PADDING} />
+                <DebitCreditCard3D
+                  key={card.id}
+                  data={card}
+                  finish={card.finish}
+                  bleed={SCREEN_PADDING}
+                  frozen={frozen}
+                  pending={pending}
+                />
               </View>
               {/* Everything below the 3D card enters in order; the card has its own presentation. */}
               <Reveal index={0} style={styles.actionsRow}>
-                <CardStatusCard active={cardActive} onToggle={setCardActive} />
+                <CardStatusCard
+                  status={frozen ? 'frozen' : 'active'}
+                  pending={pending}
+                  onToggleFreeze={toggleFreeze}
+                />
                 <View style={styles.actionsGap} />
                 <CopyNumberCard cardNumber={card.fullNumber} disabled={!card.fullNumber} />
               </Reveal>

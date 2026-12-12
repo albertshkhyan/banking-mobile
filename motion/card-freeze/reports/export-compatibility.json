@@ -1,0 +1,521 @@
+{
+  "target": "main",
+  "featuresUsed": [
+    {
+      "feature": "shapes",
+      "locations": [
+        "main/card-body",
+        "main/chill-colour-shift",
+        "main/chip",
+        "main/clear-window-matte",
+        "main/crack-reach-matte",
+        "main/glint-1",
+        "main/glint-2",
+        "main/glint-3",
+        "main/glint-4",
+        "main/glint-5",
+        "main/playhead",
+        "main/request-freeze",
+        "main/request-unfreeze",
+        "main/track-cracks",
+        "main/track-frost",
+        "main/track-melt",
+        "main/value-cracks",
+        "main/value-frost",
+        "main/value-melt"
+      ]
+    },
+    {
+      "feature": "gradients",
+      "locations": [
+        "main/card-body"
+      ]
+    },
+    {
+      "feature": "text",
+      "locations": [
+        "main/holder",
+        "main/number",
+        "main/status-active-0",
+        "main/status-active-4",
+        "main/status-freezing-1",
+        "main/status-frozen-2",
+        "main/status-unfreezing-3",
+        "main/track-label-cracks",
+        "main/track-label-frost",
+        "main/track-label-melt",
+        "main/track-label-server"
+      ]
+    },
+    {
+      "feature": "images",
+      "locations": [
+        "main/cracks-2",
+        "main/frost"
+      ]
+    },
+    {
+      "feature": "masks",
+      "locations": [
+        "main/cracks-2 (alpha)",
+        "main/frost (alpha)"
+      ]
+    },
+    {
+      "feature": "glow",
+      "locations": [
+        "main/glint-1",
+        "main/glint-2",
+        "main/glint-3",
+        "main/glint-4",
+        "main/glint-5"
+      ]
+    }
+  ],
+  "video": [
+    {
+      "format": "mp4",
+      "compatible": true,
+      "issues": [],
+      "alpha": false,
+      "audio": true
+    },
+    {
+      "format": "webm",
+      "compatible": true,
+      "issues": [],
+      "alpha": true,
+      "audio": true
+    },
+    {
+      "format": "mov",
+      "compatible": true,
+      "issues": [],
+      "alpha": true,
+      "audio": true
+    },
+    {
+      "format": "gif",
+      "compatible": true,
+      "issues": [],
+      "alpha": false,
+      "audio": false
+    },
+    {
+      "format": "png-sequence",
+      "compatible": true,
+      "issues": [],
+      "alpha": true,
+      "audio": false
+    }
+  ],
+  "platforms": [
+    {
+      "platform": "lottie",
+      "overall": "none",
+      "exporterAvailable": true,
+      "exporterNote": "export_lottie: one composition to Lottie JSON, checked against the Lottie schema and compared frame by frame with Skottie. Images, video, particles, nested compositions, effects and motion blur are not exported yet (reported per layer).",
+      "features": [
+        {
+          "feature": "shapes",
+          "level": "full",
+          "note": "Shape layers.",
+          "locations": [
+            "main/card-body",
+            "main/chill-colour-shift",
+            "main/chip",
+            "main/clear-window-matte",
+            "main/crack-reach-matte",
+            "main/glint-1",
+            "main/glint-2",
+            "main/glint-3",
+            "main/glint-4",
+            "main/glint-5",
+            "main/playhead",
+            "main/request-freeze",
+            "main/request-unfreeze",
+            "main/track-cracks",
+            "main/track-frost",
+            "main/track-melt",
+            "main/value-cracks",
+            "main/value-frost",
+            "main/value-melt"
+          ]
+        },
+        {
+          "feature": "gradients",
+          "level": "full",
+          "note": "Gradient fills/strokes.",
+          "locations": [
+            "main/card-body"
+          ]
+        },
+        {
+          "feature": "text",
+          "level": "partial",
+          "note": "export_lottie writes glyph outlines, so no fonts are needed on device; animated font size or letter spacing is not exported.",
+          "locations": [
+            "main/holder",
+            "main/number",
+            "main/status-active-0",
+            "main/status-active-4",
+            "main/status-freezing-1",
+            "main/status-frozen-2",
+            "main/status-unfreezing-3",
+            "main/track-label-cracks",
+            "main/track-label-frost",
+            "main/track-label-melt",
+            "main/track-label-server"
+          ]
+        },
+        {
+          "feature": "images",
+          "level": "full",
+          "note": "Image assets (export_lottie does not write image layers yet).",
+          "locations": [
+            "main/cracks-2",
+            "main/frost"
+          ]
+        },
+        {
+          "feature": "masks",
+          "level": "full",
+          "note": "Masks and track mattes (performance cost on Android).",
+          "locations": [
+            "main/cracks-2 (alpha)",
+            "main/frost (alpha)"
+          ]
+        },
+        {
+          "feature": "glow",
+          "level": "none",
+          "note": "No glow effect in Lottie.",
+          "locations": [
+            "main/glint-1",
+            "main/glint-2",
+            "main/glint-3",
+            "main/glint-4",
+            "main/glint-5"
+          ]
+        }
+      ],
+      "blockers": [
+        "glow: No glow effect in Lottie."
+      ]
+    },
+    {
+      "platform": "react-native-reanimated",
+      "overall": "partial",
+      "exporterAvailable": false,
+      "exporterNote": "Code generation is planned for phase 4. The timing-spec export already provides Reanimated withTiming/withSpring calls per segment.",
+      "features": [
+        {
+          "feature": "shapes",
+          "level": "partial",
+          "note": "Views with borderRadius for rect/ellipse; arbitrary paths need react-native-svg or Skia.",
+          "locations": [
+            "main/card-body",
+            "main/chill-colour-shift",
+            "main/chip",
+            "main/clear-window-matte",
+            "main/crack-reach-matte",
+            "main/glint-1",
+            "main/glint-2",
+            "main/glint-3",
+            "main/glint-4",
+            "main/glint-5",
+            "main/playhead",
+            "main/request-freeze",
+            "main/request-unfreeze",
+            "main/track-cracks",
+            "main/track-frost",
+            "main/track-melt",
+            "main/value-cracks",
+            "main/value-frost",
+            "main/value-melt"
+          ]
+        },
+        {
+          "feature": "gradients",
+          "level": "partial",
+          "note": "expo-linear-gradient / react-native-linear-gradient.",
+          "locations": [
+            "main/card-body"
+          ]
+        },
+        {
+          "feature": "text",
+          "level": "full",
+          "note": "Text components (uses device fonts).",
+          "locations": [
+            "main/holder",
+            "main/number",
+            "main/status-active-0",
+            "main/status-active-4",
+            "main/status-freezing-1",
+            "main/status-frozen-2",
+            "main/status-unfreezing-3",
+            "main/track-label-cracks",
+            "main/track-label-frost",
+            "main/track-label-melt",
+            "main/track-label-server"
+          ]
+        },
+        {
+          "feature": "images",
+          "level": "full",
+          "note": "Animated.Image.",
+          "locations": [
+            "main/cracks-2",
+            "main/frost"
+          ]
+        },
+        {
+          "feature": "masks",
+          "level": "partial",
+          "note": "@react-native-masked-view/masked-view.",
+          "locations": [
+            "main/cracks-2 (alpha)",
+            "main/frost (alpha)"
+          ]
+        },
+        {
+          "feature": "glow",
+          "level": "partial",
+          "note": "Approximate with colored shadow.",
+          "locations": [
+            "main/glint-1",
+            "main/glint-2",
+            "main/glint-3",
+            "main/glint-4",
+            "main/glint-5"
+          ]
+        }
+      ],
+      "blockers": []
+    },
+    {
+      "platform": "react-native-skia",
+      "overall": "full",
+      "exporterAvailable": false,
+      "exporterNote": "Code generation is planned for phase 4. Use timing-spec + exported SVG path data.",
+      "features": [
+        {
+          "feature": "shapes",
+          "level": "full",
+          "note": "Path/Rect/RoundedRect/Circle.",
+          "locations": [
+            "main/card-body",
+            "main/chill-colour-shift",
+            "main/chip",
+            "main/clear-window-matte",
+            "main/crack-reach-matte",
+            "main/glint-1",
+            "main/glint-2",
+            "main/glint-3",
+            "main/glint-4",
+            "main/glint-5",
+            "main/playhead",
+            "main/request-freeze",
+            "main/request-unfreeze",
+            "main/track-cracks",
+            "main/track-frost",
+            "main/track-melt",
+            "main/value-cracks",
+            "main/value-frost",
+            "main/value-melt"
+          ]
+        },
+        {
+          "feature": "gradients",
+          "level": "full",
+          "note": "LinearGradient/RadialGradient shaders.",
+          "locations": [
+            "main/card-body"
+          ]
+        },
+        {
+          "feature": "text",
+          "level": "full",
+          "note": "Text/Glyphs with bundled fonts (useFont).",
+          "locations": [
+            "main/holder",
+            "main/number",
+            "main/status-active-0",
+            "main/status-active-4",
+            "main/status-freezing-1",
+            "main/status-frozen-2",
+            "main/status-unfreezing-3",
+            "main/track-label-cracks",
+            "main/track-label-frost",
+            "main/track-label-melt",
+            "main/track-label-server"
+          ]
+        },
+        {
+          "feature": "images",
+          "level": "full",
+          "note": "Image.",
+          "locations": [
+            "main/cracks-2",
+            "main/frost"
+          ]
+        },
+        {
+          "feature": "masks",
+          "level": "full",
+          "note": "Mask component (alpha/luminance).",
+          "locations": [
+            "main/cracks-2 (alpha)",
+            "main/frost (alpha)"
+          ]
+        },
+        {
+          "feature": "glow",
+          "level": "full",
+          "note": "Shadow/Blur with color.",
+          "locations": [
+            "main/glint-1",
+            "main/glint-2",
+            "main/glint-3",
+            "main/glint-4",
+            "main/glint-5"
+          ]
+        }
+      ],
+      "blockers": []
+    },
+    {
+      "platform": "css",
+      "overall": "partial",
+      "exporterAvailable": false,
+      "exporterNote": "CSS keyframe generation is planned for phase 4. timing-spec includes CSS timing functions.",
+      "features": [
+        {
+          "feature": "shapes",
+          "level": "partial",
+          "note": "SVG or border-radius boxes.",
+          "locations": [
+            "main/card-body",
+            "main/chill-colour-shift",
+            "main/chip",
+            "main/clear-window-matte",
+            "main/crack-reach-matte",
+            "main/glint-1",
+            "main/glint-2",
+            "main/glint-3",
+            "main/glint-4",
+            "main/glint-5",
+            "main/playhead",
+            "main/request-freeze",
+            "main/request-unfreeze",
+            "main/track-cracks",
+            "main/track-frost",
+            "main/track-melt",
+            "main/value-cracks",
+            "main/value-frost",
+            "main/value-melt"
+          ]
+        },
+        {
+          "feature": "gradients",
+          "level": "full",
+          "note": "",
+          "locations": [
+            "main/card-body"
+          ]
+        },
+        {
+          "feature": "text",
+          "level": "full",
+          "note": "",
+          "locations": [
+            "main/holder",
+            "main/number",
+            "main/status-active-0",
+            "main/status-active-4",
+            "main/status-freezing-1",
+            "main/status-frozen-2",
+            "main/status-unfreezing-3",
+            "main/track-label-cracks",
+            "main/track-label-frost",
+            "main/track-label-melt",
+            "main/track-label-server"
+          ]
+        },
+        {
+          "feature": "images",
+          "level": "full",
+          "note": "",
+          "locations": [
+            "main/cracks-2",
+            "main/frost"
+          ]
+        },
+        {
+          "feature": "masks",
+          "level": "full",
+          "note": "mask-image / clip-path.",
+          "locations": [
+            "main/cracks-2 (alpha)",
+            "main/frost (alpha)"
+          ]
+        },
+        {
+          "feature": "glow",
+          "level": "partial",
+          "note": "drop-shadow with spread.",
+          "locations": [
+            "main/glint-1",
+            "main/glint-2",
+            "main/glint-3",
+            "main/glint-4",
+            "main/glint-5"
+          ]
+        }
+      ],
+      "blockers": []
+    }
+  ],
+  "recommendations": [
+    "Cinematic sequences (multiple scenes, camera moves, heavy effects) are usually better shipped as video; reserve interactive code for UI micro-interactions driven by gestures/state."
+  ],
+  "easings": [
+    {
+      "source": "hold",
+      "css": "steps(1, end)",
+      "reanimated": "withDelay(duration, withTiming(target, { duration: 0 }))",
+      "maxError": 0,
+      "exact": true,
+      "note": "Value jumps at the next keyframe."
+    },
+    {
+      "source": "easeOutCubic",
+      "css": "cubic-bezier(0.33, 1, 0.68, 1)",
+      "reanimated": "withTiming(target, { duration: 900, easing: Easing.bezier(0.33, 1, 0.68, 1) })",
+      "maxError": 0.0028,
+      "exact": false
+    },
+    {
+      "source": "easeOutQuad",
+      "css": "cubic-bezier(0.5, 1, 0.89, 1)",
+      "reanimated": "withTiming(target, { duration: 1500, easing: Easing.bezier(0.5, 1, 0.89, 1) })",
+      "maxError": 0.0019,
+      "exact": false
+    },
+    {
+      "source": "easeInOutSine",
+      "css": "cubic-bezier(0.37, 0, 0.63, 1)",
+      "reanimated": "withTiming(target, { duration: 1700, easing: Easing.bezier(0.37, 0, 0.63, 1) })",
+      "maxError": 0.002,
+      "exact": false
+    },
+    {
+      "source": "linear",
+      "css": "linear",
+      "reanimated": "withTiming(target, { duration: 7300, easing: Easing.bezier(0, 0, 1, 1) })",
+      "maxError": 0,
+      "exact": true
+    }
+  ]
+}

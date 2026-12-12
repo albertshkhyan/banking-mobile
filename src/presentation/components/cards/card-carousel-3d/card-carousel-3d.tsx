@@ -200,7 +200,7 @@ function CardCarousel({ cards, featuredId, onSelect }: CardCarousel3DProps) {
                 disabled={!ready}
                 style={[styles.hitTarget, rect]}
                 accessibilityRole="button"
-                accessibilityLabel={`${style.label} card ending in ${card.last4}, ${card.holderName}`}
+                accessibilityLabel={`${style.label} card ending in ${card.last4}, ${card.holderName}${card.status === 'frozen' ? ', frozen' : ''}`}
                 accessibilityHint={
                   isFront ? 'In front. Use the button below to make it your active card' : 'Double tap to bring this card to the front'
                 }
@@ -219,7 +219,7 @@ function CardCarousel({ cards, featuredId, onSelect }: CardCarousel3DProps) {
           accessibilityLiveRegion="polite"
           testID="all-cards-active-label"
         >
-          {frontCard ? `${frontStyle.label} card · ending in ${frontCard.last4}` : ' '}
+          {frontCard ? `${frontStyle.label} card · ending in ${frontCard.last4}${frontCard.status === 'frozen' ? ' · Frozen' : ''}` : ' '}
         </ThemedText>
         <ThemedText type="caption" style={[styles.caption, { color: textSecondary }]}>
           {`${front + 1} of ${cards.length} · Swipe up or down to browse`}

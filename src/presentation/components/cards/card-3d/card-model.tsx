@@ -16,6 +16,9 @@ import type { DebitCreditCardData } from '../debit-credit-flip-card';
 import { CARD_FINISH_STYLES } from '../card-finishes';
 import { displayCardNumber, formatCardExpiry } from '../card-display-format';
 import { ENV_MAP_URL } from './card-environment';
+import type { FrostUniforms } from './card-frost';
+import { FROST_TEXTURES, FrostShell } from './card-frost-effects';
+import { applyChill } from './card-frost-material';
 import { CARD_FACE_Z, TEXT_SLOTS, type TextSlot } from './card-layout';
 import { toLoaderUrl, useLoader, useThree } from './r3f';
 import { acquireTextGeometry, releaseTextGeometry, type TextGeometryOptions } from './text-geometry';
@@ -43,6 +46,7 @@ export function preloadCardAssets(): void {
   useLoader.preload(GLTFLoader, MODEL_URL);
   useLoader.preload(TextureLoader, CARD_TEXTURES);
   useLoader.preload(TextureLoader, ENV_MAP_URL);
+  useLoader.preload(TextureLoader, FROST_TEXTURES);
 }
 
 /**
@@ -156,6 +160,11 @@ export interface CardModelProps {
   softwareRendered?: boolean;
   /** The scene has studio reflections (see card-environment.tsx). */
   environment?: boolean;
+  /**
+   * The card's ice (see card-frost.ts): when given, the card can freeze. Its body and overlays
+   * shift to icy blue with `uChill`, and an ice shell covers it.
+   */
+  frost?: FrostUniforms;
   onReady?: () => void;
 }
 
@@ -167,6 +176,7 @@ export function CardModel({
   faces = 'both',
   softwareRendered = false,
   environment = false,
+  frost,
   onReady,
 }: CardModelProps) {
   const gltf = useLoader(GLTFLoader, MODEL_URL);
@@ -232,6 +242,14 @@ export function CardModel({
     };
   }, [classic, style, overlay, labels, metalRoughness, softwareRendered, environment]);
 
+  // A card that can freeze: its body and overlays shift to icy blue with the ice (the printed
+  // details keep their colour, so they stay readable under it).
+  useMemo(() => {
+    if (!frost) return;
+    applyChill(cardMaterial, frost);
+    if (overlayMaterials) Object.values(overlayMaterials).forEach((material) => applyChill(material, frost));
+  }, [cardMaterial, overlayMaterials, frost]);
+
   const textMaterials = useMemo(() => {
     const material = (color: string, roughness: number, metalness = 0) =>
       softwareRendered
@@ -283,6 +301,8 @@ export function CardModel({
           <CardText spec={cvv} material={textMaterials.cvv} z={printZ} />
         </group>
       )}
+
+      {frost && <FrostShell geometry={geometry} uniforms={frost} softwareRendered={softwareRendered} />}
     </group>
   );
 }

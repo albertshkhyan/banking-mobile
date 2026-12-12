@@ -1,0 +1,37 @@
+# Freeze and unfreeze the active card against the mock API (signed in), with screenshots through
+# both animations. Starts from whatever the server has: an already frozen card is unfrozen first.
+# Run: maestro test -e APP_ID=host.exp.Exponent motion/qa/maestro/card-freeze.yaml
+appId: ${APP_ID}
+---
+- tapOn:
+    id: tab-cards
+- extendedWaitUntil:
+    visible: "Card Transactions"
+    timeout: 15000
+- waitForAnimationToEnd
+- runFlow:
+    when:
+      visible: "Unfreeze card"
+    commands:
+      - tapOn: "Unfreeze card"
+      - extendedWaitUntil:
+          visible: "Freeze card"
+          timeout: 10000
+      - waitForAnimationToEnd
+- takeScreenshot: freeze-0-active
+- tapOn: "Freeze card"
+- takeScreenshot: freeze-1-freezing
+- extendedWaitUntil:
+    visible: "Frozen"
+    timeout: 10000
+- takeScreenshot: freeze-2-confirmed
+- waitForAnimationToEnd
+- takeScreenshot: freeze-3-frozen
+- tapOn: "Unfreeze card"
+- takeScreenshot: thaw-1-cracking
+- extendedWaitUntil:
+    visible: "Active"
+    timeout: 10000
+- takeScreenshot: thaw-2-melting
+- waitForAnimationToEnd
+- takeScreenshot: thaw-3-active

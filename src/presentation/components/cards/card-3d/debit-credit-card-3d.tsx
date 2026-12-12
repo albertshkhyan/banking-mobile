@@ -1,4 +1,4 @@
-import { Component, useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { Component, useCallback, useEffect, useLayoutEffect, useMemo, useState, type ReactNode } from 'react';
 import {
   Platform,
   Pressable,
@@ -28,6 +28,7 @@ import { useThemeColor } from '../../../../shared/hooks';
 import { CARD_FINISH_STYLES } from '../card-finishes';
 import { DebitCreditFlipCard, type DebitCreditCardData } from '../debit-credit-flip-card';
 import { displayCardNumber, formatCardExpiry } from '../card-display-format';
+import { CardFrost, type FrostCue, type FrostPending } from './card-frost';
 import { CARD_ASPECT, type CardFace } from './card-layout';
 import { supportsEnvironment } from './card-environment';
 import { CardMotion } from './card-motion';
@@ -58,22 +59,67 @@ export interface DebitCreditCard3DProps {
    * screen's padding, so the card has room to turn. At rest the card spans the container width.
    */
   bleed?: number;
+  /** The status the server last confirmed: a frozen card is shown under ice. */
+  frozen?: boolean;
+  /**
+   * A freeze or unfreeze waiting for the server. The ice starts to form (or crack) at once, holds
+   * there, and completes only when `frozen` changes; if the request fails it plays back.
+   */
+  pending?: FrostPending;
 }
 
-/** Interactive 3D card (the Meshy model): tap to flip, drag to turn, eye button to reveal details. */
+/** expo-haptics for each moment of the freeze (native only; devices without haptics reject). */
+function playFrostCue(cue: FrostCue) {
+  if (Platform.OS === 'web') return;
+  const played =
+    cue === 'crackle'
+      ? Haptics.selectionAsync()
+      : cue === 'frozen'
+        ? Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success)
+        : cue === 'crack'
+          ? Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Rigid)
+          : cue === 'shatter'
+            ? Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light)
+            : cue === 'thawed'
+              ? Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Soft)
+              : Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning);
+  played.catch(() => undefined);
+}
+
+/**
+ * Interactive 3D card (the Meshy model): tap to flip, drag to turn, eye button to reveal details.
+ * Freezes under ice when `frozen` (see card-frost.ts).
+ */
 export function DebitCreditCard3D(props: DebitCreditCard3DProps) {
   const style = CARD_FINISH_STYLES[props.finish ?? 'classic'];
   return (
     <Card3DErrorBoundary
-      fallback={<DebitCreditFlipCard data={props.data} gradient={style.gradient} ink={style.ink.printed} />}
+      fallback={
+        <DebitCreditFlipCard
+          data={props.data}
+          gradient={style.gradient}
+          ink={style.ink.printed}
+          frozen={props.frozen}
+        />
+      }
     >
       <Card3D {...props} />
     </Card3DErrorBoundary>
   );
 }
 
-function Card3D({ data, finish = 'classic', bleed = 0 }: DebitCreditCard3DProps) {
+function Card3D({ data, finish = 'classic', bleed = 0, frozen = false, pending = null }: DebitCreditCard3DProps) {
   const reduceMotion = useReducedMotion();
+  // Placed before the first frame: a card that is already frozen opens frozen, without animating.
+  const [ice] = useState(() => {
+    const created = new CardFrost();
+    created.setReduceMotion(reduceMotion);
+    created.sync(frozen, pending);
+    return created;
+  });
+  useLayoutEffect(() => ice.setReduceMotion(reduceMotion), [ice, reduceMotion]);
+  useLayoutEffect(() => ice.sync(frozen, pending), [ice, frozen, pending]);
+  useEffect(() => ice.onCue(playFrostCue), [ice]);
   const background = useThemeColor({}, 'background');
   const placeholderGradient = CARD_FINISH_STYLES[finish].gradient;
   const [motion] = useState(() => new CardMotion());
@@ -142,9 +188,10 @@ function Card3D({ data, finish = 'classic', bleed = 0 }: DebitCreditCard3DProps)
 
   const expiry = formatCardExpiry(data.expiryMonth, data.expiryYear);
   const accessibilityLabel =
-    face === 'front'
+    (face === 'front'
       ? `${detailsVisible && data.fullNumber ? `Card number ${displayCardNumber(data, true)}` : `Card ending in ${data.last4}`}, ${data.holderName}, expires ${expiry}`
-      : `Card back. Security code ${detailsVisible && data.cvv ? data.cvv.split('').join(' ') : 'hidden'}`;
+      : `Card back. Security code ${detailsVisible && data.cvv ? data.cvv.split('').join(' ') : 'hidden'}`) +
+    (frozen ? '. Frozen' : '');
 
   return (
     <View style={styles.wrapper}>
@@ -168,6 +215,7 @@ function Card3D({ data, finish = 'classic', bleed = 0 }: DebitCreditCard3DProps)
                 <Canvas frameloop="demand" flat gl={CARD_RENDERER} onCreated={handleCreated}>
                   <CardScene
                     motion={motion}
+                    ice={ice}
                     reduceMotion={reduceMotion}
                     softwareRendered={softwareRendered}
                     environment={environment}

@@ -1,0 +1,114 @@
+{
+  "recommendations": [
+    {
+      "principle": "slow-in-slow-out",
+      "severity": "major",
+      "layerId": "playhead",
+      "message": "Movement at 0.00–7.28s has constant speed with abrupt start and stop (mechanical, linear feel)",
+      "suggestion": "Ease the move: easeOutCubic for entrances, easeInCubic for exits, easeInOutCubic for on-screen moves.",
+      "toolCall": {
+        "tool": "set_easing",
+        "arguments": {
+          "compositionId": "main",
+          "layerId": "playhead",
+          "property": "transform.position",
+          "time": 0,
+          "easing": "easeInOutCubic"
+        }
+      }
+    },
+    {
+      "principle": "timing",
+      "severity": "minor",
+      "layerId": "value-cracks",
+      "message": "A 296px move at 6.77s lasts only 17 ms and will read as a jump",
+      "suggestion": "Stretch the move to at least 150–250 ms."
+    },
+    {
+      "principle": "timing",
+      "severity": "minor",
+      "layerId": "value-melt",
+      "message": "A 296px move at 6.77s lasts only 17 ms and will read as a jump",
+      "suggestion": "Stretch the move to at least 150–250 ms."
+    },
+    {
+      "principle": "natural-timing",
+      "severity": "minor",
+      "layerId": "status-active-0",
+      "message": "\"Active\" is readable for 0.38s but 1 words need ~1.0s",
+      "suggestion": "Hold the text longer or shorten the copy."
+    },
+    {
+      "principle": "reduced-motion",
+      "severity": "minor",
+      "layerId": null,
+      "message": "Large movement or camera zoom without a reduced-motion alternative",
+      "suggestion": "duplicate_scene, replace slides/zooms with short cross-fades, and set reducedMotionCompositionId on the original composition."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "value-cracks",
+      "message": "Fast movement (12.39 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "value-melt",
+      "message": "The 295px move ending at 6.75s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing.",
+      "toolCall": {
+        "tool": "set_easing",
+        "arguments": {
+          "compositionId": "main",
+          "layerId": "value-melt",
+          "property": "transform.position",
+          "time": 0,
+          "easing": {
+            "type": "spring",
+            "stiffness": 180,
+            "damping": 14,
+            "mass": 1,
+            "velocity": 0
+          }
+        }
+      }
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "value-frost",
+      "message": "The 201px move ending at 2.78s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing.",
+      "toolCall": {
+        "tool": "set_easing",
+        "arguments": {
+          "compositionId": "main",
+          "layerId": "value-frost",
+          "property": "transform.position",
+          "time": 0.4,
+          "easing": {
+            "type": "spring",
+            "stiffness": 180,
+            "damping": 14,
+            "mass": 1,
+            "velocity": 0
+          }
+        }
+      }
+    },
+    {
+      "principle": "anticipation",
+      "severity": "suggestion",
+      "layerId": "playhead",
+      "message": "Large move (591px) at 0.00s starts without anticipation",
+      "suggestion": "Precede it with a 5–15% counter-move or use easeInOutBack."
+    }
+  ],
+  "measured": {
+    "layers": 31,
+    "simultaneousStarts": [],
+    "timeToFirstMotion": 0
+  }
+}
