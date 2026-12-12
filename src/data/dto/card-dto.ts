@@ -8,4 +8,6 @@ export type CardDto = {
   expiryMonth: number;
   expiryYear: number;
   cvv: string;
+  /** 'active' or 'frozen'; anything else (or nothing, from an older server) maps to 'active'. */
+  status?: string;
 };

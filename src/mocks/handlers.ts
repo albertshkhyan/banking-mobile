@@ -132,6 +132,26 @@ function cardsFor(user: MockUser): CardDto[] {
   ];
 }
 
+/** userId -> ids of that user's frozen cards (in memory, like scripts/mock-server.js). */
+const frozenCards = new Map<string, Set<string>>();
+const FREEZE_DELAY_MS_MIN = 600;
+const FREEZE_DELAY_MS_MAX = 1200;
+/** Set to true to make every freeze / unfreeze fail, to test the app's rollback. */
+const SIMULATE_FREEZE_ERROR = false;
+
+function frozenSetFor(userId: string): Set<string> {
+  let set = frozenCards.get(userId);
+  if (!set) {
+    set = new Set();
+    frozenCards.set(userId, set);
+  }
+  return set;
+}
+
+function withStatus(user: MockUser, card: CardDto): CardDto {
+  return { ...card, status: frozenSetFor(user.id).has(card.id) ? 'frozen' : 'active' };
+}
+
 const accountsSummary: AccountsSummaryDto = {
   totalBalance: 62500.5,
   availableFunds: 61234.5,
@@ -278,7 +298,26 @@ export const handlers = [
     await delay();
     const unauth = requireAuth(request);
     if (unauth) return unauth;
-    return HttpResponse.json(cardsFor(currentUser(request)));
+    const user = currentUser(request);
+    return HttpResponse.json(cardsFor(user).map((card) => withStatus(user, card)));
+  }),
+  http.post('*/cards/:cardId/:action', async ({ request, params }) => {
+    const action = String(params.action);
+    if (action !== 'freeze' && action !== 'unfreeze') return new HttpResponse(null, { status: 404 });
+    const unauth = requireAuth(request);
+    if (unauth) return unauth;
+    const user = currentUser(request);
+    const card = cardsFor(user).find((c) => c.id === params.cardId);
+    const ms = FREEZE_DELAY_MS_MIN + Math.random() * (FREEZE_DELAY_MS_MAX - FREEZE_DELAY_MS_MIN);
+    await new Promise((resolve) => setTimeout(resolve, ms));
+    if (!card) return HttpResponse.json({ message: 'Card not found' }, { status: 404 });
+    if (SIMULATE_FREEZE_ERROR) {
+      return HttpResponse.json({ message: 'Could not reach the card network. Try again.' }, { status: 503 });
+    }
+    const frozen = frozenSetFor(user.id);
+    if (action === 'freeze') frozen.add(card.id);
+    else frozen.delete(card.id);
+    return HttpResponse.json(withStatus(user, card));
   }),
   http.get('*/transactions', async ({ request }) => {
     await delay();

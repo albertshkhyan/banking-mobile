@@ -6,4 +6,6 @@ import type { Result } from '../../shared/types/result';
  */
 export type CardRepository = {
   getCards: () => Promise<Result<Card[]>>;
+  /** Freezes or unfreezes a card; resolves with the card as the server now has it. */
+  setCardFrozen: (cardId: string, frozen: boolean) => Promise<Result<Card>>;
 };
