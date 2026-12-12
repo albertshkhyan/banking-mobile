@@ -8,6 +8,7 @@ import { createTransactionRepository } from '../../data/repositories/transaction
 import { createNotificationRepository } from '../../data/repositories/notification-repository-impl';
 import { createGetAccounts } from '../../domain/use-cases/get-accounts';
 import { createGetCards } from '../../domain/use-cases/get-cards';
+import { createSetCardFrozen } from '../../domain/use-cases/set-card-frozen';
 import { createGetRecentTransactions } from '../../domain/use-cases/get-recent-transactions';
 import { createGetNotifications } from '../../domain/use-cases/get-notifications';
 import { createBiometricLogin } from '../../domain/use-cases/biometric-login';
@@ -41,6 +42,7 @@ function createUseCases() {
   return {
     getAccounts: createGetAccounts(),
     getCards: createGetCards(),
+    setCardFrozen: createSetCardFrozen(),
     getRecentTransactions: createGetRecentTransactions(),
     getNotifications: createGetNotifications(),
     biometricLogin: createBiometricLogin(),

@@ -4,11 +4,35 @@
  * Sign in with a demo user from src/mocks/users.json, or one made with Create Account (kept in
  * memory until the server stops).
  * Run: npm run mock:server (or npm run dev).
+ *
+ * Freeze / unfreeze answer after a short, varied delay like a real network. To test the app's
+ * rollback, start with MOCK_FREEZE_FAIL=1 and every freeze / unfreeze request fails with a 503.
  */
 const http = require('http');
 const seed = require('../src/mocks/users.json');
 
 const users = seed.users.map((u) => ({ ...u }));
+
+/** userId -> ids of that user's frozen cards. In memory: everything thaws when the server restarts. */
+const frozenCards = new Map();
+const FREEZE_DELAY_MS_MIN = 600;
+const FREEZE_DELAY_MS_MAX = 1200;
+const FREEZE_FAIL = process.env.MOCK_FREEZE_FAIL === '1';
+
+function frozenSetFor(userId) {
+  let set = frozenCards.get(userId);
+  if (!set) {
+    set = new Set();
+    frozenCards.set(userId, set);
+  }
+  return set;
+}
+
+function withStatus(user, card) {
+  return { ...card, status: frozenSetFor(user.id).has(card.id) ? 'frozen' : 'active' };
+}
+
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 function findUser(email) {
   const wanted = String(email ?? '').trim().toLowerCase();
@@ -200,6 +224,28 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
+  const freezeRoute = path.match(/^\/cards\/([^/]+)\/(freeze|unfreeze)$/);
+  if (freezeRoute && req.method === 'POST') {
+    if (!requireAuth(res, req)) return;
+    const user = currentUser(req);
+    const cardId = decodeURIComponent(freezeRoute[1]);
+    const card = cardsFor(user).find((c) => c.id === cardId);
+    await sleep(FREEZE_DELAY_MS_MIN + Math.random() * (FREEZE_DELAY_MS_MAX - FREEZE_DELAY_MS_MIN));
+    if (!card) {
+      send(res, 404, { message: 'Card not found' });
+      return;
+    }
+    if (FREEZE_FAIL) {
+      send(res, 503, { message: 'Could not reach the card network. Try again.' });
+      return;
+    }
+    const frozen = frozenSetFor(user.id);
+    if (freezeRoute[2] === 'freeze') frozen.add(card.id);
+    else frozen.delete(card.id);
+    send(res, 200, withStatus(user, card));
+    return;
+  }
+
   if (req.method !== 'GET') {
     res.writeHead(405, CORS_HEADERS);
     res.end();
@@ -245,7 +291,8 @@ const server = http.createServer(async (req, res) => {
   }
   if (path === '/cards') {
     if (!requireAuth(res, req)) return;
-    send(res, 200, cardsFor(currentUser(req)));
+    const user = currentUser(req);
+    send(res, 200, cardsFor(user).map((card) => withStatus(user, card)));
     return;
   }
   if (path === '/transactions') {
@@ -265,7 +312,7 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(PORT, () => {
-  console.log(`[mocks] API http://localhost:${PORT} (token auth: login -> accessToken/refreshToken, protected: /accounts, /cards, /transactions, /notifications)`);
+  console.log(`[mocks] API http://localhost:${PORT} (token auth: login -> accessToken/refreshToken, protected: /accounts, /cards, /cards/:id/freeze|unfreeze, /transactions, /notifications)`);
   console.log('[mocks] Access token TTL:', ACCESS_TOKEN_TTL_MS, 'ms (401 after expiry to test refresh)');
   console.log(`[mocks] Demo sign-ins (passwords in src/mocks/users.json): ${seed.users.map((u) => u.email).join(', ')}`);
 });

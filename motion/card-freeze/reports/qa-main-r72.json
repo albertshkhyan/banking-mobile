@@ -1,0 +1,755 @@
+{
+  "project": "Card freeze",
+  "target": "main",
+  "timeline": [],
+  "assets": [],
+  "clipping": [],
+  "motion": {
+    "target": "main",
+    "fps": 60,
+    "duration": 7.3,
+    "width": 780,
+    "height": 1200,
+    "sampleStep": 1,
+    "layers": [
+      {
+        "layerId": "value-cracks",
+        "visibleFrom": 0,
+        "visibleTo": 7.283333333333333,
+        "totalDistance": 591,
+        "peakSpeed": 17730,
+        "peakSpeedRelative": 12.388004430841912,
+        "peakScaleRate": 203.22577607010743,
+        "movements": [
+          {
+            "start": 2.2666666666666666,
+            "end": 2.783333333333333,
+            "duration": 0.5166666666666666,
+            "distance": 64.59190395692463,
+            "peakSpeed": 331.46138241923325,
+            "startAbruptness": 0.5236797135649468,
+            "endAbruptness": 0.008869720888597372,
+            "speedVariation": 0.7933191213181393,
+            "overshoot": false
+          },
+          {
+            "start": 4,
+            "end": 4.35,
+            "duration": 0.34999999999999964,
+            "distance": 97.63193614229482,
+            "peakSpeed": 737.8296641881695,
+            "startAbruptness": 1,
+            "endAbruptness": 0.01080342063641038,
+            "speedVariation": 0.8110180988253484,
+            "overshoot": false
+          },
+          {
+            "start": 4.9,
+            "end": 5.15,
+            "duration": 0.25,
+            "distance": 133.1924214838416,
+            "peakSpeed": 1440.5075102412331,
+            "startAbruptness": 1,
+            "endAbruptness": 0.0056701934880464275,
+            "speedVariation": 0.8526534182313902,
+            "overshoot": false
+          },
+          {
+            "start": 6.766666666666667,
+            "end": 6.783333333333333,
+            "duration": 0.016666666666666607,
+            "distance": 295.5,
+            "peakSpeed": 17730,
+            "startAbruptness": 1,
+            "endAbruptness": 1,
+            "speedVariation": 0,
+            "overshoot": false
+          }
+        ],
+        "opacityFlips": 0,
+        "maxOpacityFlipsPerSecond": 0,
+        "offscreenRatio": 0,
+        "easingsUsed": [
+          "hold",
+          "easeOutCubic"
+        ]
+      },
+      {
+        "layerId": "value-melt",
+        "visibleFrom": 0,
+        "visibleTo": 7.283333333333333,
+        "totalDistance": 591,
+        "peakSpeed": 17730,
+        "peakSpeedRelative": 12.388004430841912,
+        "peakScaleRate": 203.22577607010743,
+        "movements": [
+          {
+            "start": 5.066666666666666,
+            "end": 6.75,
+            "duration": 1.6833333333333336,
+            "distance": 295.4635590246435,
+            "peakSpeed": 273.0292742425763,
+            "startAbruptness": 0.027716516803679547,
+            "endAbruptness": 0.03387360030867074,
+            "speedVariation": 0.4709670677977496,
+            "overshoot": false
+          },
+          {
+            "start": 6.766666666666667,
+            "end": 6.783333333333333,
+            "duration": 0.016666666666666607,
+            "distance": 295.5,
+            "peakSpeed": 17730,
+            "startAbruptness": 1,
+            "endAbruptness": 1,
+            "speedVariation": 0,
+            "overshoot": false
+          }
+        ],
+        "opacityFlips": 0,
+        "maxOpacityFlipsPerSecond": 0,
+        "offscreenRatio": 0,
+        "easingsUsed": [
+          "hold",
+          "easeInOutSine"
+        ]
+      },
+      {
+        "layerId": "value-frost",
+        "visibleFrom": 0,
+        "visibleTo": 7.283333333333333,
+        "totalDistance": 295.5,
+        "peakSpeed": 308.28651882334896,
+        "peakSpeedRelative": 0.2154007197491526,
+        "peakScaleRate": 14.27093852770876,
+        "movements": [
+          {
+            "start": 0.4,
+            "end": 1.2166666666666666,
+            "duration": 0.8166666666666665,
+            "distance": 94.14520512625108,
+            "peakSpeed": 308.28651882334896,
+            "startAbruptness": 1,
+            "endAbruptness": 0.010597414696632286,
+            "speedVariation": 0.7972500263319885,
+            "overshoot": false
+          },
+          {
+            "start": 1.3,
+            "end": 2.783333333333333,
+            "duration": 1.4833333333333332,
+            "distance": 201.25515061728393,
+            "peakSpeed": 266.88237037036913,
+            "startAbruptness": 1,
+            "endAbruptness": 0.01675977653630132,
+            "speedVariation": 0.5646256078534123,
+            "overshoot": false
+          }
+        ],
+        "opacityFlips": 0,
+        "maxOpacityFlipsPerSecond": 0,
+        "offscreenRatio": 0,
+        "easingsUsed": [
+          "hold",
+          "easeOutCubic",
+          "easeOutQuad"
+        ]
+      },
+      {
+        "layerId": "playhead",
+        "visibleFrom": 0,
+        "visibleTo": 7.283333333333333,
+        "totalDistance": 590.648401826484,
+        "peakSpeed": 81.0958904109691,
+        "peakSpeedRelative": 0.05666194301941091,
+        "peakScaleRate": 0,
+        "movements": [
+          {
+            "start": 0,
+            "end": 7.283333333333333,
+            "duration": 7.283333333333333,
+            "distance": 590.648401826484,
+            "peakSpeed": 81.0958904109691,
+            "startAbruptness": 0.9999999999998739,
+            "endAbruptness": 0.9999999999998739,
+            "speedVariation": 3.7094847763892796e-14,
+            "overshoot": false
+          }
+        ],
+        "opacityFlips": 0,
+        "maxOpacityFlipsPerSecond": 0,
+        "offscreenRatio": 0,
+        "easingsUsed": [
+          "linear"
+        ]
+      },
+      {
+        "layerId": "glint-3",
+        "visibleFrom": 2.9833333333333334,
+        "visibleTo": 3.566666666666667,
+        "totalDistance": 1.2505552149377763e-12,
+        "peakSpeed": 6.821210263296962e-12,
+        "peakSpeedRelative": 4.766000167254771e-15,
+        "peakScaleRate": 28.536075969106555,
+        "movements": [],
+        "opacityFlips": 0,
+        "maxOpacityFlipsPerSecond": 0,
+        "offscreenRatio": 0,
+        "easingsUsed": [
+          "easeOutBack",
+          "easeInCubic",
+          "easeOutCubic",
+          "hold"
+        ]
+      },
+      {
+        "layerId": "glint-1",
+        "visibleFrom": 2.816666666666667,
+        "visibleTo": 3.3833333333333333,
+        "totalDistance": 7.105427357601002e-13,
+        "peakSpeed": 3.410605131648481e-12,
+        "peakSpeedRelative": 2.3830000836273854e-15,
+        "peakScaleRate": 18.300820670730825,
+        "movements": [],
+        "opacityFlips": 1,
+        "maxOpacityFlipsPerSecond": 1,
+        "offscreenRatio": 0,
+        "easingsUsed": [
+          "easeOutBack",
+          "easeInCubic",
+          "easeOutCubic",
+          "hold"
+        ]
+      },
+      {
+        "layerId": "card-body",
+        "visibleFrom": 0,
+        "visibleTo": 7.283333333333333,
+        "totalDistance": 0,
+        "peakSpeed": 0,
+        "peakSpeedRelative": 0,
+        "peakScaleRate": 0,
+        "movements": [],
+        "opacityFlips": 0,
+        "maxOpacityFlipsPerSecond": 0,
+        "offscreenRatio": 0,
+        "easingsUsed": []
+      },
+      {
+        "layerId": "chip",
+        "visibleFrom": 0,
+        "visibleTo": 7.283333333333333,
+        "totalDistance": 0,
+        "peakSpeed": 0,
+        "peakSpeedRelative": 0,
+        "peakScaleRate": 0,
+        "movements": [],
+        "opacityFlips": 0,
+        "maxOpacityFlipsPerSecond": 0,
+        "offscreenRatio": 0,
+        "easingsUsed": []
+      },
+      {
+        "layerId": "number",
+        "visibleFrom": 0,
+        "visibleTo": 7.283333333333333,
+        "totalDistance": 0,
+        "peakSpeed": 0,
+        "peakSpeedRelative": 0,
+        "peakScaleRate": 0,
+        "movements": [],
+        "opacityFlips": 0,
+        "maxOpacityFlipsPerSecond": 0,
+        "offscreenRatio": 0,
+        "easingsUsed": []
+      },
+      {
+        "layerId": "holder",
+        "visibleFrom": 0,
+        "visibleTo": 7.283333333333333,
+        "totalDistance": 0,
+        "peakSpeed": 0,
+        "peakSpeedRelative": 0,
+        "peakScaleRate": 0,
+        "movements": [],
+        "opacityFlips": 0,
+        "maxOpacityFlipsPerSecond": 0,
+        "offscreenRatio": 0,
+        "easingsUsed": []
+      },
+      {
+        "layerId": "frost",
+        "visibleFrom": 0,
+        "visibleTo": 6.75,
+        "totalDistance": 0,
+        "peakSpeed": 0,
+        "peakSpeedRelative": 0,
+        "peakScaleRate": 0,
+        "movements": [],
+        "opacityFlips": 0,
+        "maxOpacityFlipsPerSecond": 0,
+        "offscreenRatio": 0,
+        "easingsUsed": [
+          "hold",
+          "easeOutCubic"
+        ]
+      },
+      {
+        "layerId": "cracks-2",
+        "visibleFrom": 0,
+        "visibleTo": 6.75,
+        "totalDistance": 0,
+        "peakSpeed": 0,
+        "peakSpeedRelative": 0,
+        "peakScaleRate": 0,
+        "movements": [],
+        "opacityFlips": 0,
+        "maxOpacityFlipsPerSecond": 0,
+        "offscreenRatio": 0,
+        "easingsUsed": [
+          "hold",
+          "easeInOutSine"
+        ]
+      },
+      {
+        "layerId": "card",
+        "visibleFrom": 0,
+        "visibleTo": 7.283333333333333,
+        "totalDistance": 0,
+        "peakSpeed": 0,
+        "peakSpeedRelative": 0,
+        "peakScaleRate": 0,
+        "movements": [],
+        "opacityFlips": 0,
+        "maxOpacityFlipsPerSecond": 0,
+        "offscreenRatio": 0,
+        "easingsUsed": []
+      },
+      {
+        "layerId": "status-active-0",
+        "visibleFrom": 0,
+        "visibleTo": 0.38333333333333336,
+        "totalDistance": 0,
+        "peakSpeed": 0,
+        "peakSpeedRelative": 0,
+        "peakScaleRate": 0,
+        "movements": [],
+        "opacityFlips": 0,
+        "maxOpacityFlipsPerSecond": 0,
+        "offscreenRatio": 0,
+        "easingsUsed": [
+          "hold"
+        ]
+      },
+      {
+        "layerId": "track-label-frost",
+        "visibleFrom": 0,
+        "visibleTo": 7.283333333333333,
+        "totalDistance": 0,
+        "peakSpeed": 0,
+        "peakSpeedRelative": 0,
+        "peakScaleRate": 0,
+        "movements": [],
+        "opacityFlips": 0,
+        "maxOpacityFlipsPerSecond": 0,
+        "offscreenRatio": 0,
+        "easingsUsed": []
+      },
+      {
+        "layerId": "track-frost",
+        "visibleFrom": 0,
+        "visibleTo": 7.283333333333333,
+        "totalDistance": 0,
+        "peakSpeed": 0,
+        "peakSpeedRelative": 0,
+        "peakScaleRate": 0,
+        "movements": [],
+        "opacityFlips": 0,
+        "maxOpacityFlipsPerSecond": 0,
+        "offscreenRatio": 0,
+        "easingsUsed": []
+      },
+      {
+        "layerId": "track-label-cracks",
+        "visibleFrom": 0,
+        "visibleTo": 7.283333333333333,
+        "totalDistance": 0,
+        "peakSpeed": 0,
+        "peakSpeedRelative": 0,
+        "peakScaleRate": 0,
+        "movements": [],
+        "opacityFlips": 0,
+        "maxOpacityFlipsPerSecond": 0,
+        "offscreenRatio": 0,
+        "easingsUsed": []
+      },
+      {
+        "layerId": "track-cracks",
+        "visibleFrom": 0,
+        "visibleTo": 7.283333333333333,
+        "totalDistance": 0,
+        "peakSpeed": 0,
+        "peakSpeedRelative": 0,
+        "peakScaleRate": 0,
+        "movements": [],
+        "opacityFlips": 0,
+        "maxOpacityFlipsPerSecond": 0,
+        "offscreenRatio": 0,
+        "easingsUsed": []
+      },
+      {
+        "layerId": "track-label-melt",
+        "visibleFrom": 0,
+        "visibleTo": 7.283333333333333,
+        "totalDistance": 0,
+        "peakSpeed": 0,
+        "peakSpeedRelative": 0,
+        "peakScaleRate": 0,
+        "movements": [],
+        "opacityFlips": 0,
+        "maxOpacityFlipsPerSecond": 0,
+        "offscreenRatio": 0,
+        "easingsUsed": []
+      },
+      {
+        "layerId": "track-melt",
+        "visibleFrom": 0,
+        "visibleTo": 7.283333333333333,
+        "totalDistance": 0,
+        "peakSpeed": 0,
+        "peakSpeedRelative": 0,
+        "peakScaleRate": 0,
+        "movements": [],
+        "opacityFlips": 0,
+        "maxOpacityFlipsPerSecond": 0,
+        "offscreenRatio": 0,
+        "easingsUsed": []
+      },
+      {
+        "layerId": "track-label-server",
+        "visibleFrom": 0,
+        "visibleTo": 7.283333333333333,
+        "totalDistance": 0,
+        "peakSpeed": 0,
+        "peakSpeedRelative": 0,
+        "peakScaleRate": 0,
+        "movements": [],
+        "opacityFlips": 0,
+        "maxOpacityFlipsPerSecond": 0,
+        "offscreenRatio": 0,
+        "easingsUsed": []
+      },
+      {
+        "layerId": "request-freeze",
+        "visibleFrom": 0,
+        "visibleTo": 7.283333333333333,
+        "totalDistance": 0,
+        "peakSpeed": 0,
+        "peakSpeedRelative": 0,
+        "peakScaleRate": 0,
+        "movements": [],
+        "opacityFlips": 0,
+        "maxOpacityFlipsPerSecond": 0,
+        "offscreenRatio": 0,
+        "easingsUsed": []
+      },
+      {
+        "layerId": "request-unfreeze",
+        "visibleFrom": 0,
+        "visibleTo": 7.283333333333333,
+        "totalDistance": 0,
+        "peakSpeed": 0,
+        "peakSpeedRelative": 0,
+        "peakScaleRate": 0,
+        "movements": [],
+        "opacityFlips": 0,
+        "maxOpacityFlipsPerSecond": 0,
+        "offscreenRatio": 0,
+        "easingsUsed": []
+      },
+      {
+        "layerId": "status-freezing-1",
+        "visibleFrom": 0.4,
+        "visibleTo": 1.2833333333333334,
+        "totalDistance": 0,
+        "peakSpeed": 0,
+        "peakSpeedRelative": 0,
+        "peakScaleRate": 0,
+        "movements": [],
+        "opacityFlips": 0,
+        "maxOpacityFlipsPerSecond": 0,
+        "offscreenRatio": 0,
+        "easingsUsed": [
+          "hold"
+        ]
+      },
+      {
+        "layerId": "chill-colour-shift",
+        "visibleFrom": 0.4166666666666667,
+        "visibleTo": 6.75,
+        "totalDistance": 0,
+        "peakSpeed": 0,
+        "peakSpeedRelative": 0,
+        "peakScaleRate": 0,
+        "movements": [],
+        "opacityFlips": 0,
+        "maxOpacityFlipsPerSecond": 0,
+        "offscreenRatio": 0,
+        "easingsUsed": [
+          "hold",
+          "easeOutCubic",
+          "easeOutQuad",
+          "easeInOutSine"
+        ]
+      },
+      {
+        "layerId": "status-frozen-2",
+        "visibleFrom": 1.3,
+        "visibleTo": 3.9833333333333334,
+        "totalDistance": 0,
+        "peakSpeed": 0,
+        "peakSpeedRelative": 0,
+        "peakScaleRate": 0,
+        "movements": [],
+        "opacityFlips": 0,
+        "maxOpacityFlipsPerSecond": 0,
+        "offscreenRatio": 0,
+        "easingsUsed": [
+          "hold"
+        ]
+      },
+      {
+        "layerId": "glint-2",
+        "visibleFrom": 2.9,
+        "visibleTo": 3.4833333333333334,
+        "totalDistance": 0,
+        "peakSpeed": 0,
+        "peakSpeedRelative": 0,
+        "peakScaleRate": 22.47778237144121,
+        "movements": [],
+        "opacityFlips": 1,
+        "maxOpacityFlipsPerSecond": 1,
+        "offscreenRatio": 0,
+        "easingsUsed": [
+          "easeOutBack",
+          "easeInCubic",
+          "easeOutCubic",
+          "hold"
+        ]
+      },
+      {
+        "layerId": "glint-4",
+        "visibleFrom": 3.0833333333333335,
+        "visibleTo": 3.6666666666666665,
+        "totalDistance": 0,
+        "peakSpeed": 0,
+        "peakSpeedRelative": 0,
+        "peakScaleRate": 21.057128782054438,
+        "movements": [],
+        "opacityFlips": 1,
+        "maxOpacityFlipsPerSecond": 1,
+        "offscreenRatio": 0,
+        "easingsUsed": [
+          "easeOutBack",
+          "easeInCubic",
+          "easeOutCubic",
+          "hold"
+        ]
+      },
+      {
+        "layerId": "glint-5",
+        "visibleFrom": 3.1666666666666665,
+        "visibleTo": 3.75,
+        "totalDistance": 0,
+        "peakSpeed": 0,
+        "peakSpeedRelative": 0,
+        "peakScaleRate": 25.198253597390497,
+        "movements": [],
+        "opacityFlips": 1,
+        "maxOpacityFlipsPerSecond": 1,
+        "offscreenRatio": 0,
+        "easingsUsed": [
+          "easeOutBack",
+          "easeInCubic",
+          "easeOutCubic",
+          "hold"
+        ]
+      },
+      {
+        "layerId": "status-unfreezing-3",
+        "visibleFrom": 4,
+        "visibleTo": 4.883333333333334,
+        "totalDistance": 0,
+        "peakSpeed": 0,
+        "peakSpeedRelative": 0,
+        "peakScaleRate": 0,
+        "movements": [],
+        "opacityFlips": 0,
+        "maxOpacityFlipsPerSecond": 0,
+        "offscreenRatio": 0,
+        "easingsUsed": [
+          "hold"
+        ]
+      },
+      {
+        "layerId": "status-active-4",
+        "visibleFrom": 4.9,
+        "visibleTo": 7.283333333333333,
+        "totalDistance": 0,
+        "peakSpeed": 0,
+        "peakSpeedRelative": 0,
+        "peakScaleRate": 0,
+        "movements": [],
+        "opacityFlips": 0,
+        "maxOpacityFlipsPerSecond": 0,
+        "offscreenRatio": 0,
+        "easingsUsed": [
+          "hold"
+        ]
+      }
+    ],
+    "simultaneousStarts": [],
+    "idleSpans": [],
+    "timeToFirstMotion": 0
+  },
+  "recommendations": [
+    {
+      "principle": "slow-in-slow-out",
+      "severity": "major",
+      "layerId": "playhead",
+      "message": "Movement at 0.00–7.28s has constant speed with abrupt start and stop (mechanical, linear feel)",
+      "suggestion": "Ease the move: easeOutCubic for entrances, easeInCubic for exits, easeInOutCubic for on-screen moves.",
+      "toolCall": {
+        "tool": "set_easing",
+        "arguments": {
+          "compositionId": "main",
+          "layerId": "playhead",
+          "property": "transform.position",
+          "time": 0,
+          "easing": "easeInOutCubic"
+        }
+      }
+    },
+    {
+      "principle": "timing",
+      "severity": "minor",
+      "layerId": "value-cracks",
+      "message": "A 296px move at 6.77s lasts only 17 ms and will read as a jump",
+      "suggestion": "Stretch the move to at least 150–250 ms."
+    },
+    {
+      "principle": "timing",
+      "severity": "minor",
+      "layerId": "value-melt",
+      "message": "A 296px move at 6.77s lasts only 17 ms and will read as a jump",
+      "suggestion": "Stretch the move to at least 150–250 ms."
+    },
+    {
+      "principle": "natural-timing",
+      "severity": "minor",
+      "layerId": "status-active-0",
+      "message": "\"Active\" is readable for 0.38s but 1 words need ~1.0s",
+      "suggestion": "Hold the text longer or shorten the copy."
+    },
+    {
+      "principle": "reduced-motion",
+      "severity": "minor",
+      "layerId": null,
+      "message": "Large movement or camera zoom without a reduced-motion alternative",
+      "suggestion": "duplicate_scene, replace slides/zooms with short cross-fades, and set reducedMotionCompositionId on the original composition."
+    },
+    {
+      "principle": "squash-stretch",
+      "severity": "suggestion",
+      "layerId": "value-cracks",
+      "message": "Fast movement (12.39 diagonals/s) with no squash/stretch",
+      "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "value-melt",
+      "message": "The 295px move ending at 6.75s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing.",
+      "toolCall": {
+        "tool": "set_easing",
+        "arguments": {
+          "compositionId": "main",
+          "layerId": "value-melt",
+          "property": "transform.position",
+          "time": 0,
+          "easing": {
+            "type": "spring",
+            "stiffness": 180,
+            "damping": 14,
+            "mass": 1,
+            "velocity": 0
+          }
+        }
+      }
+    },
+    {
+      "principle": "follow-through",
+      "severity": "suggestion",
+      "layerId": "value-frost",
+      "message": "The 201px move ending at 2.78s stops dead without follow-through",
+      "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing.",
+      "toolCall": {
+        "tool": "set_easing",
+        "arguments": {
+          "compositionId": "main",
+          "layerId": "value-frost",
+          "property": "transform.position",
+          "time": 0.4,
+          "easing": {
+            "type": "spring",
+            "stiffness": 180,
+            "damping": 14,
+            "mass": 1,
+            "velocity": 0
+          }
+        }
+      }
+    },
+    {
+      "principle": "anticipation",
+      "severity": "suggestion",
+      "layerId": "playhead",
+      "message": "Large move (591px) at 0.00s starts without anticipation",
+      "suggestion": "Precede it with a 5–15% counter-move or use easeInOutBack."
+    }
+  ],
+  "contactSheet": "qa-main-r72.png",
+  "renderVerification": {
+    "ok": true,
+    "problems": [],
+    "probe": {
+      "file": "renders/card-freeze.mp4",
+      "container": "mov,mp4,m4a,3gp,3g2,mj2",
+      "codec": "h264",
+      "width": 390,
+      "height": 600,
+      "fps": 60,
+      "frames": 438,
+      "duration": 7.3,
+      "pixelFormat": "yuv420p",
+      "hasAlpha": false,
+      "audioCodec": null,
+      "sizeBytes": 300022
+    },
+    "decodedFrames": 438,
+    "expected": {
+      "width": 390,
+      "height": 600,
+      "fps": 60,
+      "frames": 438
+    }
+  },
+  "generatedAt": "2026-12-11T23:59:28.804Z",
+  "score": 84,
+  "summary": {
+    "errors": 0,
+    "warnings": 0,
+    "recommendations": 9
+  }
+}

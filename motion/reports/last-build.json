@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-11T11:41:38.038Z",
+  "at": "2026-12-11T23:59:28.813Z",
   "results": {
     "intro": {
       "validation": {
@@ -9074,6 +9074,868 @@
             "layerId": "block-3-onbrand",
             "message": "Layer \"block-3-onbrand\" is cut off by the frame edge for 184 frames (overflow up to 818px)",
             "suggestion": "Reposition or rescale so the element is framed intentionally (or confirm the crop is deliberate)."
+          }
+        ]
+      },
+      "lottie": []
+    },
+    "card-freeze": {
+      "validation": {
+        "ok": true,
+        "issues": []
+      },
+      "critique": {
+        "recommendations": [
+          {
+            "principle": "slow-in-slow-out",
+            "severity": "major",
+            "layerId": "playhead",
+            "message": "Movement at 0.00–7.28s has constant speed with abrupt start and stop (mechanical, linear feel)",
+            "suggestion": "Ease the move: easeOutCubic for entrances, easeInCubic for exits, easeInOutCubic for on-screen moves.",
+            "toolCall": {
+              "tool": "set_easing",
+              "arguments": {
+                "compositionId": "main",
+                "layerId": "playhead",
+                "property": "transform.position",
+                "time": 0,
+                "easing": "easeInOutCubic"
+              }
+            }
+          },
+          {
+            "principle": "timing",
+            "severity": "minor",
+            "layerId": "value-cracks",
+            "message": "A 296px move at 6.77s lasts only 17 ms and will read as a jump",
+            "suggestion": "Stretch the move to at least 150–250 ms."
+          },
+          {
+            "principle": "timing",
+            "severity": "minor",
+            "layerId": "value-melt",
+            "message": "A 296px move at 6.77s lasts only 17 ms and will read as a jump",
+            "suggestion": "Stretch the move to at least 150–250 ms."
+          },
+          {
+            "principle": "natural-timing",
+            "severity": "minor",
+            "layerId": "status-active-0",
+            "message": "\"Active\" is readable for 0.38s but 1 words need ~1.0s",
+            "suggestion": "Hold the text longer or shorten the copy."
+          },
+          {
+            "principle": "reduced-motion",
+            "severity": "minor",
+            "layerId": null,
+            "message": "Large movement or camera zoom without a reduced-motion alternative",
+            "suggestion": "duplicate_scene, replace slides/zooms with short cross-fades, and set reducedMotionCompositionId on the original composition."
+          },
+          {
+            "principle": "squash-stretch",
+            "severity": "suggestion",
+            "layerId": "value-cracks",
+            "message": "Fast movement (12.39 diagonals/s) with no squash/stretch",
+            "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+          },
+          {
+            "principle": "follow-through",
+            "severity": "suggestion",
+            "layerId": "value-melt",
+            "message": "The 295px move ending at 6.75s stops dead without follow-through",
+            "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing.",
+            "toolCall": {
+              "tool": "set_easing",
+              "arguments": {
+                "compositionId": "main",
+                "layerId": "value-melt",
+                "property": "transform.position",
+                "time": 0,
+                "easing": {
+                  "type": "spring",
+                  "stiffness": 180,
+                  "damping": 14,
+                  "mass": 1,
+                  "velocity": 0
+                }
+              }
+            }
+          },
+          {
+            "principle": "follow-through",
+            "severity": "suggestion",
+            "layerId": "value-frost",
+            "message": "The 201px move ending at 2.78s stops dead without follow-through",
+            "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing.",
+            "toolCall": {
+              "tool": "set_easing",
+              "arguments": {
+                "compositionId": "main",
+                "layerId": "value-frost",
+                "property": "transform.position",
+                "time": 0.4,
+                "easing": {
+                  "type": "spring",
+                  "stiffness": 180,
+                  "damping": 14,
+                  "mass": 1,
+                  "velocity": 0
+                }
+              }
+            }
+          },
+          {
+            "principle": "anticipation",
+            "severity": "suggestion",
+            "layerId": "playhead",
+            "message": "Large move (591px) at 0.00s starts without anticipation",
+            "suggestion": "Precede it with a 5–15% counter-move or use easeInOutBack."
+          }
+        ],
+        "measured": {
+          "layers": 31,
+          "simultaneousStarts": [],
+          "timeToFirstMotion": 0
+        }
+      },
+      "compat": {
+        "target": "main",
+        "featuresUsed": [
+          {
+            "feature": "shapes",
+            "locations": [
+              "main/card-body",
+              "main/chill-colour-shift",
+              "main/chip",
+              "main/clear-window-matte",
+              "main/crack-reach-matte",
+              "main/glint-1",
+              "main/glint-2",
+              "main/glint-3",
+              "main/glint-4",
+              "main/glint-5",
+              "main/playhead",
+              "main/request-freeze",
+              "main/request-unfreeze",
+              "main/track-cracks",
+              "main/track-frost",
+              "main/track-melt",
+              "main/value-cracks",
+              "main/value-frost",
+              "main/value-melt"
+            ]
+          },
+          {
+            "feature": "gradients",
+            "locations": [
+              "main/card-body"
+            ]
+          },
+          {
+            "feature": "text",
+            "locations": [
+              "main/holder",
+              "main/number",
+              "main/status-active-0",
+              "main/status-active-4",
+              "main/status-freezing-1",
+              "main/status-frozen-2",
+              "main/status-unfreezing-3",
+              "main/track-label-cracks",
+              "main/track-label-frost",
+              "main/track-label-melt",
+              "main/track-label-server"
+            ]
+          },
+          {
+            "feature": "images",
+            "locations": [
+              "main/cracks-2",
+              "main/frost"
+            ]
+          },
+          {
+            "feature": "masks",
+            "locations": [
+              "main/cracks-2 (alpha)",
+              "main/frost (alpha)"
+            ]
+          },
+          {
+            "feature": "glow",
+            "locations": [
+              "main/glint-1",
+              "main/glint-2",
+              "main/glint-3",
+              "main/glint-4",
+              "main/glint-5"
+            ]
+          }
+        ],
+        "video": [
+          {
+            "format": "mp4",
+            "compatible": true,
+            "issues": [],
+            "alpha": false,
+            "audio": true
+          },
+          {
+            "format": "webm",
+            "compatible": true,
+            "issues": [],
+            "alpha": true,
+            "audio": true
+          },
+          {
+            "format": "mov",
+            "compatible": true,
+            "issues": [],
+            "alpha": true,
+            "audio": true
+          },
+          {
+            "format": "gif",
+            "compatible": true,
+            "issues": [],
+            "alpha": false,
+            "audio": false
+          },
+          {
+            "format": "png-sequence",
+            "compatible": true,
+            "issues": [],
+            "alpha": true,
+            "audio": false
+          }
+        ],
+        "platforms": [
+          {
+            "platform": "lottie",
+            "overall": "none",
+            "exporterAvailable": true,
+            "exporterNote": "export_lottie: one composition to Lottie JSON, checked against the Lottie schema and compared frame by frame with Skottie. Images, video, particles, nested compositions, effects and motion blur are not exported yet (reported per layer).",
+            "features": [
+              {
+                "feature": "shapes",
+                "level": "full",
+                "note": "Shape layers.",
+                "locations": [
+                  "main/card-body",
+                  "main/chill-colour-shift",
+                  "main/chip",
+                  "main/clear-window-matte",
+                  "main/crack-reach-matte",
+                  "main/glint-1",
+                  "main/glint-2",
+                  "main/glint-3",
+                  "main/glint-4",
+                  "main/glint-5",
+                  "main/playhead",
+                  "main/request-freeze",
+                  "main/request-unfreeze",
+                  "main/track-cracks",
+                  "main/track-frost",
+                  "main/track-melt",
+                  "main/value-cracks",
+                  "main/value-frost",
+                  "main/value-melt"
+                ]
+              },
+              {
+                "feature": "gradients",
+                "level": "full",
+                "note": "Gradient fills/strokes.",
+                "locations": [
+                  "main/card-body"
+                ]
+              },
+              {
+                "feature": "text",
+                "level": "partial",
+                "note": "export_lottie writes glyph outlines, so no fonts are needed on device; animated font size or letter spacing is not exported.",
+                "locations": [
+                  "main/holder",
+                  "main/number",
+                  "main/status-active-0",
+                  "main/status-active-4",
+                  "main/status-freezing-1",
+                  "main/status-frozen-2",
+                  "main/status-unfreezing-3",
+                  "main/track-label-cracks",
+                  "main/track-label-frost",
+                  "main/track-label-melt",
+                  "main/track-label-server"
+                ]
+              },
+              {
+                "feature": "images",
+                "level": "full",
+                "note": "Image assets (export_lottie does not write image layers yet).",
+                "locations": [
+                  "main/cracks-2",
+                  "main/frost"
+                ]
+              },
+              {
+                "feature": "masks",
+                "level": "full",
+                "note": "Masks and track mattes (performance cost on Android).",
+                "locations": [
+                  "main/cracks-2 (alpha)",
+                  "main/frost (alpha)"
+                ]
+              },
+              {
+                "feature": "glow",
+                "level": "none",
+                "note": "No glow effect in Lottie.",
+                "locations": [
+                  "main/glint-1",
+                  "main/glint-2",
+                  "main/glint-3",
+                  "main/glint-4",
+                  "main/glint-5"
+                ]
+              }
+            ],
+            "blockers": [
+              "glow: No glow effect in Lottie."
+            ]
+          },
+          {
+            "platform": "react-native-reanimated",
+            "overall": "partial",
+            "exporterAvailable": false,
+            "exporterNote": "Code generation is planned for phase 4. The timing-spec export already provides Reanimated withTiming/withSpring calls per segment.",
+            "features": [
+              {
+                "feature": "shapes",
+                "level": "partial",
+                "note": "Views with borderRadius for rect/ellipse; arbitrary paths need react-native-svg or Skia.",
+                "locations": [
+                  "main/card-body",
+                  "main/chill-colour-shift",
+                  "main/chip",
+                  "main/clear-window-matte",
+                  "main/crack-reach-matte",
+                  "main/glint-1",
+                  "main/glint-2",
+                  "main/glint-3",
+                  "main/glint-4",
+                  "main/glint-5",
+                  "main/playhead",
+                  "main/request-freeze",
+                  "main/request-unfreeze",
+                  "main/track-cracks",
+                  "main/track-frost",
+                  "main/track-melt",
+                  "main/value-cracks",
+                  "main/value-frost",
+                  "main/value-melt"
+                ]
+              },
+              {
+                "feature": "gradients",
+                "level": "partial",
+                "note": "expo-linear-gradient / react-native-linear-gradient.",
+                "locations": [
+                  "main/card-body"
+                ]
+              },
+              {
+                "feature": "text",
+                "level": "full",
+                "note": "Text components (uses device fonts).",
+                "locations": [
+                  "main/holder",
+                  "main/number",
+                  "main/status-active-0",
+                  "main/status-active-4",
+                  "main/status-freezing-1",
+                  "main/status-frozen-2",
+                  "main/status-unfreezing-3",
+                  "main/track-label-cracks",
+                  "main/track-label-frost",
+                  "main/track-label-melt",
+                  "main/track-label-server"
+                ]
+              },
+              {
+                "feature": "images",
+                "level": "full",
+                "note": "Animated.Image.",
+                "locations": [
+                  "main/cracks-2",
+                  "main/frost"
+                ]
+              },
+              {
+                "feature": "masks",
+                "level": "partial",
+                "note": "@react-native-masked-view/masked-view.",
+                "locations": [
+                  "main/cracks-2 (alpha)",
+                  "main/frost (alpha)"
+                ]
+              },
+              {
+                "feature": "glow",
+                "level": "partial",
+                "note": "Approximate with colored shadow.",
+                "locations": [
+                  "main/glint-1",
+                  "main/glint-2",
+                  "main/glint-3",
+                  "main/glint-4",
+                  "main/glint-5"
+                ]
+              }
+            ],
+            "blockers": []
+          },
+          {
+            "platform": "react-native-skia",
+            "overall": "full",
+            "exporterAvailable": false,
+            "exporterNote": "Code generation is planned for phase 4. Use timing-spec + exported SVG path data.",
+            "features": [
+              {
+                "feature": "shapes",
+                "level": "full",
+                "note": "Path/Rect/RoundedRect/Circle.",
+                "locations": [
+                  "main/card-body",
+                  "main/chill-colour-shift",
+                  "main/chip",
+                  "main/clear-window-matte",
+                  "main/crack-reach-matte",
+                  "main/glint-1",
+                  "main/glint-2",
+                  "main/glint-3",
+                  "main/glint-4",
+                  "main/glint-5",
+                  "main/playhead",
+                  "main/request-freeze",
+                  "main/request-unfreeze",
+                  "main/track-cracks",
+                  "main/track-frost",
+                  "main/track-melt",
+                  "main/value-cracks",
+                  "main/value-frost",
+                  "main/value-melt"
+                ]
+              },
+              {
+                "feature": "gradients",
+                "level": "full",
+                "note": "LinearGradient/RadialGradient shaders.",
+                "locations": [
+                  "main/card-body"
+                ]
+              },
+              {
+                "feature": "text",
+                "level": "full",
+                "note": "Text/Glyphs with bundled fonts (useFont).",
+                "locations": [
+                  "main/holder",
+                  "main/number",
+                  "main/status-active-0",
+                  "main/status-active-4",
+                  "main/status-freezing-1",
+                  "main/status-frozen-2",
+                  "main/status-unfreezing-3",
+                  "main/track-label-cracks",
+                  "main/track-label-frost",
+                  "main/track-label-melt",
+                  "main/track-label-server"
+                ]
+              },
+              {
+                "feature": "images",
+                "level": "full",
+                "note": "Image.",
+                "locations": [
+                  "main/cracks-2",
+                  "main/frost"
+                ]
+              },
+              {
+                "feature": "masks",
+                "level": "full",
+                "note": "Mask component (alpha/luminance).",
+                "locations": [
+                  "main/cracks-2 (alpha)",
+                  "main/frost (alpha)"
+                ]
+              },
+              {
+                "feature": "glow",
+                "level": "full",
+                "note": "Shadow/Blur with color.",
+                "locations": [
+                  "main/glint-1",
+                  "main/glint-2",
+                  "main/glint-3",
+                  "main/glint-4",
+                  "main/glint-5"
+                ]
+              }
+            ],
+            "blockers": []
+          },
+          {
+            "platform": "css",
+            "overall": "partial",
+            "exporterAvailable": false,
+            "exporterNote": "CSS keyframe generation is planned for phase 4. timing-spec includes CSS timing functions.",
+            "features": [
+              {
+                "feature": "shapes",
+                "level": "partial",
+                "note": "SVG or border-radius boxes.",
+                "locations": [
+                  "main/card-body",
+                  "main/chill-colour-shift",
+                  "main/chip",
+                  "main/clear-window-matte",
+                  "main/crack-reach-matte",
+                  "main/glint-1",
+                  "main/glint-2",
+                  "main/glint-3",
+                  "main/glint-4",
+                  "main/glint-5",
+                  "main/playhead",
+                  "main/request-freeze",
+                  "main/request-unfreeze",
+                  "main/track-cracks",
+                  "main/track-frost",
+                  "main/track-melt",
+                  "main/value-cracks",
+                  "main/value-frost",
+                  "main/value-melt"
+                ]
+              },
+              {
+                "feature": "gradients",
+                "level": "full",
+                "note": "",
+                "locations": [
+                  "main/card-body"
+                ]
+              },
+              {
+                "feature": "text",
+                "level": "full",
+                "note": "",
+                "locations": [
+                  "main/holder",
+                  "main/number",
+                  "main/status-active-0",
+                  "main/status-active-4",
+                  "main/status-freezing-1",
+                  "main/status-frozen-2",
+                  "main/status-unfreezing-3",
+                  "main/track-label-cracks",
+                  "main/track-label-frost",
+                  "main/track-label-melt",
+                  "main/track-label-server"
+                ]
+              },
+              {
+                "feature": "images",
+                "level": "full",
+                "note": "",
+                "locations": [
+                  "main/cracks-2",
+                  "main/frost"
+                ]
+              },
+              {
+                "feature": "masks",
+                "level": "full",
+                "note": "mask-image / clip-path.",
+                "locations": [
+                  "main/cracks-2 (alpha)",
+                  "main/frost (alpha)"
+                ]
+              },
+              {
+                "feature": "glow",
+                "level": "partial",
+                "note": "drop-shadow with spread.",
+                "locations": [
+                  "main/glint-1",
+                  "main/glint-2",
+                  "main/glint-3",
+                  "main/glint-4",
+                  "main/glint-5"
+                ]
+              }
+            ],
+            "blockers": []
+          }
+        ],
+        "recommendations": [
+          "Cinematic sequences (multiple scenes, camera moves, heavy effects) are usually better shipped as video; reserve interactive code for UI micro-interactions driven by gestures/state."
+        ],
+        "easings": [
+          {
+            "source": "hold",
+            "css": "steps(1, end)",
+            "reanimated": "withDelay(duration, withTiming(target, { duration: 0 }))",
+            "maxError": 0,
+            "exact": true,
+            "note": "Value jumps at the next keyframe."
+          },
+          {
+            "source": "easeOutCubic",
+            "css": "cubic-bezier(0.33, 1, 0.68, 1)",
+            "reanimated": "withTiming(target, { duration: 900, easing: Easing.bezier(0.33, 1, 0.68, 1) })",
+            "maxError": 0.0028,
+            "exact": false
+          },
+          {
+            "source": "easeOutQuad",
+            "css": "cubic-bezier(0.5, 1, 0.89, 1)",
+            "reanimated": "withTiming(target, { duration: 1500, easing: Easing.bezier(0.5, 1, 0.89, 1) })",
+            "maxError": 0.0019,
+            "exact": false
+          },
+          {
+            "source": "easeInOutSine",
+            "css": "cubic-bezier(0.37, 0, 0.63, 1)",
+            "reanimated": "withTiming(target, { duration: 1700, easing: Easing.bezier(0.37, 0, 0.63, 1) })",
+            "maxError": 0.002,
+            "exact": false
+          },
+          {
+            "source": "linear",
+            "css": "linear",
+            "reanimated": "withTiming(target, { duration: 7300, easing: Easing.bezier(0, 0, 1, 1) })",
+            "maxError": 0,
+            "exact": true
+          }
+        ]
+      },
+      "mp4": {
+        "jobId": "232962f6",
+        "output": "/Users/albert/banking-mobile/motion/card-freeze/renders/card-freeze.mp4",
+        "format": "mp4",
+        "width": 390,
+        "height": 600,
+        "fps": 60,
+        "frames": 438,
+        "duration": 7.3,
+        "elapsedMs": 2088,
+        "warnings": [],
+        "compatibility": {
+          "compatible": true,
+          "issues": []
+        },
+        "revision": 72,
+        "verification": {
+          "ok": true,
+          "problems": [],
+          "probe": {
+            "file": "/Users/albert/banking-mobile/motion/card-freeze/renders/card-freeze.mp4",
+            "container": "mov,mp4,m4a,3gp,3g2,mj2",
+            "codec": "h264",
+            "width": 390,
+            "height": 600,
+            "fps": 60,
+            "frames": 438,
+            "duration": 7.3,
+            "pixelFormat": "yuv420p",
+            "hasAlpha": false,
+            "audioCodec": null,
+            "sizeBytes": 300022
+          },
+          "decodedFrames": 438,
+          "expected": {
+            "width": 390,
+            "height": 600,
+            "fps": 60,
+            "frames": 438
+          }
+        },
+        "preview": "/Users/albert/banking-mobile/motion/card-freeze/renders/card-freeze.contact.png"
+      },
+      "gif": {
+        "jobId": "2bf961b1",
+        "output": "/Users/albert/banking-mobile/motion/card-freeze/renders/card-freeze.gif",
+        "format": "gif",
+        "width": 195,
+        "height": 300,
+        "fps": 60,
+        "frames": 438,
+        "duration": 7.3,
+        "elapsedMs": 1633,
+        "warnings": [],
+        "compatibility": {
+          "compatible": true,
+          "issues": []
+        },
+        "revision": 72,
+        "verification": {
+          "ok": true,
+          "problems": [],
+          "probe": {
+            "file": "/Users/albert/banking-mobile/motion/card-freeze/renders/card-freeze.gif",
+            "container": "gif",
+            "codec": "gif",
+            "width": 195,
+            "height": 300,
+            "fps": 100,
+            "frames": 438,
+            "duration": 7.3,
+            "pixelFormat": "bgra",
+            "hasAlpha": true,
+            "audioCodec": null,
+            "sizeBytes": 1335648
+          },
+          "decodedFrames": 438,
+          "expected": {
+            "width": 195,
+            "height": 300,
+            "fps": 60,
+            "frames": 438
+          }
+        },
+        "preview": null
+      },
+      "spec": {
+        "kind": "timing-spec",
+        "files": [
+          "/Users/albert/banking-mobile/motion/card-freeze/exports/timing-spec/main.timing.json"
+        ],
+        "details": {
+          "layers": 33
+        },
+        "outputDir": "/Users/albert/banking-mobile/motion/card-freeze/exports/timing-spec"
+      },
+      "bundle": {
+        "kind": "bundle",
+        "files": [
+          "/Users/albert/banking-mobile/motion/card-freeze/exports/bundle/project.mgm.json",
+          "/Users/albert/banking-mobile/motion/card-freeze/exports/bundle/assets/image/frost-full-cover.png",
+          "/Users/albert/banking-mobile/motion/card-freeze/exports/bundle/assets/image/cracks.png",
+          "/Users/albert/banking-mobile/motion/card-freeze/exports/bundle/ATTRIBUTION.md"
+        ],
+        "details": {
+          "assets": 2
+        },
+        "outputDir": "/Users/albert/banking-mobile/motion/card-freeze/exports/bundle"
+      },
+      "qa": {
+        "score": 84,
+        "summary": {
+          "errors": 0,
+          "warnings": 0,
+          "recommendations": 9
+        },
+        "markdown": "/Users/albert/banking-mobile/motion/card-freeze/reports/qa-main-r72.md",
+        "json": "/Users/albert/banking-mobile/motion/card-freeze/reports/qa-main-r72.json",
+        "contactSheet": "/Users/albert/banking-mobile/motion/card-freeze/reports/qa-main-r72.png",
+        "topRecommendations": [
+          {
+            "principle": "slow-in-slow-out",
+            "severity": "major",
+            "layerId": "playhead",
+            "message": "Movement at 0.00–7.28s has constant speed with abrupt start and stop (mechanical, linear feel)",
+            "suggestion": "Ease the move: easeOutCubic for entrances, easeInCubic for exits, easeInOutCubic for on-screen moves.",
+            "toolCall": {
+              "tool": "set_easing",
+              "arguments": {
+                "compositionId": "main",
+                "layerId": "playhead",
+                "property": "transform.position",
+                "time": 0,
+                "easing": "easeInOutCubic"
+              }
+            }
+          },
+          {
+            "principle": "timing",
+            "severity": "minor",
+            "layerId": "value-cracks",
+            "message": "A 296px move at 6.77s lasts only 17 ms and will read as a jump",
+            "suggestion": "Stretch the move to at least 150–250 ms."
+          },
+          {
+            "principle": "timing",
+            "severity": "minor",
+            "layerId": "value-melt",
+            "message": "A 296px move at 6.77s lasts only 17 ms and will read as a jump",
+            "suggestion": "Stretch the move to at least 150–250 ms."
+          },
+          {
+            "principle": "natural-timing",
+            "severity": "minor",
+            "layerId": "status-active-0",
+            "message": "\"Active\" is readable for 0.38s but 1 words need ~1.0s",
+            "suggestion": "Hold the text longer or shorten the copy."
+          },
+          {
+            "principle": "reduced-motion",
+            "severity": "minor",
+            "layerId": null,
+            "message": "Large movement or camera zoom without a reduced-motion alternative",
+            "suggestion": "duplicate_scene, replace slides/zooms with short cross-fades, and set reducedMotionCompositionId on the original composition."
+          },
+          {
+            "principle": "squash-stretch",
+            "severity": "suggestion",
+            "layerId": "value-cracks",
+            "message": "Fast movement (12.39 diagonals/s) with no squash/stretch",
+            "suggestion": "Stretch along the motion axis at peak speed (e.g. scale [0.9, 1.12]) and squash on landing."
+          },
+          {
+            "principle": "follow-through",
+            "severity": "suggestion",
+            "layerId": "value-melt",
+            "message": "The 295px move ending at 6.75s stops dead without follow-through",
+            "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing.",
+            "toolCall": {
+              "tool": "set_easing",
+              "arguments": {
+                "compositionId": "main",
+                "layerId": "value-melt",
+                "property": "transform.position",
+                "time": 0,
+                "easing": {
+                  "type": "spring",
+                  "stiffness": 180,
+                  "damping": 14,
+                  "mass": 1,
+                  "velocity": 0
+                }
+              }
+            }
+          },
+          {
+            "principle": "follow-through",
+            "severity": "suggestion",
+            "layerId": "value-frost",
+            "message": "The 201px move ending at 2.78s stops dead without follow-through",
+            "suggestion": "Add a small overshoot-and-settle with easeOutBack or a spring easing for a livelier landing.",
+            "toolCall": {
+              "tool": "set_easing",
+              "arguments": {
+                "compositionId": "main",
+                "layerId": "value-frost",
+                "property": "transform.position",
+                "time": 0.4,
+                "easing": {
+                  "type": "spring",
+                  "stiffness": 180,
+                  "damping": 14,
+                  "mass": 1,
+                  "velocity": 0
+                }
+              }
+            }
           }
         ]
       },

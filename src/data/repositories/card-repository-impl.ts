@@ -11,5 +11,14 @@ export function createCardRepository(api: ApiClient): CardRepository {
       if (isErr(res)) return res;
       return { ok: true, value: res.value.map(mapCardDtoToEntity) };
     },
+    async setCardFrozen(cardId, frozen) {
+      const action = frozen ? 'freeze' : 'unfreeze';
+      const res = await api.post<CardDto, Record<string, never>>(
+        `/cards/${encodeURIComponent(cardId)}/${action}`,
+        {}
+      );
+      if (isErr(res)) return res;
+      return { ok: true, value: mapCardDtoToEntity(res.value) };
+    },
   };
 }

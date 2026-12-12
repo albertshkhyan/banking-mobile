@@ -32,6 +32,10 @@ export const Colors = {
     /** Action pills (Limits, PIN, Report) – Figma 2-834 */
     actionPillBg: '#F0F2F7',
     actionPillText: '#3C61B2',
+    /** A frozen card's status and the freeze action: 4.6:1 on surface. */
+    ice: '#2B76B3',
+    /** Behind the freeze action's icon. */
+    iceSoft: '#E6F1FB',
     /** Landing screen */
     gradientStart,
     gradientEnd,
@@ -56,6 +60,8 @@ export const Colors = {
     tabBarActivePill: '#374151',
     actionPillBg: '#374151',
     actionPillText: '#93C5FD',
+    ice: '#8CCBFF',
+    iceSoft: '#1E3A52',
     gradientStart: '#1A3C8B',
     gradientEnd: '#0891B2',
     landingCardBg: '#1E293B',

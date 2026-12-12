@@ -16,6 +16,7 @@ export {
   type GetAccounts,
 } from './use-cases/get-accounts';
 export { createGetCards, type GetCards } from './use-cases/get-cards';
+export { createSetCardFrozen, type SetCardFrozen } from './use-cases/set-card-frozen';
 export {
   createGetRecentTransactions,
   type GetRecentTransactions,

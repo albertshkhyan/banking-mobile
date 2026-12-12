@@ -3,6 +3,8 @@ import { Platform } from 'react-native';
 import { type Group, MathUtils, PerspectiveCamera } from 'three';
 
 import { CardEnvironment } from './card-environment';
+import type { CardFrost } from './card-frost';
+import { FrostRig } from './card-frost-effects';
 import { CAMERA_FOV, CARD_WIDTH } from './card-layout';
 import { CardModel, type CardModelProps } from './card-model';
 import type { CardMotion } from './card-motion';
@@ -120,8 +122,10 @@ function MotionRig({
   return <group ref={group}>{children}</group>;
 }
 
-export interface CardSceneProps extends CardModelProps {
+export interface CardSceneProps extends Omit<CardModelProps, 'frost'> {
   motion: CardMotion;
+  /** The card's ice, following its frozen status (see card-frost.ts). */
+  ice: CardFrost;
   /** Studio reflections (see card-environment.tsx); off on GPUs that can't prefilter them. */
   environment: boolean;
   reduceMotion: boolean;
@@ -132,6 +136,7 @@ export interface CardSceneProps extends CardModelProps {
 
 export function CardScene({
   motion,
+  ice,
   reduceMotion,
   cardWidthPx,
   background,
@@ -151,8 +156,10 @@ export function CardScene({
       <Suspense fallback={null}>
         {lit && <CardEnvironment />}
         <MotionRig motion={motion} reduceMotion={reduceMotion}>
-          <CardModel {...model} environment={lit} />
+          <CardModel {...model} environment={lit} frost={ice.uniforms} />
         </MotionRig>
+        {/* Mist and ice particles live in the world around the card, not on it. */}
+        <FrostRig frost={ice} background={background} />
       </Suspense>
     </>
   );

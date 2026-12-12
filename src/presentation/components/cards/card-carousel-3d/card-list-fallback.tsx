@@ -21,7 +21,7 @@ export function CardListFallback({ cards, onSelect }: CardListFallbackProps) {
             key={card.id}
             onPress={() => onSelect(card)}
             accessibilityRole="button"
-            accessibilityLabel={`${style.label} card ending in ${card.last4}, ${card.holderName}`}
+            accessibilityLabel={`${style.label} card ending in ${card.last4}, ${card.holderName}${card.status === 'frozen' ? ', frozen' : ''}`}
           >
             <DebitCreditFlipCard data={card} gradient={style.gradient} ink={style.ink.printed} />
           </Pressable>

@@ -5,6 +5,8 @@ import Animated, {
   useAnimatedStyle,
   withTiming,
   interpolate,
+  FadeIn,
+  FadeOut,
 } from 'react-native-reanimated';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -53,9 +55,16 @@ export interface DebitCreditFlipCardProps {
   gradient?: readonly [string, string];
   /** Colour of the number, holder and expiry; white by default. */
   ink?: string;
+  /**
+   * Show the card frozen. This 2D card stands in only when WebGL is unavailable, so it marks the
+   * status with an icy wash and a snowflake rather than the 3D card's ice.
+   */
+  frozen?: boolean;
 }
 
-export function DebitCreditFlipCard({ data, gradient = CARD_GRADIENT, ink = '#FFF' }: DebitCreditFlipCardProps) {
+const FROZEN_WASH = ['rgba(225,240,255,0.62)', 'rgba(190,220,250,0.38)', 'rgba(225,240,255,0.62)'] as const;
+
+export function DebitCreditFlipCard({ data, gradient = CARD_GRADIENT, ink = '#FFF', frozen = false }: DebitCreditFlipCardProps) {
   const flipped = useSharedValue(0);
   const [detailsVisible, setDetailsVisible] = useState(DEFAULT_DETAILS_VISIBLE);
   const [isBackVisible, setIsBackVisible] = useState(false);
@@ -116,6 +125,12 @@ export function DebitCreditFlipCard({ data, gradient = CARD_GRADIENT, ink = '#FF
               end={{ x: 1, y: 1 }}
               style={styles.gloss}
             />
+            {frozen && (
+              <Animated.View entering={FadeIn.duration(400)} exiting={FadeOut.duration(400)} style={styles.gloss}>
+                <LinearGradient colors={[...FROZEN_WASH]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.gloss} />
+                <Ionicons name="snow" size={64} color="rgba(255,255,255,0.75)" style={styles.frozenMark} />
+              </Animated.View>
+            )}
             <View style={styles.frontContent}>
               <View style={styles.frontTopRow}>
                 <View style={styles.chipWrap}>
@@ -320,5 +335,10 @@ const styles = StyleSheet.create({
   },
   flipLabel: {
     textAlign: 'center',
+  },
+  frozenMark: {
+    position: 'absolute',
+    right: Spacing.xl,
+    bottom: Spacing.xl,
   },
 });
