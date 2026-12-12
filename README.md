@@ -97,6 +97,24 @@ on Clean Architecture, with a mock API so it runs with no backend.
   </tr>
 </table>
 
+<table>
+  <tr>
+    <th width="33%">🧊 Freeze card</th>
+    <th width="67%">What you are seeing</th>
+  </tr>
+  <tr>
+    <td align="center"><img src="assets/demo/card-freeze-demo.gif" width="240" alt="Freeze card is tapped: frost forms at the card's edges, then spreads over the whole card with fine cracks and the tile reads Frozen. Unfreeze card is tapped: the ice cracks, melts from the middle out and the card is back to Active" /></td>
+    <td valign="top">
+      <b>Freeze card</b> ices the card over while the request is on its way: frost grows in from
+      the edges and waits there. When the server confirms, the ice spreads across the whole
+      card, settles with fine cracks and catches the light, and the tile reads <b>Frozen</b>.
+      <b>Unfreeze card</b> cracks the ice, breaks it into shards and melts it from the middle
+      out, and the card is back to Active. The number and name stay readable under the ice,
+      and if the request fails the ice goes back to where it was.
+    </td>
+  </tr>
+</table>
+
 <sub>The GIF demos are recorded at normal speed on an Android emulator with host GPU (Pixel-class, API 36), from the app as it is in this repo. The cards are lit and reflect the studio environment, as they are on any phone with a GPU.</sub>
 
 ---
@@ -108,7 +126,7 @@ on Clean Architecture, with a mock API so it runs with no backend.
     <td width="50%" valign="top">
       <h3>💳 A card you can hold</h3>
       A real 3D model rendered with three.js, reflecting a studio baked in Blender. Flip it, fling
-      it, tilt your phone and watch the light slide across the chip.
+      it, tilt your phone and watch the light slide across the chip. Freeze it, and it ices over.
     </td>
     <td width="50%" valign="top">
       <h3>✋ Motion with weight</h3>
@@ -140,7 +158,7 @@ npm run dev        # mock API + Expo; press i (iOS), a (Android) or w (web)
 ```
 
 On the login screen, tap **Use demo account**. Home greets you with the hand-pull entrance, and
-the **Cards** tab has the 3D card. More options are under [Get started](#get-started).
+the **Cards** tab has the 3D card (tap **Freeze card** to ice it over). More options are under [Get started](#get-started).
 
 ---
 
@@ -174,6 +192,23 @@ the **Cards** tab has the 3D card. More options are under [Get started](#get-sta
   and switches to unlit materials without multisampling, with one frame in flight. That makes it
   about 55 fps there, instead of about one frame per second.
 - **Never a blank space.** If WebGL or the model fails to load, a 2D flip card takes its place.
+
+### Freeze the card under ice
+
+- **Follows the server.** Freezing isn't optimistic. While the request is on its way, frost forms
+  at the edges and holds. Once the server confirms, the ice covers the whole card and the status
+  reads **Frozen**. If the request fails, the ice retreats and a toast says why. Unfreezing works
+  the same way in reverse: the cracks spread, then close up again if it fails.
+- **Real ice, not a fade.** A shader on a shell over the card grows crystals from the edges
+  along a generated arrival map, lights them with glints, and lays fine cracks over them. Cold
+  mist, ice motes and glints drift past. On unfreeze, the ice breaks into shards and melts from
+  the middle out, with droplets and vapour. The card's own colours turn icy blue underneath.
+- **Details stay readable.** The number, name and expiry show through the ice.
+- **Felt as well as seen.** Small haptic ticks as the ice forms, a success tap when it's frozen,
+  a firm tap when it cracks.
+- **Everywhere the card is.** A frozen card opens frozen without replaying the animation, and it
+  sits under ice on the All cards wheel too. With Reduce Motion on, each step is a short
+  cross-fade with no particles.
 
 ### Every card on a wheel
 
@@ -220,7 +255,7 @@ the **Cards** tab has the 3D card. More options are under [Get started](#get-sta
   each account's share, a card per account, and the latest transactions, filtered by account
   with chips or by tapping a card. Pull to refresh, a skeleton while it loads, and a retry when it
   fails.
-- **Cards:** the 3D card, a card status switch, one-tap copy of the card number with a toast, and
+- **Cards:** the 3D card, **Freeze / Unfreeze card**, one-tap copy of the card number with a toast, and
   the card's recent transactions. "All cards" opens every card on a 3D wheel to pick the active
   one.
 
@@ -319,6 +354,7 @@ To disable mocks: `EXPO_PUBLIC_USE_MOCKS=false`. The app then uses `EXPO_PUBLIC_
 | `EXPO_PUBLIC_API_URL` | API base URL. With mocks, default is port 3099 on the machine running Expo (taken from the dev server address). Set it if that is not reachable, e.g. over a tunnel. |
 | `EXPO_PUBLIC_MOCK_AUTH` | Set to `logged_in` so `GET /auth/me` returns 200 and the app opens on (tabs) instead of the welcome screen. |
 | `EXPO_PUBLIC_LOG_LEVEL` | `debug` \| `info` \| `warn` \| `error`. Default: `info` in dev, `warn` otherwise. |
+| `MOCK_FREEZE_FAIL` | Mock server only: `1` makes freeze and unfreeze fail with a 503, to try the ice rolling back. Example: `MOCK_FREEZE_FAIL=1 npm run mock:server`. |
 
 ---
 
@@ -328,7 +364,7 @@ To disable mocks: `EXPO_PUBLIC_USE_MOCKS=false`. The app then uses `EXPO_PUBLIC_
 |--------|------|
 | **`app/`** | Expo Router routes: `_layout.tsx`, index auth gate, welcome, login, create account, `(tabs)`. |
 | **`assets/`** | Static assets. `assets/icons/`: SVG icons (via `react-native-svg-transformer`), see [assets/icons/README.md](assets/icons/README.md). |
-| **`assets/models/card/`** | The 3D card: geometry, base colour and metal/roughness textures, and the studio reflection map. See [assets/models/card/README.md](assets/models/card/README.md). |
+| **`assets/models/card/`** | The 3D card: geometry, base colour and metal/roughness textures, the studio reflection map, and the generated frost textures. See [assets/models/card/README.md](assets/models/card/README.md). |
 | **`assets/fonts/`** | Inter Bold as a three.js typeface, for the text drawn on the card. |
 | **`src/`** | Application code (Clean Architecture). See [src/README.md](src/README.md) for folder tree and layer roles. The 3D card lives in `src/presentation/components/cards/card-3d/`. |
 | **`motion/`** | Motion design sources, renders, timing specs and QA evidence, built with motion-graphics-mcp. See [motion/README.md](motion/README.md). |
@@ -354,7 +390,7 @@ EXPO_PUBLIC_MOCK_AUTH=logged_in npm run dev
 |-----|-------------|
 | [src/README.md](src/README.md) | Clean Architecture folder tree and layer roles |
 | [assets/models/card/README.md](assets/models/card/README.md) | The 3D card model's files, and what to re-measure if you replace it |
-| [motion/README.md](motion/README.md) | Motion design pipeline: MCP setup, build script, how a design's timing spec becomes Reanimated code |
+| [motion/README.md](motion/README.md) | Motion design pipeline: MCP setup, build script, how a design's timing spec becomes Reanimated code, and the card freeze timing |
 | [motion/qa/README.md](motion/qa/README.md) | Bottom tab bar QA evidence: Maestro flows, recordings, measurements, performance notes |
 | [motion/qa/intro.md](motion/qa/intro.md) | Cold-start intro QA evidence: iOS, Android, web, reduced motion, tap to skip |
 | [motion/qa/elements.md](motion/qa/elements.md) | Element motions QA evidence: entrances, press, toggle, balance reveal, copy confirmation |
