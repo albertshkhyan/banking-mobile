@@ -21,41 +21,98 @@ const MAX_PHONE_PX = 980;
 const MAX_YAW = 0.3;
 const MAX_PITCH = 0.16;
 const FOLLOW_RATE = 5;
-/** The turn-in when the page opens. */
-const INTRO_MS = 1700;
-const INTRO_YAW = -0.95;
-const INTRO_PITCH = 0.14;
-const INTRO_DROP = 0.1;
+/**
+ * The reveal when the page opens (seconds). The phone starts with its back to the visitor in near
+ * darkness, a rim light finds its silhouette, it rises and comes closer while it turns half a turn,
+ * a light sweeps across the steel frame, and the screen wakes into the app's own launch animation.
+ * Played once per session; skipped with Reduce Motion.
+ */
+const REVEAL = {
+  duration: 2.5,
+  light: [0, 1.0],
+  fade: [0, 0.6],
+  rim: [0, 0.5, 2.0],
+  turn: [0.3, 2.1],
+  travel: [0, 2.3],
+  sweep: [1.0, 1.9],
+  screenOn: 1.8,
+  startYaw: -Math.PI,
+  startDrop: 0.09,
+  startDistance: 0.45,
+  startPitch: 0.06,
+};
+const REVEAL_PLAYED = 'banking-mobile.reveal-played';
+/** Start anyway if the app hasn't reported ready by then (ms after the phone loaded). */
+const APP_READY_TIMEOUT = 4000;
+
+const clamp01 = (x) => Math.min(1, Math.max(0, x));
+const span = (t, [from, to]) => clamp01((t - from) / (to - from));
+const easeInOutCubic = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const easeOutCubic = (x) => 1 - Math.pow(1 - x, 3);
+const smooth = (x) => x * x * (3 - 2 * x);
 
 const stage = document.getElementById('stage');
 const screenEl = document.getElementById('screen');
 const iframe = document.getElementById('app');
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
-// The app reports whether its status bar should be light or dark (src/core/device-frame.web.tsx).
+// Messages from the app (src/core/device-frame.web.tsx): its status bar colour, and that it has
+// booted and is waiting for the screen to come on before it starts its launch animation.
+let appReady = false;
+let screenIsOn = false;
+const appReadyListeners = new Set();
+
 window.addEventListener('message', (event) => {
   if (event.origin !== location.origin || event.data?.source !== 'banking-mobile') return;
+  if (event.data.type === 'ready') {
+    appReady = true;
+    appReadyListeners.forEach((listener) => listener());
+    if (screenIsOn) tellApp('screen-on');
+    return;
+  }
   screenEl.dataset.statusBar = event.data.statusBar === 'light' ? 'light' : 'dark';
 });
+
+function tellApp(type) {
+  iframe.contentWindow?.postMessage({ source: 'banking-mobile-showcase', type }, location.origin);
+}
+
+/** Wake the screen: the glass brightens and the app starts its launch animation. */
+function screenOn() {
+  if (screenIsOn) return;
+  screenIsOn = true;
+  screenEl.classList.remove('off');
+  if (appReady) tellApp('screen-on');
+}
+
+function whenAppReady(timeout) {
+  if (appReady) return Promise.resolve();
+  return new Promise((resolve) => {
+    appReadyListeners.add(resolve);
+    setTimeout(resolve, timeout);
+  });
+}
 
 function loadApp() {
   // Set only once the screen sits where it will stay: moving an iframe in the DOM reloads it.
   if (!iframe.src) iframe.src = iframe.dataset.src;
 }
 
+/** A rounded rectangle with circular corners, matching CSS border-radius on the screen. */
 function roundedRect(width, height, radius) {
   const x = -width / 2;
   const y = -height / 2;
+  const r = radius;
   const shape = new THREE.Shape();
-  shape.moveTo(x + radius, y);
-  shape.lineTo(x + width - radius, y);
-  shape.quadraticCurveTo(x + width, y, x + width, y + radius);
-  shape.lineTo(x + width, y + height - radius);
-  shape.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
-  shape.lineTo(x + radius, y + height);
-  shape.quadraticCurveTo(x, y + height, x, y + height - radius);
-  shape.lineTo(x, y + radius);
-  shape.quadraticCurveTo(x, y, x + radius, y);
+  shape.moveTo(x + r, y);
+  shape.lineTo(x + width - r, y);
+  shape.absarc(x + width - r, y + r, r, -Math.PI / 2, 0, false);
+  shape.lineTo(x + width, y + height - r);
+  shape.absarc(x + width - r, y + height - r, r, 0, Math.PI / 2, false);
+  shape.lineTo(x + r, y + height);
+  shape.absarc(x + r, y + height - r, r, Math.PI / 2, Math.PI, false);
+  shape.lineTo(x, y + r);
+  shape.absarc(x + r, y + r, r, Math.PI, Math.PI * 1.5, false);
   return shape;
 }
 
@@ -65,18 +122,19 @@ function shadowPlane(device) {
   canvas.width = canvas.height = 128;
   const ctx = canvas.getContext('2d');
   const gradient = ctx.createRadialGradient(64, 64, 0, 64, 64, 64);
-  gradient.addColorStop(0, 'rgba(4, 16, 48, 0.55)');
-  gradient.addColorStop(0.55, 'rgba(4, 16, 48, 0.22)');
+  gradient.addColorStop(0, 'rgba(4, 16, 48, 0.5)');
+  gradient.addColorStop(0.5, 'rgba(4, 16, 48, 0.2)');
   gradient.addColorStop(1, 'rgba(4, 16, 48, 0)');
   ctx.fillStyle = gradient;
   ctx.fillRect(0, 0, 128, 128);
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
+  // Kept narrower than the view, which is device.width / 0.9 wide at its tightest (fit()), so the
+  // canvas edges never cut it off on narrow screens.
   const mesh = new THREE.Mesh(
-    new THREE.PlaneGeometry(device.width * 1.9, device.height * 1.3),
+    new THREE.PlaneGeometry(device.width * 1.15, device.height * 1.25),
     new THREE.MeshBasicMaterial({ map: texture, transparent: true, depthWrite: false }),
   );
-  mesh.position.set(0.04, -0.05, -0.12);
   return mesh;
 }
 
@@ -92,6 +150,7 @@ function webglAvailable() {
 /** No WebGL: a flat CSS phone with the app live inside it. */
 function showFlat(screenHeight) {
   stage.classList.add('flat', 'ready');
+  screenOn();
   const fit = () => {
     const scale = Math.min(1, (stage.clientHeight * 0.92) / (screenHeight + 28));
     stage.style.setProperty('--flat-scale', scale.toFixed(3));
@@ -130,13 +189,19 @@ async function main() {
   const scene = new THREE.Scene();
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  // Key light from the upper left; a rim light from behind that finds the silhouette in the dark;
+  // a narrow sweep that crosses the steel frame as the phone turns.
   const key = new THREE.DirectionalLight(0xffffff, 1.4);
   key.position.set(-2, 3, 4);
-  scene.add(key);
+  const rim = new THREE.DirectionalLight(0xdbe8ff, 0);
+  rim.position.set(2.5, 1.5, -3);
+  const sweep = new THREE.DirectionalLight(0xffffff, 0);
+  scene.add(key, rim, sweep);
 
   const camera = new THREE.PerspectiveCamera(26, 1, 0.1, 50);
   const phone = new THREE.Group();
-  scene.add(phone, shadowPlane(device));
+  const shadow = shadowPlane(device);
+  scene.add(phone, shadow);
 
   // The live screen, laid over the glass (in front of the painted wallpaper).
   const glassZ = screen.z + 0.0008;
@@ -144,6 +209,9 @@ async function main() {
   cssScreen.position.set(screen.centerX, screen.centerY, glassZ);
   cssScreen.scale.setScalar(1 / pxPerUnit);
   phone.add(cssScreen);
+  // Place the screen in the CSS layer, then start loading the app behind the dark glass.
+  css.render(scene, camera);
+  loadApp();
 
   // The black border around the display, over the glass the model paints with wallpaper.
   const { glass } = meta;
@@ -154,7 +222,11 @@ async function main() {
     ),
     new THREE.MeshStandardMaterial({ color: 0x050506, roughness: 0.12, metalness: 0 }),
   );
-  bezel.position.set((glass.left + glass.right) / 2, (glass.top + glass.bottom) / 2, screen.z + 0.0004);
+  bezel.position.set(
+    (glass.left + glass.right) / 2,
+    (glass.top + glass.bottom) / 2,
+    screen.z + 0.0004,
+  );
   phone.add(bezel);
 
   // Where the screen is, write alpha 0 so the CSS layer behind shows through.
@@ -173,14 +245,20 @@ async function main() {
 
   const gltf = await new GLTFLoader().loadAsync('iphone.glb');
   phone.add(gltf.scene);
+  // Two bodies (motion/scripts/iphone-model.py): the screen side and the camera side. Only the one
+  // facing the camera is drawn; they swap when the phone is edge-on, where neither face shows.
+  const front = gltf.scene.getObjectByName('Front');
+  const back = gltf.scene.getObjectByName('Back');
+  const frontParts = [front, bezel, hole, cssScreen];
+  const toCamera = new THREE.Vector3();
+  const facing = new THREE.Vector3();
 
   // ---- Motion --------------------------------------------------------------------------------
   const pose = { yaw: 0, pitch: 0, targetYaw: 0, targetPitch: 0 };
-  let introStart = reduceMotion.matches ? -Infinity : performance.now();
+  let revealStart = null;
+  let revealDone = false;
   let frameId = 0;
   let last = performance.now();
-
-  const ease = (t) => 1 - Math.pow(1 - t, 4);
 
   function aim(yaw, pitch) {
     pose.targetYaw = yaw;
@@ -199,28 +277,96 @@ async function main() {
   iframe.addEventListener('pointerenter', () => aim(0, 0));
   document.documentElement.addEventListener('pointerleave', () => aim(0, 0));
   reduceMotion.addEventListener('change', () => {
-    if (reduceMotion.matches) introStart = -Infinity;
+    if (reduceMotion.matches) finishReveal();
     aim(0, 0);
   });
+
+  function finishReveal() {
+    if (revealDone) return;
+    revealDone = true;
+    screenOn();
+    try {
+      sessionStorage.setItem(REVEAL_PLAYED, '1');
+    } catch {
+      // Storage can be blocked; the reveal then plays again next time, which is harmless.
+    }
+    kick();
+  }
+
+  /** Lays out the reveal at time t (seconds); t at or past the end is the resting pose. */
+  function poseReveal(t) {
+    const light = smooth(span(t, REVEAL.light));
+    const turn = easeInOutCubic(span(t, REVEAL.turn));
+    const travel = easeInOutCubic(span(t, REVEAL.travel));
+    const rise = easeOutCubic(span(t, REVEAL.travel));
+    const [rimIn, rimPeak, rimOut] = REVEAL.rim;
+    const rimLevel =
+      t < rimPeak ? smooth(span(t, [rimIn, rimPeak])) : 1 - smooth(span(t, [rimPeak, rimOut]));
+    const sweepT = span(t, REVEAL.sweep);
+
+    scene.environmentIntensity = 0.04 + 0.96 * light;
+    key.intensity = 1.4 * smooth(span(t, [0.3, 1.3]));
+    rim.intensity = 2.4 * rimLevel;
+    sweep.intensity = 3.2 * Math.sin(Math.PI * sweepT);
+    sweep.position.set(-4 + 8 * sweepT, 1.2, 2.5);
+    // Reflections slide across the metal as the phone turns.
+    scene.environmentRotation.y = 0.9 * (1 - turn);
+
+    return {
+      yaw: REVEAL.startYaw * (1 - turn),
+      pitch: REVEAL.startPitch * (1 - travel),
+      y: -REVEAL.startDrop * (1 - rise),
+      z: -REVEAL.startDistance * (1 - travel),
+      shadow: light,
+      opacity: smooth(span(t, REVEAL.fade)),
+    };
+  }
 
   function step(now) {
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
-    const follow = 1 - Math.exp(-FOLLOW_RATE * dt);
-    pose.yaw += (pose.targetYaw - pose.yaw) * follow;
-    pose.pitch += (pose.targetPitch - pose.pitch) * follow;
 
-    const t = Math.min(1, (now - introStart) / INTRO_MS);
-    const rest = 1 - ease(t);
-    phone.rotation.set(pose.pitch + INTRO_PITCH * rest, pose.yaw + INTRO_YAW * rest, 0);
-    phone.position.y = -INTRO_DROP * rest;
-    screenEl.style.setProperty('--glare', `${(50 - (pose.yaw + INTRO_YAW * rest) * 90).toFixed(1)}%`);
+    // Before the reveal starts, hold its first frame: the dark phone, back to the visitor.
+    let t = REVEAL.duration;
+    if (!revealDone) t = revealStart === null ? 0 : (now - revealStart) / 1000;
+    const reveal = poseReveal(t);
+    // Hidden while it waits at t = 0; then the silhouette fades up out of the page.
+    renderer.domElement.style.opacity = String(reveal.opacity);
+    if (revealStart !== null && !revealDone) {
+      if (t >= REVEAL.screenOn) screenOn();
+      if (t >= REVEAL.duration) finishReveal();
+    }
+
+    // The pointer takes over only once the phone is facing the visitor.
+    if (revealDone) {
+      const follow = 1 - Math.exp(-FOLLOW_RATE * dt);
+      pose.yaw += (pose.targetYaw - pose.yaw) * follow;
+      pose.pitch += (pose.targetPitch - pose.pitch) * follow;
+    }
+    const yaw = reveal.yaw + pose.yaw;
+    phone.rotation.set(reveal.pitch + pose.pitch, yaw, 0);
+    phone.position.set(0, reveal.y, reveal.z);
+    phone.updateMatrixWorld();
+
+    // Show the body that faces the camera.
+    facing.set(0, 0, 1).applyQuaternion(phone.quaternion);
+    toCamera.copy(camera.position).sub(phone.position);
+    const frontFacing = facing.dot(toCamera) > 0;
+    for (const part of frontParts) part.visible = frontFacing;
+    back.visible = !frontFacing;
+
+    // The soft shadow behind follows the phone and narrows when it is edge-on.
+    shadow.position.set(0.04, reveal.y - 0.05, reveal.z - 0.12);
+    shadow.scale.set(0.3 + 0.7 * Math.abs(Math.cos(yaw)), 1, 1);
+    shadow.material.opacity = reveal.shadow;
+
+    screenEl.style.setProperty('--glare', `${(50 - yaw * 90).toFixed(1)}%`);
 
     renderer.render(scene, camera);
     css.render(scene, camera);
 
     const settled =
-      t >= 1 &&
+      revealDone &&
       Math.abs(pose.targetYaw - pose.yaw) < 1e-4 &&
       Math.abs(pose.targetPitch - pose.pitch) < 1e-4;
     return !settled;
@@ -255,8 +401,30 @@ async function main() {
 
   new ResizeObserver(fit).observe(stage);
   fit();
-  step(performance.now());
-  loadApp();
+
+  let played = false;
+  try {
+    played = sessionStorage.getItem(REVEAL_PLAYED) === '1';
+  } catch {
+    // No storage: play it.
+  }
+  if (played || reduceMotion.matches) {
+    finishReveal();
+    step(performance.now());
+    stage.classList.add('ready');
+    return;
+  }
+
+  // Wait for the app to boot behind the dark glass, so the screen can wake straight into it, and
+  // for the tab to be visible, so the reveal isn't spent in the background.
+  await whenAppReady(APP_READY_TIMEOUT);
+  if (document.visibilityState !== 'visible') {
+    await new Promise((resolve) =>
+      document.addEventListener('visibilitychange', resolve, { once: true }),
+    );
+  }
+  revealStart = performance.now();
+  step(revealStart);
   stage.classList.add('ready');
   kick();
 }

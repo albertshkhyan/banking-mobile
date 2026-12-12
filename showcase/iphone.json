@@ -22,5 +22,9 @@
     "radius": 0.06054
   },
   "screenAspect": 0.4664,
-  "triangles": 32140
+  "triangles": {
+    "front": 21735,
+    "back": 68039,
+    "backGlass": 1366
+  }
 }
