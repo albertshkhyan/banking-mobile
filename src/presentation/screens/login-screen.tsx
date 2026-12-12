@@ -110,6 +110,11 @@ export function LoginScreen() {
                   </Pressable>
                 ) : null}
               </View>
+              {env.browserMocks ? (
+                <ThemedText type="caption" style={styles.demoNote}>
+                  Demo build: sample data only. Nothing you type leaves your browser.
+                </ThemedText>
+              ) : null}
 
               {error ? (
                 <ThemedText type="caption" style={styles.error} lightColor="#DC2626" darkColor="#F87171">
@@ -179,6 +184,11 @@ const styles = StyleSheet.create({
   linkRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
+    marginBottom: Spacing.lg,
+  },
+  demoNote: {
+    opacity: 0.7,
+    marginTop: -Spacing.sm,
     marginBottom: Spacing.lg,
   },
   error: {
