@@ -4,7 +4,7 @@
   --teal: #0891b2;
   --ink: #ffffff;
   --ink-soft: rgba(255, 255, 255, 0.82);
-  --ink-faint: rgba(255, 255, 255, 0.62);
+  --ink-faint: rgba(255, 255, 255, 0.88);
   --chip: rgba(255, 255, 255, 0.12);
   --chip-line: rgba(255, 255, 255, 0.32);
   --font: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Segoe UI', Roboto,
@@ -164,6 +164,8 @@ h1 {
 
 .stage {
   position: relative;
+  /* Until the screen moves into the CSS3D layer it is laid out here at full size (390 px wide). */
+  overflow: hidden;
   height: 100vh;
   height: 100dvh;
   min-height: 560px;
@@ -205,10 +207,28 @@ h1 {
   background: #f9fafb;
   color: #111111;
   visibility: hidden;
+  backface-visibility: hidden;
 }
 
 .stage.ready .screen {
   visibility: visible;
+}
+
+/* The display is dark until the phone faces the visitor, then wakes the way an iPhone's does. */
+.screen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #000000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 650ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.screen.off::after {
+  opacity: 1;
+  pointer-events: auto;
+  transition: none;
 }
 
 .screen iframe {
@@ -357,6 +377,7 @@ h1 {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .screen::after,
   .button,
   .status-bar,
   .home-indicator {
