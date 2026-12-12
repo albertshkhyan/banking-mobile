@@ -9,6 +9,7 @@ node_modules/
 # Expo
 .expo/
 dist/
+dist-pages/
 web-build/
 expo-env.d.ts
 

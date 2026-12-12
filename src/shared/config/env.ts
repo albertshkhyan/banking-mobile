@@ -10,9 +10,17 @@ import Constants from 'expo-constants';
 const MOCK_API_PORT = 3099;
 
 const isDev = typeof __DEV__ !== 'undefined' && __DEV__;
+/**
+ * The web demo build (GitHub Pages) has no server: the mock API runs in the browser, in a service
+ * worker (src/mocks/start-browser-mocks.web.ts). Set by scripts/build-web-demo.mjs.
+ */
+const browserMocks = process.env.EXPO_PUBLIC_BROWSER_MOCKS === 'true';
 const useMocks =
   process.env.EXPO_PUBLIC_USE_MOCKS === 'true' ||
+  browserMocks ||
   (isDev && process.env.EXPO_PUBLIC_USE_MOCKS !== 'false');
+/** Path the web build is served under, such as /banking-mobile/app; empty at a domain's root. */
+const baseUrl = process.env.EXPO_PUBLIC_BASE_URL ?? '';
 
 /**
  * Host of the machine serving the JS bundle, as the device reached it: 10.0.2.2 from the Android
@@ -25,9 +33,18 @@ function devMachineHost(): string {
   return host && /^(\d{1,3}\.){3}\d{1,3}$|^localhost$/.test(host) ? host : 'localhost';
 }
 
+function mockApiUrl(): string {
+  if (process.env.EXPO_PUBLIC_API_URL) return process.env.EXPO_PUBLIC_API_URL;
+  // The service worker answers these before they reach the network.
+  if (browserMocks) return `${baseUrl}/api`;
+  return `http://${devMachineHost()}:${MOCK_API_PORT}`;
+}
+
 export const env = {
   apiUrl: useMocks
-    ? (process.env.EXPO_PUBLIC_API_URL ?? `http://${devMachineHost()}:${MOCK_API_PORT}`)
+    ? mockApiUrl()
     : (process.env.EXPO_PUBLIC_API_URL ?? 'https://api.example.com'),
   useMocks,
+  browserMocks,
+  baseUrl,
 } as const;

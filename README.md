@@ -18,6 +18,8 @@ on Clean Architecture, with a mock API so it runs with no backend.
 ![Blender](https://img.shields.io/badge/motion-Blender%205-E87D0D?logo=blender&logoColor=white)
 ![Platforms](https://img.shields.io/badge/platforms-iOS%20%C2%B7%20Android%20%C2%B7%20Web-555555)
 
+**[▶ Try the live demo in your browser](https://albertshkhyan.github.io/banking-mobile/)**: the real app, running on a 3D iPhone, with sample data.
+
 **[Demos](#demos)** &nbsp;·&nbsp; **[Why it stands out](#why-it-stands-out)** &nbsp;·&nbsp; **[Try it in a minute](#try-it-in-a-minute)** &nbsp;·&nbsp; **[Features](#highlights)** &nbsp;·&nbsp; **[Docs](#documentation)**
 
 </div>
@@ -156,6 +158,9 @@ on Clean Architecture, with a mock API so it runs with no backend.
 npm install
 npm run dev        # mock API + Expo; press i (iOS), a (Android) or w (web)
 ```
+
+Or skip the install: the [live demo](https://albertshkhyan.github.io/banking-mobile/) runs the web
+build on a 3D iPhone in your browser.
 
 On the login screen, tap **Use demo account**. Home greets you with the hand-pull entrance, and
 the **Cards** tab has the 3D card (tap **Freeze card** to ice it over). More options are under [Get started](#get-started).
@@ -341,6 +346,8 @@ To disable mocks: `EXPO_PUBLIC_USE_MOCKS=false`. The app then uses `EXPO_PUBLIC_
 | `npm start` | Expo only |
 | `npm run ios` / `android` / `web` | Expo, opening that platform |
 | `npm run mock:server` | Mock API only (port 3099) |
+| `npm run build:pages` | Build the web demo for GitHub Pages into `dist-pages/`: the showcase page and the app, with the mock API in a service worker |
+| `npm run preview:pages` | Serve `dist-pages/` at http://localhost:4173/banking-mobile/, the way GitHub Pages does |
 | `npm run typecheck` | TypeScript check |
 | `npm run lint` | ESLint (Expo config) |
 
@@ -367,6 +374,7 @@ To disable mocks: `EXPO_PUBLIC_USE_MOCKS=false`. The app then uses `EXPO_PUBLIC_
 | **`assets/models/card/`** | The 3D card: geometry, base colour and metal/roughness textures, the studio reflection map, and the generated frost textures. See [assets/models/card/README.md](assets/models/card/README.md). |
 | **`assets/fonts/`** | Inter Bold as a three.js typeface, for the text drawn on the card. |
 | **`src/`** | Application code (Clean Architecture). See [src/README.md](src/README.md) for folder tree and layer roles. The 3D card lives in `src/presentation/components/cards/card-3d/`. |
+| **`showcase/`** | The live demo page: the web build on a 3D iPhone (three.js). `iphone.glb` and `iphone.json` come from `motion/scripts/iphone-model.py`. Deployed to GitHub Pages by `.github/workflows/pages.yml`. |
 | **`motion/`** | Motion design sources, renders, timing specs and QA evidence, built with motion-graphics-mcp. See [motion/README.md](motion/README.md). |
 
 **Flow:** **domain** (entities, use cases, repository interfaces) → **data** (API client, repository implementations) → **presentation** (screens, components, hooks). **shared**: config, theme, logger, UI primitives. **src/core**: DI (`getRepos`, `getUseCases`, `getAuthStatus`), providers, navigation. **src/mocks**: MSW handlers for Node tests; the app uses the local mock server in `scripts/mock-server.js`.
@@ -409,6 +417,8 @@ EXPO_PUBLIC_MOCK_AUTH=logged_in npm run dev
 
 - 3D card model generated with [Meshy AI](https://www.meshy.ai/), then edited: the baked-in card
   number, security code and labels were removed.
+- The iPhone in the live demo was generated with [Meshy AI](https://www.meshy.ai/), then trimmed
+  to one phone and resized to the iPhone 13 Pro's proportions. iPhone is a trademark of Apple Inc.
 - [Inter](https://github.com/rsms/inter) by The Inter Project Authors, under the SIL Open Font
   License 1.1 ([assets/fonts/inter-OFL-LICENSE.txt](assets/fonts/inter-OFL-LICENSE.txt)).
 

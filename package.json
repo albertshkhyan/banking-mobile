@@ -8,6 +8,8 @@
     "android": "expo start --android",
     "ios": "expo start --ios",
     "web": "expo start --web",
+    "build:pages": "node scripts/build-web-demo.mjs",
+    "preview:pages": "node scripts/preview-pages.mjs",
     "lint": "expo lint",
     "typecheck": "tsc --noEmit",
     "mock:server": "node scripts/mock-server.js"
