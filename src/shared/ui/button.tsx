@@ -7,11 +7,19 @@ import {
   type ViewStyle,
 } from 'react-native';
 
-import { BorderRadius, Spacing } from '../config/theme';
+import { BorderRadius, Colors, Spacing } from '../config/theme';
 import { useThemeColor } from '../hooks/use-theme-color';
 import { PressableScale, type PressableScaleProps } from '../motion';
 
 import { ThemedText } from './themed-text';
+
+/**
+ * primaryInverted sits on the brand gradient, which is the same in light and dark mode, so it keeps
+ * its light-mode colours: white with primary text (11.5:1). The dark theme's surface and primary
+ * would make it dark blue on near-black (1.9:1).
+ */
+const INVERTED_BG = Colors.light.surface;
+const INVERTED_TEXT = Colors.light.primary;
 
 export type ButtonVariant =
   | 'primary'
@@ -43,7 +51,6 @@ export function Button({
   const isLink = variant === 'link';
   const primaryBg = useThemeColor({}, 'primary');
   const primaryContrast = useThemeColor({}, 'primaryContrast');
-  const surface = useThemeColor({}, 'surface');
   const gradientEnd = useThemeColor({}, 'gradientEnd');
   return (
     <PressableScale
@@ -51,7 +58,7 @@ export function Button({
         [
           styles.base,
           variant === 'primary' && { backgroundColor: primaryBg },
-          variant === 'primaryInverted' && { backgroundColor: surface },
+          variant === 'primaryInverted' && { backgroundColor: INVERTED_BG },
           variant === 'secondary' && {
             backgroundColor: 'transparent',
             borderWidth: 2,
@@ -76,7 +83,7 @@ export function Button({
             type={isLink ? 'link' : 'buttonLabel'}
             style={[
               variant === 'primary' && { color: primaryContrast },
-              variant === 'primaryInverted' && { color: primaryBg },
+              variant === 'primaryInverted' && { color: INVERTED_TEXT },
               variant === 'secondary' && { color: primaryBg },
               variant === 'secondaryFilled' && { color: primaryContrast },
               isLink && styles.labelLink,
@@ -91,7 +98,7 @@ export function Button({
           type={isLink ? 'link' : 'buttonLabel'}
           style={[
             variant === 'primary' && { color: primaryContrast },
-            variant === 'primaryInverted' && { color: primaryBg },
+            variant === 'primaryInverted' && { color: INVERTED_TEXT },
             variant === 'secondary' && { color: primaryBg },
             variant === 'secondaryFilled' && { color: primaryContrast },
             isLink && styles.labelLink,
