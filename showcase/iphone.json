@@ -1,0 +1,26 @@
+{
+  "source": "Meshy_AI_Iphone_13_Pro_20261119_texture.glb",
+  "device": {
+    "width": 0.49058,
+    "height": 1.0,
+    "depth": 0.05479
+  },
+  "glass": {
+    "left": -0.23458,
+    "right": 0.23399,
+    "top": 0.49071,
+    "bottom": -0.49143,
+    "radius": 0.06643,
+    "z": 0.0274
+  },
+  "screen": {
+    "width": 0.44895,
+    "height": 0.96252,
+    "centerX": -0.00029,
+    "centerY": -0.00036,
+    "z": 0.0274,
+    "radius": 0.06054
+  },
+  "screenAspect": 0.4664,
+  "triangles": 32140
+}
